@@ -1,0 +1,1 @@
+{"points": 16, "noise_cam_px": 0.7, "calib_err_mean_proj_px": 1.594, "calib_err_max_proj_px": 4.314, "noisy_err_mean_proj_px": 3.862, "proj_px_per_cam_px": 4.48, "H_cam_to_proj": [[5.95849, 1.082287, -767.839495], [0.319295, 5.062852, -482.162376], [0.000468, 0.000997, 1.0]]}

@@ -1,0 +1,105 @@
+---
+name: sound-and-livecoding
+description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel / TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, and OSC / WebSocket / Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서".
+---
+
+# Sound and live coding
+
+## When to use
+- Making the sound itself: a generative soundtrack for a sketch, a sequencer, a live-coding set, an
+  installation's sound engine, or sound that must stay in sync with visuals.
+- Not for analysing existing audio to drive visuals (FFT, beat detection, music videos) -> audio-reactive skill.
+  Camera input -> computer-vision-input skill.
+
+## Quick start
+Browser (serve over http next to the modules; audio starts on a click):
+```bash
+cp examples/*.js examples/tone-sequencer.html examples/strudel-groove.html examples/hydra-audio.html ./
+python3 -m http.server 8000   # /tone-sequencer.html, /strudel-groove.html, /hydra-audio.html (mic)
+```
+Offline render + measurement in Node (what `verify.sh` runs):
+```bash
+mkdir deps && cp scripts/package.json deps/ && (cd deps && npm install)
+cd examples && node test_render_node.mjs ../deps /tmp/out && python3 spectrogram.py /tmp/out/s.png /tmp/out/tone_song.wav
+```
+SuperCollider / Sonic Pi: open `examples/supercollider-osc.scd` / `examples/sonicpi-osc.rb` in their editors.
+
+## Workflow
+1. **Pick the engine** (`references/supercollider-sonicpi-max-pd.md` "Choosing"): web sketch -> Tone.js or
+   plain Web Audio; pattern live coding in a browser -> Strudel + Hydra; installation/deep synthesis ->
+   SuperCollider; teaching/quick sets -> Sonic Pi; patching/hardware -> Max or Pd.
+2. **Start audio on a user gesture** (`Tone.start()`, `ctx.resume()`, Strudel `.play()` in a click).
+3. **Schedule on the audio clock**: every note gets an explicit time (`triggerAttackRelease(n, d, time)`,
+   `osc.start(t)`); timers only look ahead (~25 ms tick, ~100 ms window).
+4. **Drive visuals from the same events**: `Tone.getDraw().schedule(fn, time)`, `PatternScheduler` queue,
+   or `pattern.queryArc()` per frame. Across programs: OSC/WebSocket with latency compensation.
+5. **Mix with headroom** (peaks < 1) without putting compressors in the sync path (they add look-ahead delay).
+6. **Render offline** when the piece is fixed: `Tone.Offline` / `OfflineAudioContext` -> WAV -> mux with
+   frames (see the audio-reactive skill for the ffmpeg step).
+
+## Core patterns
+```js
+// Tone.js 15 (examples/tone-song.js): Sequence + Part + Draw, Tone passed in so it runs in browser and Node
+const seq = new Tone.Sequence((time, note) => {
+  synth.triggerAttackRelease(note, '16n', time);
+  Tone.getDraw().schedule(() => flash(note), time);     // visual on the frame the note is heard
+}, ['C2', null, 'Eb2', 'G1'], '8n').start(0);
+Tone.getTransport().bpm.value = 120; Tone.getTransport().start();
+```
+```js
+// Strudel as a pattern engine for your own voices/visuals (examples/pattern-scheduler.js, strudel-groove.js)
+const pat = stack(s('bd*4'), s('~ sd ~ sd'), note('<c2 c2 eb2 g1>*8').s('pluck'));
+const sch = new PatternScheduler(ctx, pat, { cps: 0.5, play: voiceFor(ctx, out) }); sch.start();
+// in draw(): sch.activeAt(sch.cycleAt(ctx.currentTime)) -> haps sounding now
+```
+```js
+// Hydra, non-global, mic FFT (examples/hydra-sketches.js)
+osc(20, 0.05, () => a.fft[0] * 2).kaleid(() => 3 + Math.floor(a.fft[1] * 5)).out(o0);
+```
+Plain Web Audio voices (`examples/webaudio-voices.js`): `kick` (150->50 Hz sine drop), `hat` (high-passed
+seeded noise), `pluck` (detuned saws -> resonant low-pass with envelope -> ADSR), `fmBell` (2-op FM, ratio 3.5).
+Mini-notation cheat sheet with verified timings: `references/strudel-tidal.md`.
+
+## Gotchas
+- No sound before a user gesture; a page that "works on reload" may just have had a click earlier.
+- Inside Tone callbacks use the `time` argument; `Tone.now()`/`Date.now()` there makes sloppy timing.
+- `Tone.Transport`, `Tone.Destination`, `Tone.Draw` are deprecated - use `getTransport()` etc.
+- With p5.sound (p5 2.x) call `Tone.setContext(getAudioContext())` before creating Tone nodes.
+- `exponentialRampToValueAtTime` cannot reach 0; ramp to 0.001 or use `setTargetAtTime`.
+- A DelayNode in a feedback loop is at least 128 frames - no Karplus-Strong above ~344 Hz without an AudioWorklet.
+- Compressor/limiter nodes delay audio (8.7 ms measured here) - keep them out of tight AV sync paths.
+- Strudel: in `@strudel/web` strings are plain JS (use `m("...")` for methods); in Node call `miniAllStrings()`;
+  samples load from the network; `.scale()` needs `@strudel/tonal`.
+- Hydra's `a` is microphone-only, and `a.fft[0]` without an arrow function is read once. `out()` swallows
+  shader errors (blank canvas, warning in console).
+- SuperCollider sounds `s.latency` (0.2 s) after the language event - delay OSC to visuals by the same amount.
+- Sonic Pi receives OSC on 4560 as `"/osc*/..."` cues; remote OSC must be enabled in its preferences.
+- Clipping: sum of voices easily exceeds 1.0 - set levels (or a master gain) and check peaks.
+
+## Where to look next
+- `references/tonejs-and-webaudio.md` - Tone 15 API table, p5.sound context sharing, Web Audio synthesis rules, two-clock scheduling, measured numbers.
+- `references/strudel-tidal.md` - mini-notation table, core functions, @strudel/web usage, Tidal pointers.
+- `references/hydra.md` - embedding, all 52 functions by type, sources/feedback, audio.
+- `references/supercollider-sonicpi-max-pd.md` - SC patterns/OSC/latency, Sonic Pi OSC, Max/Pd objects, choosing.
+- `references/osc-midi-sync.md` - sync strategies, OSC ports, osc-js bridge, Web MIDI + MIDI clock, latency budget.
+- `references/sources.md` - URLs and packages read.
+
+## Verification status
+Command run: `WEBAUDIO_LIBDIR=<dir with libpipewire-0.3.so.0> bash skills/sound-and-livecoding/scripts/verify.sh gallery/sound-and-livecoding`
+(Node 22 + npm packages pinned in `scripts/package.json`: tone 15.1.22, @strudel/core/mini 1.3.0, hydra-synth
+1.4.0, node-web-audio-api 2.3.0; Python 3 + numpy + Pillow; glslangValidator 15.1; ruby; ffmpeg; Linux, no
+browser, no audio device). libpipewire was extracted from the Ubuntu package into a temp dir (not installed);
+without it the render step is reported as SKIPPED. All checks passed:
+- Syntax: every `.js`/`.mjs`, the inline modules of the three HTML pages (`node --check`), `sonicpi-osc.rb` (`ruby -c`).
+- Strudel: 26/26 mini-notation and pattern-function assertions (`strudel_check.txt`).
+- Hydra: 5 generated fragment shaders (3 sketches) compile as GLSL ES 1.00; misspelled-function negative control caught.
+- Offline Web Audio render: ADSR peak 1.000 / sustain 0.501 / release tail 0.025; pluck 219.3 Hz (220);
+  FM bell 440.03 Hz; kick 131 -> 50.4 Hz; compressor look-ahead 8.73 ms.
+- Strudel groove -> PatternScheduler -> voices: 16/8/16/32/6 events (bd/sd/hh/pluck/bell in 4 cycles), 16/16
+  kicks heard within 0.36 ms of the grid, peak 0.69.
+- Tone.js song offline: 17/17 kicks within 3.06 ms, bass pitches within 0.14 %, peak 0.772, Draw hooks fired.
+- `spectrogram.png` non-blank (stddev 68.7) and visually inspected; `tone_song.m4a`, `strudel_groove.m4a` previews.
+Untested: real browsers and speakers (autoplay, CDN bundles `Tone.js`/`@strudel/web`/`hydra-synth`, Hydra
+WebGL rendering and mic analysis, Strudel's own `.play()` engine and samples, Web MIDI), SuperCollider and
+Sonic Pi code (not installed), Max/Pd objects (pointers only), TidalCycles, and listening quality (only numbers
+and the spectrogram were checked).

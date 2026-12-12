@@ -1,0 +1,6 @@
+filter               rest RMSE px  moving RMSE px
+raw                          2.72            2.48
+ema_a=0.5                    1.51            4.71
+ema_a=0.095                  1.61           38.30
+one_euro(0.5,0.05)           1.15            2.75
+PASS - one euro: smooth at rest, little lag when moving

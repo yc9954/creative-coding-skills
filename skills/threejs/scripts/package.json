@@ -1,0 +1,12 @@
+{
+  "name": "cc-threejs-headless",
+  "private": true,
+  "type": "module",
+  "description": "Headless verification for the threejs skill: renders example scene code with three r162 (last release with WebGL1) on headless-gl, and checks API names against the current three release.",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "gl": "^8.1.6",
+    "three": "0.162.0",
+    "three-latest": "npm:three@0.187.0"
+  }
+}

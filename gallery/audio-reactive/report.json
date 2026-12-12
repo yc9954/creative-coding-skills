@@ -1,0 +1,13 @@
+{
+ "frames": 495,
+ "fps": 30.0,
+ "bpm_estimate": 120.02,
+ "bpm_truth": 120.0,
+ "precision": 1.0,
+ "recall": 0.9722222222222222,
+ "f1": 0.9859154929577464,
+ "hits": 35,
+ "detected": 35,
+ "truth": 36,
+ "mean_offset_ms": 1.9047619047619488
+}

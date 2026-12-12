@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Tone.js 15 sequencer + visuals in sync. Serve over http (python3 -m http.server) next to tone-song.js.
+     Untested in a browser here: the same buildSong() was rendered offline in Node by test_render_node.mjs. -->
+<meta charset="utf-8">
+<title>Tone.js sequencer + visuals</title>
+<style>body{margin:0;background:#111;color:#ddd;font:14px sans-serif}canvas{display:block}#ui{position:fixed;top:8px;left:8px}</style>
+<div id="ui"><button id="start">Start</button> <button id="stop">Stop</button>
+  BPM <input id="bpm" type="range" min="70" max="170" value="120"> <span id="bpmv">120</span></div>
+<canvas id="c"></canvas>
+<script src="https://unpkg.com/tone@15.1.22/build/Tone.js"></script>
+<script type="module">
+import { buildSong } from './tone-song.js';
+const Tone = window.Tone;
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const resize = () => { cv.width = innerWidth; cv.height = innerHeight; }; resize(); onresize = resize;
+
+const flash = { kick: 0, hat: 0, bass: 0, lead: 0 };
+let lastBass = 'C2', step = 0;
+const meter = new Tone.Waveform(512), fft = new Tone.FFT(64);
+Tone.getDestination().connect(meter); Tone.getDestination().connect(fft);
+const song = buildSong(Tone, { bpm: 120, onStep: (name, value) => {   // runs on the animation frame
+  flash[name] = 1; if (name === 'bass') lastBass = value; if (name === 'kick') step++;
+} });
+
+document.getElementById('start').onclick = async () => {
+  await Tone.start();                       // autoplay policy: must be inside a user gesture
+  Tone.getTransport().start('+0.1');
+};
+document.getElementById('stop').onclick = () => Tone.getTransport().stop();
+document.getElementById('bpm').oninput = (e) => {
+  Tone.getTransport().bpm.rampTo(+e.target.value, 0.5);
+  document.getElementById('bpmv').textContent = e.target.value;
+};
+
+function draw() {
+  const W = cv.width, H = cv.height;
+  g.fillStyle = `rgba(17,17,17,${0.25 + 0.5 * (1 - flash.kick)})`; g.fillRect(0, 0, W, H);
+  // kick: expanding ring, bass: colour from pitch, hats: small dots, lead: waveform line
+  const hue = { C2: 200, C3: 230, Eb2: 280, G1: 160, Bb1: 120 }[lastBass] ?? 200;
+  g.strokeStyle = `hsl(${hue},80%,${40 + 30 * flash.bass}%)`; g.lineWidth = 4 + 20 * flash.kick;
+  g.beginPath(); g.arc(W / 2, H / 2, 80 + 200 * (1 - flash.kick), 0, Math.PI * 2); g.stroke();
+  const bins = fft.getValue();              // dB values, about -100..0
+  bins.forEach((db, i) => { const v = Math.max(0, (db + 100) / 100);
+    g.fillStyle = `hsl(${hue + i * 2},70%,55%)`; g.fillRect(i * W / bins.length, H - v * H * 0.4, W / bins.length - 2, v * H * 0.4); });
+  const wave = meter.getValue();
+  g.strokeStyle = `rgba(255,255,255,${0.3 + 0.7 * flash.lead})`; g.lineWidth = 2; g.beginPath();
+  wave.forEach((v, i) => { const x = i / wave.length * W, y = H / 3 + v * H * 0.25; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+  if (flash.hat > 0.5) { g.fillStyle = '#fff'; for (let k = 0; k < 6; k++) g.fillRect(((step * 37 + k * 101) % W), ((step * 53 + k * 67) % H), 3, 3); }
+  for (const k in flash) flash[k] *= 0.88; // visual decay per frame
+  requestAnimationFrame(draw);
+}
+draw();
+</script>

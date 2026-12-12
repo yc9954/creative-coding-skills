@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GPGPU flow-field particles</title>
+  <style>html, body { margin: 0; height: 100%; background: #000; overflow: hidden; } canvas { display: block; }</style>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GPUComputationRenderer } from 'three/addons/misc/GPUComputationRenderer.js';
+
+// Particle positions live in a float texture (one texel = one particle) and are advanced by a
+// fragment shader every frame (ping-pong handled by GPUComputationRenderer). A Points mesh reads
+// the texture in its vertex shader. 256*256 = 65,536 particles.
+const N = 256;
+
+export function sketch({ renderer, width, height }) {
+  const gpu = new GPUComputationRenderer(N, N, renderer);
+  const pos0 = gpu.createTexture();                         // RGBA float DataTexture, N x N
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const d = pos0.image.data;
+  for (let i = 0; i < d.length; i += 4) {                   // xyz in a ball, w = random lifetime phase
+    const r = Math.cbrt(rnd()) * 1.6, th = rnd() * 6.2832, ph = Math.acos(2 * rnd() - 1);
+    d.set([r * Math.sin(ph) * Math.cos(th), r * Math.cos(ph), r * Math.sin(ph) * Math.sin(th), rnd()], i);
+  }
+  const posVar = gpu.addVariable('texturePosition', /* glsl */`
+    uniform float uTime;
+    uniform sampler2D tStart;
+    vec3 field(vec3 p){                                      // cheap divergence-ish swirl field
+      return vec3(sin(1.7*p.y + uTime*0.4) + 0.6*cos(2.3*p.z),
+                  sin(1.9*p.z + uTime*0.3) + 0.6*cos(2.1*p.x),
+                  sin(1.5*p.x - uTime*0.5) + 0.6*cos(2.7*p.y));
+    }
+    void main(){
+      vec2 uv = gl_FragCoord.xy / resolution.xy;           // 'resolution' is defined by the helper
+      vec4 s = texture2D(texturePosition, uv);
+      vec3 p = s.xyz + 0.009*field(s.xyz) - 0.004*s.xyz;   // advect + gentle pull to the centre
+      float life = s.w + 0.004;
+      if (life > 1.0) { p = texture2D(tStart, uv).xyz*0.6; life = 0.0; }   // respawn near the centre
+      gl_FragColor = vec4(p, life);
+    }`, pos0);
+  gpu.setVariableDependencies(posVar, [posVar]);
+  posVar.material.uniforms.uTime = { value: 0 };
+  posVar.material.uniforms.tStart = { value: pos0 };
+  const err = gpu.init();
+  if (err !== null) throw new Error(err);
+
+  const geo = new THREE.BufferGeometry();                    // one vertex per texel; 'ref' = texel centre
+  const ref = new Float32Array(N * N * 2);
+  for (let i = 0; i < N * N; i++) { ref[2 * i] = (i % N + 0.5) / N; ref[2 * i + 1] = (Math.floor(i / N) + 0.5) / N; }
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * N * 3), 3)); // unused, sets count
+  geo.setAttribute('ref', new THREE.BufferAttribute(ref, 2));
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { tPos: { value: null }, uHalfH: { value: renderer.getDrawingBufferSize(new THREE.Vector2()).y*0.5 } },
+    vertexShader: /* glsl */`
+      uniform sampler2D tPos; uniform float uHalfH; attribute vec2 ref; varying vec3 vColor;
+      void main(){
+        vec4 s = texture2D(tPos, ref);
+        vColor = mix(vec3(0.2, 0.5, 1.0), vec3(1.0, 0.45, 0.2), smoothstep(0.2, 1.4, length(s.xyz)));
+        vColor *= sin(3.1416*s.w);                           // fade in and out over the lifetime
+        vec4 mv = modelViewMatrix*vec4(s.xyz, 1.0);
+        gl_Position = projectionMatrix*mv;
+        gl_PointSize = 0.06*uHalfH/-mv.z;                  // scales with buffer height (like PointsMaterial)
+      }`,
+    fragmentShader: /* glsl */`
+      varying vec3 vColor;
+      void main(){
+        float a = smoothstep(0.5, 0.0, length(gl_PointCoord - 0.5));
+        gl_FragColor = vec4(vColor*a*0.35, 1.0);
+      }`,
+    blending: THREE.AdditiveBlending, depthWrite: false, transparent: true,
+  });
+  const points = new THREE.Points(geo, mat);
+  points.frustumCulled = false;                              // positions come from a texture: no bounds
+  const scene = new THREE.Scene();
+  scene.add(points);
+  const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 50);
+  camera.position.set(0, 0.5, 4.2);
+  camera.lookAt(0, 0, 0);
+
+  return {
+    camera,
+    stateful: true,                                          // simulation: step every frame from t=0
+    render(t) {
+      posVar.material.uniforms.uTime.value = t;
+      gpu.compute();
+      mat.uniforms.tPos.value = gpu.getCurrentRenderTarget(posVar).texture;
+      renderer.render(scene, camera);
+    },
+    resize(w, h) {
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+      mat.uniforms.uHalfH.value = renderer.getDrawingBufferSize(new THREE.Vector2()).y*0.5;
+    },
+  };
+}
+
+function start() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  const pr = Math.min(window.devicePixelRatio, 2);
+  renderer.setPixelRatio(pr);
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  document.body.appendChild(renderer.domElement);
+  const app = sketch({ renderer, width: window.innerWidth, height: window.innerHeight });
+  const controls = new OrbitControls(app.camera, renderer.domElement);
+  window.addEventListener('resize', () => {
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    app.resize(window.innerWidth, window.innerHeight);
+  });
+  renderer.setAnimationLoop((ms) => { controls.update(); app.render(ms / 1000); });
+}
+if (!globalThis.HEADLESS) start();
+</script>
+</body>
+</html>

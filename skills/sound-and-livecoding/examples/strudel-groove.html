@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Strudel in a page, two ways: (A) Strudel's own engine (.play(), sample-based), (B) the same pattern
+     driving our own Web Audio voices + canvas visuals with sample-accurate sync (PatternScheduler).
+     Serve over http next to strudel-groove.js, pattern-scheduler.js, webaudio-voices.js. Untested in a
+     browser here; the pattern, scheduler and voices were rendered offline in Node by test_render_node.mjs. -->
+<meta charset="utf-8">
+<title>Strudel groove</title>
+<style>body{margin:0;background:#0b0b10;color:#ccc;font:14px sans-serif}#ui{position:fixed;top:8px;left:8px}canvas{display:block}</style>
+<div id="ui"><button id="a">A: Strudel engine</button> <button id="b">B: own voices + visuals</button> <button id="stop">Stop</button></div>
+<canvas id="c"></canvas>
+<script src="https://unpkg.com/@strudel/web@1.4.0"></script>
+<script type="module">
+import { groove, voiceFor } from './strudel-groove.js';
+import { PatternScheduler } from './pattern-scheduler.js';
+initStrudel({ prebake: () => samples('github:tidalcycles/dirt-samples') });   // globals: s, note, stack, ...
+const CPS = 0.5;                 // cycles per second (0.5 cps = 4 beats of 120 BPM per cycle)
+let ctx, sch, out;
+
+document.getElementById('a').onclick = () => {
+  // Strudel's engine has no 'pluck'/'bell' samples: swap to its built-in synth waveforms.
+  const pat = groove(globalThis).fmap((v) => ({ ...v, s: v.s === 'pluck' ? 'sawtooth' : v.s === 'bell' ? 'triangle' : v.s }));
+  setcps(CPS); pat.play();
+};
+document.getElementById('b').onclick = async () => {
+  ctx ??= new AudioContext(); await ctx.resume();           // user gesture -> audio allowed
+  out ??= ctx.createDynamicsCompressor(); out.connect(ctx.destination);
+  sch?.stop();
+  sch = new PatternScheduler(ctx, groove(globalThis), { cps: CPS, play: voiceFor(ctx, out) });
+  sch.start();
+};
+document.getElementById('stop').onclick = () => { hush(); sch?.stop(); };
+
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const fit = () => { cv.width = innerWidth; cv.height = innerHeight; }; fit(); onresize = fit;
+const row = { bd: 0, sd: 1, hh: 2, pluck: 3, bell: 4 };
+function draw() {
+  const W = cv.width, H = cv.height; g.fillStyle = '#0b0b10'; g.fillRect(0, 0, W, H);
+  if (sch) {
+    const now = sch.cycleAt(ctx.currentTime), c0 = Math.floor(now);
+    // piano roll of the current cycle, playhead, and the haps sounding right now highlighted
+    for (const h of sch.pattern.queryArc(c0, c0 + 1)) {
+      if (!h.whole || row[h.value.s] === undefined) continue;
+      const x0 = (h.whole.begin - c0) * W, x1 = (h.whole.end - c0) * W, y = (row[h.value.s] + 0.5) * H / 6;
+      const on = h.whole.begin <= now && now < h.whole.end;
+      g.fillStyle = on ? '#ffd166' : '#3a506b'; g.fillRect(x0 + 1, y, Math.max(2, x1 - x0 - 2), H / 8);
+    }
+    g.fillStyle = '#fff'; g.fillRect((now - c0) * W, 0, 2, H);
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+</script>

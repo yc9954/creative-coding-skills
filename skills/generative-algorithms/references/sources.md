@@ -1,0 +1,36 @@
+# Sources (pages actually opened while writing this skill)
+
+- https://karlsims.com/rd.html -- Gray-Scott in Sims' form: dA = 1.0, dB = 0.5, dt = 1, Laplacian weights
+  (-1 / 0.2 / 0.05), f = 0.055 k = 0.062 default, coral (0.0545, 0.062), mitosis (0.0367, 0.0649).
+- https://mrob.com/pub/comp/xmorphia/index.html -- Gray-Scott equation terms (replenishment F(1-u),
+  diminishment (F+k)v), notes on parameter regions.
+- https://mrob.com/pub/comp/xmorphia/pearson-classes.html -- Pearson pattern classes with representative
+  (F, k) values (delta, theta, kappa, lambda, mu, xi, rho ...).
+- https://iquilezles.org/articles/palettes -- cosine palette formula and the 7 example (a, b, c, d) sets.
+- https://iquilezles.org/articles/warp -- domain warping construction (q, r, offsets 5.2/1.3, 1.7/9.2,
+  8.3/2.8, factor 4.0) and colouring with q and r.
+- https://www.redblobgames.com/maps/terrain-from-noise/ -- frequency/octaves, amplitude normalisation,
+  redistribution with pow, terraces, pitfalls (noise ranges, correlated octaves).
+- https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph07-poissondisk.pdf -- Poisson-disc algorithm:
+  r/sqrt(n) grid, active list, k = 30 tries in the [r, 2r] annulus, O(N).
+- https://tylerxhobbs.com/words/flow-fields -- flow-field practice: grid resolution ~0.5 % of width,
+  extend 50 % beyond canvas, step 0.1-0.5 %, seeding strategies, collision checks, distortions.
+- https://natureofcode.com/autonomous-agents/ -- steering = desired - velocity limited by maxforce,
+  flow-field following, intro to flocking rules.
+- https://codingtrain.github.io/website-archive/more/archive/nature-of-code/6-Autonomous-Agents --
+  index of the steering / flocking lessons (seek, arrive, path following, flocking).
+- https://github.com/jasonwebb/morphogenesis-resources -- differential growth rules (attraction,
+  repulsion, alignment, adaptive subdivision), space colonization (attraction / kill distance), DLA,
+  reaction-diffusion overview.
+- https://medium.com/@jason.webb/2d-differential-growth-in-js-1843fd51b0ce -- differential growth
+  implementation notes, spatial index (R-tree) for repulsion.
+- https://jasonwebb.github.io/2d-space-colonization-experiments -- space colonization overview,
+  attribution to Runions et al. (Algorithmic Botany, University of Calgary).
+- https://robertheaton.com/2018/12/17/wavefunction-collapse-algorithm/ -- WFC loop: entropy with weights,
+  lowest-entropy pick, weighted collapse, propagation, contradiction -> restart/backtrack.
+- https://paulbourke.net/fractals/clifford/ -- Clifford attractor equations and parameter sets.
+- https://paulbourke.net/fractals/peterdejong/ -- De Jong attractor equations and parameter sets.
+- https://en.wikipedia.org/wiki/Oklab_color_space -- OKLab structure (linear map, cube root, linear map);
+  points to Ottosson's article for the matrices.
+- https://docs.rs/crate/oklab/latest/source/src/lib.rs -- the numeric OKLab <-> linear sRGB
+  coefficients used in the examples and JS snippets (an implementation of Ottosson's reference code).

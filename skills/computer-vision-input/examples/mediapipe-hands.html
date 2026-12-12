@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Webcam -> MediaPipe Tasks Vision HandLandmarker -> pinch + smoothed fingertip -> canvas (+ optional WebSocket).
+     UNTESTED IN A BROWSER (no camera in the build environment). API checked against @mediapipe/tasks-vision 1.4.0
+     type declarations. Serve over http://localhost (camera needs a secure context; modules fail on file://):
+       python3 -m http.server 8000  ->  http://localhost:8000/mediapipe-hands.html -->
+<html>
+<head>
+<meta charset="utf-8"><title>hands</title>
+<style>html,body{margin:0;background:#000;color:#ccc;font:13px system-ui}canvas{width:100vw;height:100vh;display:block}
+#go{position:fixed;top:10px;left:10px}</style>
+</head>
+<body>
+<button id="go">Start camera</button>
+<video id="v" playsinline muted style="display:none"></video>
+<canvas id="c"></canvas>
+<script type="module">
+import { FilesetResolver, HandLandmarker, DrawingUtils }
+  from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/vision_bundle.mjs';
+import { OneEuro } from './motion.js';
+
+const video = document.getElementById('v'); const cv = document.getElementById('c'); const g = cv.getContext('2d');
+const MIRROR = true;                    // selfie view; MediaPipe handedness refers to the unmirrored image
+const fx = new OneEuro(30, 1.0, 0.05), fy = new OneEuro(30, 1.0, 0.05);
+let landmarker, lastVideoTime = -1;
+// const ws = new WebSocket('ws://localhost:8080');   // e.g. an osc-js bridge -> TouchDesigner (see SKILL.md)
+
+document.getElementById('go').onclick = async (e) => {
+  e.target.remove();
+  const vision = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm');
+  landmarker = await HandLandmarker.createFromOptions(vision, {
+    baseOptions: {
+      modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',
+      delegate: 'GPU'                   // use 'CPU' if GPU init fails on the kiosk machine
+    },
+    runningMode: 'VIDEO',
+    numHands: 2
+  });
+  video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720, facingMode: 'user' }, audio: false });
+  await video.play();
+  cv.width = video.videoWidth; cv.height = video.videoHeight;
+  requestAnimationFrame(loop);
+};
+
+function loop() {
+  requestAnimationFrame(loop);
+  if (video.currentTime === lastVideoTime) return;  // only new camera frames
+  lastVideoTime = video.currentTime;
+  const res = landmarker.detectForVideo(video, performance.now()); // timestamps must increase
+  const W = cv.width, H = cv.height;
+  g.save();
+  if (MIRROR) { g.translate(W, 0); g.scale(-1, 1); }
+  g.drawImage(video, 0, 0, W, H);
+  const du = new DrawingUtils(g);
+  for (const lm of res.landmarks) {               // lm: 21 points, x/y normalised 0..1, z relative depth
+    du.drawConnectors(lm, HandLandmarker.HAND_CONNECTIONS, { color: '#0ff', lineWidth: 3 });
+    du.drawLandmarks(lm, { color: '#f0f', radius: 3 });
+  }
+  g.restore();
+  if (res.landmarks.length) {
+    const lm = res.landmarks[0];
+    const thumb = lm[4], index = lm[8], wrist = lm[0], middleMcp = lm[9];
+    const handSize = Math.hypot(wrist.x - middleMcp.x, wrist.y - middleMcp.y);  // scale-invariant pinch
+    const pinch = Math.hypot(thumb.x - index.x, thumb.y - index.y) / handSize < 0.35;
+    let x = fx.filter(index.x), y = fy.filter(index.y);
+    if (MIRROR) x = 1 - x;
+    g.fillStyle = pinch ? '#ff0' : '#fff';
+    g.beginPath(); g.arc(x * W, y * H, pinch ? 30 : 12, 0, Math.PI * 2); g.fill();
+    g.fillText(`${res.handedness[0][0].categoryName} ${pinch ? 'PINCH' : ''}`, 10, H - 10);
+    // ws.readyState === 1 && ws.send(JSON.stringify({ x, y, pinch }));
+  }
+}
+</script>
+</body>
+</html>

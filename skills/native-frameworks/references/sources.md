@@ -1,0 +1,43 @@
+# Sources actually opened for this skill (fetched 2026-12-12)
+
+## Processing
+- https://github.com/processing/processing/wiki/Command-Line — processing-java options (--sketch, --output, --force, --build, --run, --present, --export, --no-java, --variant) and ordering rules.
+- https://discourse.processing.org/t/processing-4-4-4-cli-command-line-interpreter/46641 — 4.4.x CLI moved to `processing cli` / `Processing.exe cli`; Windows fix pending at the time.
+- https://discourse.processing.org/t/processing-java-cli-arguments-for-4-4-4-on-mac/46734/4 — user report of `Processing.exe cli --sketch=... --run` working on 4.4.4.
+- https://discourse.processing.org/t/processing-4-processing-java-binary/47498/9 — plain javac/java route against core-4.4.10.jar and natives.
+- https://processing.org/reference/libraries/pdf/index.html — PDF renderer, beginRecord, nextPage, beginRaw, createGraphics+dispose, textMode(SHAPE).
+- https://processing.org/reference/libraries/svg/index.html — SVG renderer, exit() requirement, last-frame-only, no pixel ops.
+- https://processing.org/reference/createGraphics_.html — createGraphics signatures, renderer restriction (P2D/P3D only when size() uses them), beginDraw/endDraw.
+
+## openFrameworks
+- https://openframeworks.cc/download/ — current release 0.12.1, platforms/IDEs, 0.12.2-RC1.
+- https://github.com/openframeworks/projectGenerator — CLI vs GUI, build instructions.
+- https://raw.githubusercontent.com/openframeworks/projectGenerator/master/README.md — same, raw (CLI is "most versatile").
+- https://raw.githubusercontent.com/openframeworks/projectGenerator/master/commandLine/src/main.cpp — authoritative option table for the CLI (-o, -a, -p, -t, -r, -l, -d, -v ...).
+- https://raw.githubusercontent.com/openframeworks/openFrameworks/master/examples/templates/emptyExample/src/main.cpp (and ofApp.h, ofApp.cpp) — 0.12 app skeleton.
+- https://raw.githubusercontent.com/openframeworks/openFrameworks/master/examples/gui/guiExample/src/ofApp.cpp (and ofApp.h) — ofxPanel/ofxFloatSlider usage.
+- https://raw.githubusercontent.com/openframeworks/openFrameworks/master/examples/communication/oscReceiveExample/src/ofApp.cpp — ofxOscReceiver loop.
+- https://openframeworks.cc/documentation/ofxOsc/ofxOscReceiver/ — setup/hasWaitingMessages/getNextMessage signatures.
+- https://openframeworks.cc/documentation/ofxGui/ofxPanel/ — ofxPanel::setup overloads, settings.xml.
+- https://openframeworks.cc/documentation/gl/ofFbo/ — allocate/begin/end/draw/getTexture/readToPixels.
+- https://openframeworks.cc/documentation/gl/ofShader/ — load overloads (.vert/.frag), begin/end, setUniform*, setUniformTexture.
+- https://openframeworks.cc/documentation/gl/ofTexture/ — ARB rectangle textures default; ofDisableArbTex for GL_TEXTURE_2D.
+- https://openframeworks.cc/ofBook/chapters/shaders.html — GL 3.2 main.cpp, GLSL 150 minimal shaders, modelViewProjectionMatrix/position, setUniform examples.
+- https://openframeworks.cc/learning/01_basics/how_of_works/ — attempted, fetch failed (not used).
+
+## Cinder
+- https://libcinder.org/ — latest release 0.9.3, platforms.
+- https://libcinder.org/docs/guides/tour/hello_cinder_chapter1.html — setup/update/draw, prepareSettings.
+- https://raw.githubusercontent.com/cinder/Cinder/master/samples/BasicApp/src/BasicApp.cpp — App subclass, RendererGl, CINDER_APP macro, prepareSettings.
+
+## nannou
+- https://guide.nannou.cc/ — what nannou is.
+- https://guide.nannou.cc/getting_started/create_a_project — cargo new, `nannou = "0.20"`, template.
+- https://github.com/nannou-org/nannou — "built on the Bevy game engine", early days.
+- https://raw.githubusercontent.com/nannou-org/nannou/master/guide/src/getting_started/create_a_project.md — guide template code (simple_window, view with Entity).
+- https://raw.githubusercontent.com/nannou-org/nannou/master/examples/templates/template_app.rs — app template used for examples/nannou.
+- https://index.crates.io/na/nn/nannou — published versions (0.18.1, 0.19.0, 0.20.0) and 0.20's Bevy dependency.
+
+## Engines
+- https://docs.unity.com/en-us/engine/6000.6/manual/visual-effects/vfxgraph.md — VFX Graph: GPU particles, package, property binders.
+- https://dev.epicgames.com/documentation/unreal-engine/overview-of-niagara-effects-for-unreal-engine — Niagara systems/emitters/modules, CPU/GPU emitters.

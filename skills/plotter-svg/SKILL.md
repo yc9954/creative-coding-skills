@@ -1,0 +1,136 @@
+---
+name: plotter-svg
+description: Produces clean, plot-ready SVG line art for pen plotters, laser cutters and vinyl cutters, and teaches the plotter workflow. Use when the user mentions a pen plotter, plotter art, 플로터, 펜 플로터, AxiDraw, NextDraw, Bantam Tools, vpype, vsketch, "plottable SVG", line art, hatching or cross-hatching, hidden-line removal, single-line output, pen-up travel, path optimisation or ordering, multi-pen or multi-colour layers, mm page sizes (A4/A3/letter), laser-cut SVG, or exporting SVG from p5.js (p5.js-svg, p5.plotSvg), Processing, Paper.js or canvas-sketch. Includes a dependency-light Python library (numpy only) that writes mm-unit SVGs with Inkscape layers, merges and sorts paths, reports draw and pen-up length before and after, hatches polygons and tone fields, and clips; plus six seeded examples (flow lines, hatched sphere, Truchet arcs, offset rings, ridgelines with hidden lines, geometric grid) and a verify script.
+---
+
+# Plotter SVG
+
+## When to use
+- The output goes to a physical pen (AxiDraw, NextDraw, HP-GL plotters, a pen on a CNC), a laser in
+  vector mode, or a cutter, or it is SVG line art meant to stay line art.
+- You have generative geometry (from any language) and need it on paper: in mm, layered by pen,
+  optimised, with tone made of lines and hidden lines removed.
+- For the algorithms themselves (noise, flow fields, Truchet, packing and so on), pair this with a
+  generative-algorithms skill if one is installed. This skill is about turning lines into a plot.
+
+## Quick start
+```bash
+cd skills/plotter-svg
+python3 examples/flow_lines.py --seed 7 --out /tmp/flow.svg      # prints {"before":…, "after":…, "penup_saved_pct":…}
+python3 scripts/plotsvg.py stats /tmp/flow.svg                    # draw / pen-up mm per layer
+scripts/verify.sh /tmp/plots                                      # self-test + all examples + PNG previews
+```
+```python
+import sys; sys.path.insert(0, "skills/plotter-svg/scripts")
+import plotsvg as ps
+d = ps.Drawing("a4")                                  # 210 x 297 mm, viewBox in mm
+d.layer(1, "black", "#111", 0.3); d.layer(2, "red", "#c33", 0.3)   # one layer per pen, plot order = number
+d.add(ps.circle(105, 148, 60), layer=1)
+d.add_many(ps.hatch_polygon([ps.circle(105, 148, 60)], 1.0, 0.6), layer=2)
+print(d.save("out.svg"))                              # merge + sort + reloop per layer, then write
+```
+
+## Workflow
+1. **Pick the paper and pen first.** Choose the size in mm, a margin of at least 12 mm and the pen width.
+   All geometry is in mm: `Drawing("a3", landscape=True)` or `Drawing(w_mm, h_mm)`.
+2. **Generate polylines, not shapes.** Lists of (N, 2) arrays. Circles and arcs become polylines; the
+   library's default chord error is under 0.02 mm.
+3. **Turn every fill into lines.** Use hatching (`hatch_polygon`, `hatch_field`) with spacing at least
+   2 × the pen width, or contours, spirals or stipple. Use more passes or angles for darker tones.
+4. **Remove hidden lines.** Clip farther geometry by nearer shapes (`clip_polyline` with an `inside`
+   predicate), use a horizon buffer for height fields, or `vpype occult` for closed shapes.
+5. **Assign pens to layers.** Use numbered layers with light inks first, and keep each layer's lines in
+   it.
+6. **Optimise.** `Drawing.save()` runs dedupe, then merge, then greedy nearest-neighbour sort with path
+   reversal and reloop, then a sequential merge, separately per layer. Print the stats: pen-up should
+   drop sharply when the input was unordered.
+7. **Preview, then plot.**
+   - Render with cairosvg as `verify.sh` does, and look at the PNG. `travel_preview_svg()` shows the
+     pen-up moves in red.
+   - Then plot with `axicli out.svg`, Inkscape or the NextDraw software.
+   - Or refine further with `vpype read out.svg linemerge linesort reloop linesimplify write final.svg`.
+   - Test on scrap paper first, at reduced speed.
+
+## Core patterns
+| need | call | notes |
+|---|---|---|
+| page in mm | `Drawing("a4" \| "a3" \| "letter" …, landscape=)` | writes `width="210mm" … viewBox="0 0 210 297"` |
+| layer per pen | `d.layer(n, name, color, pen_width)` | `<g inkscape:groupmode="layer" inkscape:label="n name">`; AxiDraw codes go in the name (`"2 red +S40"`) |
+| optimise | `ps.optimize(polys, merge_tol=0.05, simplify_tol=0)` | same idea as `vpype linemerge linesort reloop linesimplify` |
+| stats | `ps.stats(polys)` / `d.stats()` | `{paths, draw_mm, penup_mm}` from the home position (0, 0) |
+| hatch a shape | `ps.hatch_polygon([outer, hole, …], spacing, angle)` | exact scanline, even-odd rule |
+| hatch tone | `ps.hatch_field(lambda x, y: tone(x, y) < t, bbox, spacing, angle)` | vectorised predicate; stack thresholds for cross-hatching |
+| clip | `ps.clip_polyline(p, inside)`, `ps.clip_to_rect(polys, x0, y0, x1, y1)` | resamples at `step` mm |
+| simplify | `ps.simplify(p, tol)` | RDP; 0.02–0.05 mm is invisible |
+| read / fix an SVG | `plotsvg.py optimize in.svg out.svg` | straight segments only; use vpype for curves and transforms |
+
+Examples (each is self-contained, seeded, and writes `--out x.svg`):
+- `flow_lines.py`: evenly spaced streamlines with an occupancy grid; 2 pens.
+- `hatched_sphere.py`: Lambert tone turned into 4-pass cross-hatching, a cast shadow hidden behind the
+  sphere, and a perspective floor.
+- `truchet_arcs.py`: nested quarter-arc tiles. 2,640 fragments merge into 209 strands.
+- `offset_rings.py`: three wobbly ring families on 3 pen layers, plus a frame layer, giving moiré.
+- `ridgelines.py`: stacked noise ridges with horizon-buffer hidden-line removal.
+- `geometric_grid.py`: Molnar-style disordered nested squares, with annular hatching (a hole via
+  even-odd).
+
+## Gotchas
+- **Fills and wide strokes don't plot.** A white fill "hiding" a line on screen still gets drawn.
+  Remove hidden geometry; don't cover it.
+- **Units.** An SVG without `mm` on width and height is read as px (96 per inch), so the plot comes out at
+  the wrong scale. Give the viewBox in mm too, so that one unit is 1 mm.
+- **Hatch spacing too tight** soaks and tears paper and blurs tone. Below about 2 × the pen width, every
+  tone turns black.
+- **Truchet with several strands per corner:** radii must be symmetric about T/2 (r and T−r), or
+  strands don't meet across tiles, and below T·√2/2, or opposite corners cross. The first version of
+  the example had this wrong, and merge only fused 2,640 pieces into 1,809.
+- **Generation order is not plot order.** Shuffled or seed-order output measured 7–22× more pen-up than
+  optimised in these examples. Raster-order output (the geometric grid) still gains about 54%.
+- **Don't optimise across layers.** Mixing pens breaks multi-colour plots. `Drawing` optimises each layer
+  separately.
+- **Path reversal is not always allowed.** Calligraphic nibs and brushes have a direction, and some laser
+  cuts need one. Use `sort_paths(..., reverse=False)` or `vpype linesort --no-flip`.
+- **A tolerance that is too large** merges lines that only look connected. 0.05 mm is vpype's default;
+  this library uses 0.05 mm too.
+- **Plot area versus paper.** The AxiDraw SE/A3 travels 430 × 297 mm, so an A3 portrait SVG must be
+  rotated to landscape.
+- **`read_svg` / the CLI** handle only M/L/H/V/Z, polyline, polygon and line, without transforms. Flatten
+  anything else with vpype first.
+
+## Where to look next
+- `references/techniques.md`: strokes versus fills, tone by hatching, occlusion methods, ordering,
+  units, multiple pens, laser notes.
+- `references/toolchain.md`: vpype commands and options, vpype-occult, vsketch, AxiDraw/NextDraw layer
+  naming and specs, and SVG export from p5.js-svg, p5.plotSvg, Processing, Paper.js and canvas-sketch.
+- `references/sources.md`: the pages these facts came from.
+- `scripts/plotsvg.py` docstrings, and `scripts/selftest.py` for usage by example.
+
+## Verification status
+Run here (Linux, Python 3.13, numpy 2.5, cairosvg 2.9, Pillow 13) on 2026-12-12:
+- **`scripts/verify.sh /home/user/creative-coding-skills/gallery/plotter-svg`: ALL PASSED.**
+  - `scripts/selftest.py`: 18/18 checks passed.
+    - Optimise keeps draw length and cuts pen-up travel.
+    - Merge fuses shuffled and reversed arcs into one closed path.
+    - Reloop works; hatch coverage matches the expected area, including with holes and when rotated.
+    - RDP, clipping and page sizes are correct.
+    - The SVG has mm units, numbered Inkscape layers and no fills, and it round-trips through `read_svg`.
+  - Six examples exited 0 in 0.2–1.0 s each and rendered with cairosvg at 1200 px (grayscale stddev
+    40–69, threshold 3). Draw length was unchanged by optimisation.
+  - Pen-up travel saved:
+
+    | example | saved | before → after (mm) |
+    |---|---|---|
+    | flow_lines | 91.1% | 38405 → 3423 |
+    | hatched_sphere | 95.5% | 36729 → 1641 |
+    | truchet_arcs | 93.9% | 26396 → 1604 |
+    | offset_rings | 86.7% | 7390 → 984 |
+    | ridgelines | 93.4% | 23197 → 1536 |
+    | geometric_grid | 53.6% | 8456 → 3921 |
+- Every gallery PNG was opened and reviewed; the sphere, Truchet, rings and grid examples were reworked
+  after review.
+- **Not tested here:**
+  - No physical plot was made.
+  - `axicli`, vpype, vpype-occult and vsketch were not installed. Installing vpype was not permitted in
+    this environment, so the vpype command lines come from its docs and were not executed.
+  - The p5.js-svg, p5.plotSvg, Processing, Paper.js and canvas-sketch snippets were not run.
+  - No laser software was tried.

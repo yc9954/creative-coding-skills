@@ -1,0 +1,58 @@
+# Noise, fBm, domain warping, flow fields
+
+## Value vs gradient (Perlin) vs simplex noise
+- **Value noise**: random value per lattice point, smoothly interpolated. Cheapest, blobby, visibly
+  grid-aligned. Fine for textures that get heavily warped anyway.
+- **Gradient (Perlin) noise**: random *gradient* per lattice point; value = interpolated dot products.
+  Zero at every lattice point, smoother features. Use the quintic fade `6t^5 - 15t^4 + 10t^3`
+  (C2-continuous; the old cubic `3t^2 - 2t^3` shows creases in derivatives / normal maps).
+- **Simplex noise**: simplex (triangle) lattice; fewer directional artefacts, O(n^2) instead of O(2^n)
+  in n dimensions. Prefer for 3D/4D (e.g. 2D + time, or looping via a circle in noise space).
+- p5.js `noise()` is value-ish Perlin with octaves built in, output in [0, 1] -- *not* [-1, 1]. Libraries
+  differ: always check the output range before mapping it to angles or colours (Red Blob Games warns
+  about this too).
+
+## fBm (fractal Brownian motion)
+`sum_i gain^i * noise(p * lacunarity^i)` normalised by the sum of amplitudes.
+- `octaves` 4-8 (each octave below ~1 px is wasted work), `lacunarity` ~2, `gain` ~0.5 (H = 1).
+  Lower gain -> smoother; higher -> rougher. Red Blob Games uses amplitudes 1, 1/2, 1/3 ... for more detail.
+- **Pitfall**: octaves sampled from the same origin correlate; offset or rotate each octave
+  (`fbm2` in the snippets rotates ~37 deg and offsets).
+- **Redistribution**: `pow(e, k)` with k > 1 flattens valleys/keeps peaks; `round(e*n)/n` terraces.
+- **Ridged**: `1 - |noise|` per octave -> mountain ridges / lightning; **billow**: `|noise|`.
+
+## Domain warping (Inigo Quilez)
+Replace `f(p)` by `f(p + h(p))` where `h` is itself fBm:
+```
+q = (fbm(p), fbm(p + (5.2, 1.3)))
+r = (fbm(p + 4q + (1.7, 9.2)), fbm(p + 4q + (8.3, 2.8)))
+f = fbm(p + 4r)
+```
+- The constant offsets only decorrelate the components; the `4.0` is the warp strength (1-6 useful).
+- Colour with the *intermediate* values: base ramp from `f`, blend toward a second colour by `|q|`,
+  a third by `r.x` -- this is what makes IQ's images look like marble/smoke rather than mud.
+- Example: `examples/noise_domain_warp.py`.
+- **Pitfall**: frequency too high + strong warp = noisy confetti. Start with ~1.5-3 noise periods
+  across the canvas.
+
+## Flow fields (Tyler Hobbs' essay)
+Grid of angles (usually from noise), particles step along the local angle.
+- Resolution: angle grid spacing ~0.5 % of width; step length 0.1-0.5 % of width (small enough that
+  curves have no corners).
+- Extend the field ~50 % beyond the canvas so curves can leave and re-enter.
+- **Seeds**: regular grid looks stiff; uniform random clumps; Poisson-disc / jittered grid / circle
+  packing look even but relaxed.
+- **Collision**: stop a curve when it gets within `d_sep` of any earlier curve (occupancy grid with
+  cell = d_sep). Commit a curve's cells only after it is finished or it blocks itself.
+  Trace both directions from the seed so curves are centred on their seed.
+- Short curves = furry texture and distinct colour regions; long curves = fluid leading lines.
+- Distortions beyond Perlin: quantise angles to multiples of pi/4 (rocky), add point attractors or
+  vortices `angle += atan2(dy, dx) + pi/2` near centres, blend two fields with a mask.
+- Map noise to angle with a range > 2*pi only if you want loops; `noise * pi` gives gentle waves.
+- Example: `examples/flow_field.py` (Python), `traceFlowField` in `js-snippets.md`.
+
+## Particle tracing / advection tricks
+- Draw thousands of very low-alpha particles moving through the field and *accumulate* (do not clear
+  the canvas) -> silky density images. In numpy, accumulate a histogram instead of drawing points.
+- Curl noise (`(dN/dy, -dN/dx)`) gives a divergence-free field: particles never bunch into sinks.
+- Animate a field by sampling 3D noise `(x, y, t)` -- with frame-count time, never wall-clock time.

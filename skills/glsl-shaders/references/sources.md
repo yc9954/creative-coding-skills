@@ -1,0 +1,44 @@
+# Sources (opened while writing this skill, 2026-12)
+
+## Language rules (portable subset)
+- https://registry.khronos.org/OpenGL/specs/es/2.0/GLSL_ES_Specification_1.00.pdf — ES 1.00: `%`, shifts and bitwise operators reserved/illegal; `switch`/`unsigned` reserved; highp optional in fragment shaders (`GL_FRAGMENT_PRECISION_HIGH`). (Only sections 1–5 were readable through the fetch tool.)
+- https://registry.khronos.org/OpenGL/specs/es/3.0/GLSL_ES_Specification_3.00.pdf — `#version 300 es` must be the first line; no `#version` = 1.00; 3.00 and 1.00 shaders cannot be linked together.
+- https://registry.khronos.org/webgl/specs/latest/1.0/index.html — WebGL1 accepts GLSL ES 1.00 only; `for` loops must follow Appendix A; `while`/`do-while` disallowed; only Appendix A indexing forms.
+- https://math.hws.edu/graphicsbook/c6/s3.html — readable summary of the ES 1.00 loop/index restrictions (constant init/bound, loop variable not modified, index = constants and loop variables).
+- Built-in availability (round, trunc, tanh, inverse, determinant, isnan, fma, mat2x2, array constructors, implicit int→float) was established empirically with glslangValidator in this repo, not from prose.
+
+## ShaderToy
+- https://www.shadertoy.com/howto — input uniforms (`iResolution`, `iTime`, `iTimeDelta`, `iFrame`, `iChannelTime`, `iMouse`, `iDate`, `iSampleRate`, `iChannelResolution`, `iChannelN`), `mainImage` signature, fragCoord range 0.5..res-0.5.
+
+## Techniques
+- https://iquilezles.org/articles/distfunctions — 3D SDF primitives and operators (union/subtraction/intersection, round, onion, repetition, elongation, twist).
+- https://iquilezles.org/articles/distfunctions2d — 2D SDFs (circle, box, rounded box, segment, hexagon, star5, equilateral triangle, heart, ring, arc).
+- https://iquilezles.org/articles/smin — polynomial (quadratic, cubic) and exponential smooth minimum; k = blend size.
+- https://iquilezles.org/articles/rmshadows — soft shadow `res = min(res, k*h/t)` and the improved variant.
+- https://iquilezles.org/articles/normalsSDF — central-difference and tetrahedron normals; non-inlining loop trick (`min(iFrame,0)`).
+- https://iquilezles.org/articles/palettes — cosine palette formula and the preset parameter sets.
+- https://iquilezles.org/articles/warp — domain warping `fbm(p + 4*fbm(...))` with offset constants.
+- https://thebookofshaders.com/12/ — cellular noise: 3x3 neighbour search, min distance, Worley 1996 credit.
+- https://thebookofshaders.com/13/ — fBm, lacunarity/gain, turbulence (abs) and ridge noise.
+- https://raw.githubusercontent.com/stegu/webgl-noise/master/src/noise2D.glsl and https://raw.githubusercontent.com/stegu/webgl-noise/master/LICENSE — 2D simplex noise source (Ashima Arts / Stefan Gustavson, MIT).
+
+## Colour
+- https://nayuki.io/page/srgb-transform-library — exact sRGB transfer functions and thresholds.
+- https://bruop.github.io/tonemapping — Reinhard operator; gamma correction after tone mapping.
+- https://scrapbox.io/0b5vr/ACES_Filmic_Tonemapping — Narkowicz ACES fit `(2.51x²+0.03x)/(2.43x²+0.59x+0.14)`.
+
+## Hosts (porting)
+- https://threejs.org/docs/pages/ShaderMaterial.html.md — uniforms `{ value }`, `glslVersion`, built-ins prepended unless RawShaderMaterial, `defines`.
+- https://threejs.org/docs/pages/RawShaderMaterial.html — nothing is prepended.
+- three.js r187 source `src/renderers/webgl/WebGLProgram.js` (npm package three@0.187.0, read locally) — ShaderMaterial is compiled as `#version 300 es` with `#define gl_FragColor pc_fragColor` / `texture2D texture` unless `glslVersion` is GLSL3; prepended uniforms/attributes; `linearToOutputTexel` for `colorspace_fragment`.
+- https://p5js.org/reference/p5/createShader/ — createShader(vert, frag); only filter shaders work in 2D mode.
+- https://p5js.org/reference/p5/createFilterShader — `tex0`, `canvasSize`, `texelSize`, `vTexCoord`; used with `filter()`.
+- https://p5js.org/zh-Hans/tutorials/intro-to-shaders — p5 default vertex shader attribute/uniform names (`aPosition`, `aTexCoord`, `uModelViewMatrix`, `uProjectionMatrix`).
+- https://p5js.org/reference/p5/setAttributes/ — WebGL2 requested by default, falls back to WebGL1.
+- https://p5js.org/reference/p5/webglVersion/ — `webglVersion` constant.
+- https://p5js.org/reference/p5/createFramebuffer/ — WEBGL-only framebuffers, `format: FLOAT/HALF_FLOAT`, texture filtering.
+- https://derivative.ca/UserGuide/Write_a_GLSL_TOP — `layout(location = 0) out vec4 fragColor`, `TDOutputSwizzle`, `vUV`, `sTD2DInputs`, `uTD2DInfos[i].res = (1/w,1/h,w,h)`, `uTDOutputInfo`, GLSL 4.60, do not write `#version`.
+- https://docs.derivative.ca:443/GLSL_TOP — GLSL TOP parameters: Vectors (uniforms), pixel format `rgba32float`, Input Extend Mode, Info DAT for errors.
+- https://nvoid.gitbooks.io/introduction-to-touchdesigner/content/GLSL/12-6-Importing-Shadertoy.html — ShaderToy → TD steps (iChannel → sTD2DInputs, time via `absTime.seconds`, iFrame via `absTime.frame`, Feedback TOP for buffers).
+- https://docs.isf.video/primer_chapter_2 — ISF JSON header, `isf_FragNormCoord`, `TIME`, `RENDERSIZE`, `IMG_THIS_PIXEL`, `IMG_NORM_PIXEL`, `gl_FragColor`.
+- https://hydra.ojack.xyz/docs/docs/learning/extending-hydra/glsl — Hydra `setFunction` types (src, coord, color, combine, combineCoord) and their variables.

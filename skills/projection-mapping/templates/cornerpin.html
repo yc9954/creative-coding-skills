@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Live corner-pin projection page. Open fullscreen on the projector output (F11).
+     Drag the 4 yellow handles onto the physical surface corners. Keys:
+     E = toggle edit handles, T = test grid, R = reset, B = black (blank) output.
+     Pins are saved in localStorage per page URL. Put your content inside #content
+     (canvas, video, p5/three.js sketch); it keeps its own pixel size (CONTENT_W x CONTENT_H). -->
+<html><head><meta charset="utf-8"><title>corner pin</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:crosshair}
+  #content{position:absolute;left:0;top:0;transform-origin:0 0;background:#111}
+  .h{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border:2px solid #ff0;border-radius:50%;cursor:move;z-index:9}
+  .hidden{display:none}
+  #grid{position:absolute;inset:0;pointer-events:none}
+</style></head><body>
+<div id="content">
+  <canvas id="grid"></canvas>
+  <!-- your content here, e.g. <video src="loop.mp4" autoplay loop muted width="1600" height="900"></video> -->
+</div>
+<script>
+const CONTENT_W = 1600, CONTENT_H = 900;
+// --- corner-pin math (same as scripts/cornerpin.js, inlined so the page has no deps) ---
+function solve8(A,b){const n=8,M=A.map((r,i)=>[...r,b[i]]);for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];for(let r=0;r<n;r++)if(r!==c){const f=M[r][c]/M[c][c];for(let k=c;k<=n;k++)M[r][k]-=f*M[c][k];}}return M.map((r,i)=>r[n]/r[i]);}
+function homography(s,d){const A=[],b=[];for(let i=0;i<4;i++){const[x,y]=s[i],[u,v]=d[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v);}const h=solve8(A,b);return[[h[0],h[1],h[2]],[h[3],h[4],h[5]],[h[6],h[7],1]];}
+function cssMatrix3d(w,h,d){const H=homography([[0,0],[w,0],[w,h],[0,h]],d);return`matrix3d(${[H[0][0],H[1][0],0,H[2][0],H[0][1],H[1][1],0,H[2][1],0,0,1,0,H[0][2],H[1][2],0,H[2][2]].join(',')})`;}
+// --- state ---
+const key = 'cornerpin:' + location.pathname;
+const def = () => { const W = innerWidth, H = innerHeight, m = 0.1; return [[W*m,H*m],[W*(1-m),H*m],[W*(1-m),H*(1-m)],[W*m,H*(1-m)]]; };
+let pts = JSON.parse(localStorage.getItem(key) || 'null') || def();
+const content = document.getElementById('content');
+content.style.width = CONTENT_W + 'px'; content.style.height = CONTENT_H + 'px';
+const handles = pts.map((p, i) => { const e = document.createElement('div'); e.className = 'h'; document.body.appendChild(e); return e; });
+function apply() {
+  content.style.transform = cssMatrix3d(CONTENT_W, CONTENT_H, pts);
+  handles.forEach((e, i) => { e.style.left = pts[i][0] + 'px'; e.style.top = pts[i][1] + 'px'; });
+  localStorage.setItem(key, JSON.stringify(pts));
+}
+let drag = -1;
+handles.forEach((e, i) => e.addEventListener('pointerdown', (ev) => { drag = i; e.setPointerCapture(ev.pointerId); }));
+addEventListener('pointermove', (ev) => { if (drag < 0) return; pts[drag] = [ev.clientX, ev.clientY]; apply(); });
+addEventListener('pointerup', () => drag = -1);
+// arrow keys nudge the last dragged / selected corner by 1 px (Shift = 10 px); 1-4 select corner
+let sel = 0;
+addEventListener('keydown', (ev) => {
+  const k = ev.key.toLowerCase();
+  if ('1234'.includes(k) && k.length === 1) sel = +k - 1;
+  const step = ev.shiftKey ? 10 : 1, mv = { arrowleft: [-step, 0], arrowright: [step, 0], arrowup: [0, -step], arrowdown: [0, step] }[k];
+  if (mv) { pts[sel] = [pts[sel][0] + mv[0], pts[sel][1] + mv[1]]; apply(); ev.preventDefault(); }
+  if (k === 'e') handles.forEach((h) => h.classList.toggle('hidden'));
+  if (k === 't') grid.classList.toggle('hidden');
+  if (k === 'b') content.classList.toggle('hidden');
+  if (k === 'r') { pts = def(); apply(); }
+});
+// test grid drawn in content pixels: straight lines must stay straight after pinning
+const grid = document.getElementById('grid'); grid.width = CONTENT_W; grid.height = CONTENT_H;
+const g = grid.getContext('2d'); g.lineWidth = 2;
+for (let x = 0; x <= CONTENT_W; x += 100) { g.strokeStyle = x % 400 ? '#3aa0e0' : '#fff'; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, CONTENT_H); g.stroke(); }
+for (let y = 0; y <= CONTENT_H; y += 100) { g.strokeStyle = y % 400 ? '#3aa0e0' : '#fff'; g.beginPath(); g.moveTo(0, y); g.lineTo(CONTENT_W, y); g.stroke(); }
+g.strokeStyle = '#f80'; g.lineWidth = 6; g.beginPath(); g.arc(CONTENT_W / 2, CONTENT_H / 2, CONTENT_H / 3, 0, Math.PI * 2); g.stroke();
+g.strokeStyle = '#ff0'; g.strokeRect(3, 3, CONTENT_W - 6, CONTENT_H - 6);
+apply();
+</script></body></html>

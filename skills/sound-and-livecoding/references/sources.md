@@ -1,0 +1,38 @@
+# Sources actually read (2026-12)
+
+## Web Audio, scheduling, MIDI
+- https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices - autoplay policy, resume() in a user gesture.
+- https://web.dev/articles/audio-scheduling - "A tale of two clocks": 25 ms timer, ~100 ms look-ahead, visual queue read in requestAnimationFrame.
+- https://developer.mozilla.org/en-US/docs/Web/API/Web_MIDI_API - secure context, permission, requestMIDIAccess, onmidimessage data.
+- https://developer.mozilla.org/en-US/docs/Web/API/MIDIOutput - send() queues a message (example note-on).
+- npm package `node-web-audio-api@2.3.0` - used (not just read) to render the examples offline in Node.
+
+## Tone.js
+- https://unpkg.com/tone@15.0.4/README.md - Tone.start, toDestination, Transport usage, setContext.
+- https://tonejs.github.io/docs/15.0.4/functions/Offline.html - Offline(callback, duration, channels, sampleRate) -> ToneAudioBuffer.
+- npm package `tone@15.1.22` (`build/esm/*.d.ts`, `core/util/Draw.js`, `core/context/OfflineContext.js`) - getters and
+  their deprecations, class list, Sequence/Part/Loop signatures, Draw expiration 0.25 s / anticipation 0.008 s,
+  Reverb.ready, Pattern names, OfflineContext accepting a native OfflineAudioContext.
+- npm package `p5.sound@0.4.2` (`dist/p5.sound.js`) - getAudioContext() docs recommend Tone.setContext(getAudioContext()).
+
+## Strudel / Tidal
+- https://strudel.cc/learn/mini-notation - mini-notation symbols.
+- https://cdn.jsdelivr.net/npm/@strudel/mini@1.2.6/README.md - mini() parser package usage.
+- npm package `@strudel/web@1.4.0` (`README.md`, `dist/`) - initStrudel, play/hush, prebake samples, evaluate, quote rules, m().
+- npm packages `@strudel/core@1.3.0`, `@strudel/mini@1.3.0` - used to execute every mini-notation example (miniAllStrings).
+
+## Hydra
+- https://hydra.ojack.xyz/docs/docs/learning/interactivity/audio/ - a.fft, setBins, setSmooth, setCutoff, setScale, show/hide.
+- https://github.com/hydra-synth/hydra - editor/project overview.
+- npm package `hydra-synth@1.4.0` (`README.md`, `src/hydra-synth.js`, `src/glsl/glsl-functions.js`, `src/glsl-source.js`,
+  `src/generator-factory.js`, `src/hydra-source.js`, `src/lib/audio.js`) - constructor options, non-global mode,
+  function list and defaults, out() error handling, source init methods, Meyda mic analysis, Vite `global` note.
+
+## SuperCollider / Sonic Pi
+- https://docs.supercollider.online/Classes/Pbind.html - Pbind keys, play -> EventStreamPlayer, SynthDef .add.
+- https://docs.supercollider.online/Classes/OSCdef.html - OSCdef(key, func, path, ...) and NetAddr sendMsg example.
+- https://sonic-pi.net/tutorial.html - live_loop, sync/cue basics.
+- https://sonic-pi.net/tutorial-12.html - OSC: incoming on port 4560, "/osc*/..." cues, use_real_time, use_osc/osc.
+
+## Bridging
+- npm package `osc-js@2.4.1` (`README.md`, `lib/osc.js`) - plugins, BridgePlugin, default WebSocket port 8080.

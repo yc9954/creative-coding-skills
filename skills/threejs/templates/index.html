@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>three.js sketch</title>
+  <style>html, body { margin: 0; height: 100%; background: #111; overflow: hidden; } canvas { display: block; }</style>
+  <!-- Pin the version: the same number in both entries. Serve over http (npx serve . / python3 -m http.server). -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// sketch() holds everything that draws. It must not touch window/document so that
+// scripts/render.mjs can run it headlessly. It returns { camera, render(t, dt), resize(w, h) }.
+export function sketch({ renderer, width, height }) {
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;   // output colour space is sRGB by default
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x15151c);
+  const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+  camera.position.set(3, 2, 5);
+  camera.lookAt(0, 0, 0);
+
+  scene.add(new THREE.HemisphereLight(0xbfd4ff, 0x302020, 1.2));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.5);
+  sun.position.set(4, 6, 3);
+  scene.add(sun);
+
+  const mesh = new THREE.Mesh(
+    new THREE.TorusKnotGeometry(1, 0.32, 220, 32),
+    new THREE.MeshStandardMaterial({ color: 0xff6a3d, roughness: 0.35, metalness: 0.1 })
+  );
+  scene.add(mesh);
+
+  return {
+    camera,
+    render(t) {                      // t in seconds; animate from t only (deterministic)
+      mesh.rotation.set(0.3 * t, 0.45 * t, 0);
+      renderer.render(scene, camera);
+    },
+    resize(w, h) { camera.aspect = w / h; camera.updateProjectionMatrix(); },
+  };
+}
+
+// Browser-only bootstrap: renderer, controls, resize, animation loop, PNG export on "s".
+function start() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  document.body.appendChild(renderer.domElement);
+  const app = sketch({ renderer, width: window.innerWidth, height: window.innerHeight });
+  const controls = new OrbitControls(app.camera, renderer.domElement);
+  controls.enableDamping = true;
+  window.addEventListener('resize', () => {
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    app.resize(window.innerWidth, window.innerHeight);
+  });
+  let last = 0, saveNext = false;
+  window.addEventListener('keydown', (e) => { if (e.key === 's') saveNext = true; });
+  renderer.setAnimationLoop((ms) => {
+    const t = ms / 1000;
+    controls.update();
+    app.render(t, t - last);
+    last = t;
+    if (saveNext) {                  // capture right after rendering, before the browser clears the buffer
+      saveNext = false;
+      renderer.domElement.toBlob((blob) => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `frame-${Date.now()}.png`;
+        a.click();
+      });
+    }
+  });
+}
+if (!globalThis.HEADLESS) start();
+</script>
+</body>
+</html>

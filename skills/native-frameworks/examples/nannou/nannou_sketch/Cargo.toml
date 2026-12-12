@@ -1,0 +1,9 @@
+[package]
+name = "nannou_sketch"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# 0.20 is the Bevy-based nannou (crates.io, Dec 2026). 0.19 and older use a different
+# view signature: fn view(app: &App, model: &Model, frame: Frame) + draw.to_frame(app, &frame).
+nannou = "0.20"

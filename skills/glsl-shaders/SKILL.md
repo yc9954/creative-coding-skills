@@ -1,0 +1,120 @@
+---
+name: glsl-shaders
+description: Writes, validates, renders and ports GLSL fragment shaders for creative coding — ShaderToy-style mainImage shaders, 2D/3D signed distance fields (SDF), raymarching with soft shadows and AO, noise (value, gradient, simplex, Voronoi/Worley, fBm, domain warping), cosine palettes, tone mapping, kaleidoscopes, Truchet tiles, plasma, metaballs, tunnels and feedback/multipass buffers. Includes a headless renderer (PNG stills and frame sequences, no browser) and a validator for GLSL ES 1.00 + 3.00, plus porting recipes to plain WebGL, three.js ShaderMaterial, p5.js createShader/createFilterShader, TouchDesigner GLSL TOP, ISF and Hydra. Use when the user mentions a shader, GLSL, fragment shader, pixel shader, ShaderToy, raymarching, ray marching, SDF, distance field, procedural texture, noise shader, generative pattern on the GPU, or 셰이더 / 프래그먼트 셰이더 / 레이마칭.
+---
+
+# GLSL shaders (ShaderToy-style, portable)
+
+## When to use
+- Any per-pixel generative image or animation: patterns, noise fields, SDF graphics, raymarched 3D,
+  post-effects, feedback trails.
+- Porting a ShaderToy shader to a web page, three.js, p5.js, TouchDesigner, ISF or Hydra (or back).
+- Not for scene graphs with meshes/cameras/lights — use the threejs skill (it can host these shaders);
+  not for CPU canvas drawing — use the p5js skill.
+
+## Quick start
+```bash
+(cd scripts && npm install)                  # once, from this skill dir: headless-gl + canvas (needs xvfb on Linux)
+bash scripts/validate.sh my.frag                # GLSL ES 1.00 + 3.00 + WebGL1 loop lint
+node scripts/render.mjs my.frag --out out.png --size 800x800 --time 2
+node scripts/render.mjs my.frag --out frames/f_%04d.png --frames 90 --fps 30   # sequence
+node scripts/render.mjs image.frag --bufA bufA.frag --time 4 --out fb.png       # feedback buffer
+bash scripts/port_check.sh my.frag              # compile through WebGL2 / three.js / TD / ISF wrappers
+bash scripts/verify.sh                          # re-check every example -> gallery/glsl-shaders/
+```
+Shader file contract (same as ShaderToy's Image tab):
+```glsl
+void mainImage(out vec4 fragColor, in vec2 fragCoord){   // fragCoord in pixels, origin bottom-left
+  vec2 uv = (fragCoord - 0.5*iResolution.xy)/iResolution.y; // centred, aspect-correct, y in [-0.5,0.5]
+  fragColor = vec4(0.5 + 0.5*cos(iTime + uv.xyx + vec3(0.0, 2.0, 4.0)), 1.0);
+}
+```
+Provided automatically (do not redeclare unless you need to): `iResolution` (vec3, pixels),
+`iTime`, `iTimeDelta`, `iFrame` (int), `iMouse` (vec4), `iChannel0` (sampler2D, with `--bufA`).
+
+## Workflow
+1. **Write** `mainImage` in the portable subset below. Start from the closest file in `examples/`.
+2. **Validate**: `bash scripts/validate.sh file.frag` — must print `OK` for ES 1.00 and ES 3.00.
+3. **Render stills** at 2–3 different `--time` values and **look at the PNGs** (Read tool). Check:
+   composition (nothing important cropped), contrast, aliasing on edges, banding, NaN/black pixels.
+4. **Render a sequence** (`--frames N --fps F`) when motion matters; compare first/last frame for
+   loops; assemble with `ffmpeg -framerate 30 -i f_%04d.png -pix_fmt yuv420p out.mp4` if available.
+5. **Iterate** on parameters (scale, palette, speed) until it looks intentional, then **port**
+   (`references/porting.md`) and run `scripts/port_check.sh`.
+
+## Portable subset (compiles as GLSL ES 1.00/WebGL1 and ES 3.00/WebGL2)
+Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 spec.
+- **Float literals everywhere**: `2.0*x`, not `2*x` — neither ES 1.00 nor 3.00 converts int↔float implicitly.
+- **Loops**: `for (int i = 0; i < 64; i++)` with a constant start, a constant bound (`#define`/`const int`
+  ok) and `++`/`+=` const; exit early with `break`. No `while`/`do-while` (WebGL1 forbids them),
+  no `i < int(x)` bounds, don't modify `i` in the body. (`lint_es1.py` checks this; glslang does not.)
+- **Array indexing (WebGL1)**: only constants or loop indices (no `arr[int(x)]`). Not linted — avoid.
+- **No integer bit ops / `%` / `uint` / `switch`** in ES 1.00: use `mod(x, 2.0)`, `floor`, float hashes.
+- **Missing in ES 1.00**: `round`, `trunc`, `tanh/sinh/cosh`, `inverse`, `transpose`, `determinant`,
+  `isnan`, `fma`, array constructors `float[2](...)`, `mat2x2`-style types, non-constant global
+  initialisers (`float g = iTime;` at file scope). Write `floor(x + 0.5)`, explicit formulas, `mat2(...)`.
+- **Derivatives** (`fwidth`, `dFdx`) need `#extension GL_OES_standard_derivatives : enable` in ES 1.00.
+  Prefer analytic pixel size: `px = 1.0/iResolution.y` for the centred `uv` above.
+- **Textures**: write `texture(...)`; in ES 1.00 hosts add `#define texture texture2D` (the tools here
+  do it). `texture2D` does not exist in ES 3.00.
+- **No `#version` and no `precision` line in the file**: hosts add them (`render.mjs` uses highp
+  when available). Keep `const` initialisers to literals/built-in calls.
+- `atan(y, x)` is the two-argument form (there is no `atan2`). `mod` of negatives is `x - y*floor(x/y)`.
+
+## Core patterns (details in references/)
+- **Coordinates**: `uv = (fragCoord - 0.5*iResolution.xy)/iResolution.y`; pixel size `1.0/iResolution.y`;
+  `fragCoord/iResolution.xy` for 0..1 texture-style UVs.
+- **Anti-aliasing**: draw SDFs with `mix(fg, bg, smoothstep(-px, px, d))`; scale `px` by any zoom
+  factor you applied to `uv`. Supersample raymarchers (render 2x, downscale) for finals.
+- **Colour**: pick colours in display space for flat 2D work; for lighting work in linear space,
+  tone-map (ACES fit / Reinhard), then `pow(col, vec3(1.0/2.2))` or exact sRGB. Cosine palettes
+  `a + b*cos(6.28318*(c*t + d))` give coherent colour ramps fast.
+- **Noise**: fBm of value/simplex noise; domain warp `fbm(p + 4.0*fbm(p + ...))`; Voronoi for cells.
+- **SDF**: compose primitives with `min`/`max`/`smin`; transform the *point*, not the shape.
+- **Raymarching**: `map(p)` → distance; march ≤128 steps with relative epsilon; tetrahedron normal;
+  soft shadow `min(res, k*h/t)`; 5-tap AO; fog `mix(col, sky, 1.0 - exp(-k*t*t*t))`.
+- **Determinism**: animate from `iTime`/`iFrame` only; hashes instead of random; same input → same frame.
+
+## Gotchas
+- Black image: NaN from `pow(negative, x)`, `normalize(vec3(0))`, `sqrt(<0)`, division by 0 — clamp.
+- Image looks washed out: double gamma (gamma applied on colours already picked in display space).
+- Blocky noise after long runs: float precision of large `iTime`; use `mod(iTime, 1000.0)`.
+- Raymarch holes/banding: inexact SDF (twist/displace) → scale step by 0.5–0.8; offset shadow rays.
+- ShaderToy's `#define ZERO min(iFrame,0)` loop trick is ES 3.00-only (breaks WebGL1 rules).
+- `sin`-based hashes differ across GPUs/precisions; prefer the `fract` hashes in `references/noise.md`.
+- 8-bit feedback buffers leave ghost trails with pure multiplicative decay; subtract a small constant.
+- headless-gl compiles ES 1.00 only and does **not** enforce WebGL1 loop/index limits — browsers do.
+  Always run `validate.sh` (it adds the ES 3.00 compile and the loop lint).
+- Performance: cost = pixels × per-pixel work. Lower loop counts, octaves and raymarch steps first;
+  render at half resolution and upscale for heavy scenes; avoid branches that diverge per pixel.
+
+## Where to look next
+- `references/noise.md` — hashes, value/gradient/simplex noise, fBm, turbulence, ridged, domain warp, Worley.
+- `references/sdf.md` — 2D/3D primitives, booleans, smooth min/max, repetition, twist, rounding (after iq).
+- `references/raymarching.md` — complete raymarch template: camera, normals, soft shadows, AO, fog.
+- `references/color.md` — cosine palettes (iq presets), sRGB, tone mapping, HSV, dithering.
+- `references/patterns.md` — polar/kaleidoscope, tiling, brick/mirror, Truchet, easing, seamless loops.
+- `references/multipass-feedback.md` — buffers, ping-pong, decay trails, reaction–diffusion, accumulation.
+- `references/porting.md` — ShaderToy ↔ WebGL1/2 ↔ three.js ↔ p5.js 2.x ↔ TouchDesigner ↔ ISF ↔ Hydra.
+- `references/sources.md` — URLs read while writing this skill.
+- `examples/` — `domain-warp-fbm`, `sdf-2d-shapes`, `voronoi-cells`, `raymarch-scene`, `sdf-3d-blobs`,
+  `kaleidoscope`, `truchet`, `plasma-palette`, `metaballs`, `tunnel`, `feedback/{bufA,image}`.
+- Scripts: `render.mjs` (headless renderer), `validate.sh`, `lint_es1.py`, `port_check.sh`, `verify.sh`.
+
+## Verification status
+Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run, glslangValidator), 2026-12-12:
+- `bash skills/glsl-shaders/scripts/verify.sh` → `verify: ALL PASSED`:
+  - `validate.sh`: all 12 example shaders (10 single-pass + feedback `bufA`/`image`) compile as
+    GLSL ES 1.00 and ES 3.00 and pass the WebGL1 loop lint.
+  - `port_check.sh`: all 12 compile inside the WebGL2, three.js-ShaderMaterial-prefix, TouchDesigner
+    (GLSL 4.60) and ISF (GLSL 1.10) wrappers. TD/ISF/three built-ins are **stubbed declarations**, so this
+    checks GLSL validity of the wrapper code, not the host applications.
+  - The ```glsl blocks of `noise.md`, `sdf.md`, `raymarching.md`, `color.md`, `patterns.md` compile
+    (ES 1.00 + 3.00); the raymarching template is also rendered.
+  - Rendered to `gallery/glsl-shaders/`: 10 stills (640×640, t=2), the feedback pair (121 simulated
+    frames), a 3-frame sequence of `sdf-3d-blobs` (frames differ), the raymarch template. All pass the
+    blank check (grayscale stddev ≥ 3); every PNG was also inspected visually.
+- Rendering uses WebGL1/ES 1.00 (headless-gl); ES 3.00 is compile-checked only.
+- Reference-only (not executed here): the JS host snippets in `porting.md` (plain WebGL2 page, p5.js,
+  TouchDesigner network setup, ISF host, Hydra) and the reaction–diffusion/particle notes in
+  `multipass-feedback.md`. No real browser or GPU was available.

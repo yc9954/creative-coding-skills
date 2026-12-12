@@ -1,0 +1,94 @@
+---
+name: generative-algorithms
+description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, cellular automata (Game of Life, cyclic, elementary), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 15 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
+---
+
+# Generative algorithms
+
+## When to use
+- The user wants generative/procedural imagery and you need *the algorithm*: what it is, which
+  parameters matter, what goes wrong, and a working reference implementation.
+- Pair with a medium skill when one exists (e.g. p5js for sketches, glsl-shaders for GPU versions,
+  plotter-svg for pen-plotter output); this skill stays renderer-agnostic.
+
+## Quick start
+```bash
+cd skills/generative-algorithms
+python3 examples/flow_field.py --seed 7 --out /tmp/flow.png          # every example: --seed, --out, --size
+python3 examples/reaction_diffusion.py --preset mitosis --out /tmp/rd.png
+scripts/verify.sh /tmp/gallery                                         # renders all + blank check + JS tests
+```
+Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/test_js_snippets.mjs`.
+
+## Workflow
+1. Pick the algorithm from the table below by the *look* wanted (lines, cells, branches, blobs, tiles).
+2. Copy the matching example (Python) or snippet (`references/js-snippets.md`, for p5/three/canvas).
+3. Change the 2-3 parameters listed; keep everything seeded (`np.random.default_rng(seed)`,
+   `mulberry32(seed)`), animate from frame count, never wall-clock time.
+4. Apply colour + composition rules (`references/color-and-composition.md`): curated palette,
+   colour by region or by connected structure, margins, one focal area, scale variety.
+5. Render several seeds, LOOK at the images, iterate. "Not blank" is not "good".
+
+## Algorithm map
+| Look / goal | Algorithm | Parameters that matter | Example |
+|---|---|---|---|
+| marble, smoke, terrain | Perlin/simplex + fBm + domain warp | frequency (1.5-3 periods), octaves 4-8, gain 0.5, warp 1-6 | `noise_domain_warp.py` |
+| hair, wind, Fidenza-like lines | flow field + particle tracing | angle grid 0.5 % W, step 0.1-0.5 % W, separation, seeding | `flow_field.py` |
+| coral, spots, mazes | Gray-Scott reaction-diffusion | f, k (presets), dA=1 dB=.5, steps 4k-10k | `reaction_diffusion.py` |
+| plants, fractal curves | (stochastic) L-system + turtle | angle 20-28 deg, iterations 5-6, rule probabilities | `lsystem_plants.py` |
+| frost, lightning, coral | DLA | walker count ~ radius, stickiness, spawn/kill radius | `dla.py` |
+| cells, mosaics, stippling | Voronoi + (weighted) Lloyd | site count, iterations 5-20, density map | `voronoi_lloyd.py` |
+| even scatter, halftone | Poisson-disc (Bridson) | r, k=30 | `poisson_halftone.py` |
+| bubbles, dots | circle packing | rMin/rMax, gap, attempts | `circle_packing.py` |
+| woven tubes, mazes | Truchet tiles | tile count, tile mix, colour per strand | `truchet.py` |
+| constrained tilings, pipes, levels | wave function collapse | tile weights, sockets, border rules | `wfc.py` |
+| spirals, pixel patterns | cellular automata (cyclic / Life / elementary) | states 14, threshold 1, neighbourhood; rule number | `cellular_automata.py` |
+| brain coral, folded lines | differential growth | R > maxEdge, growth rate, speed clamp | `differential_growth.py` |
+| trees, veins, roots | space colonization | attract ~9x seg, kill ~1.8x seg, attractor shape | `space_colonization.py` |
+| silky abstract forms | Clifford / De Jong attractors | (a,b,c,d) sets, 10^7 points, log tone map | `strange_attractor.py` |
+| flocks, swarms, trails | particles + Reynolds steering / boids | weights sep 1.6 / ali 1 / coh 0.9, radii | `boids.py` |
+
+## Core patterns
+- **Seeded everything**; expose `--seed`; render a seed sweep before tuning by hand.
+- **Vectorise in numpy** (all agents/cells at once); use a uniform-grid spatial hash for neighbour
+  queries (see `differential_growth.py`, `poisson_halftone.py`) instead of O(n^2) above ~2k items.
+- **Supersample** 2x and downscale with `Image.LANCZOS` for anti-aliased Pillow drawing.
+- **Histogram + log tone-map** for anything with millions of points (attractors, particle density).
+- **Incremental updates** (space colonization nearest nodes, occupancy grids for flow lines).
+- **Pipe model** (`width ~ sqrt(#descendants)`) for any branching structure.
+- **Union-find colouring**: one colour per continuous strand/component (Truchet, WFC).
+
+## Gotchas (all hit while building the examples)
+- Gray-Scott with dt = 1 blew up to NaN when B was seeded at 1.0 on top of noise; seed (A,B)=(0.5,0.25).
+- DLA with thousands of simultaneous walkers fills the core solid; scale walker count with radius.
+- Differential growth explodes without a per-step move clamp; repulsion radius must exceed max edge.
+- Boids with only soft walls pile into an edge; a weak leash toward the centre keeps them framed.
+- Cyclic CA with a Moore neighbourhood stays turbulent; von Neumann + ~1000 steps gives spirals.
+- Lloyd relaxation erases density bias unless the centroids are density-weighted.
+- Plain Lloyd/Voronoi/WFC colour per cell or tile looks like confetti; colour by region or component.
+- Noise ranges differ between libraries ([0,1] in p5 `noise()`, ~[-1,1] here); check before mapping.
+
+## Where to look next
+- `references/noise-and-fields.md` -- noise types, fBm, domain warping, flow fields, curl noise.
+- `references/agents-and-growth.md` -- particles/forces, boids, DLA, differential growth, space colonization, L-systems.
+- `references/grids-and-patterns.md` -- reaction-diffusion presets table, CA rules, Truchet/tilings, WFC.
+- `references/geometry-and-sampling.md` -- Poisson-disc, Voronoi/Delaunay/Lloyd, circle packing, attractor sets.
+- `references/color-and-composition.md` -- cosine palettes, OKLab, curated palettes, composition heuristics.
+- `references/js-snippets.md` -- vanilla JS for all core algorithms (p5.js / three.js / canvas / Node).
+- `references/sources.md` -- URLs consulted.
+- Gallery of the current renders: `../../gallery/generative-algorithms/`.
+
+## Verification status
+Run here (Linux, Python 3.13, numpy 2.5, Pillow 13, Node 22) on 2026-12-12:
+- `scripts/verify.sh /home/user/creative-coding-skills/gallery/generative-algorithms` -- all 19
+  renders (15 example scripts; reaction_diffusion, cellular_automata and strange_attractor run in several
+  modes) exited 0 and passed the blank check (grayscale stddev 21-89, threshold 3); slowest examples
+  11.5-22.3 s (DLA, differential growth, reaction diffusion coral/mitosis-9000-steps, boids), all < 60 s at
+  1000 px; the 19 example timings sum to 98 s on 4 CPUs. The same
+  run executes `node scripts/test_js_snippets.mjs`: 20/20 property checks passed (noise range and
+  continuity, Poisson min distance, Delaunay empty-circumcircle, Lloyd spacing, circle overlap,
+  CA rules, WFC socket consistency, OKLab round trip, ...).
+- All six reaction-diffusion presets were rendered (200 grid, 4000 steps) and inspected; all stable.
+- Every gallery PNG was opened and visually reviewed; several examples were reworked after review.
+- Reference-only (not executed): the p5.js usage block in `js-snippets.md` (needs a browser) and the
+  three.js remark; JS snippets were run in Node, not inside p5/three.

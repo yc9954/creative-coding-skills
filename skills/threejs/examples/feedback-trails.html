@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Render-target feedback trails</title>
+  <style>html, body { margin: 0; height: 100%; background: #000; overflow: hidden; } canvas { display: block; }</style>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+
+// Ping-pong feedback: scene -> sceneRT; feedback = decay(transform(prev)) + scene -> rtWrite; show rtWrite; swap.
+const quadVS = /* glsl */`varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+
+export function sketch({ renderer, width, height }) {
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 50);
+  camera.position.set(0, 0, 8);
+
+  const orbs = [];
+  for (let i = 0; i < 7; i++) {
+    const color = new THREE.Color().setHSL(i / 7, 0.85, 0.55).multiplyScalar(2.0); // >1 = HDR, survives decay longer
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.16, 24, 12), new THREE.MeshBasicMaterial({ color }));
+    scene.add(m); orbs.push(m);
+  }
+  const cage = new THREE.Mesh(new THREE.IcosahedronGeometry(1.6, 1),
+    new THREE.MeshBasicMaterial({ color: new THREE.Color(0.25, 0.3, 0.6), wireframe: true }));
+  scene.add(cage);
+
+  // render targets in drawing-buffer pixels; half float keeps smooth fades (8-bit would band/ghost)
+  const size = renderer.getDrawingBufferSize(new THREE.Vector2());
+  const opts = { type: THREE.HalfFloatType, depthBuffer: false };
+  const sceneRT = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType });
+  let rtRead = new THREE.WebGLRenderTarget(size.x, size.y, opts);
+  let rtWrite = new THREE.WebGLRenderTarget(size.x, size.y, opts);
+
+  const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const fsGeo = new THREE.PlaneGeometry(2, 2);
+  const feedbackMat = new THREE.ShaderMaterial({
+    uniforms: { uPrev: { value: null }, uCurr: { value: null }, uTime: { value: 0 }, uAspect: { value: width / height } },
+    vertexShader: quadVS,
+    fragmentShader: /* glsl */`
+      uniform sampler2D uPrev; uniform sampler2D uCurr; uniform float uTime; uniform float uAspect;
+      varying vec2 vUv;
+      void main(){
+        vec2 q = vUv - 0.5; q.x *= uAspect;
+        float a = 0.004 + 0.003*sin(uTime*0.3);
+        q = mat2(cos(a), sin(a), -sin(a), cos(a))*q*0.985;        // rotate + zoom toward the viewer
+        q.x /= uAspect;
+        vec3 prev = texture2D(uPrev, q + 0.5).rgb;
+        vec3 curr = texture2D(uCurr, vUv).rgb;
+        gl_FragColor = vec4(max(prev*0.955, curr), 1.0);           // keep the brighter: crisp heads, fading tails
+      }`,
+    depthTest: false, depthWrite: false,
+  });
+  const displayMat = new THREE.ShaderMaterial({
+    uniforms: { tMap: { value: null } },
+    vertexShader: quadVS,
+    fragmentShader: /* glsl */`
+      uniform sampler2D tMap; varying vec2 vUv;
+      void main(){
+        gl_FragColor = vec4(texture2D(tMap, vUv).rgb, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+    depthTest: false, depthWrite: false,
+  });
+  const feedbackScene = new THREE.Scene(); feedbackScene.add(new THREE.Mesh(fsGeo, feedbackMat));
+  const displayScene = new THREE.Scene(); displayScene.add(new THREE.Mesh(fsGeo, displayMat));
+
+  return {
+    camera,
+    stateful: true,                  // output depends on previous frames: renderers must step every frame
+    render(t) {
+      orbs.forEach((m, i) => {
+        const k = i * 0.9;
+        m.position.set(2.6 * Math.sin(t * (0.7 + 0.05 * i) + k), 1.8 * Math.sin(t * (1.1 + 0.07 * i) + 2 * k), 0.5 * Math.cos(t + k));
+      });
+      cage.rotation.set(0.2 * t, 0.31 * t, 0);
+      renderer.setRenderTarget(sceneRT); renderer.render(scene, camera);
+      feedbackMat.uniforms.uPrev.value = rtRead.texture;
+      feedbackMat.uniforms.uCurr.value = sceneRT.texture;
+      feedbackMat.uniforms.uTime.value = t;
+      renderer.setRenderTarget(rtWrite); renderer.render(feedbackScene, fsCam);
+      displayMat.uniforms.tMap.value = rtWrite.texture;
+      renderer.setRenderTarget(null); renderer.render(displayScene, fsCam);
+      [rtRead, rtWrite] = [rtWrite, rtRead];
+    },
+    resize(w, h) {
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+      feedbackMat.uniforms.uAspect.value = w / h;
+      const s = renderer.getDrawingBufferSize(new THREE.Vector2());
+      [sceneRT, rtRead, rtWrite].forEach((rt) => rt.setSize(s.x, s.y));   // history is lost on resize
+    },
+  };
+}
+
+function start() {
+  const renderer = new THREE.WebGLRenderer();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  document.body.appendChild(renderer.domElement);
+  const app = sketch({ renderer, width: window.innerWidth, height: window.innerHeight });
+  window.addEventListener('resize', () => {
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    app.resize(window.innerWidth, window.innerHeight);
+  });
+  renderer.setAnimationLoop((ms) => app.render(ms / 1000));
+}
+if (!globalThis.HEADLESS) start();
+</script>
+</body>
+</html>

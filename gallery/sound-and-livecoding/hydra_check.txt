@@ -1,0 +1,13 @@
+hydra-synth defines 52 functions:
+  src: noise voronoi osc shape gradient src solid prev
+  coord: rotate scale pixelate repeat repeatX repeatY kaleid scroll scrollX scrollY
+  color: posterize shift invert contrast brightness luma thresh color saturate hue colorama sum r g b a
+  combineCoord: modulateRepeat modulateRepeatX modulateRepeatY modulateKaleid modulateScrollX modulateScrollY modulate modulateScale modulatePixelate modulateRotate modulateHue
+  combine: add sub layer blend mult diff mask
+ok   audioKaleid -> o0: 174 lines, 5 uniforms, compiles (GLSL ES 1.00)
+ok   feedbackTunnel -> o0: 183 lines, 4 uniforms, compiles (GLSL ES 1.00)
+ok   layered -> o1: 161 lines, 3 uniforms, compiles (GLSL ES 1.00)
+ok   layered -> o2: 152 lines, 2 uniforms, compiles (GLSL ES 1.00)
+ok   layered -> o0: 157 lines, 5 uniforms, compiles (GLSL ES 1.00)
+ok   negative control: typo throws "h.osc(...).kaleidoscope is not a function"
+ALL HYDRA CHECKS PASSED

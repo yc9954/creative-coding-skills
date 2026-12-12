@@ -1,0 +1,12 @@
+{
+  "name": "creative-coding",
+  "owner": { "name": "Alex" },
+  "metadata": { "description": "Creative coding skills for Claude Code" },
+  "plugins": [
+    {
+      "name": "creative-coding-skills",
+      "source": "./",
+      "description": "All-in-one creative coding skills with runnable, verified examples."
+    }
+  ]
+}

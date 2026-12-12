@@ -1,0 +1,27 @@
+ok   s('bd sd')                     0:bd 1/2:sd
+ok   s('bd*2 sd')                   0:bd 1/4:bd 1/2:sd
+ok   s('[bd bd] sd')                0:bd 1/4:bd 1/2:sd
+ok   s('bd . sd sd')                0:bd 1/2:sd 3/4:sd
+ok   s('<bd sd cp>') cycles 0-3     0:bd 1:sd 2:cp
+ok   s('bd ~ sd -')                 0:bd 1/2:sd
+ok   s('[bd,hh] sd')                0:bd 0:hh 1/2:sd
+ok   s('bd!3 sd')                   0:bd 1/4:bd 1/2:bd 3/4:sd
+ok   s('bd@3 sd')                   0:bd 3/4:sd
+ok   s('bd _ _ sd')                 0:bd 3/4:sd
+ok   s('bd(3,8)')                   0:bd 3/8:bd 3/4:bd
+ok   s('bd(3,8,2)')                 0:bd 1/4:bd 5/8:bd
+ok   s('bd sd/2') cycles 0-2        0:bd 1/2:sd 1:bd
+ok   s('bd:3 sd')                   0:bd:3 1/2:sd
+ok   note('<c e g>*2')              0:c 1/2:e
+ok   note('[c,e,g] ~ a*2')          0:c 0:e 0:g 2/3:a 5/6:a
+ok   n('0 .. 3')                    0:0 1/4:1 1/2:2 3/4:3
+ok   s('bd sd').fast(2)             0:bd 1/4:sd 1/2:bd 3/4:sd
+ok   s('bd sd').slow(2) cycles 0-2  0:bd 1:sd
+ok   cat(s('bd'), s('sd sd'))       0:bd 1:sd 3/2:sd
+ok   seq('bd', 'sd') (= 'bd sd')    0:bd 1/2:sd
+ok   s('bd sd').rev()               0:sd 1/2:bd
+ok   s('bd sd').firstOf(2, fast(2)) 0:bd 1/4:sd 1/2:bd 3/4:sd 1:bd 3/2:sd
+ok   s('hh*16?') deterministic      true
+ok   s('[bd|sd|cp]*8') varied       true
+ok   groove counts bd/sd/hh/pluck/bell 16/8/16/32/6
+ALL MINI-NOTATION CHECKS PASSED

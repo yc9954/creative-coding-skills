@@ -1,0 +1,32 @@
+# Sources actually read (2026-12)
+
+## Browser camera and ML
+- https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia - secure context, constraints, error names.
+- https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints - ideal/exact, width/height/frameRate/facingMode.
+- https://developers.google.com/mediapipe/solutions/vision/hand_landmarker/web_js - HandLandmarker setup, VIDEO mode, detectForVideo.
+- https://developers.google.com/mediapipe/solutions/vision/pose_landmarker/web_js - PoseLandmarker options, 33 landmarks.
+- npm package `@mediapipe/tasks-vision@1.4.0` (`vision.d.ts`, `README.md`, fetched with `npm pack`) - class/option names,
+  model URLs, handedness semantics, canned gesture list, blendshape option.
+- https://ml5js.org/blog/releasing-version-1/ - ml5 1.0 models (handPose, bodyPose, faceMesh, bodySegmentation).
+- https://app.unpkg.com/ml5@1.2.1/files/README.md - CDN usage.
+- npm package `ml5@1.5.1` (`dist/ml5.js`, fetched with `npm pack`) - handPose options, flipped alias, detectStart/Stop,
+  keypoints3D, score -> confidence rename, MoveNet/BlazePose keypoint names, p5 2.x promise handling.
+- https://p5js.org/tutorials/speak-with-your-hands/ - p5.js 2 + ml5 1 async setup with await ml5.handPose().
+
+## OpenCV and filtering
+- https://docs.opencv.org/5.0/tutorials/others/background_subtraction.html - MOG2/KNN usage.
+- https://docs.opencv.org/4.x/de/de1/group__video__motion.html - MOG2/KNN parameter defaults, shadow value.
+- https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html - Lucas-Kanade and Farneback examples/parameters.
+- https://docs.opencv.org/5.0/examples/samples_python_snippets_opt_flow_py.html - flow visualisation sample.
+- https://gery.casiez.net/1euro/ - One Euro filter paper (CHI 2012) and tuning procedure.
+
+## Depth cameras and TouchDesigner
+- https://en.wikipedia.org/wiki/Azure_Kinect - Azure Kinect DK discontinued (October 2023).
+- https://doc.orbbec.com/documentation/Orbbec Femto Bolt Documentation/Femto Bolt Comparison with Azure Kinect DK - same depth modes; wrapper not drop-in.
+- https://techcrunch.com/2025/07/11/realsense-spins-out-of-intel-to-scale-its-stereoscopic-imaging-technology - RealSense independent company, $50M raise, products continue.
+- https://docs.luxonis.com/hardware/products/OAK-D.md - OAK-D stereo baseline, sensors, range, accuracy, RVC2.
+- https://docs.derivative.ca/TOP - device TOP names (Kinect, Kinect Azure, RealSense, OAK, ZED, Orbbec, Video Device In, NDI In).
+- https://docs.derivative.ca/CHOP - OSC In/Out CHOP and related CHOPs.
+
+## Networking
+- npm package `osc-js@2.4.1` (`README.md`, `lib/osc.js`) - plugins, BridgePlugin config and default ports (WS 8080).

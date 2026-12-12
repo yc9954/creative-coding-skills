@@ -1,0 +1,37 @@
+# Sources
+
+Only pages and files actually opened while writing this skill (2026-12). Web pages were read as data.
+
+## Web
+
+- https://www.github.com/mrdoob/three.js/releases/tag/r163 (release notes: WebGL 1 support removed)
+- https://threejs.org/docs/pages/WebGLRenderer.html.md (renderer options, WebGL 2 requirement, preserveDrawingBuffer)
+- https://threejs.org/docs/pages/ShaderMaterial.html.md (built-in uniforms/attributes, glslVersion)
+- https://threejs.org/docs/pages/RawShaderMaterial.html
+- https://threejs.org/manual/en/installation.html (importmap + CDN, `three/addons/`)
+- https://threejs.org/docs/pages/UnrealBloomPass.html (parameters; tone mapping recommendation)
+- https://threejs.org/manual/pages/post-processing.html (EffectComposer, RenderPass, OutputPass order)
+- https://threejs.org/manual/en/tips.html (taking a screenshot of the canvas: preserveDrawingBuffer or capture right after render)
+- https://threejs.org/docs/pages/InstancedMesh.html
+- https://threejs.org/docs/pages/BufferGeometry.html
+- npm registry metadata for `three` (latest = 0.187.0), via `npm view three version`
+
+## Local package sources (npm three@0.187.0 in scripts/node_modules/three-latest, three@0.162.0 in scripts/node_modules/three)
+
+- package.json `exports` (`./addons/*`, `./examples/jsm/*`, `./webgpu`, `./tsl`)
+- src/renderers/webgl/WebGLProgram.js (ShaderMaterial vs RawShaderMaterial prefixes, `#version 300 es`, GLSL1 compatibility defines)
+- src/renderers/WebGLRenderer.js (`preserveDrawingBuffer = false`, `outputColorSpace` default, `compile`/`compileAsync`, `debug.checkShaderErrors`)
+- src/renderers/webgl/WebGLCapabilities.js (precision fallback, maxTextureSize, half-float support check)
+- src/core/Clock.js (deprecated since r183) and src/core/Timer.js (`update(timestamp)`, `getDelta`, `getElapsed`)
+- src/math/ColorManagement.js (`enabled: true`)
+- src/materials/LineBasicMaterial.js (`linewidth` ignored by WebGL/WebGPU)
+- src/renderers/shaders/ShaderLib/points.glsl.js and src/renderers/webgl/WebGLMaterials.js (PointsMaterial `scale = height * 0.5`)
+- src/renderers/shaders/ShaderLib/meshphysical.glsl.js (`begin_vertex`, `color_fragment` chunks)
+- examples/jsm/postprocessing/{EffectComposer,UnrealBloomPass,OutputPass,ShaderPass,AfterimagePass}.js
+- examples/jsm/misc/GPUComputationRenderer.js (API and usage comment)
+- examples/jsm/utils/BufferGeometryUtils.js (`mergeGeometries`)
+
+## Libraries used by the verification harness
+
+- headless-gl (`gl` 8.x on npm): WebGL 1 only; no OES_texture_half_float, handled by a shim in scripts/render.mjs
+- @napi-rs/canvas (PNG encoding and downscaling)

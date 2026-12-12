@@ -1,0 +1,32 @@
+# Sources actually read (2026-12)
+
+## Web Audio API (MDN)
+- https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode - properties/methods list, drawing example.
+- https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/fftSize - power of 2 in 32..32768, default 2048, IndexSizeError.
+- https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/getByteFrequencyData - 0..255 dB scale, bins linear 0..Nyquist, array sizing.
+- https://developer.mozilla.org/docs/Web/API/AnalyserNode/smoothingTimeConstant - default 0.8, range 0..1, Blackman window, affects frequency data only.
+- https://developer.mozilla.org/en-US/docs/Web/API/AnalyserNode/getFloatTimeDomainData - fftSize samples, nominal -1..1.
+- https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices - autoplay policy, `suspended` state, `resume()` in a click.
+- https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia - secure context, permission, NotAllowedError/NotFoundError.
+- https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints - echoCancellation / noiseSuppression / autoGainControl.
+
+## p5.sound (p5.js 2.x)
+- https://p5js.org/reference/p5.sound/ - current class/function list (FFT: analyze, waveform; Amplitude: getLevel, setInput, smooth; userStartAudio, getAudioContext).
+- https://p5js.org/reference/p5.sound/p5.FFT/ - size 16..1024, default 32.
+- https://p5js.org/reference/p5.sound/p5.Amplitude - constructor smoothing, methods.
+- https://p5js.org/reference/p5.FFT/getEnergy - legacy p5.sound 1.x method (bass/lowMid/mid/highMid/treble), not in 0.4.x.
+- https://www.github.com/processing/p5.sound.js - rewrite on Tone.js, works with p5.js 1 and 2.
+- npm package `p5.sound@0.4.2` (`dist/p5.sound.js`, fetched with `npm pack`) - read: `p5.FFT` uses Tone FFT with `normalRange: true`, analyser `fftSize = 2*size`; every p5soundNode output connects to `ctx.destination`; `getAudioContext()` docs recommend `Tone.setContext(getAudioContext())`.
+
+## Other libraries
+- npm package `tone@15.1.22` type declarations (`build/esm/index.d.ts`, `component/analysis/FFT.d.ts`) - `getTransport`, `getDraw`, `FFT` size 16..16384, dB or normalRange.
+- https://unpkg.com/tone@15.0.4/README.md - `Tone.start()`, `toDestination`, `setContext`.
+- https://hydra.ojack.xyz/docs/docs/learning/interactivity/audio/ - `a.fft`, `setBins`, `setSmooth`, `setCutoff`, `setScale`, `show`.
+
+## TouchDesigner
+- https://docs.derivative.ca/CHOP - CHOP index (Audio Spectrum, Analyze, Lag, Math, Trigger, OSC In ...).
+- https://derivative.ca/UserGuide/Palette:audioAnalysis - palette outputs low/mid/high, centroid, kick, snare, rhythm.
+- https://forum.derivative.ca/t/how-does-the-audio-spectrum-chop-logarithmic-scaling-work/235742 - Frequency <-> Logarithmic slider behaviour.
+
+## Onset detection
+- https://dafx.de/paper-archive/details/_kscRgr98aSFW4l-j1YJuA - Dixon, "Onset Detection Revisited", DAFx 2006: spectral flux performs comparably to phase/complex-domain methods.

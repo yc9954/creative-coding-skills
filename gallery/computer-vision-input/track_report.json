@@ -1,0 +1,15 @@
+{
+ "frames": 180,
+ "fps": 30.0,
+ "detection_rate": 1.0,
+ "false_positive_frames": 0,
+ "err_raw_mean": 0.17754628259799712,
+ "err_raw_p95": 0.32583538126888434,
+ "err_raw_max": 1.8164505191516207,
+ "err_smooth_mean": 2.910455536335017,
+ "err_smooth_p95": 3.9359939817531866,
+ "accel_rms_raw": 0.36791056956117474,
+ "accel_rms_smooth": 0.40799466603732587,
+ "motion_empty_mean": 0.0,
+ "motion_visitor_mean": 0.00119488721103654
+}

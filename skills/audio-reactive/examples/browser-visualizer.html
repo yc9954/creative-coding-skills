@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- Mic or audio file -> AnalyserNode -> analysis.js -> canvas.  UNTESTED IN A BROWSER (logic tested in Node).
+     Serve over http://localhost (getUserMedia needs a secure context; file:// blocks module imports):
+       python3 -m http.server 8000   then open http://localhost:8000/browser-visualizer.html -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>audio-reactive</title>
+<style>
+  html, body { margin: 0; background: #0b0b12; color: #ddd; font: 14px system-ui; overflow: hidden; }
+  #ui { position: fixed; top: 10px; left: 10px; display: flex; gap: 8px; z-index: 1; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<div id="ui">
+  <button id="mic">Use microphone</button>
+  <input id="file" type="file" accept="audio/*">
+  <span id="info"></span>
+</div>
+<canvas id="c"></canvas>
+<script type="module">
+import { AudioFeatures, byteToMag, logBandEdges, bandRms, estimateBpm } from './analysis.js';
+
+const cv = document.getElementById('c'); const g = cv.getContext('2d');
+const info = document.getElementById('info');
+let ctx, analyser, fx, bytes, wave, fluxHist = [], frame = 0;
+const FPS_GUESS = 60; // requestAnimationFrame rate; time constants in analysis.js assume a steady rate
+
+function resize() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+addEventListener('resize', resize); resize();
+
+function setup() { // must run inside a click handler (autoplay policy)
+  if (ctx) return;
+  ctx = new AudioContext();
+  analyser = ctx.createAnalyser();
+  analyser.fftSize = 2048;
+  analyser.smoothingTimeConstant = 0; // do your own smoothing; analyser smoothing blurs onsets
+  bytes = new Uint8Array(analyser.frequencyBinCount);
+  wave = new Float32Array(analyser.fftSize);
+  fx = new AudioFeatures({ sampleRate: ctx.sampleRate, fftSize: analyser.fftSize, fps: FPS_GUESS });
+  requestAnimationFrame(draw);
+}
+
+document.getElementById('mic').onclick = async () => {
+  setup(); await ctx.resume();
+  const stream = await navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } // keep music intact
+  });
+  ctx.createMediaStreamSource(stream).connect(analyser); // NOT to destination: avoids feedback
+  info.textContent = 'mic on';
+};
+
+document.getElementById('file').onchange = async (e) => {
+  setup(); await ctx.resume();
+  const el = new Audio(URL.createObjectURL(e.target.files[0])); el.loop = true;
+  const src = ctx.createMediaElementSource(el);
+  src.connect(analyser); src.connect(ctx.destination);
+  await el.play(); info.textContent = e.target.files[0].name;
+};
+
+const edges = logBandEdges(32, 30, 16000);
+function draw() {
+  requestAnimationFrame(draw);
+  analyser.getByteFrequencyData(bytes);
+  analyser.getFloatTimeDomainData(wave);
+  const mag = byteToMag(bytes, analyser.minDecibels, analyser.maxDecibels);
+  const f = fx.update(mag, wave);
+  fluxHist.push(f.flux); if (fluxHist.length > FPS_GUESS * 8) fluxHist.shift();
+
+  const W = cv.width, H = cv.height;
+  g.fillStyle = `hsl(230 60% ${4 + 10 * f.bass_n}%)`; g.fillRect(0, 0, W, H);
+  // log-spaced spectrum bars (auto-scaled by a fixed dB window)
+  const bw = W / (edges.length - 1);
+  for (let i = 0; i < edges.length - 1; i++) {
+    const e = bandRms(mag, ctx.sampleRate, analyser.fftSize, edges[i], edges[i + 1]);
+    const h = Math.max(0, (20 * Math.log10(e + 1e-9) + 100) / 70) * H * 0.4;
+    g.fillStyle = `hsl(${190 + i * 3} 80% 60%)`; g.fillRect(i * bw + 1, H - h, bw - 2, h);
+  }
+  // kick-driven circle
+  const R = Math.min(W, H) * (0.08 + 0.12 * f.env);
+  g.beginPath(); g.arc(W / 2, H / 2, R, 0, Math.PI * 2);
+  g.fillStyle = `hsl(320 80% ${45 + 25 * f.env}%)`; g.fill();
+  if (f.onset) { g.lineWidth = 6; g.strokeStyle = '#fff'; g.beginPath(); g.arc(W / 2, H / 2, R * 1.5, 0, Math.PI * 2); g.stroke(); }
+  if (fluxHist.length > FPS_GUESS * 4 && ++frame % 30 === 0) info.textContent = `~${estimateBpm(fluxHist, FPS_GUESS).toFixed(1)} BPM`;
+}
+</script>
+</body>
+</html>

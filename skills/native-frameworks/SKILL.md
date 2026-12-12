@@ -1,0 +1,96 @@
+---
+name: native-frameworks
+description: Compact, source-checked reference for creative coding outside the browser - Processing (Java; settings/setup/draw, PGraphics offscreen buffers, PDF/SVG vector export, processing-java and the Processing 4.4+ "processing cli" command line, headless batch export), openFrameworks (projectGenerator, ofApp setup/update/draw, addons ofxGui/ofxOsc/ofxOpenCv/ofxKinect, ofFbo, ofShader, GLSL 150), Cinder (brief), nannou (Rust, brief) and pointers to Unity VFX Graph / Unreal Niagara - plus how to choose between browser, native app, TouchDesigner and game engines. Use when the user mentions Processing, .pde, processing-java, openFrameworks, oF, ofApp, Cinder, nannou, a native app for an installation, C++/Java/Rust creative coding, plotter/PDF/SVG export from Processing, or asks which framework to use. For TouchDesigner use the touchdesigner skill; for browser sketches use p5js.
+---
+
+# Native creative-coding frameworks
+
+## When to use
+- Writing or fixing Processing sketches, openFrameworks apps, Cinder or nannou code.
+- Exporting vector/raster output from Processing, running sketches from the command line.
+- Deciding browser vs native vs TouchDesigner vs Unity/Unreal: `references/choosing.md`.
+Not for: TouchDesigner networks (touchdesigner skill), browser p5.js (p5js skill), shader
+technique itself (glsl-shaders skill).
+
+## Quick start
+- **Processing**: copy `examples/processing/FlowFieldExport/` (folder name = sketch name).
+  Run in the PDE, or `processing cli --sketch=/abs/path/FlowFieldExport --run` on 4.4+
+  (`processing-java --sketch=... --run` on 4.3 and older).
+- **openFrameworks 0.12.x**: copy `examples/openframeworks/feedbackShader/` into
+  `of/apps/myApps/`, then generate the IDE project:
+  `projectGenerator -o"<ofRoot>" -a"ofxGui,ofxOsc" <path/to/feedbackShader>` and build
+  (Linux: `make && make RunRelease`).
+- **nannou**: copy `examples/nannou/nannou_sketch/`, `cargo run --release` (first build is long).
+
+## Workflow
+1. Pick the tool (`references/choosing.md`); prototype where you will exhibit.
+2. Start from the example skeleton; keep project files generated, not hand-edited.
+3. Seed every RNG (`randomSeed`/`noiseSeed`, `ofSeedRandom`) and animate from frame count so
+   renders reproduce.
+4. Keep the visual core in GLSL if it might move between tools.
+5. Wire inputs via OSC (ofxOsc, oscP5) and video via Spout/Syphon/NDI when combining tools.
+6. Export: Processing PDF/SVG for print/plotter, PNG sequences + ffmpeg for video.
+
+## Core patterns
+**Processing**
+```java
+void settings() { size(1200, 800, P2D); pixelDensity(1); }      // size() with variables -> settings()
+PGraphics pg;
+void setup() { pg = createGraphics(width, height, P2D); }       // P2D buffer needs P2D/P3D main renderer
+void draw()  { pg.beginDraw(); pg.background(0); pg.endDraw(); image(pg, 0, 0); }
+// vector: import processing.pdf.*;  PGraphics pdf = createGraphics(w, h, PDF, "out.pdf"); ... pdf.dispose();
+// headless file: size(800, 800, SVG, "out.svg"); draw...; exit();   (SVG keeps only the last frame)
+```
+**openFrameworks**
+```cpp
+// main.cpp (0.12 template + GL 3.2 for GLSL 150)
+ofGLWindowSettings s; s.setGLVersion(3, 2); s.setSize(1280, 720);
+auto w = ofCreateWindow(s); ofRunApp(w, std::make_shared<ofApp>()); ofRunMainLoop();
+// ofApp: setup() once, then update(), draw() every frame + key/mouse/windowResized callbacks
+ofDisableArbTex();                          // before allocating, if shaders use sampler2D + 0..1 UVs
+fbo.allocate(w, h, GL_RGBA16F); fbo.begin(); ofClear(0,0,0,255); fbo.end();
+shader.load("shadersGL3/feedback");         // bin/data/shadersGL3/feedback.vert + .frag
+shader.begin(); shader.setUniformTexture("prevFrame", fbo.getTexture(), 0);
+shader.setUniform1f("decay", 0.97f); /* draw a full-screen rect */ shader.end();
+gui.setup(); gui.add(slider.setup("decay", 0.97f, 0.8f, 1.0f)); gui.draw();   // ofxGui
+osc.setup(9000); while (osc.hasWaitingMessages()) { ofxOscMessage m; osc.getNextMessage(m); }
+```
+**Cinder**: `class MyApp : public App { void setup() override; void draw() override; };`
+`CINDER_APP(MyApp, RendererGl, prepareSettings)`; projects via TinderBox.
+**nannou 0.20 (Bevy-based)**: `nannou::app(model).update(update).run();`, window via
+`app.new_window().view(view).build()` returning an `Entity`; `fn view(app: &App, model: &Model)`
+with `let draw = app.draw();`. 0.19-and-older tutorials use `view(app, model, frame: Frame)`.
+
+## Gotchas
+- Processing: P2D/P3D `createGraphics` only if `size()` uses P2D/P3D; PDF/SVG ignore pixel
+  operations; always `exit()` after `size(..., PDF|SVG, file)`; `#RRGGBB` literals and `color`
+  are preprocessor-only.
+- Processing CLI changed in 4.4 (`processing cli`); Windows support for `cli` landed after 4.4.3.
+- oF textures default to ARB rectangle (pixel coords) — `ofDisableArbTex()` or use
+  `sampler2DRect`. Use float FBOs (`GL_RGBA16F`) for feedback. `getTextureReference()` is old API.
+- oF projects: regenerate with projectGenerator per platform; list addons in `addons.make`.
+- nannou 0.20 is a Bevy rewrite; expect API churn, long first builds, system deps (audio/GPU).
+- Cinder's last tagged release (0.9.3) is old; check GitHub master before relying on docs.
+- Unity VFX Graph / Unreal Niagara: see `references/cinder-nannou-engines.md` (pointers only).
+
+## Where to look next
+- `references/processing.md` — renderers, PGraphics, PDF/SVG, CLI/headless, libraries.
+- `references/openframeworks.md` — projectGenerator CLI, skeleton, shaders, ofFbo, addons table.
+- `references/cinder-nannou-engines.md` — Cinder skeleton, nannou versions/skeleton, VFX Graph, Niagara.
+- `references/choosing.md` — browser vs native vs TouchDesigner vs engines.
+- `references/sources.md` — every URL used.
+- `examples/` — Processing (2 sketches), openFrameworks (feedbackShader), nannou (sketch);
+  `scripts/check_examples.sh` runs the offline checks.
+
+## Verification status
+Checked here (Linux container, no Processing / openFrameworks / Cinder SDK, no display):
+- Processing `.pde`: parsed (syntax only) with the JDK compiler API via `scripts/PdeParse.java`
+  after hoisting imports and wrapping in a class; no Processing jar, so names/types are NOT checked.
+- openFrameworks shaders: `glslangValidator` on `feedback.vert/.frag` (GLSL 150) passes.
+- nannou: `cargo check` of `examples/nannou/nannou_sketch` against the real crates
+  (nannou 0.20.0, bevy 0.19.1, rustc 1.97) passed on 2026-12-12 (run with
+  `CHECK_NANNOU=1 scripts/check_examples.sh`; skipped by default because it downloads Bevy).
+- **Untested**: the openFrameworks C++ (`ofApp.h/.cpp`, `main.cpp`) was not compiled (needs
+  the oF SDK); the Cinder snippet was not compiled; no sketch or app was run, so runtime
+  behaviour, visuals and export files are untested. CLI flags were copied from docs/source as
+  of 2026-12-12.

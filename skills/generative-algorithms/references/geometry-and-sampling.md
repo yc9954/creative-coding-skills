@@ -1,0 +1,54 @@
+# Sampling and geometry: Poisson-disc, Voronoi / Delaunay / Lloyd, circle packing, strange attractors
+
+## Poisson-disc sampling (Bridson, SIGGRAPH 2007)
+Random points with a guaranteed minimum distance `r` -- even but not gridded ("blue noise").
+1. background grid, cell size `r / sqrt(n)` (n = dimensions) so each cell holds at most one sample;
+2. first sample uniformly at random, put on the active list;
+3. while the active list is not empty: pick a random active sample, try up to `k = 30` candidates
+   uniformly in the annulus `[r, 2r]` around it; accept the first that is >= r from every sample in
+   nearby cells (check a 5x5 cell neighbourhood in 2D); if all k fail, retire the sample.
+- O(N) total; exactly 2N - 1 iterations of step 3.
+- Sample the annulus uniformly by area: `d = r * sqrt(1 + 3u)` (not `r * (1 + u)`).
+- Variable density: let `r` depend on position (image brightness, noise); the grid cell must then use
+  the minimum r and the neighbourhood search the maximum r.
+- Uses: seeds for flow fields, stippling/halftone (`examples/poisson_halftone.py`), tree/rock
+  placement, Voronoi sites.
+
+## Voronoi, Delaunay, Lloyd relaxation
+- **Voronoi** cell of a site = points closer to it than to any other site. **Delaunay** triangulation
+  is its dual: connect sites whose cells share an edge; no site lies inside any triangle's circumcircle.
+- Getting them: JS `d3-delaunay` / `delaunator`; Python `scipy.spatial.Delaunay` / `Voronoi`
+  (scipy is *not* required here); pixel-exact Voronoi by brute-force nearest-site labelling
+  (`examples/voronoi_lloyd.py`) or jump flooding on the GPU; small Bowyer-Watson in `js-snippets.md`.
+- **Lloyd relaxation**: move each site to its cell's centroid, recompute, repeat (5-20 iterations).
+  Random points -> evenly spaced, organic cells. Too many iterations -> hexagonal regularity (boring);
+  stop early to keep some irregularity.
+- **Weighted** Lloyd (centroids weighted by a density image) = Secord's weighted Voronoi stippling:
+  cells shrink where density is high. Without weights, Lloyd erases any density bias you started with.
+- Edges: pixels whose neighbour has a different label; shading by distance to the site gives depth.
+- Delaunay triangles + per-triangle colour sampled from an image = low-poly art.
+
+## Circle packing
+- **Random-placement / maximal radius** (`examples/circle_packing.py`): sample a centre, radius =
+  min(distance to border, distance to every circle minus its radius minus gap), keep if >= rMin.
+  Thousands of attempts; test candidates in vectorised batches.
+- **Growth** variant: spawn circles at radius 0 and grow all of them each frame until they touch
+  (good for animation).
+- **Front-chain / Apollonian** packings are exact but more complex.
+- Look: power-law size distribution (few big, many small); put detail (rings, patterns) inside big
+  circles only; tiny gaps (2-3 px) read better than touching circles.
+- For > ~5k circles use a spatial grid instead of testing all circles.
+
+## Strange attractors (Paul Bourke's pages)
+- Clifford: `x' = sin(a y) + c cos(a x)`, `y' = sin(b x) + d cos(b y)`.
+  Sets: (-1.4, 1.6, 1.0, 0.7), (1.6, -0.6, -1.2, 1.6), (1.7, 1.7, 0.6, 1.2), (1.5, -1.8, 1.6, 0.9),
+  (-1.7, 1.3, -0.1, -1.2), (-1.7, 1.8, -1.9, -0.4), (-1.8, -2.0, -0.5, -0.9).
+- De Jong: `x' = sin(a y) - cos(b x)`, `y' = sin(c x) - cos(d y)`.
+  Sets: (1.641, 1.902, 0.316, 1.525), (0.970, -1.899, 1.381, -1.506), (1.4, -2.3, 2.4, -2.1),
+  (2.01, -2.53, 1.61, -0.33), (-2.7, -0.09, -0.86, -2.2), (-0.827, -1.637, 1.659, -0.943),
+  (-2.24, 0.43, -0.65, -2.43), (-2, -2, -1.2, 2), (-0.709, 1.638, 0.452, 1.740).
+- Render as a **density histogram** of 10^6-10^8 iterates with log tone mapping
+  `log(1 + h) / log(1 + max)`; drawing points directly just saturates. Discard the first ~20-100
+  iterates (transient). Colour by mean orbit speed or by iteration parity for extra structure.
+- Not every random (a, b, c, d) is chaotic: reject parameter sets whose histogram covers too few pixels
+  (fixed point / cycle) and retry. Example: `examples/strange_attractor.py --kind clifford|dejong`.

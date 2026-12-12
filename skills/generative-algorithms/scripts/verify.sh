@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# Re-render every example into <outdir>, time each, fail on error or blank image (grayscale stddev < 3),
+# then run the JavaScript snippet tests if node is available.
+# Usage: scripts/verify.sh [outdir]      (default: ../../gallery/generative-algorithms)
+set -u
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+OUT="${1:-$HERE/../../gallery/generative-algorithms}"
+mkdir -p "$OUT"
+PY="${PYTHON:-python3}"
+SEED="${SEED:-}"   # optional: override every example's seed
+
+# name | script | extra args (default seeds are baked into each script)
+JOBS=(
+  "noise_domain_warp|noise_domain_warp.py|"
+  "flow_field|flow_field.py|"
+  "reaction_diffusion|reaction_diffusion.py|--preset coral"
+  "reaction_diffusion_mitosis|reaction_diffusion.py|--preset mitosis --steps 9000"
+  "lsystem_plants|lsystem_plants.py|"
+  "dla|dla.py|"
+  "voronoi_lloyd|voronoi_lloyd.py|"
+  "poisson_halftone|poisson_halftone.py|"
+  "circle_packing|circle_packing.py|"
+  "truchet|truchet.py|"
+  "wfc|wfc.py|"
+  "cellular_automata_cyclic|cellular_automata.py|--mode cyclic"
+  "cellular_automata_life|cellular_automata.py|--mode life"
+  "cellular_automata_elementary|cellular_automata.py|--mode elementary --rule 30"
+  "differential_growth|differential_growth.py|"
+  "space_colonization|space_colonization.py|"
+  "strange_attractor|strange_attractor.py|--kind clifford"
+  "strange_attractor_dejong|strange_attractor.py|--kind dejong --seed 3"
+  "boids|boids.py|"
+)
+
+fail=0
+printf "%-32s %-6s %8s  %s\n" "example" "status" "seconds" "check"
+for job in "${JOBS[@]}"; do
+  IFS="|" read -r name script extra <<<"$job"
+  png="$OUT/$name.png"
+  rm -f "$png"
+  seedarg=""
+  [ -n "$SEED" ] && seedarg="--seed $SEED"
+  start=$(date +%s.%N)
+  # shellcheck disable=SC2086
+  if log=$("$PY" "$HERE/examples/$script" --out "$png" $extra $seedarg 2>&1); then status=ok; else status=ERROR; fi
+  secs=$(awk -v s="$start" -v e="$(date +%s.%N)" 'BEGIN{printf "%.1f", e-s}')
+  if [ "$status" = ok ]; then
+    chk=$("$PY" - "$png" <<'EOF'
+import sys
+from PIL import Image, ImageStat
+im = Image.open(sys.argv[1]); im.load()
+sd = ImageStat.Stat(im.convert("L")).stddev[0]
+print(f"{'OK' if sd >= 3 else 'BLANK'} {im.size[0]}x{im.size[1]} stddev={sd:.1f}")
+EOF
+) || chk="FAIL unreadable"
+    case "$chk" in OK*) ;; *) status=BLANK ;; esac
+  else
+    chk="$(echo "$log" | tail -n 3 | tr '\n' ' ')"
+  fi
+  [ "$status" = ok ] || fail=1
+  printf "%-32s %-6s %8s  %s\n" "$name" "$status" "$secs" "$chk"
+done
+
+if command -v node >/dev/null 2>&1; then
+  echo "--- JavaScript snippets (references/js-snippets.md) ---"
+  node "$HERE/scripts/test_js_snippets.mjs" || fail=1
+else
+  echo "--- node not found: JavaScript snippet tests skipped ---"
+fi
+
+[ $fail -eq 0 ] && echo "verify: ALL PASSED -> $OUT" || echo "verify: FAILURES (see above)"
+exit $fail

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Installs what the examples' renderers and checks need. Safe to re-run.
+# Node >= 20 and Python >= 3.10 expected. System tools are only reported, never installed.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+echo "== npm installs"
+find "$ROOT/skills" -name package.json -not -path '*/node_modules/*' | while read -r p; do
+  d="$(dirname "$p")"; echo "-- ${d#$ROOT/}"; (cd "$d" && npm install --no-audit --no-fund --silent)
+done
+echo "== python packages"
+python3 -m pip install --quiet numpy pillow opencv-python-headless cairosvg
+echo "== optional system tools (install with your package manager if a skill needs them)"
+for t in ffmpeg ffprobe glslangValidator xvfb-run java cargo; do
+  if command -v "$t" >/dev/null; then echo "  ok      $t"; else echo "  missing $t"; fi
+done
+cat <<'TXT'
+  ffmpeg/ffprobe     export-and-delivery, audio-reactive (video)
+  glslangValidator   glsl-shaders validate.sh (apt: glslang-tools, brew: glslang)
+  xvfb-run           headless WebGL on Linux servers (glsl-shaders, threejs); not needed on a desktop
+  java               native-frameworks Processing parse check
+  cargo              native-frameworks nannou check (CHECK_NANNOU=1)
+TXT

@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Webcam frame differencing (no ML) -> motion energy + centroid -> particles. UNTESTED IN A BROWSER;
+     the analysis (motion.js) is tested in Node. Serve over http://localhost (secure context for the camera). -->
+<html>
+<head>
+<meta charset="utf-8"><title>motion</title>
+<style>html,body{margin:0;background:#000}canvas{width:100vw;height:100vh;display:block}#go{position:fixed;top:10px;left:10px}</style>
+</head>
+<body>
+<button id="go">Start camera</button>
+<video id="v" playsinline muted style="display:none"></video>
+<canvas id="c"></canvas>
+<script type="module">
+import { MotionDetector, OneEuro } from './motion.js';
+
+const AW = 160, AH = 120;                          // analysis resolution: small = fast + less noise
+const video = document.getElementById('v');
+const cv = document.getElementById('c'); const g = cv.getContext('2d');
+const small = new OffscreenCanvas(AW, AH); const sg = small.getContext('2d', { willReadFrequently: true });
+const md = new MotionDetector({ width: AW, height: AH, threshold: 30, minPixels: 25 });
+const fx = new OneEuro(30, 1.0, 0.5), fy = new OneEuro(30, 1.0, 0.5); // beta in normalised units/s
+const parts = []; let energy = 0, seed = 1;
+const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32); // seeded, reproducible
+
+document.getElementById('go').onclick = async (e) => {
+  e.target.remove();
+  video.srcObject = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 }, audio: false });
+  await video.play(); requestAnimationFrame(loop);
+};
+
+function loop() {
+  requestAnimationFrame(loop);
+  cv.width = innerWidth; cv.height = innerHeight;
+  sg.setTransform(-1, 0, 0, 1, AW, 0);             // mirror so motion matches the viewer's side
+  sg.drawImage(video, 0, 0, AW, AH);
+  const m = md.update(sg.getImageData(0, 0, AW, AH).data);
+  energy += (m.energy - energy) * (m.energy > energy ? 0.5 : 0.05);   // attack / release
+  g.fillStyle = `rgba(0,0,0,${0.15 + 0.5 * (1 - Math.min(1, energy * 20))})`;
+  g.fillRect(0, 0, cv.width, cv.height);
+  if (!Number.isNaN(m.cx)) {
+    const x = fx.filter(m.cx) * cv.width, y = fy.filter(m.cy) * cv.height;
+    for (let i = 0; i < 1 + m.energy * 400; i++) parts.push({ x, y, vx: (rnd() - 0.5) * 6, vy: (rnd() - 0.5) * 6, life: 60 });
+  }
+  g.fillStyle = '#7ff';
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const p = parts[i]; p.x += p.vx; p.y += p.vy; p.life--;
+    if (p.life <= 0) { parts.splice(i, 1); continue; }
+    g.fillRect(p.x, p.y, 2, 2);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+{
+ "adsr": {
+  "pass": true,
+  "peak": 1,
+  "sustain": 0.501,
+  "afterRelease": 0.025
+ },
+ "pluck_220Hz": {
+  "pass": true,
+  "hz": 219.29
+ },
+ "fmBell_440Hz_tail": {
+  "pass": true,
+  "hz": 440.03
+ },
+ "kick_sweep": {
+  "pass": true,
+  "earlyHz": 131.2,
+  "lateHz": 50.4
+ },
+ "hat_bright": {
+  "pass": true,
+  "zeroCrossRateHz": 12763
+ },
+ "compressor_latency_info": {
+  "pass": true,
+  "ms": 8.73
+ },
+ "strudel_schedule": {
+  "pass": true,
+  "bd": 16,
+  "sd": 8,
+  "hh": 16,
+  "pluck": 32,
+  "bell": 6
+ },
+ "strudel_kick_timing": {
+  "pass": true,
+  "detected": 16,
+  "maxErrMs": 0.36
+ },
+ "no_clipping": {
+  "pass": true,
+  "tonePeak": 0.772,
+  "strudelPeak": 0.69
+ },
+ "tone_draw_hooks": {
+  "pass": true,
+  "visualCallbacks": 3,
+  "kinds": "lead,kick,bass"
+ },
+ "tone_render_nonsilent": {
+  "pass": true,
+  "rms": 0.107,
+  "version": "15.1.22"
+ },
+ "tone_kick_timing": {
+  "pass": true,
+  "detected": 17,
+  "maxErrMs": 3.06
+ },
+ "tone_bass_pitches": {
+  "pass": true,
+  "maxRelErr": 0.001,
+  "perNote": [
+   0.0008,
+   0.0008,
+   0.001,
+   0.0008,
+   0.0009,
+   0.0008,
+   0.0005,
+   0.0005
+  ]
+ }
+}

@@ -1,0 +1,106 @@
+---
+name: computer-vision-input
+description: Turns cameras into input for interactive art and installations - webcam capture (getUserMedia), hand / pose / face tracking with MediaPipe Tasks Vision and ml5.js (p5.js 2.x), frame differencing and motion energy, OpenCV background subtraction (MOG2) and blob tracking with One Euro smoothing, Farneback optical flow, camera-to-projector homography, depth cameras (Kinect, Azure Kinect / Orbbec Femto, RealSense, OAK-D) and sending the data over OSC / WebSocket to TouchDesigner, p5.js, Max or SuperCollider, plus privacy guidance for public spaces. Use when the user says "webcam", "camera input", "hand tracking", "pose tracking", "body tracking", "MediaPipe", "ml5", "Kinect", "depth camera", "motion detection", "blob tracking", "optical flow", "interactive installation", "people counting", "touch floor", "인터랙티브", "웹캠", "손 인식", "모션 인식", "키넥트", "인터랙티브 설치".
+---
+
+# Computer vision as input
+
+## When to use
+- A sketch, projection or installation should react to people: presence, position, motion, hands, body pose.
+- Not for making visuals from sound -> audio-reactive skill. Warping projected content onto surfaces ->
+  projection-mapping skill (this skill only maps *camera* coordinates into projector space).
+
+## Quick start
+Browser, no install (serve over `localhost` - the camera needs a secure context):
+```bash
+cp examples/motion.js examples/webcam-motion.html examples/mediapipe-hands.html examples/package.json ./
+python3 -m http.server 8000   # open http://localhost:8000/mediapipe-hands.html (pinch + smoothed fingertip)
+```
+p5.js 2.x + ml5: `examples/ml5-handpose-sketch.js` (`await ml5.handPose()` in `async setup`).
+Python / OpenCV (camera or file), sending OSC to TouchDesigner on UDP 7000:
+```bash
+python3 examples/track_blobs.py --camera 0 out/          # MOG2 blobs + One Euro + motion energy -> out/track.csv
+python3 examples/osc_send.py out/track.csv --port 7000   # /blob/present, /blob/xy (0..1), /motion
+```
+
+## Workflow
+1. **Pick the cheapest signal that works** (`references/browser-ml.md` "Choosing"): motion energy ->
+   background-subtraction blobs -> optical flow -> hand/pose landmarks -> depth camera.
+2. **Fix the camera**: lock exposure / white balance / focus; mount (overhead for crowds, frontal for
+   gestures); IR camera + IR light if projection hits the people.
+3. **Process small** (160-640 px wide), blur, then detect. Learn the empty scene first.
+4. **Track and smooth**: IDs by nearest-centroid matching, One Euro filter per point; trigger events from
+   raw values with hysteresis, draw smoothed values.
+5. **Map coordinates**: normalise to 0..1; camera -> projector with a homography if interaction is on a
+   projected surface.
+6. **Send** over OSC (UDP) or WebSocket; receivers fade out when data stops.
+7. **Test on site** at show lighting, with many people, for hours (background drift, heat, USB dropouts).
+
+## Core patterns
+Motion energy + centroid in the browser (`examples/motion.js`):
+```js
+import { MotionDetector, OneEuro } from './motion.js';
+const md = new MotionDetector({ width: 160, height: 120, threshold: 30 });
+const fx = new OneEuro(30, 1.0, 0.5), fy = new OneEuro(30, 1.0, 0.5);
+ctx.drawImage(video, 0, 0, 160, 120);
+const m = md.update(ctx.getImageData(0, 0, 160, 120).data);   // {energy, cx, cy, box} in 0..1
+if (m.energy > 0.002) { x = fx.filter(m.cx); y = fy.filter(m.cy); }
+```
+MediaPipe hands (`examples/mediapipe-hands.html`): `HandLandmarker.createFromOptions(vision, {baseOptions:
+{modelAssetPath, delegate:'GPU'}, runningMode:'VIDEO', numHands:2})`, call `detectForVideo(video,
+performance.now())` only when `video.currentTime` changed; 21 normalised landmarks per hand; pinch =
+`dist(4,8) / dist(0,9) < 0.35`.
+OpenCV blobs (`examples/track_blobs.py`): `createBackgroundSubtractorMOG2(300, 32, True)`, fast learning
+during warm-up, `threshold 200` to drop shadows (127), open/close, `connectedComponentsWithStats`, largest
+blob >= min area, One Euro (1 Hz, beta 0.05).
+Flow: `calcOpticalFlowFarneback(prev, next, None, 0.5, 3, 15, 3, 5, 1.2, 0)`, average per grid cell.
+Camera -> projector: `cv2.findHomography(cam_pts, proj_pts, 0)` then `perspectiveTransform`
+(`examples/homography.py`; JS `applyHomography` in `motion.js`).
+
+## Gotchas
+- Auto exposure / white balance turns every entrance into whole-frame "motion" - lock them.
+- MOG2 absorbs people who stand still (after ~`history` frames) - lower the learning rate while occupied.
+- MediaPipe `handedness` assumes a mirrored selfie image; Left/Right swap on an un-mirrored camera.
+- Mirror once, in one place; keep analysis coordinates consistent (`x -> 1 - x` bugs are the most common).
+- `detectForVideo` timestamps must strictly increase; don't run it twice on the same frame.
+- Smoothing adds lag (measured ~2.9 px mean on a fast path vs 0.18 px raw) - smooth for display only.
+- `cv2.RANSAC` threshold in `findHomography` is in projector pixels; camera resolution limits mapping
+  precision (1 camera px = 4.5 projector px in the test setup).
+- Projectors and RGB cameras form feedback loops; use IR, or sample the camera between projected frames.
+- ml5 / TF.js first inference stalls 1-3 s; warm up before the show. Stop camera tracks when idle.
+- Browsers can't send UDP: use a WebSocket or the osc-js bridge (`examples/osc_bridge_test.cjs`).
+- Azure Kinect DK is discontinued; Orbbec Femto Bolt is the usual replacement but its K4A wrapper is not drop-in.
+- Privacy: process on-device, store no frames, put up a sign; face *recognition* or recording needs consent
+  and legal review (`references/networking-and-privacy.md`).
+
+## Where to look next
+- `references/browser-ml.md` - getUserMedia, MediaPipe tasks/models/landmark indices, ml5 1.x with p5 2.x, choosing a method.
+- `references/opencv-recipes.md` - differencing, MOG2/KNN, multi-blob IDs, One Euro tuning table, flow, homography, lighting.
+- `references/depth-and-hardware.md` - Kinect / Femto / RealSense / OAK-D / ZED status, depth patterns, TouchDesigner TOPs.
+- `references/networking-and-privacy.md` - OSC/WebSocket message design, TD/Max/Pd/SC receivers, osc-js bridge, privacy.
+- `references/sources.md` - URLs and packages read.
+- Examples: `make_synthetic_video.py` (ground-truth clip), `track_blobs.py`, `smoothing_test.py`,
+  `optical_flow.py`, `homography.py`, `osc_send.py`, `motion.js` + `test_motion_node.mjs`,
+  `osc_bridge_test.cjs`, `webcam-motion.html`, `mediapipe-hands.html`, `ml5-handpose-sketch.js`.
+
+## Verification status
+Command run: `API_CHECK=1 bash skills/computer-vision-input/scripts/verify.sh gallery/computer-vision-input`
+(Python 3 + numpy + opencv-python-headless 5.x + Pillow, Node 22, Linux, network for npm; no webcam, no
+browser). All checks passed:
+- Synthetic 640x360 clip (textured background, noise sigma 6, +-4 % flicker, 30 empty frames, then a 26 px
+  disc on a Lissajous path): MOG2 tracker detection rate 1.000, 0 false-positive frames, centroid error
+  mean 0.18 px / p95 0.33 / max 1.82; One Euro output mean error 2.91 px (lag); motion energy empty
+  0.00000 vs visitor 0.00119.
+- Smoothing (noise sigma 3 px) RMSE rest/moving: raw 2.72/2.48, EMA 0.5 1.51/4.71, EMA 0.095 1.61/38.30,
+  One Euro 1.15/2.75.
+- Farneback: (3, -2) px -> (2.999, -2.000), error 0.001 px; (-1.3, 0.7) -> error 0.003 px; background 0.028 px.
+- Homography (16 points, 0.7 px noise, 640x480 -> 1920x1080): mean 1.59 / max 4.31 projector px.
+- OSC encoder UDP loopback 4/4 messages; osc-js 2.4.1 bridge WebSocket -> UDP `/blob/xy 0.25 0.75` round trip.
+- `motion.js` in Node: centroid error mean 0.12 px / max 2.04 px, static scene energy 0, One Euro jitter
+  ratio 0.243, homography helper correct.
+- `node --check` of `ml5-handpose-sketch.js`, `osc_bridge_test.cjs` and the inline modules of both HTML files;
+  every MediaPipe 1.4.0 / ml5 1.5.1 API name used was found in the published packages.
+- `annotated.png`, `flow.png`, `homography.png` non-blank and visually inspected.
+Untested: real webcams and getUserMedia, MediaPipe and ml5 inference at runtime (API names only), GPU
+delegate, depth cameras and their SDKs, TouchDesigner/Max/Pd/SuperCollider receivers, the osc-js bridge
+from a real browser, performance numbers, and tracking of real people (only synthetic video was scored).

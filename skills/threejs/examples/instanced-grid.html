@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>InstancedMesh wave grid</title>
+  <style>html, body { margin: 0; height: 100%; background: #0d0f14; overflow: hidden; } canvas { display: block; }</style>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// 3,600 boxes in ONE draw call: InstancedMesh + per-instance matrix and colour.
+export function sketch({ renderer, width, height }) {
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0d0f14);
+  scene.fog = new THREE.Fog(0x0d0f14, 26, 58);
+  const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+  camera.position.set(19, 16, 22);
+  camera.lookAt(0, -1, 0);
+
+  scene.add(new THREE.HemisphereLight(0x9fb8ff, 0x1a1010, 0.9));
+  const key = new THREE.DirectionalLight(0xffe2c4, 3.0);
+  key.position.set(-6, 10, 4);
+  scene.add(key);
+
+  const N = 60, SPACING = 0.42, COUNT = N * N;
+  const geo = new THREE.BoxGeometry(0.36, 1, 0.36);
+  geo.translate(0, 0.5, 0);                         // pivot at the base so scale.y grows upward
+  const mat = new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.15 });
+  const grid = new THREE.InstancedMesh(geo, mat, COUNT);
+  grid.instanceMatrix.setUsage(THREE.DynamicDrawUsage); // updated every frame
+  scene.add(grid);
+
+  const dummy = new THREE.Object3D();
+  const color = new THREE.Color();
+  const lo = new THREE.Color(0x1d3b8b), mid = new THREE.Color(0x19c3b0), hi = new THREE.Color(0xffd166);
+
+  function update(t) {
+    let i = 0;
+    for (let z = 0; z < N; z++) {
+      for (let x = 0; x < N; x++, i++) {
+        const px = (x - N / 2) * SPACING, pz = (z - N / 2) * SPACING;
+        const r = Math.hypot(px, pz);
+        const h = 0.15 + 1.6 * (0.5 + 0.5 * Math.sin(r * 0.9 - t * 2.0)) * Math.exp(-r * 0.06)
+                + 0.35 * Math.sin(px * 0.7 + t) * Math.cos(pz * 0.6 - 0.7 * t);
+        const hh = Math.max(0.05, h);
+        dummy.position.set(px, 0, pz);
+        dummy.scale.set(1, hh, 1);
+        dummy.updateMatrix();
+        grid.setMatrixAt(i, dummy.matrix);
+        const k = Math.min(1, hh / 1.7);
+        color.copy(lo).lerp(mid, Math.min(1, k * 1.6));
+        if (k > 0.6) color.lerp(hi, (k - 0.6) / 0.4);
+        grid.setColorAt(i, color);
+      }
+    }
+    grid.instanceMatrix.needsUpdate = true;
+    grid.instanceColor.needsUpdate = true;
+    grid.computeBoundingSphere();                   // keep frustum culling correct after moving instances
+  }
+
+  return {
+    camera,
+    render(t) { update(t); renderer.render(scene, camera); },
+    resize(w, h) { camera.aspect = w / h; camera.updateProjectionMatrix(); },
+  };
+}
+
+function start() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  document.body.appendChild(renderer.domElement);
+  const app = sketch({ renderer, width: window.innerWidth, height: window.innerHeight });
+  const controls = new OrbitControls(app.camera, renderer.domElement);
+  controls.target.set(0, -1, 0);
+  controls.enableDamping = true;
+  window.addEventListener('resize', () => {
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    app.resize(window.innerWidth, window.innerHeight);
+  });
+  renderer.setAnimationLoop((ms) => { controls.update(); app.render(ms / 1000); });
+}
+if (!globalThis.HEADLESS) start();
+</script>
+</body>
+</html>
