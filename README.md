@@ -13,7 +13,7 @@ runnable examples and a `verify.sh` that renders them and checks the output.
 
 **Claude Code 플러그인으로 (권장)**
 ```bash
-claude plugin marketplace add <owner>/creative-coding-skills   # GitHub에 올린 뒤
+claude plugin marketplace add yc9954/creative-coding-skills
 claude plugin install creative-coding-skills@creative-coding
 ```
 로컬 폴더에서 바로: `claude plugin marketplace add /path/to/creative-coding-skills` 후 같은 install 명령.
@@ -26,9 +26,13 @@ claude plugin install creative-coding-skills@creative-coding
 bash scripts/setup.sh        # npm / pip 의존성 설치, ffmpeg 등 시스템 도구 유무 확인
 bash scripts/verify-all.sh   # 전체 검증 + gallery/contact-sheet.png 생성
 ```
-Node 20+, Python 3.10+. 리눅스 서버에서 WebGL 렌더링은 `xvfb-run`이 필요합니다.
+Node 20+, Python 3.10+, g++ (아두이노 프레이밍 호스트 테스트). 리눅스 서버에서 WebGL 렌더링은 `xvfb-run`이 필요합니다.
+Blender(bpy) 예제는 Python 3.13 가상환경에 `pip install bpy`가 있을 때만 돌고, 없으면 SKIPPED로 표시됩니다.
 
 ## 스킬 / Skills
+
+마지막 전체 검증(2026-12-12): 스킬 24개 모두 PASS, 렌더 이미지 100장. 앱·브라우저·장치가 필요한 부분은 SKIPPED로 따로 표시됩니다.
+
 
 | 스킬 | 내용 | 검증 방법 (이 레포에서 실제로 돌린 것) |
 |---|---|---|
@@ -45,12 +49,37 @@ Node 20+, Python 3.10+. 리눅스 서버에서 WebGL 렌더링은 `xvfb-run`이 
 | `computer-vision-input` | 웹캠, MediaPipe/ml5 추적, 배경차분, 옵티컬플로, 호모그래피 | 합성 영상 기준 추적 평균 오차 0.18px, 플로 0.003px, 호모그래피 1.59px |
 | `sound-and-livecoding` | Tone.js, Web Audio, Strudel, Hydra, SuperCollider | Strudel 26/26, Hydra 셰이더 컴파일, Tone.js 타이밍 3.06ms 이내 |
 | `export-and-delivery` | 프레임→MP4/WebM/GIF/ProRes, 루프 이음새 검사, 인쇄 해상도 | ffmpeg 인코딩 후 ffprobe로 코덱·프레임 수 확인 |
+| `webgpu-wgsl` | WebGPU 캔버스 설정, WGSL 컴퓨트(파티클, 보이드, 반응확산, 라이프 게임, prefix sum) | Tint로 WGSL 8개 검증(잘못된 4개 거부 확인), Dawn으로 실행해 CPU 결과와 비교 |
+| `web-3d-engines-and-dcc` | OGL, regl, twgl, Babylon.js, PlayCanvas, Blender bpy(지오메트리 노드), Unity/Godot 안내 | 헤드리스 렌더, Babylon NullEngine 10개 검사, bpy 지오메트리 노드 + Cycles 렌더 |
+| `web-2d-and-cad` | canvas-sketch, Paper.js 불리언, Two.js, Zdog, Rough.js, 터틀, tixy, Maker.js·JSCAD 제작용 CAD | 불리언 면적 오차 4e-4 이내, DXF 출력, STL 수밀성 검사 |
+| `web-motion-ui` | 웹사이트 모션 UI: 텍스트 애니메이션, 커서, 스크롤, 배경 셰이더, 컴포넌트 (React Bits 계열을 직접 구현) | 22개 모듈 컴파일, 스프링이 Motion과 3.1e-3 이내, 컴포넌트 15종 SSR, jsdom 인터랙션 13개, 셰이더 10개 렌더 |
+| `data-art` | D3, Observable Plot, Vega-Lite, 지도·지구본, 트리맵·생키·코드 다이어그램, 스티플링 | 레이아웃을 숫자로 검사 (원 912개 겹침 0, 생키 유량 보존 등) |
+| `typography-and-textmode` | opentype.js 글꼴 윤곽, 가변 폰트, 키네틱 타입, ASCII, 디더링, 하프톤, 픽셀 아트 | 디더 평균 밝기 보존, ASCII 상관 0.891, TIC-80 팔레트 제약 |
+| `physics-simulation` | Verlet 로프·천, 소프트바디, 스프링, 유체, n체, matter-js | 에너지 드리프트(Euler/Verlet/RK4 비교), 천 변형률, 유체 발산 ~2e-14 |
+| `creative-ml` | CPPN, 신경 세포 자동자(NCA), 잠재공간 slerp, 오토인코더, TF.js | NCA 학습·재생 확인, TF.js와 numpy 결과 3e-6 이내 |
+| `xr-and-spatial` | WebXR VR/AR, A-Frame, MindAR, 360·돔 영상 변환, VR180, 공간 음향 | 등장방형↔큐브맵 왕복 오차 0.42/255, 돔마스터, 스테레오 깊이 |
+| `physical-computing` | 아두이노·ESP32·라즈베리파이, 시리얼 프레이밍(COBS/SLIP/CRC), OSC, MIDI 파일, Art-Net·sACN DMX, LED 매핑과 전력 계산, 센서 스무딩 | python-osc·mido와 바이트 비교, COBS 공식 테스트 벡터, g++로 아두이노 코드 호스트 테스트 |
+| `visual-programming-and-av-tools` | VJ용 ISF 셰이더(Resolume, VDMX), Pure Data 패치 생성, Max·vvvv·TiXL 등 안내, 라이브코딩 언어, Syphon/Spout/NDI | ISF를 GLSL로 변환해 렌더, Pd 패치 연결 검사 |
+
+## 커버리지와 매일 학습 / Coverage and daily learning
+[docs/coverage.md](docs/coverage.md)는 awesome-creative-coding과 React Bits의 모든 카테고리를 어느 스킬이
+담당하는지, 그리고 verified / partial / reference / gap 중 어디까지 확인됐는지 정리한 표입니다.
+매일 새 기법을 하나씩 더하는 작업은 `daily-knowledge` 브랜치에 올라오고, 기록은
+[docs/learning-log.md](docs/learning-log.md)에 쌓입니다. 표 맨 아래 Gap queue가 다음에 채울 순서입니다.
+
+React Bits 코드는 MIT + Commons Clause라 재배포가 금지되어 있어, `web-motion-ui`에는 같은 종류의 효과를
+직접 새로 구현했고 실제 React Bits 컴포넌트는 공식 CLI(`npx shadcn@latest add @react-bits/<Name>-TS-TW`)로
+설치하도록 안내합니다.
 
 ## 테스트하지 못한 것 / Not tested
 - 실제 브라우저 (이 환경에서 Chromium 다운로드가 막혀 있어 jsdom·headless-gl로 대신 확인)
 - 실제 프로젝터와 카메라, TouchDesigner·openFrameworks 실행, MadMapper/Resolume 프로젝트 파일
 - vpype(플로터 CLI)와 SuperCollider 실행: 설치가 이 환경에서 허용되지 않아 명령만 문서화
 - three.js 최신(r187)은 WebGL2가 필요해 헤드리스 렌더는 0.162로 대신
+- 실제 보드(아두이노 컴파일·업로드), DMX 조명, LED 스트립, 실제 MIDI/시리얼 장치
+- WebXR·AR 페이지와 Pixi·Fabric 페이지는 문법 검사만 (헤드셋·브라우저 없음)
+- Rapier, cannon-es, Oimo, Ammo 물리 엔진, diffusers/ComfyUI, Unity·Godot 프로젝트
+- 라이브코딩 언어(Tidal, Sonic Pi, ChucK, Csound, Glicol, Overtone)는 코드 조각만, 실행 안 함
 
 ## 구조 / Layout
 ```

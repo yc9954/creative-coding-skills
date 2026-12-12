@@ -1,0 +1,71 @@
+---
+name: visual-programming-and-av-tools
+description: Bridges creative code with node-based and performance tools. Writes ISF (Interactive Shader Format) shaders for VDMX, Resolume and other VJ apps and converts them to plain GLSL; generates and checks Pure Data patches from code; explains what Max/MSP/Jitter, Pure Data, vvvv, cables.gl, Notch, TiXL, ossia score, Isadora, Vuo and NodeBox are for and how to drive them with OSC/MIDI; covers VJ and mapping apps (Resolume, VDMX, MadMapper, Millumin, Modul8, Smode, Veejay), frame sharing with Syphon, Spout and NDI, and live-coding languages beyond SuperCollider (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Orca, Overtone). Use when the user mentions ISF, VJ, visuals for a gig, Resolume, VDMX, Max patch, Pd patch, node-based, Syphon, Spout, NDI, live coding music, or Korean terms like 맥스, 퓨어데이터, VJ, 레졸룸, 노드 기반, 라이브 코딩, 공연 영상.
+---
+
+# Visual programming and AV tools
+
+Use this skill when the output has to live inside a node-based or VJ tool, or when code has to talk to
+one. TouchDesigner has its own skill (touchdesigner); GLSL technique is in glsl-shaders; Hydra, Strudel,
+Tone.js and SuperCollider are in sound-and-livecoding; OSC/MIDI/DMX byte-level work is in
+physical-computing; projector geometry is in projection-mapping.
+
+## Quick start
+```bash
+cd scripts && npm install && cd ..        # headless-gl renderer for ISF previews
+bash scripts/verify.sh                    # converts + renders every ISF, builds and checks the Pd patch
+python3 scripts/isf.py info examples/isf/rays.fs           # read an ISF header
+python3 scripts/isf.py convert examples/isf/rays.fs out.frag --set count=32 --set invert=true
+node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
+```
+
+## Workflow
+1. **Find where the visuals will run** (a VJ app, a media server, Max, Pd, TouchDesigner, a browser) and
+   pick the hand-off: a shader file (ISF), a live video feed (Syphon/Spout/NDI), or control data (OSC/MIDI).
+2. **For VJ apps write ISF**: one generator or effect per file, every tweakable as an `INPUTS` entry with
+   sensible `DEFAULT/MIN/MAX`, resolution-independent maths on `RENDERSIZE`, time from `TIME`.
+   Preview it here with `isf.py convert` + `render.mjs` before sending it to the performer.
+3. **For patchers send OSC**: decide an address map (`/scene`, `/plate/3/fill`), send state at a steady
+   rate, and build the receiving patch. For Pd, generate the `.pd` with `scripts/pdpatch.py` and run
+   `check()` on it; for Max, the `.maxpat` is JSON (boxes + patchlines) and can be generated the same way.
+4. **For live video between apps** use Syphon (Mac) or Spout (Windows) on one machine, NDI across machines
+   (references/frame-sharing.md).
+5. **For live-coded music** pick the language the performer knows; examples/livecoding has a starting
+   snippet for each.
+
+## Core patterns
+- ISF generator skeleton: JSON header → `void main(){ vec2 uv = isf_FragNormCoord; ... gl_FragColor = ...; }`.
+  `long` inputs are popups (`VALUES`/`LABELS`) and arrive as ints; `event` is a one-frame bool;
+  `point2D` is in normalised 0..1 here, matching `isf_FragNormCoord`.
+- ISF ⇄ ShaderToy mapping: `TIME↔iTime`, `RENDERSIZE↔iResolution.xy`, `gl_FragCoord.xy↔fragCoord`,
+  `FRAMEINDEX↔iFrame`. `isf.py` does ISF → plain WebGL1 GLSL.
+- Pd from code: `p = Patch(); a = p.obj(x, y, 'osc~ 220'); b = p.obj(x, y+30, 'dac~'); p.connect(a, 0, b, 0)`.
+  Boxes are numbered in order of creation from 0; comments go last. `msg()` escapes `;` `,` `$` as Pd does.
+- OSC into Pd: `[netreceive -u -b 9000] → [oscparse] → [list trim] → [route freq amp]`
+  (`examples/pd_osc_synth.py`).
+
+## Gotchas
+- ISF JSON must be strict JSON; one trailing comma and the host refuses the file.
+- Image/audio inputs and multi-pass ISF need a real host; the converter refuses them instead of guessing.
+- Pd wires refer to box numbers, so inserting a box in the middle renumbers everything after it; generate
+  patches from code instead of hand-editing numbers.
+- Hosts differ in GLSL versions and extensions; keep ISF code GLSL ES 1.00-compatible (no `texture()`,
+  no `in/out`) unless the target host documents more.
+- Syphon/Spout share GPU textures on one machine only; NDI goes over the network and adds codec latency.
+
+## Where to look next
+- references/isf.md, references/tools.md, references/frame-sharing.md, references/sources.md
+- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/livecoding/
+
+## Verification status
+Verified headlessly by `scripts/verify.sh`:
+- 3 ISF generators: header parsed, converted with `isf.py`, validated with glslangValidator (GLSL ES 1.00),
+  rendered with headless-gl under xvfb at 640x400, checked non-blank; `--set` overrides change the image;
+  an ISF with an image input and one with two passes are refused.
+- Pd patch generator: the OSC→sine patch has 14 boxes and 14 wires with no structural problems; a
+  deliberately broken copy (wire to a missing box, wire to dac~ inlet 2) is caught; diagram PNG checked.
+
+Untested: the ISF files inside VDMX/Resolume or any ISF host, the .pd patch inside Pure Data (Pd is not
+installed here), the inlet/outlet table in pdpatch.py, Max .maxpat generation (described only), every
+snippet in examples/livecoding (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Overtone; none are
+installed), Syphon/Spout/NDI, and every commercial app named in references/tools.md.

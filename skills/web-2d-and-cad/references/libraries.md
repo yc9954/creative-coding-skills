@@ -1,0 +1,88 @@
+# 2D web libraries: which one, and how to run it headless
+
+"Headless" below means: runs in plain Node here and writes a file that was checked. Versions are the
+ones in `scripts/package.json`.
+
+| Library | Model | Good at | Headless here | Example |
+|---|---|---|---|---|
+| canvas-sketch | sketch fn -> render fn, settings (dimensions, units, pixelsPerInch) | print-size posters, exports, animation loops | sketch body yes (via shim); the CLI/runtime no | `canvas_sketch_poster.js` + `canvas_sketch_shim.cjs` |
+| Paper.js 0.17 | retained vector scene graph, Bezier paths | booleans (unite/intersect/subtract/exclude), path ops, SVG import/export | yes, `paper-jsdom` (geometry + SVG, no raster) | `paper_boolean.cjs` |
+| Two.js 0.8 | renderer-agnostic scene graph (svg / canvas / webgl) | same code for SVG and canvas, groups, simple animation | yes, canvas renderer + `Two.Utils.polyfill` on @napi-rs/canvas | `two_scene.cjs` |
+| Zdog 1.1 | flat pseudo-3D shapes, painter's sort | friendly 3D illustrations, turntables | yes, `Anchor.renderGraphCanvas(ctx)` on @napi-rs/canvas | `zdog_scene.cjs` |
+| Rough.js 4.6 | generator -> drawables -> paths | hand-drawn / sketchy look, hachure fills | yes, `rough.generator()` + `toPaths()` | `rough_sketch.cjs` |
+| Pixi.js 8 | WebGL/WebGPU sprite + Graphics scene graph | thousands of moving sprites, filters | no (needs a GPU context) | `browser/pixi_particles.html` (untested) |
+| Pts.js | space / form / Pt vectors | pointer-driven geometry studies | no (DOM canvas) | `browser/pts_pointer.html` (untested) |
+| Fabric.js 7 | interactive object canvas | editors: select, drag, scale, rotate, toSVG/toJSON | Node build needs node-canvas, not installed | `browser/fabric_editor.html` (untested) |
+| Maker.js 0.19 | plain-object models of paths (line/arc/circle) | laser / CNC drawings, DXF + SVG export, outlines (kerf) | yes | `makerjs_panel.cjs`, `makerjs_finger_box.cjs` |
+| JSCAD (@jscad/modeling 2.13) | functional solid modelling, CSG | 3D-printable parametric parts, STL | yes, + `@jscad/stl-serializer` | `jscad_twist_vase.cjs`, `jscad_lantern.cjs` |
+
+## Headless recipes (all exercised by verify.sh)
+```js
+// Paper.js without a browser: geometry, booleans, SVG out
+const paper = require('paper-jsdom');
+paper.setup(new paper.Size(800, 600));
+const a = new paper.Path.Circle(new paper.Point(300, 300), 100);
+const lens = a.intersect(new paper.Path.Circle(new paper.Point(380, 300), 100));
+lens.area;                                        // signed; use Math.abs
+paper.project.exportSVG({ asString: true });
+```
+- `paper-jsdom` has no raster backend: rasterize the SVG (here `scripts/svg2png.py`, cairosvg).
+  `paper-jsdom-canvas` would add one but needs node-canvas (Cairo build), not tried here.
+- Paper circles are 4 cubic Beziers: area of r=100 is 31424.7, +0.028 % over pi r^2. Compare
+  boolean results against Bezier-based expectations, or against polygons, which are exact (1.8e-16).
+
+```js
+// Two.js into an @napi-rs/canvas Canvas
+const Two = require('two.js'); const { Canvas, Image } = require('@napi-rs/canvas');
+const canvas = new Canvas(900, 600); Two.Utils.polyfill(canvas, Image);
+const two = new Two({ width: 900, height: 600, domElement: canvas, type: Two.Types.canvas });
+/* make shapes */ two.update(); fs.writeFileSync('out.png', canvas.toBuffer('image/png'));
+```
+```js
+// Zdog without Illustration (which wants a DOM element)
+const root = new Zdog.Anchor(); /* addTo: root ... */
+root.rotate.y = t; root.updateGraph();
+ctx.translate(w / 2, h / 2); root.renderGraphCanvas(ctx);   // Zdog draws around the origin
+```
+```js
+// Rough.js: no DOM needed for the generator
+const gen = rough.generator();
+const d = gen.rectangle(10, 10, 80, 60, { seed: 3, fill: '#e76f51', fillStyle: 'hachure' });
+gen.toPaths(d);   // [{ d, stroke, strokeWidth, fill }]
+```
+Rough.js gotchas found here: pass `seed` on every shape for repeatable output; `fillStyle: 'dots'`
+calls `Math.random()` inside the dot filler (read in the 4.6.6 bundle), so it is not reproducible
+even with a seed; `toPaths()` prints full-precision floats (7 MB SVG before rounding to 0.01).
+
+## canvas-sketch
+A sketch exports `sketch = () => ({ context, width, height, playhead }) => { ... }` and calls
+`canvasSketch(sketch, settings)`. `settings.dimensions` takes paper names ('A4') or `[w, h]`,
+`units` (for example 'cm', 'in', 'px'), and `pixelsPerInch` for the export size; the render function then
+draws in those units. Run it with `npx canvas-sketch-cli sketch.js --open` (not tested here). The
+shim in examples/ reproduces only the unit scaling (A4 at 100 ppi -> 827x1169 px, checked) so the
+same sketch body renders in Node; it is not the library.
+
+## Pixi.js v8, Pts.js, Fabric.js (browser only here)
+- Pixi v8: `const app = new Application(); await app.init({ resizeTo: window, background });
+  document.body.appendChild(app.canvas);` then `app.ticker.add(ticker => ...)`.
+- Pts: `Pts.quickStart('#el', bg)` creates `space` and `form`; `space.add({ start, animate })`,
+  `space.bindMouse().bindTouch().play()`.
+- Fabric 6+/7: named ES exports (`import { Canvas, Rect } from 'fabric'`), interactive by default;
+  `canvas.toSVG()` / `toJSON()` to save. `fabric/node` renders in Node but needs node-canvas.
+
+## thi.ng/umbrella
+A large monorepo of small, composable TypeScript packages (data, geometry, color, SVG, pen
+plotters, pixels). Development moved to Codeberg; the GitHub repo is a read-only mirror. Packages worth a
+look for this skill: `@thi.ng/hiccup-svg` (SVG from arrays),
+`@thi.ng/axidraw` (plotter control), `@thi.ng/pixel` (pixel buffers). Not installed or tested here.
+
+## Turtletoy and tixy.land
+- Turtletoy (turtletoy.net): JS turtle sketches on a -100..100 canvas, a `walk(i)` function called
+  until it returns false, line-only output (good for plotters). `turtle_hilbert.cjs` implements the
+  same Turtle API so a sketch runs in Node and exports SVG.
+- tixy.land: one expression `(t, i, x, y) => value` drives a 16x16 dot grid; |value| is the dot
+  size (clamped to 1), negative values draw red. `tixy.cjs` is a Node port that renders a sheet.
+
+## Related skills
+- plotter-svg: path optimisation, pen plotting, SVG for AxiDraw.
+- p5js: when the sketch is p5 rather than one of these libraries.

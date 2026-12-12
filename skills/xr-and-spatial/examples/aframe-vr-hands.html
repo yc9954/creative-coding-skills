@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- A-Frame 1.8 VR scene: 360 sky + hand tracking; pinch spawns a glowing orb where you pinch.
+     Code-only here: inline JS syntax-checked, component names checked against aframe@1.8.0 (API_CHECK=1). -->
+<html><head><meta charset="utf-8"><title>A-Frame hands</title>
+<script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+<script>
+AFRAME.registerComponent('pinch-spawn', {
+  init() {
+    this.el.addEventListener('pinchstarted', (e) => {        // detail.position: world coords of the pinch
+      const p = e.detail.position, orb = document.createElement('a-sphere');
+      orb.setAttribute('radius', 0.03);
+      orb.setAttribute('color', `hsl(${Math.floor(Math.random() * 360)}, 80%, 60%)`);
+      orb.setAttribute('material', 'emissiveIntensity: 0.6; emissive: #fff');
+      orb.object3D.position.copy(p);
+      this.el.sceneEl.appendChild(orb);
+    });
+  }
+});
+</script></head><body>
+<a-scene renderer="colorManagement: true" xr-mode-ui="enabled: true">
+  <a-sky src="./equirect.png"></a-sky>
+  <a-entity hand-tracking-controls="hand: left; modelStyle: dots" pinch-spawn></a-entity>
+  <a-entity hand-tracking-controls="hand: right; modelStyle: mesh; modelColor: #ffd" pinch-spawn></a-entity>
+  <a-entity camera look-controls position="0 1.6 0"></a-entity>
+</a-scene></body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Pixi.js v8 (WebGL/WebGPU) - UNTESTED here (no browser). v8 change: new Application() then
+     await app.init({...}); the canvas is app.canvas (was app.view in v7). Serve over http, e.g.
+     npx serve . , because ES module imports do not load from file:// in most browsers. -->
+<html><head><meta charset="utf-8"><title>pixi particles</title>
+<style>html,body{margin:0;height:100%;background:#111}</style></head>
+<body>
+<script type="module">
+import { Application, Graphics, Container } from 'https://cdn.jsdelivr.net/npm/pixi.js@8/dist/pixi.mjs';
+
+const app = new Application();
+await app.init({ background: '#111111', resizeTo: window, antialias: true });
+document.body.appendChild(app.canvas);
+
+// one Graphics object per dot: simple, fine for a demo; batch or use sprites for many more
+const layer = new Container();
+app.stage.addChild(layer);
+const N = 1500, dots = [];
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);   // deterministic layout
+for (let i = 0; i < N; i++) {
+  const g = new Graphics().circle(0, 0, 2 + rnd() * 3).fill({ color: [0xef476f, 0xffd166, 0x06d6a0, 0x118ab2][i % 4] });
+  g.x = rnd() * app.screen.width; g.y = rnd() * app.screen.height;
+  dots.push({ g, vx: 0, vy: 0 });
+  layer.addChild(g);
+}
+let mouse = { x: app.screen.width / 2, y: app.screen.height / 2 };
+app.stage.eventMode = 'static';
+app.stage.hitArea = app.screen;
+app.stage.on('pointermove', (e) => { mouse = { x: e.global.x, y: e.global.y }; });
+
+app.ticker.add((ticker) => {
+  const dt = Math.min(ticker.deltaTime, 2);         // deltaTime is in 60 fps frames
+  for (const d of dots) {
+    const dx = mouse.x - d.g.x, dy = mouse.y - d.g.y, r2 = dx * dx + dy * dy + 400;
+    d.vx = (d.vx + (dx / r2) * 40 * dt) * 0.985;   // soft attractor + drag
+    d.vy = (d.vy + (dy / r2) * 40 * dt) * 0.985;
+    d.g.x += d.vx * dt; d.g.y += d.vy * dt;
+  }
+});
+</script>
+</body></html>

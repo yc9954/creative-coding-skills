@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Spatial audio with the Web Audio API: an oscillator orbits the listener through an HRTF PannerNode.
+     Wear headphones. The readout shows what an 'equalpower' panner would do at the same azimuth (spatial_math.js).
+     Code-only here: JS syntax-checked and the math module tested in Node; no audio device / browser here. -->
+<html><head><meta charset="utf-8"><title>HRTF orbit</title>
+<style>body{font:16px system-ui;background:#111;color:#eee;display:grid;place-items:center;height:100vh}</style></head>
+<body><button id="go">Start (headphones)</button><pre id="out"></pre>
+<script type="module">
+import { azimuthDeg, equalPowerGains, distanceGain } from './spatial_math.js';
+document.getElementById('go').onclick = () => {                  // AudioContext must start from a user gesture
+  const ctx = new AudioContext();
+  const panner = new PannerNode(ctx, { panningModel: 'HRTF', distanceModel: 'inverse', refDistance: 1,
+                                       rolloffFactor: 1, maxDistance: 100 });
+  const osc = new OscillatorNode(ctx, { type: 'sawtooth', frequency: 220 });
+  const lp = new BiquadFilterNode(ctx, { type: 'lowpass', frequency: 1800 });  // HRTF cues need broadband sound
+  const amp = new GainNode(ctx, { gain: 0.25 });
+  osc.connect(lp).connect(amp).connect(panner).connect(ctx.destination); osc.start();
+  const L = ctx.listener;                                         // defaults: at origin, facing -z, +y up
+  if (L.forwardZ) { L.forwardX.value = 0; L.forwardY.value = 0; L.forwardZ.value = -1; L.upY.value = 1; }
+  const out = document.getElementById('out');
+  (function tick() {
+    const t = ctx.currentTime, r = 2 + Math.sin(t * 0.3), a = t * 0.8;
+    const p = [Math.sin(a) * r, 0.3 * Math.sin(t * 0.5), -Math.cos(a) * r];  // orbit around the head
+    panner.positionX.setTargetAtTime(p[0], t, 0.02);               // smooth: avoids zipper noise
+    panner.positionY.setTargetAtTime(p[1], t, 0.02);
+    panner.positionZ.setTargetAtTime(p[2], t, 0.02);
+    const az = azimuthDeg(p), g = equalPowerGains(az), dg = distanceGain('inverse', Math.hypot(...p));
+    out.textContent = `azimuth ${az.toFixed(1)} deg  distance ${Math.hypot(...p).toFixed(2)} m\n` +
+      `equalpower would give L ${g.gL.toFixed(3)}  R ${g.gR.toFixed(3)}  x distance gain ${dg.toFixed(3)}`;
+    requestAnimationFrame(tick);
+  })();
+};
+</script></body></html>

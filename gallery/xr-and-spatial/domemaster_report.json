@@ -1,0 +1,13 @@
+{
+ "size": 1024,
+ "fov": 180.0,
+ "tilt": 0.0,
+ "equidistant_radius_max_err": 3.0149494012476907e-15,
+ "pixel_roundtrip_max_err_px": 2.0097183471152322e-14,
+ "front_marker_px_tilt0": [
+  512.0,
+  0.0
+ ],
+ "direct_vs_from_equirect_mean_abs_0_255": 0.048751500957717464,
+ "direct_vs_from_equirect_p99": 0.6075427203519013
+}

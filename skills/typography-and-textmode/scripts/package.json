@@ -1,0 +1,9 @@
+{
+  "name": "cc-typography-headless",
+  "private": true,
+  "type": "module",
+  "description": "opentype.js for glyph outlines, text on path and variable-font instances in Node.",
+  "dependencies": {
+    "opentype.js": "2.0.1"
+  }
+}

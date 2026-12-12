@@ -1,0 +1,19 @@
+# Sources (opened while writing this skill)
+- https://edelkas.github.io/n/files/bib/jakobsen.pdf — Thomas Jakobsen, "Advanced Character Physics": Verlet with implicit velocity, iterative constraint relaxation, stick constraints, sqrt approximation, collision by projection, cloth, rigid bodies from particles.
+- https://research.autodesk.com/app/uploads/2023/03/realtime-fluid-dynamics-for.pdf_recpiqfORriEwf7FN.pdf — Jos Stam, "Real-Time Fluid Dynamics for Games" (GDC 2003): dens_step / vel_step, implicit diffuse, semi-Lagrangian advect, project, set_bnd.
+- https://www.research.autodesk.com/publications/real-time-fluid-dynamics-for-games/ — publication page for the paper above (abstract, PDF link).
+- https://phys-sim-book.github.io/lec32.4-position_based_fluids.html — position-based fluids: density constraint, lambda, Spiky gradient, CFM relaxation, artificial pressure s_corr.
+- https://theorangeduck.com/page/spring-roll-call — "Spring-Roll-Call" on theorangeduck.com: damping ratio, critical damping, half-life parameterization, exact spring-damper code, why not Euler.
+- https://theorangeduck.com/page/fitting-code-driven-displacement — same author: critically damped spring formulas (x, v, a) and Python `critical_spring_damper`.
+- https://gafferongames.com/post/fix_your_timestep/ — Glenn Fiedler: accumulator loop, interpolation alpha, spiral of death, clamping frame time.
+- https://brm.io/matter-js/docs/classes/Engine.html — matter-js Engine.create options and defaults (iterations, sleeping, gravity scale 0.001) and Engine.update(engine, delta = 16.666).
+- https://github.com/liabru/matter-js — matter-js feature list, npm install, runs in Node and browsers.
+- https://rapier.rs/docs/user_guides/rust/getting_started_js/ — Rapier JS packages (rapier2d/3d, -compat with embedded WASM), async init, world/body/collider/step code.
+- https://pmndrs.github.io/cannon-es/docs — cannon-es: SI units, World, fixedStep / step, supported shapes and collision matrix.
+- https://github.com/lo-th/Oimo.js — Oimo.js: OimoPhysics port, shapes, joints, docs in progress, newer worker version.
+- https://github.com/kripken/ammo.js — ammo.js: Bullet via Emscripten, API conventions, ammo.idl, soft-body demos.
+- https://box2d.org/documentation — Box2D v3 units (MKS, 0.1–10 m moving objects, no pixels), continuous collision.
+- https://docs.rs/crate/box2d_sys/0.2.1/source/box2d/docs/simulation.md — Box2D simulation doc (mirror of the official docs/simulation.md): 60 Hz step, no larger than 1/30 s, 4 sub-steps recommended, fixed time step.
+- https://www.npmjs.com/package/box2d-wasm — box2d-wasm wraps Box2D v2.4.1 as WebAssembly.
+- https://github.com/terkelg/awesome-creative-coding — list that names Oimo.js and Ammo.js among creative-coding physics libraries.
+- Local: npm package matter-js@0.20.0 run headless in Node 22 (examples/matter_stack.mjs).

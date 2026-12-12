@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Browser host for any fullscreen fragment .wgsl in this folder (same Uniforms contract as scripts/render.mjs).
+     Serve over http(s) (e.g. `python3 -m http.server`) and open in a WebGPU browser; ?shader=sdf-raymarch.wgsl
+     picks another file. Press "s" to save a PNG. REFERENCE ONLY: not run in this repo (no browser here). -->
+<html><head><meta charset="utf-8"><title>WebGPU fullscreen shader</title>
+<style>html,body{margin:0;height:100%;background:#000}canvas{width:100%;height:100%;display:block}</style></head>
+<body><canvas id="c"></canvas><script type="module">
+const file = new URLSearchParams(location.search).get('shader') || 'fullscreen-art.wgsl';
+const canvas = document.getElementById('c');
+if (!navigator.gpu) { document.body.textContent = 'WebGPU is not available in this browser.'; throw new Error('no WebGPU'); }
+const adapter = await navigator.gpu.requestAdapter();
+const device = await adapter.requestDevice();
+device.lost.then((info) => console.error('device lost:', info.message));
+const context = canvas.getContext('webgpu');
+const format = navigator.gpu.getPreferredCanvasFormat();          // bgra8unorm on most desktops
+context.configure({ device, format, alphaMode: 'opaque' });
+
+const code = await (await fetch(file)).text();
+const module = device.createShaderModule({ code, label: file });
+for (const m of (await module.getCompilationInfo()).messages) console[m.type === 'error' ? 'error' : 'warn'](`${file}:${m.lineNum}:${m.linePos} ${m.message}`);
+const pipeline = device.createRenderPipeline({ layout: 'auto',
+  vertex: { module, entryPoint: 'vs_main' },
+  fragment: { module, entryPoint: 'fs_main', targets: [{ format }] } });
+const ubuf = device.createBuffer({ size: 16, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
+const bind = device.createBindGroup({ layout: pipeline.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: ubuf } }] });
+
+function resize() {                                                 // render at device pixels, capped by the limit
+  const dpr = Math.min(devicePixelRatio, 2), max = device.limits.maxTextureDimension2D;
+  canvas.width = Math.min(max, Math.floor(canvas.clientWidth * dpr));
+  canvas.height = Math.min(max, Math.floor(canvas.clientHeight * dpr));
+}
+new ResizeObserver(resize).observe(canvas); resize();
+let frame = 0, save = false;
+addEventListener('keydown', (e) => { if (e.key === 's') save = true; });
+function draw(ms) {
+  const ab = new ArrayBuffer(16);
+  new Float32Array(ab, 0, 3).set([canvas.width, canvas.height, ms / 1000]);
+  new Uint32Array(ab, 12, 1)[0] = frame++;
+  device.queue.writeBuffer(ubuf, 0, ab);
+  const enc = device.createCommandEncoder();
+  const pass = enc.beginRenderPass({ colorAttachments: [{ view: context.getCurrentTexture().createView(), loadOp: 'clear', storeOp: 'store' }] });
+  pass.setPipeline(pipeline); pass.setBindGroup(0, bind); pass.draw(3); pass.end();
+  device.queue.submit([enc.finish()]);
+  if (save) { save = false; canvas.toBlob((b) => Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: 'frame.png' }).click()); }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script></body></html>

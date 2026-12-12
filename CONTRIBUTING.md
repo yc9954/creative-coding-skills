@@ -33,3 +33,9 @@ skills/<name>/
 ## Sources
 - `references/sources.md` lists the URLs actually read, with one line on what each supports.
   Do not cite URLs you did not open.
+
+## Coverage and the learning log
+- When you add or upgrade a skill, update its row in `docs/coverage.md` (verified / partial / reference / gap).
+  Take new work from the `## Gap queue` at the bottom first.
+- Add one entry to `docs/learning-log.md` (newest first) with what was added, the sources actually opened
+  and how it was checked, or "untested" with the reason.

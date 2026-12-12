@@ -1,0 +1,228 @@
+# Coverage map
+
+Which skill covers each category of creative coding, and how far it is checked.
+Sources mapped: [terkelg/awesome-creative-coding](https://github.com/terkelg/awesome-creative-coding)
+(readme.md, read 2026-12-12) and [DavidHDev/react-bits](https://github.com/DavidHDev/react-bits)
+(source tree, read 2026-12-12), plus the categories added from general practice (data art,
+physics, creative ML, XR, physical computing, fabrication).
+
+Status words used below:
+
+- **verified**: a runnable example in the repo is executed by the skill's `scripts/verify.sh`
+  and its output is checked (image stats, numeric tolerances, round trips, compilers).
+- **partial**: some examples are verified, others are syntax-checked only or need a browser /
+  device / app that the headless checker does not have.
+- **reference**: the skill explains how to work with it (API, workflow, gotchas) but the repo has
+  no executed example. Usually a GUI app, hardware, or a paid tool.
+- **gap**: not covered yet. The daily knowledge routine picks from `## Gap queue` first.
+
+`scripts/verify-all.sh` runs every skill's checker; its last full result is in the README.
+
+## awesome-creative-coding: Tools
+
+### Frameworks, Libraries, Ecosystems
+
+| Entry | Skill | Status |
+|---|---|---|
+| Processing | native-frameworks | reference (needs Java/Processing 4) |
+| py5 | native-frameworks | gap |
+| Cinder | native-frameworks | reference |
+| openFrameworks | native-frameworks | partial (example source, not built headless) |
+| NAP | native-frameworks | reference |
+| C4 | native-frameworks | reference |
+| Unity | web-3d-engines-and-dcc | reference (C# source, not compiled) |
+| Godot | web-3d-engines-and-dcc | reference |
+| PlayCanvas | web-3d-engines-and-dcc | reference |
+| hg_sdf | glsl-shaders | partial (same SDF operators written from scratch, hg_sdf itself not vendored) |
+| nannou | native-frameworks | reference (Rust source, not built) |
+| thi.ng | web-2d-and-cad | reference |
+| PixelKit | native-frameworks | gap |
+| OPENRNDR | native-frameworks | gap |
+| Phaser | physics-simulation | reference |
+| canvas-sketch | web-2d-and-cad | verified (shim run in Node) |
+| AsyncGraphics | native-frameworks | gap |
+| Lygia | webgpu-wgsl | reference |
+| Fragment.tools | glsl-shaders | gap |
+
+### Visual programming languages
+
+| Entry | Skill | Status |
+|---|---|---|
+| vvvv | visual-programming-and-av-tools | reference |
+| NodeBox | visual-programming-and-av-tools | reference |
+| TouchDesigner | touchdesigner | partial (Python/GLSL checked, .toe needs the app) |
+| Quartz Composer | visual-programming-and-av-tools | reference (deprecated by Apple) |
+| Vuo | visual-programming-and-av-tools | reference |
+| Max | visual-programming-and-av-tools | reference |
+| Pure Data | visual-programming-and-av-tools | verified (patch generated and checked by `pdpatch.py`; not opened in Pd) |
+| ossia score | visual-programming-and-av-tools | reference |
+| TiXL | visual-programming-and-av-tools | reference |
+| XOD | physical-computing | reference |
+| Isadora | visual-programming-and-av-tools | reference |
+| cables | visual-programming-and-av-tools | reference |
+| eternal | visual-programming-and-av-tools | gap |
+| Notch Builder | visual-programming-and-av-tools | reference |
+| JOY.JS | web-2d-and-cad | gap |
+| TIC-80 | typography-and-textmode | verified (palette + 240x136 constraint emulated in Python) |
+
+### Sound programming languages
+
+| Entry | Skill | Status |
+|---|---|---|
+| SuperCollider | sound-and-livecoding | reference (sclang not installable here) |
+| ChucK | visual-programming-and-av-tools | reference (snippet) |
+| TidalCycles / Strudel | sound-and-livecoding, visual-programming-and-av-tools | partial (Strudel mini-notation examples; Tidal snippet only) |
+| Sonic Pi | visual-programming-and-av-tools | reference (snippet) |
+| Csound | visual-programming-and-av-tools | reference (snippet) |
+| Orca | visual-programming-and-av-tools | reference |
+| handel | sound-and-livecoding | gap |
+| Overtone | visual-programming-and-av-tools | reference (snippet) |
+| Melrose | sound-and-livecoding | gap |
+| Glicol | visual-programming-and-av-tools | reference (snippet) |
+| Tone.js / Web Audio | sound-and-livecoding | verified (offline render) |
+
+### Web programming libraries
+
+| Entry | Skill | Status |
+|---|---|---|
+| three.js | threejs | verified (headless WebGL render) |
+| regl | web-3d-engines-and-dcc | verified |
+| stack.gl | web-3d-engines-and-dcc | gap |
+| Paper.js | web-2d-and-cad | verified (boolean areas checked) |
+| Pixi.js | web-2d-and-cad | partial (browser page, syntax only) |
+| p5.js | p5js | verified |
+| Pts.js | web-2d-and-cad | verified |
+| Fabric.js | web-2d-and-cad | partial (browser page, syntax only) |
+| Maker.js | web-2d-and-cad | verified (DXF output) |
+| JSCAD | web-2d-and-cad | verified (watertight STL check) |
+| Sketch.js | web-2d-and-cad | reference |
+| Two.js | web-2d-and-cad | verified |
+| lightgl.js | web-3d-engines-and-dcc | gap |
+| picogl.js | web-3d-engines-and-dcc | gap |
+| Alfrid | web-3d-engines-and-dcc | gap |
+| Babylon.js | web-3d-engines-and-dcc | verified (NullEngine tests) |
+| twgl.js | web-3d-engines-and-dcc | verified |
+| luma.gl | web-3d-engines-and-dcc | gap |
+| css-doodle | web-motion-ui | gap |
+| OGL | web-3d-engines-and-dcc, web-motion-ui | verified |
+| Zdog | web-2d-and-cad | verified |
+| Oimo.js / Ammo.js | physics-simulation | reference (matter-js and own solvers verified instead) |
+| Theatre.js | web-motion-ui | reference |
+| textmode.js | typography-and-textmode | partial (same effects in Python, library not run) |
+| WebGPU / WGSL (not in the list) | webgpu-wgsl | verified (Dawn on llvmpipe) |
+
+### Projection mapping, VJing
+
+| Entry | Skill | Status |
+|---|---|---|
+| MadMapper, Millumin, Resolume, VDMX, Modul8, Smode, Veejay, VirtualMapper | projection-mapping, visual-programming-and-av-tools, export-and-delivery | reference for the apps; homography, edge blend, Gray-code calibration, ISF and delivery codecs are verified |
+| ISF shaders for these apps | visual-programming-and-av-tools | verified (converted to GLSL and rendered) |
+
+### Online editors and playgrounds
+
+Shadertoy, Shader Park, GLSL Sandbox, Shdr, CodePen, Shadershop, Vertexshaderart, Cyos, GlslEditor,
+OpenProcessing, p5.js Editor, LiveCodeLab, Turtletoy, ShaderGif, P5LIVE, NEORT, Shelly, tixy.land,
+BBC Micro bot, Hydra, editor.textmode.art, synth.textmode.art.
+
+These are places to run code, not techniques. Shadertoy-style `mainImage` (glsl-shaders, verified),
+Turtletoy-style turtle and tixy.land formulas (web-2d-and-cad, verified), Hydra (sound-and-livecoding,
+reference) and OpenProcessing / p5 editor sketches (p5js, verified) are covered. Shader Park,
+Vertexshaderart, LiveCodeLab and Shelly are in the gap queue.
+
+### Hardware
+
+| Entry | Skill | Status |
+|---|---|---|
+| Arduino | physical-computing | partial (framing code compiled and tested on host with g++; board compile untested) |
+| Raspberry Pi | physical-computing | partial (systemd unit, serial reader self-test) |
+| Teensy | physical-computing | reference |
+| Puck.js, BeagleBoard, Phidgets | physical-computing | gap |
+| Makey Makey, Leap Motion | physical-computing, computer-vision-input | reference |
+| AxiDraw | plotter-svg | verified (plot-ready SVG checks) |
+| Lightform | projection-mapping | gap (the same structured-light calibration is verified in projection-mapping) |
+| OSC, MIDI files, Art-Net, sACN, COBS, SLIP | physical-computing | verified (loopback and cross-checks) |
+
+### Other tools
+
+| Entry | Skill | Status |
+|---|---|---|
+| Structure Synth | generative-algorithms | gap |
+| F3 | (not identified) | gap |
+| ShaderTool, KodeLife, glslViewer | glsl-shaders | gap (shaders written for them are plain GLSL, verified) |
+| Syphon / Spout / NDI | visual-programming-and-av-tools | reference |
+| ISF | visual-programming-and-av-tools | verified |
+| shoebot, DrawBot, basil.js | typography-and-textmode, web-2d-and-cad | gap (same poster techniques verified with opentype.js and Python) |
+| Klak | visual-programming-and-av-tools | reference |
+| Konstrukt | generative-algorithms | gap |
+
+## awesome-creative-coding: Learning sections
+
+| Section | Where it lands | Status |
+|---|---|---|
+| Books, Online Books, Courses, Videos, Talks | not code; key ideas folded into the skills' references | reference |
+| Articles: Shaders, OpenGL, WebGL | glsl-shaders, webgpu-wgsl, threejs | verified |
+| Articles: Canvas | p5js, web-2d-and-cad | verified |
+| Articles: Hardware | physical-computing | partial |
+| Interactive explainers | generative-algorithms, glsl-shaders | verified (techniques reimplemented) |
+| Cheat sheets | each skill's `references/` | reference |
+| Math (easing, lerp, vectors, matrices, Perlin noise, image kernels, L-systems, random shepherding) | generative-algorithms, web-motion-ui (`motion-math.js`), glsl-shaders | verified |
+| Machine Learning, Computer Vision, AI (ml4a, ml5.js, TensorFlow.js, Teachable Machine, Wekinator, Tesseract.js, Runway) | creative-ml, computer-vision-input | partial (CPPN, NCA, latent walks, kNN and TF.js parity verified; hosted tools reference only) |
+| Inspiration, Events, Museums, Schools, Blogs, Communities, Related | not implementable | out of scope |
+
+## React Bits
+
+React Bits code is MIT + Commons Clause and may not be redistributed, ported or bundled.
+The web-motion-ui skill therefore holds original implementations of the same effect
+categories and points to React Bits' own CLI for the real components.
+
+| React Bits category | Skill | Status |
+|---|---|---|
+| Text Animations (split, blur, scramble, shiny, glitch, rotating, count-up, scroll reveal ...) | web-motion-ui | verified (SSR + jsdom interaction tests) |
+| Animations (cursor trails, magnet, click spark, pixel transition, fade, ...) | web-motion-ui | verified |
+| Components (cards, docks, galleries, carousels, masonry, ...) | web-motion-ui | partial (rendered in jsdom, not in a browser) |
+| Backgrounds (aurora, waves, particles, iridescence, ...) | web-motion-ui, glsl-shaders | verified (10 shaders rendered headless) |
+| Installing the real React Bits components | web-motion-ui | reference (`npx shadcn@latest add @react-bits/<Name>-TS-TW`) |
+
+## Categories beyond the two lists
+
+| Category | Skill | Status |
+|---|---|---|
+| Generative algorithms (noise, flow fields, L-systems, DLA, RD, WFC, packing, ...) | generative-algorithms | verified |
+| Plotter and laser line art | plotter-svg | verified |
+| Projection mapping math | projection-mapping | verified |
+| Audio-reactive visuals | audio-reactive | verified |
+| Camera input and tracking | computer-vision-input | partial (MediaPipe needs a browser) |
+| Export and delivery (MP4, ProRes, GIF, print) | export-and-delivery | verified |
+| Data art and information design | data-art | verified |
+| Typography, ASCII and pixel art | typography-and-textmode | verified |
+| Physics for art and UI | physics-simulation | verified |
+| 2D vector graphics and parametric CAD | web-2d-and-cad | verified |
+| GPU compute | webgpu-wgsl | verified |
+| Blender / DCC scripting | web-3d-engines-and-dcc | verified when a bpy venv is present |
+| Creative ML | creative-ml | partial |
+| XR, 360 and dome content, spatial audio | xr-and-spatial | partial (image math verified, WebXR pages syntax only) |
+| Physical computing and show control | physical-computing | partial |
+
+## Gap queue
+
+The daily knowledge routine takes the first open item, adds a runnable example where the
+environment allows it (or a sourced reference where it doesn't), updates the row above and
+logs it in `docs/learning-log.md`.
+
+1. py5 (Processing in Python)
+2. Structure Synth / EisenScript-style grammar
+3. css-doodle
+4. luma.gl
+5. picogl.js
+6. stack.gl
+7. Shader Park
+8. OPENRNDR
+9. Vertexshaderart
+10. Puck.js, BeagleBoard, Phidgets
+11. shoebot / DrawBot / basil.js
+12. KodeLife / glslViewer workflow
+13. handel, Melrose
+14. eternal, JOY.JS, Konstrukt, Fragment.tools
+15. PixelKit, AsyncGraphics
+16. lightgl.js, Alfrid
+17. Real-browser checks for the partial rows (needs a browser in the checker)

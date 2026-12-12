@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- immersive-vr 360 viewer with three.js: shows an equirect (e.g. equirect.png from equirect_cubemap.py)
+     around the viewer, controllers / pinching hands cycle the yaw. Works as a flat 360 page without a headset
+     (drag-free: it slowly rotates). Code-only here: JS syntax-checked; never run on a headset. -->
+<html><head><meta charset="utf-8"><title>360 in VR</title><style>body{margin:0}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { VRButton } from 'three/addons/webxr/VRButton.js';
+import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFactory.js';
+import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight); renderer.xr.enabled = true;
+renderer.xr.setReferenceSpaceType('local');                // seated 360: no floor needed
+document.body.appendChild(renderer.domElement);
+document.body.appendChild(VRButton.createButton(renderer));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.1, 100);
+const pano = new THREE.Group(); scene.add(pano);
+new THREE.TextureLoader().load('./equirect.png', (tex) => {
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const geo = new THREE.SphereGeometry(50, 96, 48); geo.scale(-1, 1, 1);   // view from inside
+  pano.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex })));
+});
+const cmf = new XRControllerModelFactory(), hmf = new XRHandModelFactory();
+for (let i = 0; i < 2; i++) {
+  const grip = renderer.xr.getControllerGrip(i); grip.add(cmf.createControllerModel(grip)); scene.add(grip);
+  const hand = renderer.xr.getHand(i); hand.add(hmf.createHandModel(hand, 'spheres')); scene.add(hand);
+  const ctrl = renderer.xr.getController(i);                // 'select' = trigger, or pinch with hand tracking
+  ctrl.addEventListener('select', () => { pano.rotation.y += Math.PI / 4; }); scene.add(ctrl);
+}
+renderer.setAnimationLoop((t) => {
+  if (!renderer.xr.isPresenting) camera.rotation.y = t * 0.00005;
+  renderer.render(scene, camera);
+});
+</script></body></html>

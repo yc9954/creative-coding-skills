@@ -1,0 +1,18 @@
+{
+  "name": "cc-web2d-cad-headless",
+  "private": true,
+  "type": "module",
+  "description": "Headless runners for Maker.js, JSCAD, Paper.js, Rough.js, Two.js and Zdog (jsdom + @napi-rs/canvas).",
+  "dependencies": {
+    "@jscad/modeling": "^2.13.0",
+    "@jscad/stl-serializer": "^2.1.23",
+    "@napi-rs/canvas": "^1.2.1",
+    "jsdom": "^31.2.0",
+    "makerjs": "^0.19.2",
+    "paper": "^0.17.0",
+    "paper-jsdom": "^0.17.0",
+    "roughjs": "^4.6.6",
+    "two.js": "^0.8.26",
+    "zdog": "^1.1.3"
+  }
+}

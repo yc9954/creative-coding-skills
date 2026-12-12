@@ -1,0 +1,9 @@
+{
+ "dim": 512,
+ "endpoint_norm_mean": 22.627489608845327,
+ "sqrt_d": 22.627416997969522,
+ "lerp_midpoint_norm_mean": 15.984597331548894,
+ "slerp_midpoint_norm_mean": 22.60131994287912,
+ "slerp_unit_vectors_max_norm_dev": 3.3306690738754696e-16,
+ "loop_closure_max_abs_diff": 9.159339953157541e-15
+}

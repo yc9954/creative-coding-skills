@@ -1,0 +1,17 @@
+{
+ "equirect": [
+  2048,
+  1024
+ ],
+ "face": 512,
+ "eq_to_cube_vs_analytic_mean_abs_0_255": 0.44021404998013075,
+ "p99": 11.131496557676892,
+ "roundtrip_mean_abs_0_255": 0.4216250118664571,
+ "roundtrip_p99": 9.312584805248752,
+ "roundtrip_mean_abs_lat60": 0.5249642622783155,
+ "red_marker_on_F_px": [
+  256,
+  259
+ ],
+ "green_marker_equirect_u": 1536
+}

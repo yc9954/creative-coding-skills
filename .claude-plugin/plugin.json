@@ -1,8 +1,23 @@
 {
   "name": "creative-coding-skills",
-  "version": "0.1.0",
-  "description": "All-in-one creative coding skills: p5.js, GLSL, three.js, generative algorithms, plotter SVG, projection mapping, TouchDesigner, native frameworks, audio-reactive, computer vision, sound and live coding, export. Each skill ships runnable, verified examples.",
-  "author": { "name": "Alex" },
+  "version": "0.2.0",
+  "description": "All-in-one creative coding skills (24): p5.js, GLSL, three.js, WebGPU/WGSL, OGL/regl/Babylon/Blender, 2D canvas and CAD, web motion UI, generative algorithms, data art, typography and textmode, physics, creative ML, plotter SVG, projection mapping, XR, TouchDesigner, ISF/Pure Data/VJ tools, native frameworks, audio-reactive, computer vision, sound and live coding, physical computing, export. Each skill ships runnable, verified examples.",
+  "author": {
+    "name": "Alex"
+  },
   "license": "MIT",
-  "keywords": ["creative-coding", "generative-art", "p5js", "glsl", "threejs", "projection-mapping", "touchdesigner"]
+  "keywords": [
+    "creative-coding",
+    "generative-art",
+    "p5js",
+    "glsl",
+    "threejs",
+    "webgpu",
+    "projection-mapping",
+    "touchdesigner",
+    "motion-design",
+    "data-art",
+    "physical-computing",
+    "vj"
+  ]
 }

@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Runs every physics-simulation example: each one asserts its own numerical check (energy drift,
+# constraint error, rest, divergence, settling) and writes a PNG; then every PNG goes through
+# <repo>/scripts/check_image.py and a determinism re-run.
+# Usage: bash scripts/verify.sh [outdir]      (default: <repo>/gallery/physics-simulation)
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
+OUT="${1:-$ROOT/gallery/physics-simulation}"; mkdir -p "$OUT"
+python3 -c 'import numpy, PIL' 2>/dev/null || { echo "need: pip install numpy pillow"; exit 1; }
+[ -d "$HERE/scripts/node_modules/matter-js" ] || (cd "$HERE/scripts" && npm install --no-audit --no-fund >/dev/null)
+cd "$HERE/examples"
+for e in integrators fixed_timestep springs verlet_rope verlet_cloth soft_body particles nbody collisions stable_fluids pbf; do
+  echo "== $e"; python3 "$e.py" --out "$OUT/$e.png"
+done
+echo "== matter_stack"; node matter_stack.mjs --out "$OUT/matter_stack.png"
+echo "== image checks"
+python3 "$ROOT/scripts/check_image.py" "$OUT"/*.png
+echo "== determinism (same inputs -> identical pixels)"
+python3 springs.py --out /tmp/cc_phys_det.png >/dev/null
+node matter_stack.mjs --out /tmp/cc_phys_det2.png >/dev/null
+python3 - "$OUT" <<'PY'
+import sys
+from PIL import Image, ImageChops
+out = sys.argv[1]
+for a, b in (('/tmp/cc_phys_det.png', out + '/springs.png'), ('/tmp/cc_phys_det2.png', out + '/matter_stack.png')):
+    same = ImageChops.difference(Image.open(a).convert('RGB'), Image.open(b).convert('RGB')).getbbox() is None
+    print(f'{b.split("/")[-1]} re-render identical: {same}')
+    assert same
+PY
+echo "verify: ALL PASSED"

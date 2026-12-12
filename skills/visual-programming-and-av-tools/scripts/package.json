@@ -1,0 +1,10 @@
+{
+  "name": "cc-av-tools-headless",
+  "private": true,
+  "type": "module",
+  "description": "Headless renderer for ISF shaders converted to WebGL1 (headless-gl).",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "gl": "^8.1.6"
+  }
+}

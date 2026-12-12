@@ -1,0 +1,9 @@
+-- TidalCycles (Haskell DSL; needs SuperCollider + SuperDirt). Untested in this repo.
+-- Evaluate one block at a time in your editor's Tidal plugin.
+d1 $ s "bd(3,8) [~ sn] <hh*4 hh*8>" # gain 1.1
+
+d2 $ s "arpy*4 ~ arpy? arpy" # n "<0 3 5 7>" # speed 1.5
+
+d3 $ s "cp/2 ~ ~ cp!2"
+
+hush   -- stop everything

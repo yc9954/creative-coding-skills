@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Runs every physical-computing example without hardware: protocol round trips over UDP loopback,
+# byte-layout checks, host-compiled Arduino framing, browser decoder parity, PNG renders.
+# Usage: bash scripts/verify.sh [outdir]   (default <repo>/gallery/physical-computing)
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
+OUT="${1:-$ROOT/gallery/physical-computing}"; mkdir -p "$OUT"
+cd "$HERE"
+python3 -c 'import pythonosc, mido' 2>/dev/null || { echo "need: pip install python-osc mido"; exit 1; }
+for e in osc_loopback dmx_packets serial_framing; do echo "== $e"; python3 "examples/$e.py"; done
+echo "== midi_file"; python3 examples/midi_file.py --out "$OUT/cue.mid"
+echo "== serial_reader (selftest)"; python3 examples/serial_reader.py --selftest
+if command -v g++ >/dev/null; then echo "== arduino_framing_check"; python3 examples/arduino_framing_check.py
+else echo "SKIPPED arduino_framing_check (no g++)"; fi
+echo "== web/webserial.html decoder vs pclib"
+python3 - > /tmp/pc_frames.json <<'PY'
+import json, random, sys; sys.path.insert(0, 'scripts'); from pclib import cobs_encode, crc8
+r = random.Random(5); ps = [bytes(r.choice([0, r.randrange(1, 256)]) for _ in range(r.randrange(0, 400))) for _ in range(200)]
+print(json.dumps([[list(cobs_encode(p)[:-1]), list(p), crc8(p)] for p in ps]))
+PY
+node -e "
+const fs=require('fs'); const src=fs.readFileSync('web/webserial.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1];
+const fns=src.slice(0, src.indexOf('let value')); const {cobsDecode, crc8}=new Function(fns+'; return {cobsDecode, crc8};')();
+const cases=JSON.parse(fs.readFileSync('/tmp/pc_frames.json','utf8')); let bad=0;
+for (const [enc, raw, c] of cases) { const d=cobsDecode(enc); if (!d || d.join()!==raw.join() || crc8(raw)!==c) bad++; }
+console.log(cases.length+' frames, '+bad+' mismatches'); if (bad) process.exit(1);
+new (Object.getPrototypeOf(async function(){}).constructor)(src); console.log('webserial.html script parses');"
+for e in led_mapping sensor_smoothing; do
+  echo "== $e"; python3 "examples/$e.py" --out "$OUT/$e.png"; python3 "$ROOT/scripts/check_image.py" "$OUT/$e.png"
+done
+echo "SKIPPED .ino compile for real boards (arduino-cli not installed here)"
+echo "verify: ALL PASSED"

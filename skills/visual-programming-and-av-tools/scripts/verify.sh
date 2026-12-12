@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Converts and renders every ISF example headlessly, validates the GLSL, checks the converter's refusals,
+# and builds + checks the generated Pure Data patch.
+# Usage: bash scripts/verify.sh [outdir]   (default <repo>/gallery/visual-programming-and-av-tools)
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
+OUT="${1:-$ROOT/gallery/visual-programming-and-av-tools}"; mkdir -p "$OUT"
+cd "$HERE"
+[ -d scripts/node_modules/gl ] || (cd scripts && npm install --no-audit --no-fund)
+TMP="$(mktemp -d)"
+for f in examples/isf/*.fs; do
+  n="$(basename "$f" .fs)"; echo "== ISF $n"
+  python3 scripts/isf.py info "$f" > /dev/null
+  python3 scripts/isf.py convert "$f" "$TMP/$n.frag"
+  { printf '#version 100\nprecision highp float;\nuniform vec3 iResolution; uniform float iTime; uniform float iTimeDelta; uniform int iFrame;\n'; cat "$TMP/$n.frag"; } > "$TMP/${n}_full.frag"
+  glslangValidator -S frag "$TMP/${n}_full.frag" > /dev/null && echo "glslangValidator: OK"
+  node scripts/render.mjs "$TMP/$n.frag" --out "$OUT/isf_$n.png" --size 640x400 --time 2.5
+  python3 "$ROOT/scripts/check_image.py" "$OUT/isf_$n.png"
+done
+echo "== ISF overrides and refusals"
+python3 scripts/isf.py convert examples/isf/rays.fs "$TMP/rays2.frag" --set count=40 --set invert=true --set shape=0 > /dev/null
+node scripts/render.mjs "$TMP/rays2.frag" --out "$TMP/rays2.png" --size 640x400 --time 2.5 > /dev/null
+python3 - "$OUT/isf_rays.png" "$TMP/rays2.png" <<'PY'
+import sys, numpy as np; from PIL import Image
+a, b = (np.asarray(Image.open(p).convert('L'), float) for p in sys.argv[1:3])
+d = np.abs(a - b).mean(); print(f'--set changes the render: mean abs diff {d:.1f}/255'); assert d > 10
+PY
+python3 - <<'PY'
+import sys; sys.path.insert(0, 'scripts'); from isf import convert
+for hdr in ['{"INPUTS":[{"NAME":"inputImage","TYPE":"image"}]}', '{"PASSES":[{"TARGET":"a"},{}]}']:
+    try: convert('/*' + hdr + '*/ void main(){}'); raise SystemExit('should have refused ' + hdr)
+    except ValueError as e: print('refused:', e)
+PY
+echo "== Pd patch"
+python3 examples/pd_osc_synth.py --out "$OUT/osc_synth.pd"
+python3 "$ROOT/scripts/check_image.py" "$OUT/osc_synth.png"
+rm -rf "$TMP"
+echo "SKIPPED running the patch in Pure Data, ISF in a VJ host, and examples/livecoding (not installed here)"
+echo "verify: ALL PASSED"

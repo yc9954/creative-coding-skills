@@ -1,0 +1,104 @@
+---
+name: web-2d-and-cad
+description: 2D vector and canvas graphics on the web plus parametric CAD for fabrication, run headless in Node and checked. canvas-sketch posters in print units, Paper.js boolean path operations, Two.js, Zdog pseudo-3D, Rough.js hand-drawn style, Pixi.js, Pts.js, Fabric.js editors, Maker.js laser/CNC drawings exported to SVG and DXF with kerf compensation and finger joints, JSCAD parametric solids exported to STL with watertight/manifold and volume checks, thi.ng/umbrella, Turtletoy turtle graphics and tixy.land 16x16 dot sketches. Use for vector graphics, 벡터 그래픽, SVG, canvas, laser cutting, 레이저 커팅, CNC, DXF, 3D printing, 3D 프린팅, STL, parametric design, 파라메트릭 디자인, CSG, booleans, kerf, finger joint box, generative poster, hand-drawn sketch style, turtle graphics, tixy, canvas-sketch, Paper.js, Maker.js, JSCAD, OpenJSCAD, Rough.js, Zdog, Two.js, Pixi.js, Pts.js, Fabric.js.
+---
+
+# Web 2D graphics and parametric CAD
+
+Node scripts that draw with the common 2D web libraries and produce files a machine can use:
+PNG/SVG for screens and plotters, DXF/SVG for laser and CNC, STL for 3D printing. Each example
+checks its own output (areas, entity counts, mating edges, watertightness, volume, determinism).
+
+## When to use
+- Posters, prints and vector art from code (canvas-sketch, Paper.js, Two.js, Rough.js, Zdog).
+- Laser-cut or CNC parts: panels, boxes, stencils (Maker.js -> DXF/SVG).
+- 3D-printable parametric objects: vases, enclosures, lanterns (JSCAD -> STL).
+- Interactive editors and sprite-heavy canvases in a browser (Fabric.js, Pixi.js, Pts.js).
+- Pen-plotter path work -> the plotter-svg skill. p5.js sketches -> the p5js skill.
+
+## Quick start
+```bash
+(cd scripts && npm install)                                   # once: see scripts/package.json
+node examples/makerjs_panel.cjs --out panel                    # panel.svg + panel.dxf, prints checks
+python3 scripts/svg2png.py panel.svg panel.png 1000 '#f6f3ec'  # look at it
+node examples/jscad_twist_vase.cjs --out vase.stl
+python3 scripts/stl_tool.py vase.stl --png vase.png --expect-volume 155146.9732 --tol 1e-5
+bash scripts/verify.sh                                         # everything -> <repo>/gallery/web-2d-and-cad
+```
+Open the PNG and look at it before telling the user it is done.
+
+## Pick the job
+| Want | Start from | Core idea |
+|---|---|---|
+| Laser-cut panel with cut + engrave layers | `examples/makerjs_panel.cjs` | Maker.js models, layers, toSVG/toDXF in mm |
+| Press-fit finger-joint box | `examples/makerjs_finger_box.cjs` | complementary depth profiles, `model.outline` for kerf, shelf nesting |
+| Boolean shapes (logos, stencils, venn) | `examples/paper_boolean.cjs` | Paper.js unite/intersect/subtract/exclude, area checks |
+| Hand-drawn / sketchy illustration | `examples/rough_sketch.cjs` | Rough.js generator + toPaths, seeded |
+| Print poster in cm at a set ppi | `examples/canvas_sketch_poster.js` (+ `canvas_sketch_shim.cjs`) | canvas-sketch settings/units |
+| Flat pseudo-3D illustration | `examples/zdog_scene.cjs` | Zdog Anchor + renderGraphCanvas |
+| SVG-or-canvas scene graph | `examples/two_scene.cjs` | Two.js groups, canvas renderer in Node |
+| Turtle / L-system line art | `examples/turtle_hilbert.cjs` | Turtletoy-compatible Turtle + walk(i) |
+| Tiny formula animations | `examples/tixy.cjs` | f(t, i, x, y) on a 16x16 grid |
+| 3D-printable parametric solid | `examples/jscad_twist_vase.cjs` | extrudeLinear with twist: strictly manifold |
+| CSG part (holes, unions) | `examples/jscad_lantern.cjs` | subtract/union; closure check, T-junctions |
+| Sprites / particles in WebGL | `examples/browser/pixi_particles.html` | Pixi v8 `await app.init()` |
+| Pointer geometry study | `examples/browser/pts_pointer.html` | Pts quickStart, space/form |
+| Drag-and-drop editor | `examples/browser/fabric_editor.html` | Fabric canvas, toSVG |
+
+## Workflow
+1. Fix units and output first: mm for fabrication (Maker.js `unitType.Millimeter`, JSCAD in mm),
+   cm/in + ppi for print (canvas-sketch), px for screen.
+2. Build geometry as data (Maker.js models, JSCAD geometries, Paper paths); keep parameters in one
+   object at the top so the design stays parametric.
+3. Check the geometry numerically before rendering: closed chains, areas, mating edges, volume.
+4. Export (SVG/DXF/STL), then re-read the exported file independently (verify.sh re-parses DXF
+   entities and SVG elements; `stl_tool.py` re-reads the STL).
+5. Rasterize a preview (svg2png.py, stl_tool.py --png) and look at it.
+
+## Rules that bit here
+- Paper.js circles are cubic Beziers: area +0.028 % over pi r^2. Compare against polygons or
+  Bezier-calibrated values.
+- Rough.js: pass `seed` per shape; `fillStyle: 'dots'` is not reproducible (uses Math.random());
+  round `toPaths()` coordinates or the SVG balloons (7 MB -> 0.2 MB here).
+- cairosvg ignores `hsl()` colours (blank PNG): write hex.
+- Turtle `jump()` starts a new pen-down path; take the longest path, not `paths[0]`.
+- Maker.js `model.outline(m, kerf/2)` adds an ARC at every convex corner (216 in the box).
+- JSCAD CSG output has T-junctions: a strict edge-pair test fails even when the solid is fine.
+  Use `stl_tool.py --allow-tjunctions` (closure residual < 1e-6) and say so, or build without
+  booleans when a strictly manifold mesh is required.
+- A twisted extrusion's volume error is first order in the step count (non-planar quads).
+
+## Headless notes
+- paper-jsdom: geometry + SVG export, no raster; rasterize the SVG.
+- Two.js: `Two.Utils.polyfill(canvas, Image)` with @napi-rs/canvas, `type: Two.Types.canvas`.
+- Zdog: skip `Illustration`; `anchor.updateGraph(); anchor.renderGraphCanvas(ctx)`.
+- canvas-sketch: the shim runs a sketch body only; use the real CLI for exports and animation.
+- Pixi, Pts, Fabric: browser only here (Fabric's Node build needs node-canvas).
+
+## Where to look next
+- references/libraries.md: library table, headless recipes, canvas-sketch, thi.ng/umbrella,
+  Turtletoy, tixy.land.
+- references/fabrication.md: units, layers, kerf, finger joints, DXF, STL manifold, T-junctions,
+  volume checks, previews.
+- references/sources.md: what each claim rests on.
+
+## Verification status
+`bash scripts/verify.sh` (run here, all passed; numbers from that run):
+- Maker.js panel: 160x110 mm, 15/15 closed chains, DXF LINE 76 / ARC 6 / CIRCLE 6 (re-parsed).
+- Finger box 120x80x50, t=3, kerf 0.15: mating error 0, 6/6 closed outlines, sheet 246.15 x
+  192.15 mm, DXF LINE 408 + ARC 216 (re-parsed).
+- Paper.js booleans vs analytic (Bezier-calibrated): unite 9.9e-5, intersect 4.1e-4, subtract and
+  exclude 2.6e-4; polygon subtract exact (1.8e-16); Bezier circle vs pi r^2 +2.8e-4.
+- Rough.js: 95 shapes -> 188 paths; same seed byte-identical, other seed differs.
+- Hilbert order 6: 4095 segments = 4^6 - 1, length exact. tixy f = x - y: 120 / 16 / 120.
+- canvas-sketch shim: A4 at 100 ppi -> 827x1169 px.
+- Twist vase STL: 1704 triangles, 0 open edges, Euler 2, closure 6e-18, volume matches JSCAD
+  (4e-6); vs analytic area x height 4.2e-3 (60 steps; 1.8e-2 at 15, 1.0e-3 at 240).
+- Lantern STL: 13103 triangles, 1715 T-junction edges (strict test fails), closure 8e-8, volume
+  matches JSCAD (1e-5) -> passes with `--allow-tjunctions` only.
+- SVG element counts re-parsed; rough_sketch, tixy and the lantern STL re-render byte-identical;
+  every PNG passes `scripts/check_image.py`.
+
+**Not tested:** the canvas-sketch CLI/runtime; Pixi.js, Pts.js and Fabric.js (browser examples are
+only syntax-checked: no browser here); Fabric's Node build and paper-jsdom-canvas (need
+node-canvas); thi.ng/umbrella (notes only); slicer import of the STLs; real laser/CNC/printer runs.

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>web-motion-ui demo</title>
+<!-- Serve this folder (examples/) with any static server, e.g. `npx serve examples` or `python3 -m http.server`,
+     because the page loads ./vanilla/*.js, ./lib/*.js and ./shaders/*.frag with relative URLs. -->
+<link rel="stylesheet" href="./vanilla/motion.css">
+<script type="importmap">
+{ "imports": {
+  "gsap": "https://esm.sh/gsap@3.15.1",
+  "gsap/ScrollTrigger": "https://esm.sh/gsap@3.15.1/ScrollTrigger",
+  "ogl": "https://esm.sh/ogl@1.0.11",
+  "matter-js": "https://esm.sh/matter-js@0.20.0"
+} }
+</script>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+  body { margin: 0; background: #09090b; color: #e4e4e7; }
+  section { min-height: 70vh; padding: 10vh 8vw; position: relative; }
+  .hero { min-height: 100vh; display: grid; place-content: center; overflow: hidden; }
+  .hero > *:not(.bg) { position: relative; }
+  h1 { font-size: clamp(2.5rem, 8vw, 6rem); margin: 0; overflow: hidden; }
+  .ch { display: inline-block; will-change: transform; }
+  .row { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+  .card { width: 260px; height: 340px; border-radius: 16px; background: linear-gradient(135deg, #3730a3, #be185d); display: grid; place-items: center;
+          transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .12s ease-out; }
+  .btn { padding: .9rem 1.6rem; border-radius: 999px; border: 0; background: #e4e4e7; color: #09090b; font-weight: 600; }
+  canvas.pit { width: 100%; max-width: 800px; aspect-ratio: 8 / 5; border-radius: 16px; display: block; }
+  .mono { font-family: ui-monospace, monospace; }
+</style>
+</head>
+<body class="m-noise">
+<div class="m-progress" aria-hidden="true"></div>
+
+<section class="hero">
+  <div class="bg" id="bg" aria-hidden="true" style="position:absolute;inset:0"></div>
+  <h1 id="title" class="m-hero">Motion that means something</h1>
+  <p class="mono" id="scramble" aria-label="DECRYPTING THE INTERFACE"></p>
+</section>
+
+<section>
+  <h2 class="m-reveal">Text</h2>
+  <p class="m-reveal" style="font-size:2rem">We build <span id="type" class="mono"></span><span aria-hidden="true">|</span></p>
+  <p class="m-reveal" style="font-size:3rem"><span class="m-shiny">Shiny text</span> · <span class="m-gradient">Gradient text</span> ·
+     <span class="m-glitch" data-text="Glitch">Glitch</span></p>
+  <p class="m-reveal" style="font-size:3rem"><span id="count" class="mono" data-to="12840">0</span> users</p>
+</section>
+
+<section>
+  <h2 class="m-reveal">Cursor &amp; hover</h2>
+  <div class="row">
+    <div class="card" id="tilt">Tilt me</div>
+    <div id="magnet-zone" style="padding:40px"><button class="btn m-press" id="magnet">Magnetic button</button></div>
+    <div class="m-spinner" role="status" aria-label="Loading"></div>
+    <span class="m-dots" role="status" aria-label="Loading"><i></i><i></i><i></i></span>
+    <button class="btn m-press" id="swap">View transition</button>
+  </div>
+</section>
+
+<section>
+  <h2 class="m-reveal">Ballpit (matter-js)</h2>
+  <canvas class="pit" id="pit" width="800" height="500" aria-label="Bouncing balls"></canvas>
+</section>
+
+<script type="module">
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Renderer, Program, Mesh, Triangle } from 'ogl';
+import Matter from 'matter-js';
+import { scrambleAt, scrambleFrames, typewriterAt, countUpAt, magnetOffset, tiltFromPointer } from './lib/motion-math.js';
+import { wrapFragment, FULLSCREEN_VERTEX } from './lib/shader-wrap.js';
+import { attachCursorTrail } from './vanilla/cursor-trail.js';
+import { createBallpit, stepBallpit, drawBallpit } from './vanilla/ballpit.js';
+
+gsap.registerPlugin(ScrollTrigger);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// 1. Split heading + GSAP stagger (aria-label on parent, spans hidden from screen readers)
+const title = document.getElementById('title');
+const text = title.textContent;
+title.setAttribute('aria-label', text);
+title.innerHTML = text.split('').map((c) => `<span class="ch" aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+if (!reduce) gsap.from('#title .ch', { yPercent: 110, opacity: 0, duration: 0.7, ease: 'power3.out', stagger: 0.025 });
+
+// 2. Frame-driven text effects (same pure functions the React examples use)
+const scr = document.getElementById('scramble'), target = scr.getAttribute('aria-label');
+const typeEl = document.getElementById('type');
+let frame = reduce ? 1e6 : 0;
+gsap.ticker.add(() => {
+  frame++;
+  scr.textContent = scrambleAt(target, Math.min(frame, scrambleFrames(target)), { seed: 7 });
+  typeEl.textContent = typewriterAt(['landing pages', 'micro interactions', 'shader backgrounds'], frame);
+});
+
+// 3. Count-up on enter (ScrollTrigger once)
+const count = document.getElementById('count'), to = +count.dataset.to;
+ScrollTrigger.create({ trigger: count, start: 'top 85%', once: true, onEnter: () => {
+  const o = { t: reduce ? 1 : 0 };
+  gsap.to(o, { t: 1, duration: reduce ? 0 : 1.6, ease: 'none', onUpdate: () => { count.textContent = countUpAt(o.t, 0, to).toLocaleString('en-US'); } });
+} });
+
+// 4. Tilt card via CSS variables, magnetic button via gsap.quickTo (reuses one tween per axis)
+const tilt = document.getElementById('tilt');
+tilt.addEventListener('pointermove', (e) => { const t = tiltFromPointer(e.clientX, e.clientY, tilt.getBoundingClientRect());
+  tilt.style.setProperty('--rx', t.rotateX + 'deg'); tilt.style.setProperty('--ry', t.rotateY + 'deg'); });
+tilt.addEventListener('pointerleave', () => { tilt.style.setProperty('--rx', '0deg'); tilt.style.setProperty('--ry', '0deg'); });
+const mag = document.getElementById('magnet'), zone = document.getElementById('magnet-zone');
+const qx = gsap.quickTo(mag, 'x', { duration: 0.4, ease: 'power3' }), qy = gsap.quickTo(mag, 'y', { duration: 0.4, ease: 'power3' });
+zone.addEventListener('pointermove', (e) => { if (reduce) return; const r = mag.getBoundingClientRect();
+  const o = magnetOffset(e.clientX, e.clientY, r.left + r.width / 2 - gsap.getProperty(mag, 'x'), r.top + r.height / 2 - gsap.getProperty(mag, 'y')); qx(o.x); qy(o.y); });
+zone.addEventListener('pointerleave', () => { qx(0); qy(0); });
+
+// 5. View transition with fallback
+document.getElementById('swap').addEventListener('click', () => {
+  const flip = () => { title.style.color = title.style.color ? '' : '#a855f7'; };
+  document.startViewTransition ? document.startViewTransition(flip) : flip();
+});
+
+// 6. Shader background (OGL), paused off-screen, still frame for reduced motion
+const bg = document.getElementById('bg');
+const renderer = new Renderer({ dpr: Math.min(devicePixelRatio, 1.5) });
+const gl = renderer.gl; bg.appendChild(gl.canvas);
+const program = new Program(gl, { vertex: FULLSCREEN_VERTEX, fragment: wrapFragment(await (await fetch('./shaders/aurora.frag')).text()),
+  uniforms: { iTime: { value: 0 }, iResolution: { value: [1, 1, 1] }, iMouse: { value: [0, 0, 0, 0] } } });
+const mesh = new Mesh(gl, { geometry: new Triangle(gl), program });
+const resize = () => { renderer.setSize(bg.clientWidth, bg.clientHeight); program.uniforms.iResolution.value = [gl.drawingBufferWidth, gl.drawingBufferHeight, 1]; renderer.render({ scene: mesh }); };
+new ResizeObserver(resize).observe(bg);
+let heroVisible = true;
+new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; }).observe(bg);
+if (!reduce) gsap.ticker.add((time) => { if (!heroVisible) return; program.uniforms.iTime.value = time; renderer.render({ scene: mesh }); });
+
+// 7. Ballpit, simulated only while visible
+const pitCanvas = document.getElementById('pit'), pctx = pitCanvas.getContext('2d');
+const pit = createBallpit(Matter, { seed: 3 });
+let pitVisible = false, pointer = null;
+new IntersectionObserver(([e]) => { pitVisible = e.isIntersecting; }).observe(pitCanvas);
+pitCanvas.addEventListener('pointermove', (e) => { const r = pitCanvas.getBoundingClientRect(); pointer = { x: (e.clientX - r.left) * 800 / r.width, y: (e.clientY - r.top) * 500 / r.height }; });
+pitCanvas.addEventListener('pointerleave', () => { pointer = null; });
+gsap.ticker.add(() => { if (!pitVisible) return; if (!reduce) stepBallpit(pit, pointer); drawBallpit(pctx, pit); });
+if (reduce) for (let i = 0; i < 240; i++) stepBallpit(pit);   // settled still image
+
+// 8. Cursor trail overlay (skipped on touch and reduced motion inside the helper)
+attachCursorTrail({ seed: 1 });
+</script>
+</body>
+</html>

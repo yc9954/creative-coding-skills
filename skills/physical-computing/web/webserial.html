@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- Web Serial + WebMIDI in the browser. Both have limited browser support (see MDN) and need a secure
+     context (https, or localhost) and a user click.
+     Reads COBS frames from arduino/sensor_to_serial and drives a circle; a MIDI CC (any controller) does too.
+     Untested here: no browser or board in this repo's environment. The decoder matches scripts/pclib.py. -->
+<html><head><meta charset="utf-8"><title>sensor → visual</title>
+<style>body{margin:0;background:#111;color:#ddd;font:14px system-ui}button{margin:12px}canvas{display:block}</style></head>
+<body><button id="ser">Connect serial</button><button id="midi">Enable MIDI</button><span id="info"></span>
+<canvas id="c"></canvas>
+<script>
+const crc8 = (d) => { let c = 0; for (const x of d) { c ^= x; for (let b = 0; b < 8; b++) c = c & 0x80 ? ((c << 1) ^ 7) & 255 : (c << 1) & 255; } return c; };
+function cobsDecode(buf) {            // buf: bytes of one frame without the 0x00 delimiter
+  const out = []; let i = 0;
+  while (i < buf.length) { const code = buf[i]; if (!code || i + code > buf.length) return null;
+    for (let k = 1; k < code; k++) out.push(buf[i + k]); i += code; if (code < 255 && i < buf.length) out.push(0); }
+  return out;
+}
+let value = 0.5, target = 0.5;
+const info = document.getElementById('info');
+document.getElementById('ser').onclick = async () => {
+  if (!('serial' in navigator)) { info.textContent = 'Web Serial not available in this browser'; return; }
+  const port = await navigator.serial.requestPort();
+  await port.open({ baudRate: 115200 });
+  let frame = [];
+  while (port.readable) {                               // MDN's pattern: new reader after non-fatal errors
+    const reader = port.readable.getReader();
+    try {
+      for (;;) {
+        const { value: chunk, done } = await reader.read(); if (done) break;
+        for (const b of chunk) {
+          if (b) { frame.push(b); continue; }
+          const f = cobsDecode(frame); frame = [];
+          if (f && f.length === 4 && crc8(f.slice(0, 3)) === f[3]) target = ((f[1] << 8) | f[2]) / 1023;
+        }
+      }
+    } catch (e) { info.textContent = String(e); } finally { reader.releaseLock(); }
+  }
+};
+document.getElementById('midi').onclick = async () => {
+  const access = await navigator.requestMIDIAccess();
+  for (const input of access.inputs.values())
+    input.onmidimessage = ({ data: [st, d1, d2] }) => { if ((st & 0xf0) === 0xb0) target = d2 / 127; };
+  info.textContent = `${access.inputs.size} MIDI input(s)`;
+};
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+function frameLoop() {
+  cv.width = innerWidth; cv.height = innerHeight - 50;
+  value += 0.15 * (target - value);                      // display-side smoothing
+  g.fillStyle = '#111'; g.fillRect(0, 0, cv.width, cv.height);
+  g.fillStyle = `hsl(${200 + 140 * value},80%,60%)`;
+  g.beginPath(); g.arc(cv.width / 2, cv.height / 2, 20 + value * Math.min(cv.width, cv.height) * 0.4, 0, 7); g.fill();
+  requestAnimationFrame(frameLoop);
+}
+frameLoop();
+</script></body></html>

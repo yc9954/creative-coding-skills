@@ -1,0 +1,9 @@
+{
+ "epochs": 60,
+ "test_bce_untrained": 0.756905937110277,
+ "train_bce_epoch1": 0.28142760784550963,
+ "train_bce_final": 0.0529795141751049,
+ "test_bce_final": 0.05459307802086058,
+ "test_mse_final": 0.004550413996004802,
+ "pixel_variance_baseline_mse": 0.112272247672081
+}

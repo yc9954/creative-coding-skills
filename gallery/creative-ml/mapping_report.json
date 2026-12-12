@@ -1,0 +1,16 @@
+{
+ "knn5_accuracy_heldout": 0.992,
+ "knn1_accuracy_heldout": 0.985,
+ "chance": 0.25,
+ "mlp_mae_heldout": 0.0062255462396904,
+ "knn3_regression_mae": 0.032236368677467764,
+ "predict_mean_mae": 0.1752670510076685,
+ "osc_out_example": [
+  "/wek/outputs",
+  [
+   0.1579,
+   0.847,
+   0.4991
+  ]
+ ]
+}

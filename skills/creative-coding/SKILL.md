@@ -1,6 +1,6 @@
 ---
 name: creative-coding
-description: Start here for any creative-coding, generative art or interactive visual request. Routes to the right medium and sibling skill (p5js, glsl-shaders, threejs, generative-algorithms, plotter-svg, projection-mapping, touchdesigner, native-frameworks, audio-reactive, computer-vision-input, sound-and-livecoding, export-and-delivery) and gives the shared workflow - concept, parameters, seed, render, look, iterate, deliver. Use for 크리에이티브 코딩, 제너러티브 아트, generative art, creative coding, interactive installation, 인터랙티브 설치, media art, 미디어 아트, visual design in code, VJ, art piece, "make something beautiful", sketch, poster, loop, when unsure which tool fits.
+description: Start here for any creative-coding, generative art, interactive visual or motion-design request. Routes to the right medium and sibling skill (p5js, glsl-shaders, threejs, webgpu-wgsl, web-3d-engines-and-dcc, web-2d-and-cad, web-motion-ui, generative-algorithms, data-art, typography-and-textmode, physics-simulation, creative-ml, plotter-svg, projection-mapping, xr-and-spatial, touchdesigner, visual-programming-and-av-tools, native-frameworks, audio-reactive, computer-vision-input, sound-and-livecoding, physical-computing, export-and-delivery) and gives the shared workflow - concept, parameters, seed, render, look, iterate, deliver. Use for 크리에이티브 코딩, 제너러티브 아트, generative art, creative coding, interactive installation, 인터랙티브 설치, media art, 미디어 아트, visual design in code, VJ, art piece, "make something beautiful", when unsure which tool fits.
 ---
 
 # Creative coding (hub)
@@ -23,6 +23,17 @@ Every sibling has `SKILL.md`, `references/`, runnable `examples/` and `scripts/v
 | Reacts to people via camera | `computer-vision-input` | Tracking, optical flow, homography |
 | Makes sound / live coding (Tone.js, Strudel, Hydra) | `sound-and-livecoding` | Synthesis and audio-visual sync |
 | Needs MP4 / GIF / ProRes / print files | `export-and-delivery` | Frames → files, loop check, print sizes |
+| GPU compute (particles, simulation, compute shaders) or WebGPU | `webgpu-wgsl` | WGSL validated by Tint, compute run headless |
+| 3D with OGL, regl, twgl, Babylon.js, PlayCanvas, Blender (bpy), Unity, Godot | `web-3d-engines-and-dcc` | When three.js is not the tool |
+| 2D vector/canvas libraries (Paper.js, Two.js, Zdog, Rough.js, Pixi, Pts) or CAD for laser/3D print (Maker.js, JSCAD) | `web-2d-and-cad` | Booleans, DXF/STL output checked |
+| Animated website UI: text effects, cursors, scroll, backgrounds, React Bits-style components | `web-motion-ui` | Original React/vanilla components, React Bits install pointers |
+| Data visualisation as art (D3, Observable Plot, Vega-Lite, maps) | `data-art` | Layouts checked numerically |
+| Generative typography, kinetic type, ASCII, dithering, pixel art | `typography-and-textmode` | opentype.js outlines, textmode effects |
+| Physics: cloth, ropes, soft bodies, fluids, rigid bodies, springs | `physics-simulation` | Energy and constraint checks |
+| Machine learning as material (CPPN, neural cellular automata, latent walks, diffusion) | `creative-ml` | Small models trained and checked locally |
+| VR/AR/WebXR, 360 and dome content, spatial audio | `xr-and-spatial` | Projection maths verified |
+| Sensors, Arduino/ESP32/Pi, LEDs, OSC, MIDI, DMX (Art-Net, sACN) | `physical-computing` | Protocol bytes cross-checked |
+| VJ apps (ISF for Resolume/VDMX), Pure Data, Max, vvvv, live-coding languages, Syphon/Spout/NDI | `visual-programming-and-av-tools` | ISF converted and rendered, Pd patches checked |
 
 Combine freely: e.g. a table dinner show = `threejs` or `glsl-shaders` content → `projection-mapping`
 (table cm space, corner pin, blend) → `export-and-delivery` (ProRes at projector resolution), with
@@ -53,6 +64,10 @@ Combine freely: e.g. a table dinner show = `threejs` or `glsl-shaders` content �
 ## 4. Prior art for agents (see references/prior-art.md)
 Anthropic's `algorithmic-art` skill (p5.js + seeded viewer), Nous Research Hermes `p5js` skill,
 TouchDesigner MCP servers, ShaderToy MCP. Use them alongside this repo if installed.
+
+## Coverage
+`docs/coverage.md` maps every category in awesome-creative-coding and React Bits to a skill, with
+verified / partial / reference / gap status. Check it when a request names a tool you don't see above.
 
 ## Verification status
 This hub has no code of its own. Each sibling skill states what it verified; `scripts/verify-all.sh`

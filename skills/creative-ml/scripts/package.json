@@ -1,0 +1,9 @@
+{
+  "name": "creative-ml-verify",
+  "private": true,
+  "description": "Node deps for verify.sh: run the CPPN in TensorFlow.js (CPU backend) and compare with numpy.",
+  "type": "module",
+  "dependencies": {
+    "@tensorflow/tfjs": "4.22.0"
+  }
+}

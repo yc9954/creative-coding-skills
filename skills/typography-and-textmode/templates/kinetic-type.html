@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Kinetic type in the browser: opentype.js (ESM from jsDelivr) outlines -> sampled points ->
+     animated on a canvas from frameCount (not wall-clock), so frames are reproducible and loop.
+     Serve this folder over http (fonts don't load from file://):  python3 -m http.server
+     Keys: S saves the current frame as PNG. Edit WORD, FONT_URL and move(). -->
+<html lang="en">
+<head><meta charset="utf-8"><title>kinetic type</title>
+<style>html,body{margin:0;height:100%;background:#0e0e12;display:grid;place-items:center}canvas{max-width:100vw}</style>
+</head>
+<body>
+<canvas id="c" width="1200" height="420"></canvas>
+<script type="module">
+import { parse } from "https://cdn.jsdelivr.net/npm/opentype.js@2.0.1/dist/opentype.mjs";
+
+const WORD = "WAVE", SIZE = 300, FRAMES = 96, STEP = 5;
+const FONT_URL = "../examples/fonts/SpaceGrotesk[wght].ttf";   // any TTF/OTF/WOFF (not WOFF2)
+const ctx = document.getElementById("c").getContext("2d");
+const W = ctx.canvas.width, H = ctx.canvas.height;
+
+const font = parse(await (await fetch(FONT_URL)).arrayBuffer());
+font.variation?.set({ wght: 700 });
+
+// Glyph-by-glyph layout (no GSUB shaping) and Bezier flattening, then equal-arc-length sampling.
+function contoursOf(text) {
+  const scale = SIZE / font.unitsPerEm; let x = 0, prev = null; const cmds = [];
+  for (const ch of text) { const g = font.charToGlyph(ch); if (prev) x += font.getKerningValue(prev, g) * scale;
+    cmds.push(...g.getPath(x, 0, SIZE, {}, font).commands); x += g.advanceWidth * scale; prev = g; }
+  const polys = []; let cur, px = 0, py = 0;
+  for (const c of cmds) {
+    if (c.type === "M") { cur = [[c.x, c.y]]; polys.push(cur); }
+    else if (c.type === "L") cur.push([c.x, c.y]);
+    else if (c.type === "Q") for (let t = 0.125; t <= 1; t += 0.125) { const u = 1 - t; cur.push([u*u*px + 2*u*t*c.x1 + t*t*c.x, u*u*py + 2*u*t*c.y1 + t*t*c.y]); }
+    else if (c.type === "C") for (let t = 0.125; t <= 1; t += 0.125) { const u = 1 - t;
+      cur.push([u**3*px + 3*u*u*t*c.x1 + 3*u*t*t*c.x2 + t**3*c.x, u**3*py + 3*u*u*t*c.y1 + 3*u*t*t*c.y2 + t**3*c.y]); }
+    if (c.x !== undefined) { px = c.x; py = c.y; }
+  }
+  return { polys: polys.map(p => sample(p, STEP)), width: x };
+}
+function sample(p, step) {
+  const out = []; let carry = 0;
+  for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], L = Math.hypot(b[0]-a[0], b[1]-a[1]);
+    for (let s = carry; s < L; s += step) out.push([a[0] + (b[0]-a[0]) * s / L, a[1] + (b[1]-a[1]) * s / L]);
+    carry = (carry - L) % step; if (carry < 0) carry += step; }
+  return out;
+}
+
+const { polys, width } = contoursOf(WORD);
+const ox = (W - width) / 2, oy = H / 2 + SIZE * 0.35;
+function move([x, y], f) {                                   // edit me: any function of point and phase
+  const ph = 2 * Math.PI * f / FRAMES, u = x / width;
+  return [ox + x + 8 * Math.sin(y / 19 + ph), oy + y + 26 * Math.sin(2 * Math.PI * u * 1.5 - ph)];
+}
+let frame = 0;
+function draw() {
+  ctx.fillStyle = "#0e0e12"; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#f2f0e8"; ctx.beginPath();
+  for (const p of polys) p.forEach((q, i) => { const [x, y] = move(q, frame); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+  ctx.fill("nonzero");
+  frame = (frame + 1) % FRAMES; requestAnimationFrame(draw);
+}
+addEventListener("keydown", e => { if (e.key === "s") { const a = document.createElement("a");
+  a.download = `kinetic-${String(frame).padStart(4, "0")}.png`; a.href = ctx.canvas.toDataURL(); a.click(); } });
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+ "baseline_px": 24.0,
+ "zero_parallax_m": 3.0,
+ "expected_disparity_px": {
+  "wall_6m": -12.0,
+  "red_3m": 0.0,
+  "green_2m": 12.0,
+  "yellow_1.5m": 24.0
+ },
+ "measured_disparity_px": {
+  "wall_6m": -12.0,
+  "red_3m": 0.0,
+  "green_2m": 12.0,
+  "yellow_1.5m": 24.0
+ },
+ "max_abs_err_px": 0.0
+}

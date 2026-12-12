@@ -1,0 +1,36 @@
+# Sources
+
+Only pages and files actually opened while writing this skill (2026-12). Web pages were read as data.
+Some pages could not be fetched (docs.blender.org returned robots-disallowed). Blender facts come from
+the Arch man page, the PyPI page and the local `bpy` 5.3.1 module itself.
+
+## Web
+- https://raw.githubusercontent.com/oframe/ogl/master/README.md (OGL: Renderer/Camera/Program/Mesh, WebGL2 with WebGL1 fallback, extras)
+- https://app.unpkg.com/regl@2.1.1/files/API.md (regl commands, props/context, framebuffers, instancing via ANGLE_instanced_arrays)
+- https://raw.githubusercontent.com/greggman/twgl.js/main/README.md (twgl: programInfo, bufferInfo, setUniforms, framebufferInfo)
+- https://twgljs.org/docs/module-twgl_primitives.html (primitive creators and their attribute names)
+- https://documentation-epx38z8s4-babylonjs.vercel.app/setup/support/serverSide (Babylon NullEngine for server-side / headless use)
+- https://documentation-8jdwu8ka4-babylonjs.vercel.app/divingDeeper/materials/node_material/nodeMaterial (Node Material: blocks, connectTo, build, snippets, editor)
+- https://cdn.jsdelivr.net/npm/playcanvas@2.24.2/README.md (PlayCanvas: WebGPU/WebGL2, AppBase example, MIT, React/web components)
+- https://man.archlinux.org/man/blender.1.en.txt (blender CLI: -b, -P, -o, -f, -E, --python-exit-code, `--`, argument order)
+- https://pypi.org/project/bpy/ (bpy 5.3.1 wheel, one Python version per release (3.13), platforms)
+- https://docs.godotengine.org/de/4.4/_sources/tutorials/editor/command_line_tutorial.rst.txt (Godot --headless, --export-release, -s, --write-movie, --fixed-fps)
+- https://docs.godotengine.org/fr/4.5/_sources/tutorials/performance/using_multimesh.rst.txt (MultiMesh: set the format before instance_count, visible_instance_count)
+- https://docs.godotengine.org/it/4.4/_sources/tutorials/shaders/shader_reference/spatial_shader.rst.txt (spatial shader built-ins and render modes)
+- https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/graphics/rendermeshinstanced (RenderMeshInstanced signature, 1023/511 limits, enableInstancing)
+- https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@12.1/manual/ComponentAPI.html (VisualEffect: Set*/Has*, SendEvent, Reinit, seeds)
+- https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@12.1/manual/ExposedPropertyHelper.html (ExposedProperty name -> id)
+- https://github.com/keijiro/KlakSpout (KlakSpout: Spout for Unity, Windows D3D11/12, scoped registry)
+- https://github.com/keijiro/OscKlak (OscKlak: OSC input extension for Klak, port 9000)
+- https://openupm.com/packages/jp.keijiro.klak.motion/ (Klak Motion: procedural motion library package)
+- https://www.sidefx.com/docs/houdini/hom/commandline.html (hython, importing hou from Python, licensing)
+- https://dev.epicgames.com/documentation/en-us/unreal-engine/scripting-the-unreal-editor-using-python (editor-only Python, -run=pythonscript, init_unreal.py)
+- https://raw.githubusercontent.com/tixl3d/tixl/main/README.md (TiXL / Tooll3 features, MIT)
+- https://notch.one/ (Notch: real-time node-based motion graphics, Windows, licensing pages)
+- Failed to fetch (not used as sources): docs.blender.org API and manual pages (robots-disallowed),
+  docs.godotengine.org class_multimesh / using_multi_mesh_instance (body truncated), sources.debian.org (JS wall).
+
+## Local packages (scripts/node_modules and the bpy venv)
+- npm: gl 8.1.6, ogl 1.0.11, regl 2.1.1, twgl.js 7.0.5, babylonjs 9.39.0 (read: package entry points, `NodeMaterial`
+  `build`/`onBuildObservable`/`compiledShaders`, `Animation.evaluate`).
+- PyPI: bpy 5.3.1 (introspected node socket names per `data_type`, `Material.use_nodes` deprecation warning).

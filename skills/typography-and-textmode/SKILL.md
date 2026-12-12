@@ -1,0 +1,105 @@
+---
+name: typography-and-textmode
+description: Generative typography and text/pixel image effects. Turns font outlines into points and paths with opentype.js (also p5 textToPoints), drives variable-font axes, sets text on a path, builds grid-based posters and looping kinetic type frames. Converts images to ASCII art (measured character ramps, edge-aware), textmode/ANSI graphics (textmode.js for the browser), 1-bit dithering (Floyd-Steinberg, Atkinson, ordered Bayer), CMYK halftone dots, pixel sorting, glitch and datamosh, and limited-palette pixel art at TIC-80's 240x136. Use for kinetic typography, type posters, lettering as generative geometry, ASCII or textmode art, retro/1-bit looks, risograph-style halftone, glitch art, or when the user says 타이포그래피, 키네틱 타이포, 아스키 아트, 디더링, 하프톤, 픽셀아트, 글리치, 텍스트 모드, 폰트 아웃라인. Bundles OFL fonts (Space Grotesk variable, Space Mono), 12 seeded examples with numeric self-checks, a browser kinetic-type template and a verify script.
+---
+
+# Typography and textmode
+
+## When to use
+- Letters are the material: outlines to sample, fill, displace, plot or animate; posters on a grid;
+  variable-font weight as a parameter; text flowing along a curve.
+- An image should be re-rendered *as* characters, dots or a limited palette: ASCII, textmode/ANSI,
+  1-bit dithers, CMYK halftone, pixel art, or deliberately broken (pixel sort, glitch, datamosh).
+- Not for: data charts (use data-art), shader-only post effects at 60 fps (glsl-shaders has the
+  GPU versions of dithering/ASCII), pen-plotter path optimisation (plotter-svg).
+
+## Quick start
+```bash
+cd skills/typography-and-textmode
+(cd scripts && npm install)            # opentype.js 2.0.1 only
+bash scripts/verify.sh                 # renders all examples -> gallery/typography-and-textmode/
+cd examples && node glyph_points.mjs --out /tmp/type.svg      # one example
+python3 dithering.py --out /tmp/dither.png
+```
+Python needs numpy, Pillow, cairosvg (SVG->PNG) and fontTools (variable-font instancing for the
+Pillow test image). Every example takes `--out`, is seeded, and prints one line of stats; it exits
+non-zero when a check fails.
+
+## Examples
+Node / opentype.js (write SVG; verify rasterises with cairosvg):
+
+| file | what it shows | checks (measured here) |
+|---|---|---|
+| `glyph_points.mjs` | "TYPE" outlines flattened and resampled to even points, holes found by winding | 5 contours, 1 hole, 424 pts |
+| `variable_weights.mjs` | Space Grotesk `wght` 300→700 in 9 steps | ink area rises monotonically ×1.87 |
+| `text_on_path.mjs` | glyphs placed by arc length along a spiral, rotated to the tangent | 503 glyphs use 7203 of 7211 px |
+| `type_poster.mjs` | A-series poster on a 12-column, 12 px baseline grid | every baseline on grid, blocks on columns, inside margins |
+| `kinetic_frames.mjs` | 48-frame seamless loop of displaced outlines + contact sheet | loop error 1e-13 px, max step 3.56 px |
+
+Python / numpy + Pillow (all use the same synthetic test image from `testimage.py`):
+
+| file | what it shows | checks (measured here) |
+|---|---|---|
+| `dithering.py` | Floyd–Steinberg (serpentine, linear light), Atkinson, Bayer 8×8 | FS keeps mean (0.2856→0.2848); ramp block error FS 0.0035 |
+| `halftone_cmyk.py` | GCR separation, rotated screens C15/M75/Y0/K45, area-true dots | coverage within 0.007 of target per ink |
+| `pixel_sort.py` | brightness-interval sorting along rows | 872 runs, rows keep their pixels, runs monotonic |
+| `glitch_datamosh.py` | RGB split, slice shift, block-motion datamosh between two frames | recovers offset 6 and motion (−2, 3) |
+| `pixel_art_tic80.py` | 240×136, Sweetie 16 palette, CIELAB + Bayer between nearest pair | 10 colours, all in palette |
+| `ascii_art.py` | ramp measured from the font, aspect-correct cells, Sobel edge chars, `.txt` | tone correlation 0.891 |
+| `textmode_plasma.py` | 80×36 char/colour grid, PNG + ANSI truecolour `.ans` | every ramp char used, no missing glyphs |
+
+`templates/kinetic-type.html`: browser sketch (opentype.js from jsDelivr, canvas, frame-indexed loop,
+S saves a PNG). Serve the skill folder over http so the font can be fetched.
+
+## Workflow
+1. **Pick the font first and check coverage.** List the glyphs you need and test the cmap
+   (fontTools) — Space Mono, for instance, lacks box-drawing characters. Keep the licence file next
+   to any font you ship (OFL lets you bundle and modify, not sell the font alone, and reserved names
+   apply to modified versions).
+2. **Get geometry, not pixels, for type.** opentype.js → commands → `flatten` → `resample`
+   (`scripts/deps.mjs`). Lay out glyph by glyph with kerning; opentype.js 2.0.1's `font.getPath`
+   failed on Space Mono's GSUB, and it never does complex-script shaping (use HarfBuzz for that).
+3. **Variable fonts:** `font.variation.set({ wght })` and pass the font as `getPath`'s 5th argument.
+4. **Lay out on a grid.** Baseline unit, columns, margins as numbers; snap and assert (see
+   `type_poster.mjs`). Treat optical corrections (overshoot, tracking at large sizes) as explicit
+   offsets.
+5. **For image effects, work in the right space:** dithering error in linear light, palette
+   distance in CIELAB, halftone dot *area* proportional to coverage, ASCII ramps measured from the
+   actual font at the actual cell size.
+6. **Animate by frame index** (`phase = 2πf/N`), export numbered frames, assemble with
+   export-and-delivery. Ordered dithering doesn't shimmer between frames; error diffusion does.
+7. **Show crisp:** upscale pixel art and dithers by integers with nearest-neighbour; export type as
+   SVG outlines for print/plotter/laser.
+
+Details, kernels and gotchas: `references/techniques.md`.
+
+## Gotchas found here
+- opentype.js 2.0.1: `getPath` on whole strings throws on chained-context `ccmp` (Space Mono).
+- Without the font argument, `glyph.getPath` ignores variation settings.
+- cairosvg draws `hsl()` colours as black; write `rgb()`.
+- Pillow ellipses are 1 px wider than the radius you ask for (inclusive box).
+- Atkinson drops 1/4 of the error on purpose: highlights and shadows clip (mean 0.2686 vs 0.2856).
+- Nearest-colour-plus-dither everywhere speckles flat areas in pixel art; dither only between the
+  two nearest palette colours.
+- ASCII cells are ~1:2; sampling square cells stretches the image vertically.
+
+## Related skills
+p5js (`textToPoints`, `textToContours` in the browser), glsl-shaders (dither/ASCII as GPU passes),
+plotter-svg (outline text to pen plots), export-and-delivery (frames → video/GIF), data-art
+(typographic data pieces).
+
+## Verification status
+Run here (Linux, Node 22.23, Python 3.13, Pillow 13.0, numpy 2.5, cairosvg 2.9.1, fontTools 4.69) on 2026-12-12:
+- **`bash scripts/verify.sh`: ALL PASSED** -> `gallery/typography-and-textmode/`.
+  - All 12 examples (plus the test-image generator) exited 0 with their checks passing (numbers
+    in the tables above); 48 kinetic frames written to `gallery/.../seq/kinetic/`.
+  - All 13 PNGs passed `scripts/check_image.py` (grayscale stddev 15–107, threshold 3).
+  - Determinism: `dithering.py` and `glyph_points.mjs` give byte-identical output on a second run.
+  - `templates/kinetic-type.html`: its module script passes `node --check`.
+  - Both OFL licence files are present next to the fonts.
+- Every gallery PNG was opened and reviewed; dithering metric, halftone dot size, pixel-art
+  speckle, ASCII contrast, textmode palette/frame, text-on-path colours and the kinetic contact
+  sheet were reworked after review.
+- **Not tested here:** the browser template and textmode.js (no browser in this environment),
+  p5 `textToPoints` / `textToContours`, HarfBuzz shaping and non-Latin scripts, WOFF2 fonts,
+  real video datamosh with ffmpeg, TIC-80 itself, physical output (print, riso, plotter).

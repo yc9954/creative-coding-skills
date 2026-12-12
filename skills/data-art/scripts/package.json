@@ -1,0 +1,16 @@
+{
+  "name": "cc-data-art-headless",
+  "private": true,
+  "type": "module",
+  "description": "Headless D3 / Observable Plot / Vega-Lite rendering to SVG in Node (jsdom). PNG conversion is done by cairosvg in verify.sh.",
+  "dependencies": {
+    "@observablehq/plot": "0.6.19",
+    "d3": "7.9.2",
+    "d3-sankey": "0.12.3",
+    "jsdom": "31.2.0",
+    "topojson-client": "3.1.0",
+    "vega": "6.4.2",
+    "vega-lite": "6.5.0",
+    "world-atlas": "2.0.2"
+  }
+}

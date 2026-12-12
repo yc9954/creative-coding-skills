@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- MindAR image tracking (A-Frame): content sticks to a printed / on-screen image.
+     Compile your target image to targets.mind with MindAR's online compiler, keep it next to this file.
+     Versions as in MindAR's quick-start (mind-ar 1.2.5 + A-Frame 1.5.0). Needs camera access over HTTPS.
+     Code-only here: not run (no camera / browser). -->
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/dist/mindar-image.prod.js"></script>
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+<script>
+AFRAME.registerComponent('pulse-on-found', {             // targetFound / targetLost events on the target entity
+  init() {
+    this.el.addEventListener('targetFound', () => this.el.setAttribute('animation', 'property: scale; from: 0.6 0.6 0.6; to: 1 1 1; dur: 400'));
+    this.el.addEventListener('targetLost', () => this.el.removeAttribute('animation'));
+  }
+});
+</script></head><body>
+<a-scene mindar-image="imageTargetSrc: ./targets.mind;" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+  <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+  <a-entity mindar-image-target="targetIndex: 0" pulse-on-found>
+    <a-plane color="#00d0ff" opacity="0.5" height="0.552" width="1"></a-plane>
+    <a-ring color="#fff" radius-inner="0.2" radius-outer="0.24" position="0 0 0.01"></a-ring>
+  </a-entity>
+</a-scene></body></html>

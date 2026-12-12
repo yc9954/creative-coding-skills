@@ -1,0 +1,130 @@
+---
+name: web-3d-engines-and-dcc
+description: Builds 3D creative-coding work beyond three.js — the WebGL helpers twgl.js, regl and OGL (instancing, framebuffers, raw GLSL), Babylon.js (scene graph, keyframe animation, Node Material built in code, headless NullEngine tests) and PlayCanvas pointers on the web, plus engine and DCC tools — Unity (GPU instancing with RenderMeshInstanced, VFX Graph and Shader Graph, Keijiro's Klak packages), Godot 4 (MultiMesh, GDScript, .gdshader, headless export), Blender Python (bpy procedural meshes, Geometry Nodes built from Python, headless Cycles render with blender -b -P or pip bpy), Houdini (hython), Unreal (editor Python, Niagara) and TiXL / Notch. Includes headless renderers (headless-gl under xvfb) and verified OGL, regl, twgl, Babylon and bpy examples. Use when the user mentions Babylon, babylon.js, OGL, regl, twgl, PlayCanvas, Unity, VFX Graph, Godot, gdshader, Blender Python, bpy, geometry nodes, Houdini, Unreal, TiXL, Notch, or 바빌론 / 유니티 / 고도 / 블렌더 파이썬 / 지오메트리 노드 / 언리얼 / 후디니.
+---
+
+# Web 3D engines and DCC tools (beyond three.js)
+
+## When to use
+- A web 3D sketch where three.js is not the right fit: you want a thin WebGL layer (**twgl.js**), a
+  functional and stateless pipeline (**regl**), a tiny scene graph with raw GLSL (**OGL**), or a full engine
+  with tooling (**Babylon.js**, **PlayCanvas**).
+- Procedural content in **Blender** through Python (bpy), meaning meshes, Geometry Nodes and batch renders.
+- Porting a creative idea into **Unity**, **Godot**, **Houdini**, **Unreal**, **TiXL** or **Notch**.
+- Not for three.js itself (use the `threejs` skill), WebGPU/WGSL compute (`webgpu-wgsl`), or a single 2D
+  fragment shader (`glsl-shaders`).
+
+## Quick start
+```bash
+cd skills/web-3d-engines-and-dcc/scripts && npm install      # gl, ogl, regl, twgl.js, babylonjs
+node ../examples/regl/regl-phyllotaxis.mjs --out regl.png --size 800x800   # re-runs itself under xvfb-run
+node ../examples/ogl/ogl-instanced-city.mjs --out ogl.png
+node ../examples/twgl/twgl-torus-ring.mjs --out twgl.png --time 0.6
+node ../examples/babylon/babylon-nullengine.mjs              # scene logic checks, no GPU
+python -m venv v && v/bin/pip install bpy                    # Python must match the wheel (bpy 5.3 = 3.13)
+v/bin/python ../examples/blender/bpy_knot_beads.py --out knot.png    # or: blender -b -P file.py -- --out knot.png
+bash verify.sh                                               # everything -> gallery/web-3d-engines-and-dcc/
+```
+
+## Choosing a tool
+| Need | Use |
+|---|---|
+| Raw GLSL, no framework, little boilerplate | twgl.js (`createProgramInfo`, `primitives`, `m4`, `createFramebufferInfo`) |
+| Many passes, instancing, data-viz, predictable state | regl (`regl({...})` commands with `regl.prop`) |
+| Small scene graph, your own shaders | OGL (Renderer/Camera/Transform/Mesh/Program) |
+| Engine with PBR, physics, GUI, node materials, XR, WebGPU | Babylon.js; PlayCanvas if you want an editor workflow |
+| Offline procedural modelling and final-quality stills or animation | Blender bpy + Geometry Nodes + Cycles |
+| Native interactive installation, game-engine VFX | Unity (VFX Graph) or Godot (MultiMesh + shaders); Unreal (Niagara) |
+| Procedural assets with a node-based simulation workflow | Houdini (hython) |
+| Live VJ or show visuals in a node graph | TiXL (open source) or Notch (commercial) |
+
+## Workflow
+1. Prototype the look as a shader or small web sketch. Verify it headlessly where you can, then move it to the target engine.
+2. Make every example deterministic. Seed RNGs (`mulberry32`, `RandomNumberGenerator.seed`, a VFX `startSeed`,
+   `cycles.seed`), and drive animation by frame number (`ctx.tick`, `Time.frameCount`, `goToFrame`).
+3. Check numbers, not just pixels:
+   - world positions after parenting
+   - animation values at fixed frames
+   - evaluated vertex counts in Blender
+   - a projected point in twgl
+4. Render a PNG and **look at it**. Then run the repo's `scripts/check_image.py`, which catches blank output.
+
+## Core patterns (details in references/)
+- **twgl:** `programInfo` plus `bufferInfo`, then `setBuffersAndAttributes`, `setUniforms` and `drawBufferInfo`.
+  Render-to-texture is `createFramebufferInfo`, `bindFramebufferInfo(gl, fbi)`, then a blit with `bindFramebufferInfo(gl, null)`.
+- **regl:** describe a command once (vert, frag, attributes with `divisor: 1` for instances, uniforms and
+  framebuffer), then call it with props each frame. `regl.framebuffer` gives offscreen passes and ping-pong.
+- **OGL:** create `new Renderer({ webgl: 2 })` and check `renderer.isWebgl2` to choose the GLSL dialect. Mark instanced attributes with `instanced: 1`.
+- **Babylon:** for headless tests, use `new NullEngine()` with `new Scene(engine)`, and read
+  `TransformNode.getAbsolutePosition()` and `Animation.evaluate(frame)`.
+  Build Node Materials in code from InputBlock, TransformBlock and the Vertex/FragmentOutputBlock, then call
+  `addOutputNode` and `build()`. `serialize()` and `NodeMaterial.Parse()` round-trip the graph.
+- **Blender:** `mesh.from_pydata`, then a Geometry Nodes group created with
+  `bpy.data.node_groups.new(name, 'GeometryNodeTree')` and `interface.new_socket(...)`.
+  Attach it with `obj.modifiers.new(name, 'NODES').node_group = ng`, read the result with
+  `evaluated_get(depsgraph).to_mesh()`, and render with Cycles on the CPU (`bpy.ops.render.render(write_still=True)`).
+- **Unity:** `Graphics.RenderMeshInstanced(rp, mesh, 0, matrices, count, start)` every frame, in batches of 511 or fewer.
+  For VFX Graph, use `ExposedProperty` and `SetFloat/SetVector3`, plus `SendEvent` for bursts.
+- **Godot:** set the `MultiMesh` format, then `instance_count`, then `set_instance_transform` and `set_instance_color`.
+  The `.gdshader` uses `INSTANCE_ID` for per-instance phase.
+
+## Gotchas
+- **headless-gl is WebGL 1 only** and needs an X server. `scripts/headless.mjs` re-runs the script under
+  `xvfb-run -a` and supplies a fake canvas. Libraries that need WebGL2, such as three r163+, can't draw on it.
+- twgl's FBO code does `instanceof WebGLTexture` checks. Without browser globals it throws "unknown attachment type",
+  so the harness defines the `WebGL*` globals and `Symbol.toStringTag`.
+- **regl framebuffers have depth.** Clear depth (`regl.clear({depth: 1, framebuffer})`) or set `depth: {enable: false}`.
+  Otherwise the second frame, or a never-cleared buffer, shows nothing.
+- `readPixels` is bottom-up, so flip the rows before writing a PNG.
+- Babylon `NodeMaterial.build()` is **asynchronous** under NullEngine. Wait for `onBuildObservable`. Until then,
+  `compiledShaders` holds only comment headers, and the console says "Build is already in progress".
+- Babylon in Node: `require('babylonjs')` (UMD). It logs a "Babylon.js vX - Null engine" banner, which you can filter out in CI.
+- **Blender argument order matters:** in `blender -b file.blend -o out -f 1`, the output must come before the frame and after the file.
+  Script arguments go after `--`. Add `--python-exit-code 1` so errors fail the process.
+- **pip bpy** supports exactly one Python minor version per release, and the wheel is large (about 430 MB, 1.1 GB installed).
+- Blender 4.x/5.x node sockets depend on `data_type` (Compare INT has only `A` and `B`), so address sockets **by name**.
+  Ico Sphere `Subdivisions = 1` is the 12-vertex base icosahedron, so Subdivisions 3 gives 162 verts.
+- Blender 5.x deprecates `Material.use_nodes`, because new materials and worlds already have node trees.
+  The default AgX view transform lifts the blacks, so set `view_transform = 'Standard'` for graphic looks.
+- Unity throws if the material lacks `enableInstancing`. RenderMeshInstanced draws only in the current frame.
+- Godot: changing `MultiMesh.transform_format` after `instance_count` is not allowed.
+  `TIME` in shaders wraps at 3600 s, so derive animation from your own uniform for long shows.
+- Unreal Python runs only in the editor, never in packaged builds. Houdini's `import hou` takes a licence.
+
+## Where to look next
+- `references/web-engines.md`: twgl, regl, OGL, Babylon and PlayCanvas patterns, plus how the headless harness works.
+- `references/dcc-tools.md`: Blender bpy (CLI, Geometry Nodes, Cycles), Unity, Godot, Houdini, Unreal, TiXL and Notch.
+- `references/sources.md`: pages actually opened.
+- Examples:
+  - `examples/ogl/ogl-instanced-city.mjs`: 576 instanced boxes, wave height
+  - `examples/regl/regl-phyllotaxis.mjs`: 3000 instanced petals into an FBO, then a post pass
+  - `examples/twgl/twgl-torus-ring.mjs`: primitives, FBO, blit
+  - `examples/babylon/babylon-nullengine.mjs`: graph, animation and Node Material checks
+  - `examples/blender/bpy_knot_beads.py`: trefoil tube plus random beads via Geometry Nodes, rendered with Cycles
+  - `examples/unity/*.cs`, `examples/godot/*`: code only
+- Helpers: `scripts/headless.mjs` (context, fake canvas, PNG writer) and `scripts/verify.sh`.
+
+## Verification status
+Run in this repo on Linux (node 22, Mesa llvmpipe, xvfb-run), 2026-12-12. `bash skills/web-3d-engines-and-dcc/scripts/verify.sh` printed `verify: ALL PASSED` in about 6 s:
+- **Rendered headlessly on headless-gl (WebGL1) and inspected visually:**
+  - OGL: 576 instances in one draw, WebGL1 fallback, 46.8% coverage
+  - regl: 3000 instances, 69.6% coverage
+  - twgl: origin projects to (0, 0); the centre pixel is the purple torus, rgb(187,114,255)
+  - All pass `check_image.py`, with stddev 37.6, 40.2 and 54.1.
+- **Babylon.js 9.39 NullEngine:** 10 numeric checks pass:
+  - child world position (2, 1, -2) under a rotated, scaled parent
+  - AABB 2×2
+  - linear and eased keyframes at fixed frames (π/2, 3π/2, 1.5, 0.375)
+  - `goToFrame(20)` sets 2π/3
+  - generated Node Material GLSL contains the uniform and the transform chain
+  - `serialize`/`Parse` round-trips 8 blocks
+- **Blender bpy 5.3.1** (pip wheel, Python 3.13 venv, no Blender binary):
+  - Geometry Nodes evaluated to exactly 12600 vertices (expected count)
+  - Cycles CPU rendered at 24 samples, 640×480, in about 3 s, stddev 65.2, inspected visually
+  - `verify.sh` looks for `$CC_BPY_PYTHON`, then `~/.cache/cc-bpy-venv`, then `blender`, and prints SKIPPED if none exists
+  - The `blender -b -P` path itself was not run (no binary).
+- **Untested (code only, no runtime here):**
+  - Unity C# (`InstancedPhyllotaxis.cs`, `VfxGraphDriver.cs`)
+  - Godot GDScript + `.gdshader`, the Godot CLI commands and export
+  - PlayCanvas, Houdini, Unreal, TiXL and Notch notes
+  - Babylon/PlayCanvas pixel rendering (not attempted; NullEngine draws nothing)

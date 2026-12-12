@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Pts.js - UNTESTED here (no browser). Pts.quickStart(selector, bg) creates the global `space`
+     (CanvasSpace) and `form`; space.add(fn) registers an animate callback; space.play() starts it. -->
+<html><head><meta charset="utf-8"><title>pts pointer</title>
+<style>html,body{margin:0;height:100%;background:#123}#pt{width:100%;height:100%}</style>
+<script src="https://cdn.jsdelivr.net/npm/pts/dist/pts.min.js"></script></head>
+<body><div id="pt"></div>
+<script>
+Pts.quickStart('#pt', '#112233');
+const grid = [];
+space.add({
+  start: (bound) => {
+    for (let y = 40; y < space.height; y += 40)
+      for (let x = 40; x < space.width; x += 40) grid.push(new Pt(x, y));
+  },
+  animate: (time, ftime) => {
+    for (const p of grid) {
+      const d = space.pointer.$subtract(p);                 // vector to the pointer
+      const len = Math.max(d.magnitude(), 1);
+      const tip = p.$add(d.$divide(len).multiply(Math.min(len, 18)));
+      form.strokeOnly('#ffd166', 2).line([p, tip]);
+      form.fillOnly('#ef476f').point(p, 2.5, 'circle');
+    }
+  },
+});
+space.bindMouse().bindTouch().play();
+</script>
+</body></html>

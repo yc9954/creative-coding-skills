@@ -1,0 +1,10 @@
+{
+  "name": "cc-physics-headless",
+  "private": true,
+  "type": "module",
+  "description": "Headless physics examples: matter-js rigid bodies rendered with @napi-rs/canvas.",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "matter-js": "^0.20.0"
+  }
+}

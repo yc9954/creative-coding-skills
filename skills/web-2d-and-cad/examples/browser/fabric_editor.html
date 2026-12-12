@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- Fabric.js v6+/v7 (ES module named exports) - UNTESTED here (no browser). An interactive
+     editor: objects are selectable, draggable, scalable; canvas.toSVG() / toJSON() export the scene.
+     Node rendering needs node-canvas (fabric/node), which was not installed here. -->
+<html><head><meta charset="utf-8"><title>fabric editor</title>
+<style>body{margin:0;background:#eee;font:14px sans-serif}canvas{background:#fff}</style></head>
+<body><canvas id="c" width="800" height="500"></canvas><br>
+<button id="svg">download SVG</button>
+<script type="module">
+import { Canvas, Rect, Circle, Textbox } from 'https://cdn.jsdelivr.net/npm/fabric@7/+esm';
+
+const canvas = new Canvas('c', { backgroundColor: '#fdf6e3' });
+canvas.add(new Rect({ left: 80, top: 80, width: 160, height: 110, fill: '#ef476f', rx: 12, ry: 12, angle: -8 }));
+canvas.add(new Circle({ left: 320, top: 140, radius: 70, fill: '#06d6a0', stroke: '#2b2d42', strokeWidth: 4 }));
+canvas.add(new Textbox('drag, rotate, scale me', { left: 470, top: 300, width: 260, fontSize: 28, fill: '#2b2d42' }));
+canvas.on('object:modified', (e) => console.log('modified', e.target.type, Math.round(e.target.left), Math.round(e.target.top)));
+
+document.getElementById('svg').onclick = () => {
+  const blob = new Blob([canvas.toSVG()], { type: 'image/svg+xml' });
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'fabric.svg' });
+  a.click();
+};
+</script>
+</body></html>

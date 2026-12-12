@@ -1,0 +1,22 @@
+# systemd unit for an always-on installation on a Raspberry Pi (or any Linux box).
+# Install: sudo cp installation.service /etc/systemd/system/ && sudo systemctl enable --now installation
+# Restarts the app if it crashes; the watchdog restarts it if it stops calling sd_notify("WATCHDOG=1").
+# Untested in this repo (no systemd here); paths and user are placeholders.
+[Unit]
+Description=Creative coding installation
+After=network-online.target graphical.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/installation
+ExecStart=/usr/bin/python3 /home/pi/installation/main.py
+Restart=always
+RestartSec=3
+# Uncomment if main.py sends sd_notify WATCHDOG pings (python: pip install sdnotify)
+# Type=notify
+# WatchdogSec=30
+Environment=DISPLAY=:0
+
+[Install]
+WantedBy=graphical.target

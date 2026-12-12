@@ -1,0 +1,32 @@
+# Sources (opened while writing this skill)
+- https://github.com/terkelg/awesome-creative-coding — list of creative-coding libraries this skill picks from (2D, vector, CAD).
+- https://mattdesl.github.io/canvas-sketch/docs/api.html — canvas-sketch API: sketch/render functions, settings (dimensions, units, pixelsPerInch, orientation), render props.
+- https://maker.js.org/docs/basic-drawing — Maker.js paths and models, built-in models (RoundRectangle, BoltRectangle, Star, Slot, Ring, ConnectTheDots).
+- https://maker.js.org/docs/exporting — Maker.js toSVG / toDXF, units, layers and layerOptions.
+- https://cdn.jsdelivr.net/npm/@jscad/modeling@2.13.0/README.md — @jscad/modeling package: primitives, booleans, transforms, extrusions, measurements.
+- https://jscad.app/docs/tutorial-02_modelingBasics.html — JSCAD modelling basics: primitives, booleans, transforms.
+- https://cdn.jsdelivr.net/npm/@jscad/stl-serializer@2.1.23/README.md — STL serializer: serialize({ binary }, geometry).
+- http://paperjs.org/reference/pathitem — Paper.js PathItem: unite, intersect, subtract, exclude, divide; area.
+- https://cdn.jsdelivr.net/npm/paper@0.17.0/README.md — Paper.js in Node: paper-jsdom and paper-jsdom-canvas packages.
+- https://github.com/rough-stuff/rough/wiki — Rough.js shapes and options (roughness, bowing, seed, fill, fillStyle, hachure options).
+- https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/generator.d.ts — RoughGenerator typings: toPaths(), opsToPath().
+- https://raw.githubusercontent.com/jonobr1/two.js/dev/README.md — Two.js renderers (svg, canvas, webgl) and headless Node use with a polyfilled canvas.
+- https://zzz.dog/shapes — Zdog shapes (Box faces, Cylinder, Hemisphere, Cone, Ellipse, Shape stroke).
+- https://zzz.dog/extras — Zdog without Illustration: Anchor.updateGraph() and renderGraphCanvas(ctx).
+- https://pixijs.com/8.x/guides/getting-started/quick-start.md — Pixi.js v8: new Application(), await app.init(), app.canvas, ticker.
+- https://ptsjs.org/guide/get-started-0100 — Pts.js: quickStart, space.add({ start, animate }), form, bindMouse/play.
+- https://cdn.jsdelivr.net/npm/fabric@7.3.1/README.md — Fabric.js 7: ES module imports, Node usage via fabric/node with node-canvas.
+- https://www.Github.com/thi-ng/umbrella — thi.ng/umbrella monorepo: package list, move to Codeberg (GitHub read-only mirror).
+- https://github.com/reindernijhoff/turtletoy-package — Turtletoy API (Turtle methods, Canvas, walk loop) as a package.
+- https://learncgames.com/?p=1715 — tixy.land: a 16x16 grid driven by one function of t, i, x, y.
+- https://clare-wiki.herokuapp.com/pages/coding/webdev/js/tixy-land — tixy.land rules: negative values red, size 0..1, meaning of t, i, x, y.
+
+Opened but not used (empty or metadata only): https://pixijs.com/8.x/guides/basics/getting-started,
+https://coe.psu.ac.th/ad/tixy/index.html.
+
+Local evidence (run here, Node 22 + Python 3, packages from scripts/package.json):
+- makerjs 0.19, @jscad/modeling 2.13 + @jscad/stl-serializer, paper-jsdom 0.17, two.js 0.8, zdog 1.1,
+  roughjs 4.6.6, @napi-rs/canvas, cairosvg — every example in examples/ (except browser/) runs.
+- roughjs 4.6.6 bundle (scripts/node_modules/roughjs/bundled/rough.cjs.js): the dots filler calls
+  Math.random(); toPaths() calls opsToPath() without a precision argument.
+- T-junction / closure numbers in fabrication.md come from scripts/stl_tool.py on JSCAD output.

@@ -1,0 +1,4 @@
+// Glicol (runs in the browser at glicol.org or as a Rust library). Untested in this repo.
+// A sine at 440 Hz whose amplitude is modulated by a slow sine (a reference chain starts with ~).
+o: sin 440 >> mul ~amp
+~amp: sin 1.0 >> mul 0.3 >> add 0.5

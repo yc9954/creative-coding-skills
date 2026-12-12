@@ -1,0 +1,8 @@
+{
+ "js_vs_numpy_max_abs_diff": 1.1102230246251565e-16,
+ "equal_power_power_range": [
+  0.9999999999999998,
+  1.0000000000000002
+ ],
+ "linear_pan_centre_power_db": -3.010299956639812
+}

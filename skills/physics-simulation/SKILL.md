@@ -1,0 +1,106 @@
+---
+name: physics-simulation
+description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, Position Based Fluids, fixed-timestep loops, and matter-js rigid bodies headless in Node; plus a guide to choosing matter-js, Rapier, cannon-es, Oimo.js, Ammo.js or Box2D. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice.
+---
+
+# Physics simulation for creative coding
+
+Small numpy / Node programs you can copy into p5, three.js, canvas or a render pipeline. Every
+example prints a physical check (energy, constraint error, divergence, rest) and renders a PNG.
+
+## When to use
+- Motion that should feel physical: ropes, cloth, jelly, bouncing, orbits, sprays, smoke, liquid.
+- UI / animation easing that must be smooth at any frame rate (springs).
+- Rigid stacks, dominoes, ragdoll-ish toys → an engine (matter-js here; see references/engines.md).
+- Flocking/boids → the generative-algorithms skill. GPU fluids/shaders → glsl-shaders skill.
+
+## Quick start
+```bash
+python3 examples/verlet_cloth.py --out cloth.png        # any example: --out <png>, prints its checks
+(cd scripts && npm install)                              # once: matter-js + @napi-rs/canvas
+node examples/matter_stack.mjs --out stack.png
+bash scripts/verify.sh                                   # everything -> <repo>/gallery/physics-simulation
+```
+Open the PNG and look at it before telling the user it is done.
+
+## Pick the job
+| Want | Start from | Core idea |
+|---|---|---|
+| Which integrator? | `examples/integrators.py` | Euler gains energy; symplectic Euler/Verlet keep it bounded; RK4 accurate but drifts slowly |
+| Frame-rate independent sim | `examples/fixed_timestep.py` | accumulator + fixed dt + interpolation; count steps as integers |
+| UI/motion springs | `examples/springs.py` | exact critically damped spring with a half-life knob |
+| Rope / chain / hair strand | `examples/verlet_rope.py` | Verlet + stick projection + obstacle projection, substeps |
+| Cloth / flag / curtain | `examples/verlet_cloth.py` | 3D Verlet, structural + shear sticks, graph-coloured Gauss-Seidel |
+| Jelly / blobs | `examples/soft_body.py` | mass-spring lattice + pressure ring (P·A = const) |
+| Sprays, sparks, trails | `examples/particles.py` | forces: drag, softened attractors, curl swirl; additive long exposure |
+| Orbits / galaxies | `examples/nbody.py` | leapfrog KDK + softening |
+| Balls / billiards / gas | `examples/collisions.py` | uniform grid broadphase, impulses, de-overlap |
+| Smoke / ink / marbling | `examples/stable_fluids.py` | Stam's step order, semi-Lagrangian advection, FFT projection |
+| Splashy liquid | `examples/pbf.py` | Position Based Fluids: density constraint + s_corr + XSPH |
+| Boxes, stacks, dominoes | `examples/matter_stack.mjs` | matter-js headless, fixed delta, seeded |
+
+## Workflow
+1. **Pick units and dt first.** Pixels + px/s² for 2D toys, metres for engines (Box2D/Rapier/cannon).
+   Fixed dt (1/60 or 1/120) plus substeps; never wall-clock dt inside the integrator.
+2. **Choose the integrator** by the table in references/integrators-and-constraints.md
+   (default: semi-implicit Euler for particles, Verlet for constraints, leapfrog for orbits).
+3. **Constraints as projections** (PBD) when things must not stretch; springs when they should wobble.
+4. **Seed everything** (`np.random.default_rng(seed)`, own LCG in JS, `Common._seed` for matter-js).
+5. **Print a physical check** while developing: energy drift, constraint strain, max speed at rest,
+   divergence. A sim that "looks fine" for 2 s can explode at second 30.
+6. **Render separately from simulating**: store states, draw with PIL/canvas/p5/three. For video,
+   frames → the export-and-delivery skill.
+
+## Core patterns
+```python
+# Verlet + constraint relaxation (rope/cloth)
+new = p + (p - prev) * 0.999 + g * h * h; prev, p = p, new
+for _ in range(iters):                       # stick: move both ends by inverse mass
+    d = p[b] - p[a]; L = norm(d); c = (L - rest) / (L * (wa + wb)); p[a] += wa*c*d; p[b] -= wb*c*d
+# leapfrog (orbits)
+v += 0.5*dt*acc(x); x += dt*v; v += 0.5*dt*acc(x)
+# accumulator
+acc += min(frame_dt, 0.25)
+while acc >= DT: prev, cur = cur, step(cur, DT); acc -= DT
+draw(lerp(prev, cur, acc / DT))
+```
+
+## Gotchas
+- Explicit Euler on any oscillator or orbit blows up; springs with large `k` need substeps or the
+  exact spring solution.
+- Long chains stretch: more substeps beat more iterations (rope: 8x10 → 0.2 % vs 1x30 → ~4 %).
+- Pinning cloth at two corners concentrates load there (max strain 12 % even when mean is 0.5 %).
+- Stam's Gauss-Seidel projection on a collocated grid does not drive central-difference divergence
+  to zero (checkerboard modes); it only looks incompressible. FFT projection is exact on periodic grids.
+- PBF without the CFM epsilon explodes at the free surface; without s_corr particles clump.
+- Grid broadphase cell must be >= the largest diameter or contacts are missed.
+- matter-js is in pixels with gravity scale 0.001; Box2D/Rapier/cannon-es want metres.
+- Determinism needs fixed dt, same insertion order and seeded RNG; across machines record positions.
+
+## Where to look next
+- references/integrators-and-constraints.md: integrators, PBD, springs, fixed step, determinism.
+- references/fluids.md: Stable Fluids details and limits, PBF equations, SPH-lite, rendering.
+- references/engines.md: matter-js vs Rapier vs cannon-es vs Oimo.js vs Ammo.js vs Box2D, with loops.
+- references/sources.md: what each claim rests on.
+
+## Verification status
+`bash scripts/verify.sh` (run here, all passed; numbers from that run):
+- Integrators: pendulum dt 0.05, 200 s: |dE|/E0 Euler 3.2e1, symplectic Euler 6.7e-2, Verlet 4.7e-3,
+  RK4 4.3e-4; Kepler e = 0.6, 20 orbits: Euler 0.85, Verlet 7.4e-4, RK4 4.9e-7.
+- Fixed step: 60 Hz, 144 Hz and jittery render clocks give bit-identical final state; dt = frame
+  time gives three different results.
+- Springs: critical spring within 1e-3 of target after 1.0 s (half-life 0.15 s), zero overshoot,
+  60 fps vs 8 fps agree to 4e-16; naive Euler at 8 fps diverges.
+- Rope: stick error 0.17 % mean, 1.1 % worst frame, no obstacle penetration.
+- Cloth: mean strain 3.25 / 1.90 / 0.84 / 0.51 % for 1 / 2 / 4 / 8 iterations (4 substeps).
+- Soft bodies: at rest (max speed 4.2 px/s), pressure blob area 0.94 of rest, jelly mean strain 0.85 %.
+- Particles: terminal velocity g/k matched to 7e-10. n-body: leapfrog |dE/E| 5e-7, |dL/L| 2e-15
+  (Euler 9e-2, 1e-2). Elastic disks: |dKE|/KE 1.5e-16, KS distance to Boltzmann 0.025.
+- Stable fluids: divergence after FFT projection 2e-14 of before; Stam-style iteration on the same
+  field: 0.92 (20 iters), 0.65 (200 iters).
+- PBF: compression error 3.9 % → 2.1 % → 1.1 % (0 / 4 / 16 iterations), all particles in the box.
+- matter-js 0.20.0: 43 bodies at rest (max speed 1e-5 px/step), two runs bit-identical.
+- Every PNG passes `scripts/check_image.py`; springs and matter_stack re-render pixel-identical.
+
+**Not tested:** Rapier, cannon-es, Oimo.js, Ammo.js and Box2D (reference notes and snippets only;
+not installed here); real-time browser playback of any example; performance beyond the sizes shown.

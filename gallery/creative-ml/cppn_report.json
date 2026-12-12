@@ -1,0 +1,6 @@
+{
+ "deterministic": true,
+ "res_independence_mean_abs_err_0_255": 0.06871651801642298,
+ "p99_abs_err": 0.5168742635673093,
+ "sha256_first16": "ebc49af4d6ac55be"
+}

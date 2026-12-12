@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- CPPN in the browser with TensorFlow.js: move the mouse to walk the latent space, click to save a
+     4096 px PNG (same network, re-queried at high resolution). Serve over http (e.g. python3 -m http.server)
+     next to cppn_tf.js and cppn_weights.json (written by: python3 cppn.py out/). Untested in a real browser. -->
+<html><head><meta charset="utf-8"><title>CPPN (tfjs)</title>
+<style>body{margin:0;background:#111;display:grid;place-items:center;height:100vh}canvas{width:min(90vw,90vh)}</style>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+</head><body><canvas id="c" width="384" height="384"></canvas>
+<script type="module">
+import { cppnTF } from './cppn_tf.js';
+const { W, b, z } = await (await fetch('./cppn_weights.json')).json();
+await tf.ready();                                         // WebGL backend when available, else CPU
+const canvas = document.getElementById('c');
+let zCur = z.slice(), busy = false;
+
+async function draw(target, size, zz) {
+  const img = cppnTF(tf, W, b, zz, size, size);
+  await tf.browser.toPixels(img, target);                 // float 0..1 RGB -> canvas
+  img.dispose();
+}
+canvas.addEventListener('mousemove', async (e) => {
+  if (busy) return; busy = true;                          // drop events while a frame is computing
+  const r = canvas.getBoundingClientRect();
+  const u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
+  zCur = z.map((zi, i) => zi * Math.cos(u * Math.PI) + Math.sin((i + 1) * 1.7) * Math.sin(u * Math.PI) + (v - 0.5) * (i % 2 ? 1 : -1));
+  await draw(canvas, 384, zCur); busy = false;
+});
+canvas.addEventListener('click', async () => {             // print-resolution render, tiled to bound memory
+  const N = 4096, T = 512, big = document.createElement('canvas'); big.width = big.height = N;
+  const ctx = big.getContext('2d'), tile = document.createElement('canvas');
+  for (let ty = 0; ty < N; ty += T) for (let tx = 0; tx < N; tx += T) {
+    const s = 2 / N, cx = (tx + T / 2 - N / 2) * s, cy = (ty + T / 2 - N / 2) * s;
+    const img = cppnTF(tf, W, b, zCur, T, T, { center: [cx, cy], zoom: N / T });
+    await tf.browser.toPixels(img, tile); img.dispose(); ctx.drawImage(tile, tx, ty);
+  }
+  const a = document.createElement('a'); a.download = 'cppn_4096.png'; a.href = big.toDataURL(); a.click();
+});
+await draw(canvas, 384, zCur);
+</script></body></html>

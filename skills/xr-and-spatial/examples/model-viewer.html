@@ -1,0 +1,13 @@
+<!doctype html>
+<!-- <model-viewer>: one tag for a 3D model on the web + "View in your space" AR.
+     Android: WebXR or Scene Viewer; iOS: Quick Look via the USDZ in ios-src. Code-only here. -->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+<style>model-viewer{width:100vw;height:100vh;background:#111}</style></head><body>
+<model-viewer src="./sculpture.glb" ios-src="./sculpture.usdz" alt="Generative sculpture"
+  ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor"
+  camera-controls auto-rotate shadow-intensity="1" exposure="1.1"></model-viewer>
+<script type="module">
+const mv = document.querySelector('model-viewer');
+mv.addEventListener('ar-status', (e) => console.log('AR status:', e.detail.status));   // e.g. session-started
+</script></body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "cc-webgpu-headless",
+  "private": true,
+  "type": "module",
+  "description": "Headless WebGPU (Dawn node bindings) runner + WGSL validation for the webgpu-wgsl skill.",
+  "dependencies": {
+    "webgpu": "0.6.2",
+    "wgsl_reflect": "1.6.0"
+  }
+}

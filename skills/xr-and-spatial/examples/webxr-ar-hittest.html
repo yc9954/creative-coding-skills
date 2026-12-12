@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- WebXR immersive-ar with three.js: hit-test reticle on real surfaces, tap to place, anchors when available.
+     Needs HTTPS (or localhost) and an AR-capable browser (e.g. Chrome on an ARCore Android phone).
+     Code-only here: JS syntax-checked; never run on a device. See the threejs skill for scene basics. -->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebXR AR hit-test</title><style>body{margin:0}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { ARButton } from 'three/addons/webxr/ARButton.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });   // alpha: camera shows through
+renderer.setPixelRatio(devicePixelRatio); renderer.setSize(innerWidth, innerHeight);
+renderer.xr.enabled = true;
+document.body.appendChild(renderer.domElement);
+document.body.appendChild(ARButton.createButton(renderer, {
+  requiredFeatures: ['hit-test'], optionalFeatures: ['anchors', 'dom-overlay'],
+  domOverlay: { root: document.body } }));
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.01, 20);   // metres
+scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 2.5));
+const reticle = new THREE.Mesh(new THREE.RingGeometry(0.06, 0.08, 32).rotateX(-Math.PI / 2),
+                               new THREE.MeshBasicMaterial({ color: 0x00ffcc }));
+reticle.matrixAutoUpdate = false; reticle.visible = false; scene.add(reticle);
+
+let hitTestSource = null, lastHit = null;
+const anchored = [];                                        // {anchor, mesh}
+renderer.xr.addEventListener('sessionstart', async () => {
+  const session = renderer.xr.getSession();
+  const viewer = await session.requestReferenceSpace('viewer');
+  hitTestSource = await session.requestHitTestSource({ space: viewer });
+  session.addEventListener('end', () => { hitTestSource = null; });
+});
+
+const controller = renderer.xr.getController(0);           // screen tap = 'select' in handheld AR
+controller.addEventListener('select', async () => {
+  if (!reticle.visible) return;
+  const mesh = new THREE.Mesh(new THREE.IcosahedronGeometry(0.06, 2),
+    new THREE.MeshStandardMaterial({ color: new THREE.Color().setHSL(Math.random(), 0.7, 0.55), flatShading: true }));
+  mesh.matrixAutoUpdate = false; mesh.matrix.copy(reticle.matrix); scene.add(mesh);
+  if (lastHit && lastHit.createAnchor) {                    // WebXR Anchors module (Chromium only so far)
+    try { anchored.push({ anchor: await lastHit.createAnchor(), mesh }); } catch (e) { /* keep static pose */ }
+  }
+});
+scene.add(controller);
+
+renderer.setAnimationLoop((t, frame) => {
+  if (frame && hitTestSource) {
+    const ref = renderer.xr.getReferenceSpace();
+    const hits = frame.getHitTestResults(hitTestSource);
+    lastHit = hits[0] || null;
+    const pose = lastHit && lastHit.getPose(ref);
+    reticle.visible = !!pose;
+    if (pose) reticle.matrix.fromArray(pose.transform.matrix);
+    for (const { anchor, mesh } of anchored) {              // anchors keep objects locked as tracking refines
+      if (!frame.trackedAnchors || !frame.trackedAnchors.has(anchor)) continue;
+      const ap = frame.getPose(anchor.anchorSpace, ref);
+      if (ap) mesh.matrix.fromArray(ap.transform.matrix);
+    }
+  }
+  renderer.render(scene, camera);
+});
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight); });
+</script></body></html>

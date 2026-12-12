@@ -1,0 +1,54 @@
+# Physics engines for creative coding: which one when
+
+Write your own integrator (examples/) when you need a few hundred particles, ropes, cloth, springs or
+a stylised fluid: it is short, deterministic and you control every knob. Reach for an engine when you
+need **rigid bodies with friction, stacking, joints and many shapes**; that is where hand-written code
+gets hard (contact manifolds, warm starting, sleeping, CCD).
+
+| Engine | Dim | Runtime | Pick it when | Notes |
+|---|---|---|---|---|
+| **matter-js** | 2D | plain JS (npm `matter-js`) | Browser toys, p5/canvas pieces, posters with stacks and dominoes; runs headless in Node | `Engine.update(engine, delta)`, default delta 16.666 ms; `positionIterations` 6, `velocityIterations` 4, `constraintIterations` 2 by default; gravity `scale` 0.001 (pixels, not metres). Tested here (examples/matter_stack.mjs). |
+| **Rapier** | 2D + 3D | Rust → WASM (npm `@dimforge/rapier2d`, `@dimforge/rapier3d`, `-compat` variants embed the WASM as base64) | Serious 2D/3D rigid bodies on the web, many bodies, joints, character controllers | Async init: `import('@dimforge/rapier2d')` or `await RAPIER.init()` for compat builds; SI units (`{x:0, y:-9.81}`); you call `world.step()` in your own loop. Not run here. |
+| **cannon-es** | 3D | plain JS (npm `cannon-es`, pmndrs fork of cannon.js) | three.js scenes with boxes, spheres, a few constraints; simple API | SI units; `world.fixedStep()` once per frame (1/60 default) or `world.step(dt, timeSinceLast)`; shapes: Sphere, Box, Plane, Cylinder, ConvexPolyhedron, Particle, Heightfield, Trimesh (some Trimesh pairs not implemented). Not run here. |
+| **Oimo.js** | 3D | plain JS (npm `oimo`) | Very light 3D (sphere/box/cylinder) when bundle size matters | Port of OimoPhysics (AS3); joints: distance, hinge, prismatic, slide, wheel; docs marked "in progress"; author points to a newer worker version. Not run here. |
+| **Ammo.js** | 3D | Bullet compiled with Emscripten (asm.js/WASM) | You need Bullet features: soft bodies (rope, cloth, volume), vehicles, heightfields | Everything is `new Ammo.btVector3(...)`, getters `get_m_*`; only classes in `ammo.idl` are wrapped; you manage memory manually. Not run here. |
+| **Box2D** | 2D | C (v3) / WASM ports (npm `box2d-wasm` wraps v2.4.1) | Robust 2D stacking, joints, game feel; the reference 2D engine | Tuned for metres-kilograms-seconds; moving objects 0.1–10 m; **never use pixels as units**; v3 recommends a fixed step (60 Hz usually high quality, no larger than 1/30 s) and 4 sub-steps. Not run here. |
+
+## Rules of thumb
+- **Units.** Box2D/Rapier/cannon-es want metres. Keep a `PX_PER_M` (e.g. 50) and scale only when
+  drawing. matter-js works in pixels; its default gravity is already scaled for that.
+- **Fixed delta always.** Call the engine with a constant step and run several steps per frame with an
+  accumulator (see `examples/fixed_timestep.py`). Variable delta changes the results with the frame
+  rate (measured in that example: three render clocks give three different trajectories).
+- **Determinism** across runs on the same machine and build: same initial state, same insertion
+  order, same fixed delta, seeded randomness (`examples/matter_stack.mjs` checks bit-identical
+  positions). Across browsers/CPUs, float differences can still diverge chaotic scenes: record the
+  simulation (positions per frame) if a render must be reproduced exactly.
+- **Sleeping** (`enableSleeping` in matter-js) makes resting stacks stable and cheap but freezes
+  bodies until something wakes them; leave it off for art where a late impulse must propagate.
+- **Tunnelling.** Fast small bodies pass through thin walls. Make walls thick, cap speeds, or use an
+  engine with continuous collision (Box2D documents time-of-impact and speculative contacts).
+- **Rendering is yours.** None of these draw for production: read positions/angles each frame and draw
+  with canvas, p5 (see the p5js skill), three.js (see the threejs skill) or PIL.
+
+## Minimal headless matter-js loop (Node)
+```js
+const { Engine, Bodies, Composite } = require('matter-js');
+const engine = Engine.create();
+Composite.add(engine.world, [Bodies.rectangle(400, 590, 820, 40, { isStatic: true }),
+                             Bodies.rectangle(400, 100, 60, 60)]);
+for (let i = 0; i < 600; i++) Engine.update(engine, 1000 / 60);   // never pass wall-clock time
+console.log(engine.world.bodies[1].position);
+```
+
+## Minimal Rapier 2D loop (browser or Node ESM, untested here)
+```js
+import RAPIER from '@dimforge/rapier2d-compat';
+await RAPIER.init();
+const world = new RAPIER.World({ x: 0, y: -9.81 });
+world.createCollider(RAPIER.ColliderDesc.cuboid(10, 0.1));
+const body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic().setTranslation(0, 1));
+world.createCollider(RAPIER.ColliderDesc.cuboid(0.5, 0.5), body);
+for (let i = 0; i < 120; i++) world.step();
+console.log(body.translation());
+```

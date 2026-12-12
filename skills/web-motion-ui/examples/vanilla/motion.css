@@ -1,0 +1,80 @@
+/* Pure-CSS motion recipes. Every animated rule is transform/opacity/background-position/filter only.
+   Class names are prefixed .m- to avoid clashes. Reduced-motion overrides are at the bottom. */
+
+/* Shiny text: a highlight band slides across clipped text. */
+.m-shiny {
+  background: linear-gradient(110deg, #a1a1aa 35%, #ffffff 50%, #a1a1aa 65%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: m-shine 3s linear infinite;
+}
+@keyframes m-shine { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+
+/* Gradient text: a looping multi-stop gradient. */
+.m-gradient {
+  background: linear-gradient(90deg, #22d3ee, #a855f7, #f43f5e, #22d3ee) 0 0 / 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: m-pan 6s ease-in-out infinite alternate;
+}
+@keyframes m-pan { to { background-position: 100% 0; } }
+
+/* Glitch: two clipped copies (data-text) jitter horizontally in red/cyan. */
+.m-glitch { position: relative; display: inline-block; }
+.m-glitch::before, .m-glitch::after {
+  content: attr(data-text); position: absolute; inset: 0; pointer-events: none;
+}
+.m-glitch::before { color: #f43f5e; animation: m-glitch-a 2.4s steps(1) infinite; }
+.m-glitch::after  { color: #22d3ee; animation: m-glitch-b 2.4s steps(1) infinite; }
+@keyframes m-glitch-a {
+  0%, 88%, 100% { transform: none; clip-path: inset(0 0 100% 0); }
+  90% { transform: translateX(-3px); clip-path: inset(10% 0 55% 0); }
+  94% { transform: translateX(2px);  clip-path: inset(60% 0 10% 0); }
+}
+@keyframes m-glitch-b {
+  0%, 86%, 100% { transform: none; clip-path: inset(0 0 100% 0); }
+  88% { transform: translateX(3px);  clip-path: inset(40% 0 30% 0); }
+  92% { transform: translateX(-2px); clip-path: inset(5% 0 80% 0); }
+}
+
+/* Noise overlay: SVG turbulence tile, stepped jitter so it looks like film grain. */
+.m-noise::after {
+  content: ""; position: fixed; inset: -50%; pointer-events: none; opacity: .08; z-index: 50;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: m-grain .6s steps(4) infinite;
+}
+@keyframes m-grain { 25% { transform: translate(-5%, 3%); } 50% { transform: translate(4%, -6%); } 75% { transform: translate(-2%, 5%); } }
+
+/* Loaders */
+.m-spinner { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #3f3f46; border-top-color: #e4e4e7; animation: m-spin .8s linear infinite; }
+@keyframes m-spin { to { transform: rotate(1turn); } }
+.m-dots { display: inline-flex; gap: 6px; }
+.m-dots > i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: m-bounce 1s ease-in-out infinite; }
+.m-dots > i:nth-child(2) { animation-delay: .12s; } .m-dots > i:nth-child(3) { animation-delay: .24s; }
+@keyframes m-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: .4; } 40% { transform: translateY(-8px); opacity: 1; } }
+
+/* Button press: tactile scale on :active, lift on hover (only where hover exists). */
+.m-press { transition: transform .15s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s; }
+@media (hover: hover) { .m-press:hover { transform: translateY(-2px); } }
+.m-press:active { transform: scale(.96); transition-duration: .05s; }
+
+/* Scroll-driven: reading progress bar and reveal-on-enter, no JS. 1ms duration: Firefox needs non-zero. */
+@supports (animation-timeline: scroll()) {
+  .m-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: #a855f7; transform-origin: 0 50%;
+    animation: m-grow 1ms linear both; animation-timeline: scroll(root block); }
+  .m-reveal { animation: m-enter 1ms linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+}
+@keyframes m-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes m-enter { from { opacity: 0; transform: translateY(40px) scale(.98); } to { opacity: 1; transform: none; } }
+
+/* View transitions: same-document (document.startViewTransition) and cross-document opt-in. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+.m-hero { view-transition-name: m-hero; }
+
+/* Reduced motion: stop loops and movement, keep state changes visible. */
+@media (prefers-reduced-motion: reduce) {
+  .m-shiny, .m-gradient, .m-glitch::before, .m-glitch::after, .m-noise::after, .m-dots > i { animation: none; }
+  .m-spinner { animation-duration: 2.4s; }                 /* keep a slow indicator: it carries meaning */
+  .m-reveal { animation: none; }
+  .m-press, .m-press:active { transition: none; transform: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

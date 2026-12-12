@@ -1,0 +1,89 @@
+---
+name: physical-computing
+description: Connects creative code to the physical world for installations and shows. Arduino, Teensy, ESP32 and Raspberry Pi sensors and outputs, serial framing (COBS, SLIP, CRC), OSC, MIDI and MIDI files, DMX lighting over Art-Net and sACN (E1.31), addressable LED strips and matrices with FastLED, LED pixel mapping and power budgets, sensor smoothing (EMA, 1-euro filter, hysteresis), Web Serial and WebMIDI in the browser, and running an installation for weeks (systemd autostart, watchdog, kiosk). Use when the user mentions Arduino, sensor, LED strip, NeoPixel, WS2812, DMX, lighting console, Art-Net, sACN, OSC, MIDI controller, serial port, Raspberry Pi installation, show control, or Korean terms like 피지컬 컴퓨팅, 아두이노, 라즈베리파이, 센서, LED, 조명, DMX, 인터랙티브 설치, OSC, 미디.
+---
+
+# Physical computing
+
+Use this skill when a sketch has to read sensors, drive LEDs, lights or motors, or talk to other show
+software. For webcam/body tracking use the computer-vision-input skill; for sound use sound-and-livecoding;
+for projectors use projection-mapping; for pen plotters use plotter-svg.
+
+## Quick start
+```bash
+pip install python-osc mido          # cross-checks in the examples; pclib.py itself needs only the stdlib
+bash scripts/verify.sh               # runs every example, writes PNGs to gallery/physical-computing
+```
+`scripts/pclib.py` is a single dependency-free module: OSC encode/parse/pattern match, ArtDmx, sACN,
+COBS, SLIP, CRC-8, Standard MIDI File writer, EMA / 1-euro / hysteresis, serpentine and ring LED maps,
+gamma table, power budget. Copy it into a project as is.
+
+## Workflow
+1. **Draw the signal chain** before coding: sensor → microcontroller → (serial/USB/Wi-Fi) → computer
+   app → (OSC/MIDI/DMX/serial) → outputs. Name each link's protocol, rate and who is master clock.
+2. **Pick the link** for each hop:
+   | Hop | Use | Why |
+   |---|---|---|
+   | microcontroller ↔ computer | USB serial with COBS frames + CRC-8 | resyncs after glitches, cheap, checksummed |
+   | app ↔ app (TouchDesigner, Max, Unity, p5 via bridge) | OSC over UDP | typed, human-readable addresses, every tool speaks it |
+   | controller hardware | MIDI (USB-MIDI) | knobs and faders with no code |
+   | stage lighting | sACN (or Art-Net) to a DMX node | what lighting consoles and nodes speak |
+   | LEDs from a computer | serial frames to a Teensy/ESP32, or Art-Net/sACN to an ESP32 running WLED | |
+3. **Smooth and gate inputs** on the side that knows the rate: EMA for steady signals, 1-euro when you
+   need both low jitter at rest and low lag in motion, hysteresis (two thresholds) for any on/off trigger.
+4. **Map outputs in canvas space**: keep a table from each LED/fixture to (x, y) in the sketch's canvas
+   and sample the canvas there (`examples/led_mapping.py`), so the same visual drives screen, LEDs and lights.
+5. **Budget power and bandwidth** before buying parts: `pclib.power_budget` with the datasheet's current,
+   and bytes × fps × 10 bits per byte under the serial baud rate.
+6. **Make it run unattended**: systemd service with restart and watchdog (`pi/installation.service`),
+   idle state on lost input, logs. See references/installation-ops.md.
+
+## Core patterns
+- **OSC**: `osc_message('/plate/3/fill', 0.75)` → `sendto` UDP; parse with `osc_parse`. Send state at a
+  steady rate rather than one-shot toggles, so a dropped UDP packet doesn't matter.
+- **DMX**: build a 512-byte universe from your fixture table, then `artdmx(port_address, dmx)` to UDP 6454
+  or `sacn(universe, dmx)` to UDP 5568 at `sacn_multicast(universe)`. Resend continuously.
+- **Serial**: on the board, `framing.h` (`arduino/*/framing.h`, plain C++, host-tested) encodes
+  `[seq, data..., crc8]` with COBS; on the computer `examples/serial_reader.py` decodes and forwards OSC.
+- **LEDs**: compute colours on the computer, apply gamma and a brightness limit, send RGB bytes;
+  `arduino/serial_to_leds` shows them with FastLED.
+- **MIDI files** for cue tracks: `smf_format0(events)`; read/write real ports with mido + python-rtmidi.
+- **Browser**: `web/webserial.html` reads the same COBS frames with Web Serial and maps a MIDI CC with
+  WebMIDI (secure context and a click required; limited browser support).
+
+## Gotchas
+- Never trust a bare threshold on a noisy sensor: it toggles hundreds of times when someone hovers near it
+  (313 times vs 28 with hysteresis in `examples/sensor_smoothing.py`).
+- A heavy EMA kills jitter but lags fast moves by seconds; the 1-euro filter keeps both low.
+- Art-Net's OpCode is little-endian but its Length is big-endian. Length must be even.
+- sACN universes start at 1. Use one fixed CID per sender, and remember priority decides between sources.
+- An 8-bit CRC still lets roughly 1 in 256 corrupted frames through; use CRC-16 if a bad frame is costly.
+- Serial bandwidth runs out fast with LEDs: 316 LEDs × 3 bytes × 30 fps needs ~285 kbaud, not 115200.
+- Check the LED strip's colour order (GRB vs RGB) and the board's logic level (3.3 V vs 5 V).
+- UDP to `255.255.255.255` or multicast may be blocked by venue networks; test on the real network early.
+
+## Where to look next
+- references/protocols.md: OSC, Art-Net, sACN, MIDI, serial framing, browser hardware APIs.
+- references/hardware.md: boards, sensors, addressable LEDs, power, servos and steppers.
+- references/installation-ops.md: autostart, watchdog, kiosk, fail-safe, logging.
+- examples/: `osc_loopback.py`, `dmx_packets.py`, `serial_framing.py`, `midi_file.py`, `led_mapping.py`,
+  `sensor_smoothing.py`, `serial_reader.py`, `arduino_framing_check.py`.
+- arduino/: `sensor_to_serial/`, `serial_to_leds/` sketches and `host_test.cpp`.
+
+## Verification status
+Verified headlessly by `scripts/verify.sh` (no hardware attached):
+- OSC: our encoder and python-osc 1.10 read each other's packets over a real UDP loopback socket; bytes are
+  identical for the same message; bundles parse; 6 address-pattern cases pass.
+- Art-Net ArtDmx and sACN: every header field checked at its offset; ArtDmx sent and received over loopback;
+  sACN packet is 638 bytes with consistent PDU lengths.
+- COBS matches all 7 Wikipedia reference vectors and 100 random round trips; SLIP round trips; CRC-8 check
+  value 0xF4. In a noisy-stream test (5000 frames, about 100 bit flips) no corrupted frame was accepted.
+- The Arduino `framing.h` compiled with g++ on the host gives byte-identical frames to pclib.py for 300
+  payloads. The browser decoder in `web/webserial.html` is checked against pclib.py in Node.
+- MIDI file written by pclib is read by mido 1.3 with the right notes, CC ramp, tempo (120 bpm) and length.
+- LED mapping: serpentine map visits all 256 cells with neighbouring indices adjacent; the brightness limit
+  keeps the frame under the budget; preview PNG checked. Sensor smoothing numbers and plot checked.
+
+Untested: the .ino sketches on real boards (arduino-cli was not installed here), FastLED output, real serial
+ports (pyserial), real DMX nodes and consoles, multicast on a real network, WebHID/Web Bluetooth, Web Serial
+and WebMIDI in a browser, the systemd unit, Raspberry Pi GPIO.
