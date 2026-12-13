@@ -13,3 +13,9 @@ Each entry:
 ```
 
 <!-- entries below -->
+
+## 2026-12-13: py5 (Processing in Python)
+- Added: py5 section in skills/native-frameworks (SKILL.md quick start, module-mode pattern, gotchas), runnable `examples/py5/flow_field.py` (numpy wash via create_image_from_numpy + Processing noise() flow lines), py5 render step in `scripts/check_examples.sh`, render in `gallery/native-frameworks/py5_flow_field.png`
+- Sources: py5coding.org home, install, modes, and the run_sketch, create_graphics, create_image_from_numpy and save_frame reference pages; pypi.org/project/py5
+- Checked: py5 0.10.12a0 on OpenJDK 21 under xvfb; image not blank (stddev 39.3); two renders with seed 7 are pixel-identical, seed 8 differs. Found that `import py5` fails without a display. Untested: SVG/PDF export (a quick SVG test hung and was stopped), Jupyter/py5bot, P2D/P3D
+- Coverage: py5 row gap -> verified, removed from the gap queue

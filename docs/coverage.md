@@ -25,7 +25,7 @@ Status words used below:
 | Entry | Skill | Status |
 |---|---|---|
 | Processing | native-frameworks | reference (needs Java/Processing 4) |
-| py5 | native-frameworks | gap |
+| py5 | native-frameworks | verified (flow-field sketch rendered under xvfb, same seed gives identical pixels) |
 | Cinder | native-frameworks | reference |
 | openFrameworks | native-frameworks | partial (example source, not built headless) |
 | NAP | native-frameworks | reference |
@@ -209,20 +209,19 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. py5 (Processing in Python)
-2. Structure Synth / EisenScript-style grammar
-3. css-doodle
-4. luma.gl
-5. picogl.js
-6. stack.gl
-7. Shader Park
-8. OPENRNDR
-9. Vertexshaderart
-10. Puck.js, BeagleBoard, Phidgets
-11. shoebot / DrawBot / basil.js
-12. KodeLife / glslViewer workflow
-13. handel, Melrose
-14. eternal, JOY.JS, Konstrukt, Fragment.tools
-15. PixelKit, AsyncGraphics
-16. lightgl.js, Alfrid
-17. Real-browser checks for the partial rows (needs a browser in the checker)
+1. Structure Synth / EisenScript-style grammar
+2. css-doodle
+3. luma.gl
+4. picogl.js
+5. stack.gl
+6. Shader Park
+7. OPENRNDR
+8. Vertexshaderart
+9. Puck.js, BeagleBoard, Phidgets
+10. shoebot / DrawBot / basil.js
+11. KodeLife / glslViewer workflow
+12. handel, Melrose
+13. eternal, JOY.JS, Konstrukt, Fragment.tools
+14. PixelKit, AsyncGraphics
+15. lightgl.js, Alfrid
+16. Real-browser checks for the partial rows (needs a browser in the checker)

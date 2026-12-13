@@ -1,6 +1,6 @@
 ---
 name: native-frameworks
-description: Compact, source-checked reference for creative coding outside the browser - Processing (Java; settings/setup/draw, PGraphics offscreen buffers, PDF/SVG vector export, processing-java and the Processing 4.4+ "processing cli" command line, headless batch export), openFrameworks (projectGenerator, ofApp setup/update/draw, addons ofxGui/ofxOsc/ofxOpenCv/ofxKinect, ofFbo, ofShader, GLSL 150), Cinder (brief), nannou (Rust, brief) and pointers to Unity VFX Graph / Unreal Niagara - plus how to choose between browser, native app, TouchDesigner and game engines. Use when the user mentions Processing, .pde, processing-java, openFrameworks, oF, ofApp, Cinder, nannou, a native app for an installation, C++/Java/Rust creative coding, plotter/PDF/SVG export from Processing, or asks which framework to use. For TouchDesigner use the touchdesigner skill; for browser sketches use p5js.
+description: Compact, source-checked reference for creative coding outside the browser - Processing (Java; settings/setup/draw, PGraphics offscreen buffers, PDF/SVG vector export, processing-java and the Processing 4.4+ "processing cli" command line, headless batch export), openFrameworks (projectGenerator, ofApp setup/update/draw, addons ofxGui/ofxOsc/ofxOpenCv/ofxKinect, ofFbo, ofShader, GLSL 150), Cinder (brief), nannou (Rust, brief), py5 (Processing in Python with numpy) and pointers to Unity VFX Graph / Unreal Niagara - plus how to choose between browser, native app, TouchDesigner and game engines. Use when the user mentions Processing, py5, .pde, processing-java, openFrameworks, oF, ofApp, Cinder, nannou, a native app for an installation, C++/Java/Rust creative coding, plotter/PDF/SVG export from Processing, or asks which framework to use. For TouchDesigner use the touchdesigner skill; for browser sketches use p5js.
 ---
 
 # Native creative-coding frameworks
@@ -21,6 +21,8 @@ technique itself (glsl-shaders skill).
   `projectGenerator -o"<ofRoot>" -a"ofxGui,ofxOsc" <path/to/feedbackShader>` and build
   (Linux: `make && make RunRelease`).
 - **nannou**: copy `examples/nannou/nannou_sketch/`, `cargo run --release` (first build is long).
+- **py5** (Processing from Python): `pip install py5 numpy` (Java 17+, 21 preferred), then
+  `python examples/py5/flow_field.py out.png --seed 7` (`xvfb-run -a` in front on a server).
 
 ## Workflow
 1. Pick the tool (`references/choosing.md`); prototype where you will exhibit.
@@ -55,6 +57,22 @@ shader.setUniform1f("decay", 0.97f); /* draw a full-screen rect */ shader.end();
 gui.setup(); gui.add(slider.setup("decay", 0.97f, 0.8f, 1.0f)); gui.draw();   // ofxGui
 osc.setup(9000); while (osc.hasWaitingMessages()) { ofxOscMessage m; osc.getNextMessage(m); }
 ```
+**py5 (module mode)**
+```python
+import py5                      # never `from py5 import *`: fields like mouse_x would not update
+def settings(): py5.size(800, 800); py5.pixel_density(1)
+def setup():
+    py5.random_seed(7); py5.noise_seed(7)
+    img = py5.create_image_from_numpy(rgb_uint8_hxwx3, "RGB")   # numpy -> Py5Image (uint8, 3-D)
+    py5.image(img, 0, 0)
+    py5.save_frame("out.png"); py5.exit_sketch()            # still: render once, save, quit
+py5.run_sketch(block=True)      # blocks outside Jupyter; returns at once inside Jupyter
+```
+Other modes: class mode (`class S(Sketch)`, the only way to run several sketches at once),
+imported mode (no `py5.` prefix, `py5-run-sketch`), static mode (no functions, py5bot).
+`size()` in `setup()` only works if it is the very first statement. Offscreen buffers:
+`py5.create_graphics(w, h)` and draw between `pg.begin_draw()` / `pg.end_draw()`.
+`save_frame("f_####.png")` numbers frames from 1.
 **Cinder**: `class MyApp : public App { void setup() override; void draw() override; };`
 `CINDER_APP(MyApp, RendererGl, prepareSettings)`; projects via TinderBox.
 **nannou 0.20 (Bevy-based)**: `nannou::app(model).update(update).run();`, window via
@@ -71,6 +89,10 @@ with `let draw = app.draw();`. 0.19-and-older tutorials use `view(app, model, fr
 - oF projects: regenerate with projectGenerator per platform; list addons in `addons.make`.
 - nannou 0.20 is a Bevy rewrite; expect API churn, long first builds, system deps (audio/GPU).
 - Cinder's last tagged release (0.9.3) is old; check GitHub master before relying on docs.
+- py5: `import py5` itself fails without a display (it starts a non-headless JVM and raises
+  `Unable to instantiate Java class py5.util.CheckHeadless`); on servers run under `xvfb-run -a`.
+  A headless JRE package does not work at all. Every py5 release on PyPI is tagged alpha
+  (0.10.12a0 on 2026-12-13); pin the version you tested.
 - Unity VFX Graph / Unreal Niagara: see `references/cinder-nannou-engines.md` (pointers only).
 
 ## Where to look next
@@ -79,7 +101,8 @@ with `let draw = app.draw();`. 0.19-and-older tutorials use `view(app, model, fr
 - `references/cinder-nannou-engines.md` — Cinder skeleton, nannou versions/skeleton, VFX Graph, Niagara.
 - `references/choosing.md` — browser vs native vs TouchDesigner vs engines.
 - `references/sources.md` — every URL used.
-- `examples/` — Processing (2 sketches), openFrameworks (feedbackShader), nannou (sketch);
+- `examples/` — Processing (2 sketches), openFrameworks (feedbackShader), nannou (sketch),
+  py5 (`py5/flow_field.py`, see `py5/README.md`);
   `scripts/check_examples.sh` runs the offline checks.
 
 ## Verification status
@@ -90,6 +113,10 @@ Checked here (Linux container, no Processing / openFrameworks / Cinder SDK, no d
 - nannou: `cargo check` of `examples/nannou/nannou_sketch` against the real crates
   (nannou 0.20.0, bevy 0.19.1, rustc 1.97) passed on 2026-12-12 (run with
   `CHECK_NANNOU=1 scripts/check_examples.sh`; skipped by default because it downloads Bevy).
+- py5 `examples/py5/flow_field.py`: rendered with py5 0.10.12a0, OpenJDK 21 under xvfb on
+  2026-12-13; the checker renders it twice with seed 7 and requires identical pixels and a
+  non-blank image (`gallery/native-frameworks/py5_flow_field.png`). SVG/PDF export from py5,
+  Jupyter/py5bot modes and P2D/P3D renderers are untested.
 - **Untested**: the openFrameworks C++ (`ofApp.h/.cpp`, `main.cpp`) was not compiled (needs
   the oF SDK); the Cinder snippet was not compiled; no sketch or app was run, so runtime
   behaviour, visuals and export files are untested. CLI flags were copied from docs/source as

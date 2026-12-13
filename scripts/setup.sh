@@ -21,4 +21,5 @@ cat <<'TXT'
   java               native-frameworks Processing parse check
   cargo              native-frameworks nannou check (CHECK_NANNOU=1)
   bpy (optional)     web-3d-engines-and-dcc Blender example: python3.13 -m venv ~/.cache/cc-bpy-venv && ~/.cache/cc-bpy-venv/bin/pip install bpy
+  py5 (optional)     native-frameworks py5 example (Java 17+, display or xvfb-run): python3 -m venv ~/.cache/cc-py5-venv && ~/.cache/cc-py5-venv/bin/pip install py5 numpy pillow
 TXT

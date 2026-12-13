@@ -41,3 +41,13 @@
 ## Engines
 - https://docs.unity.com/en-us/engine/6000.6/manual/visual-effects/vfxgraph.md — VFX Graph: GPU particles, package, property binders.
 - https://dev.epicgames.com/documentation/unreal-engine/overview-of-niagara-effects-for-unreal-engine — Niagara systems/emitters/modules, CPU/GPU emitters.
+
+## py5 (opened 2026-12-13)
+- https://py5coding.org — project home; py5 needs Java 17, `pip install py5`.
+- https://py5coding.org/content/install.html — Python 3.10+, Java 17+ (21 preferred), JAVA_HOME optional, install-jdk, "The Java Virtual Machine cannot be a headless JVM".
+- https://py5coding.org/content/py5_modes.html — module, class, imported and static modes; no `from py5 import *`; run_sketch blocking.
+- https://py5coding.org/reference/sketch_run_sketch.html — `block`, `sketch_functions`; size()/smooth()/pixel_density() only at the very start of setup().
+- https://py5coding.org/reference/sketch_create_graphics.html — Py5Graphics renderers, begin_draw()/end_draw().
+- https://py5coding.org/reference/sketch_create_image_from_numpy.html — bands 'L'/'RGB'/'ARGB'/'RGBA', uint8 3-D array, `dst` reuse.
+- https://py5coding.org/reference/sketch_save_frame.html — `#` frame numbering from 1, drop_alpha, use_thread.
+- https://pypi.org/project/py5/ — latest release 0.10.12a0 (2026-10-13); every release is tagged as a pre-release.
