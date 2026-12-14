@@ -1,6 +1,6 @@
 ---
 name: glsl-shaders
-description: Writes, validates, renders and ports GLSL fragment shaders for creative coding — ShaderToy-style mainImage shaders, 2D/3D signed distance fields (SDF), raymarching with soft shadows and AO, noise (value, gradient, simplex, Voronoi/Worley, fBm, domain warping), cosine palettes, tone mapping, kaleidoscopes, Truchet tiles, plasma, metaballs, tunnels and feedback/multipass buffers. Includes a headless renderer (PNG stills and frame sequences, no browser) and a validator for GLSL ES 1.00 + 3.00, plus porting recipes to plain WebGL, three.js ShaderMaterial, p5.js createShader/createFilterShader, TouchDesigner GLSL TOP, ISF and Hydra, a Shader Park sculpture-to-GLSL compiler and a vertexshaderart-style renderer (vertexId-only vertex shaders). Use when the user mentions a shader, GLSL, fragment shader, pixel shader, ShaderToy, Shader Park, vertexshaderart, raymarching, ray marching, SDF, distance field, procedural texture, noise shader, generative pattern on the GPU, or 셰이더 / 프래그먼트 셰이더 / 레이마칭.
+description: Writes, validates, renders and ports GLSL fragment shaders for creative coding — ShaderToy-style mainImage shaders, 2D/3D signed distance fields (SDF), raymarching with soft shadows and AO, noise (value, gradient, simplex, Voronoi/Worley, fBm, domain warping), cosine palettes, tone mapping, kaleidoscopes, Truchet tiles, plasma, metaballs, tunnels and feedback/multipass buffers. Includes a headless renderer (PNG stills and sequences) and a validator for GLSL ES 1.00 + 3.00, plus porting recipes to plain WebGL, three.js ShaderMaterial, p5.js createShader/createFilterShader, TouchDesigner GLSL TOP, ISF, Hydra, glslViewer and KodeLife, a Shader Park sculpture-to-GLSL compiler and a vertexshaderart-style renderer. Use when the user mentions a shader, GLSL, fragment shader, pixel shader, ShaderToy, Shader Park, vertexshaderart, glslViewer, KodeLife, raymarching, SDF, distance field, procedural texture, noise shader, generative pattern on the GPU, or 셰이더 / 프래그먼트 셰이더 / 레이마칭.
 ---
 
 # GLSL shaders (ShaderToy-style, portable)
@@ -13,6 +13,9 @@ description: Writes, validates, renders and ports GLSL fragment shaders for crea
   to GLSL with `scripts/sp-to-frag.mjs`, then validate and render like any other shader here.
 - Vertex shader art (vertexshaderart.com): drawing with only a vertex index, no geometry. Render with
   `scripts/vsa-render.mjs`; see `references/vertexshaderart.md`.
+- Desktop live coding in glslViewer (terminal, one `.frag` with `BUFFER_n` / `DOUBLE_BUFFER_n` passes,
+  `-E screenshot`) or KodeLife: wrap a `mainImage` shader with `scripts/port-host.mjs`, check a
+  glslViewer-style multipass file headlessly with `scripts/glslviewer-render.mjs`; see `references/glslviewer-kodelife.md`.
 - Not for scene graphs with meshes/cameras/lights — use the threejs skill (it can host these shaders);
   not for CPU canvas drawing — use the p5js skill.
 
@@ -26,6 +29,8 @@ node scripts/render.mjs image.frag --bufA bufA.frag --time 4 --out fb.png       
 bash scripts/port_check.sh my.frag              # compile through WebGL2 / three.js / TD / ISF wrappers
 node scripts/sp-to-frag.mjs sculpt.sp.js --out port.frag --bg 0.03,0.03,0.06   # Shader Park -> mainImage
 node scripts/vsa-render.mjs art.vert --out out.png --mode POINTS --count 20000 --time 2  # vertex shader art
+node scripts/port-host.mjs my.frag --to glslviewer --out my.gv.frag    # or --to kodelife (#version 150)
+node scripts/glslviewer-render.mjs my.gv.frag --time 3 --out gv.png    # glslViewer-style passes, headless
 bash scripts/verify.sh                          # re-check every example -> gallery/glsl-shaders/
 ```
 Shader file contract (same as ShaderToy's Image tab):
@@ -96,6 +101,11 @@ Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 s
   default, and the miss branch `discard`s unless you pass `--bg`. Its own output is GLSL ES 3.00 only.
 - Vertex shader art: `vertexId` is a float attribute (WebGL1 has no `gl_VertexID`); point size has a
   hardware cap and lines are 1 px, so thickness comes from more vertices. No sound/touch textures here.
+- glslViewer: a pass exists only if its sampler is declared (`uniform sampler2D u_doubleBuffer0;` creates the
+  `DOUBLE_BUFFER_0` pass); `u_mouse` is vec2 and `u_date` vec4. KodeLife's uniform names are whatever the
+  project's parameters are called (`time`, `resolution`, `prevFrame` in published sketches). Its sketches are
+  `#version 150`: use `texture()` and an `out vec4`, not `texture2D`/`gl_FragColor`. `glslviewer-render.mjs` picks
+  a pass order that the glslViewer wiki doesn't state.
 - Performance: cost = pixels × per-pixel work. Lower loop counts, octaves and raymarch steps first;
   render at half resolution and upscale for heavy scenes; avoid branches that diverge per pixel.
 
@@ -108,12 +118,14 @@ Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 s
 - `references/multipass-feedback.md` — buffers, ping-pong, decay trails, reaction–diffusion, accumulation.
 - `references/shader-park.md` — Shader Park sculpt API, what `sp-to-frag.mjs` changes, other hosts.
 - `references/vertexshaderart.md` — vertexId-only drawing: contract, id-to-shape patterns, modes, gotchas.
+- `references/glslviewer-kodelife.md` — glslViewer uniforms, defines, one-file passes, console export; KodeLife parameters.
 - `references/porting.md` — ShaderToy ↔ WebGL1/2 ↔ three.js ↔ p5.js 2.x ↔ TouchDesigner ↔ ISF ↔ Hydra.
 - `references/sources.md` — URLs read while writing this skill.
 - `examples/` — `domain-warp-fbm`, `sdf-2d-shapes`, `voronoi-cells`, `raymarch-scene`, `sdf-3d-blobs`,
   `kaleidoscope`, `truchet`, `plasma-palette`, `metaballs`, `tunnel`, `feedback/{bufA,image}`,
-  `shader-park/coral-bloom.sp.js` (Shader Park sculpture), `vertexshaderart/{phyllotaxis-bloom,harmonograph-strip}.vert`.
-- Scripts: `render.mjs` (headless renderer), `sp-to-frag.mjs` (Shader Park compiler + port), `vsa-render.mjs` (vertex shader art), `validate.sh`, `lint_es1.py`, `port_check.sh`, `verify.sh`.
+  `shader-park/coral-bloom.sp.js` (Shader Park sculpture), `vertexshaderart/{phyllotaxis-bloom,harmonograph-strip}.vert`,
+  `glslviewer/ink-swirl.frag` (BUFFER_0 + DOUBLE_BUFFER_0 in one file).
+- Scripts: `render.mjs` (headless renderer), `sp-to-frag.mjs` (Shader Park compiler + port), `vsa-render.mjs` (vertex shader art), `port-host.mjs` (glslViewer / KodeLife wrappers), `glslviewer-render.mjs` (glslViewer-style multipass stand-in), `validate.sh`, `lint_es1.py`, `port_check.sh`, `verify.sh`.
 
 ## Verification status
 Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run, glslangValidator), 2026-12-12:
@@ -136,6 +148,12 @@ Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run, glslangValidat
   12000) compile as GLSL ES 1.00 vertex shaders (glslangValidator on the full source `vsa-render.mjs` builds) and render
   at t=2 (`gallery/glsl-shaders/vsa-*.png`, inspected) and t=3.5 (frames differ). Not run: vertexshaderart.com itself,
   ossia score, sound/touch inputs, TRIANGLES modes.
+- glslViewer / KodeLife (2026-12-14): all 11 single-pass and feedback shaders wrap for both hosts and compile with
+  glslangValidator (glslViewer file as desktop GLSL without `#version`, KodeLife as `#version 150`). The 10 glslViewer
+  wrappers render pixel-identical to `render.mjs` (256×256, t=2) through `glslviewer-render.mjs`, and `bufA` mapped to
+  `DOUBLE_BUFFER_0` matches `render.mjs --bufA` after 91 frames. `ink-swirl.frag` compiles per pass as GLSL 1.20,
+  renders (`gallery/glsl-shaders/glslviewer-ink-swirl.png`, inspected), repeats byte-identically, and t=3 differs
+  from t=5. Not run: glslViewer itself (not in apt or PyPI here; it builds from source) and KodeLife (desktop app).
 - Rendering uses WebGL1/ES 1.00 (headless-gl); ES 3.00 is compile-checked only.
 - Reference-only (not executed here): the JS host snippets in `porting.md` (plain WebGL2 page, p5.js,
   TouchDesigner network setup, ISF host, Hydra) and the reaction–diffusion/particle notes in

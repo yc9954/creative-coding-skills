@@ -50,3 +50,16 @@
 - https://webglfundamentals.org/webgl/lessons/webgl-drawing-without-data.html — vertexId as a float attribute in WebGL1, circles/triangles/grids from the id, aspect correction, point size limits.
 - https://ossia.io/score-docs/processes/vertex-shader-art.html — ossia score's Vertex Shader Art process.
 - https://ossia.io/score-docs/reference/languages/vertex-shader-art.html — input/output names (`vertexId`, `time`, `resolution`, `mouse`, `v_color`), primitive modes and the JSON header.
+
+## glslViewer and KodeLife (2026-12-14)
+- https://github.com/patriciogonzalezvivo/glslViewer/wiki/Using-GlslViewer — command-line flags (`--headless`, `-w`, `-h`, `-e`, `-E`, `-D`, `-I`), textures as `u_texN` and named textures.
+- https://github.com/patriciogonzalezvivo/glslViewer/wiki/Interacting-with-GlslViewer — console commands (`screenshot`, `secs`, `frames`, `record`, `define`, `buffers`, `wait`).
+- https://github.com/patriciogonzalezvivo/glslViewer/wiki/GlslViewer-UNIFORMS — uniform names and types.
+- https://github.com/patriciogonzalezvivo/glslViewer/wiki/GlslViewer-DEFINES — `BUFFER_N`, `DOUBLE_BUFFER_N`, platform, scene and model defines.
+- https://github.com/patriciogonzalezvivo/glslViewer/wiki/Multiple-render-passes-and-Buffers — one-file passes with `#ifdef BUFFER_N`, `BACKGROUND`, `POSTPROCESSING`.
+- https://www.github.com/patriciogonzalezvivo/glslViewer/wiki — wiki index.
+- https://cdn.jsdelivr.net/gh/patriciogonzalezvivo/glslviewer@main/README.md — README (features; points to the wiki for install).
+- https://hexler.net/kodelife/manual/parameters — KodeLife parameter categories (built-in vs constant).
+- https://hexler.net/docs/kodelife-parameters-built-in — KodeLife built-in parameters (time, frame, previous frame, previous render pass, audio, input).
+- https://gist.github.com/keijiro/07eea800c0758a7f81871fb9d81f7cc1 — a KodeLife sketch header (`#version 150`, `time`, `resolution`, `spectrum`, `prevFrame`, `out vec4 fragColor`); read for names only.
+- https://gist.github.com/CharStiles/b3df69a4e4a31a943a2153db550a606f — a KodeLife sketch with the `in VertexData` block and `prevFrame`; read for names only.

@@ -70,6 +70,43 @@ for f in "$skill"/examples/vertexshaderart/*.vert; do
     cmp -s "$out/$n.png" "$snip/$n-t3.5.png" && { echo "VSA STATIC: $n t=2 and t=3.5 identical"; fail=1; }
   else echo "RENDER FAIL $n"; fail=1; fi
 done
+echo "== glslViewer / KodeLife workflow (port-host.mjs wrappers, glslviewer-render.mjs one-file multipass stand-in)"
+gvok=0; gvn=0
+for f in "$skill"/examples/*.frag "$skill"/examples/feedback/bufA.frag; do
+  n=$(basename "$f" .frag); gvn=$((gvn+1))
+  node "$here/port-host.mjs" "$f" --to glslviewer --out "$snip/$n.gv.frag" >/dev/null \
+    && node "$here/port-host.mjs" "$f" --to kodelife --out "$snip/$n.kl.frag" >/dev/null \
+    && glslangValidator "$snip/$n.gv.frag" >/dev/null && glslangValidator "$snip/$n.kl.frag" >/dev/null \
+    && gvok=$((gvok+1)) || { echo "FAIL port $n (glslViewer GLSL 1.10 / KodeLife GLSL 150 compile)"; fail=1; }
+done
+echo "OK   $gvok/$gvn shaders wrapped for glslViewer and KodeLife and compiled by glslangValidator"
+same=0; tot=0
+for f in "$skill"/examples/*.frag; do
+  n=$(basename "$f" .frag); tot=$((tot+1))
+  node "$here/render.mjs" "$f" --out "$snip/$n.st.png" --size 256x256 --time 2 >/dev/null \
+    && node "$here/glslviewer-render.mjs" "$snip/$n.gv.frag" --out "$snip/$n.gv.png" --size 256x256 --time 2 >/dev/null \
+    && python3 -c 'import sys; from PIL import Image, ImageChops as C; a,b=(Image.open(x).convert("RGB") for x in sys.argv[1:]); sys.exit(C.difference(a,b).getbbox() is not None)' "$snip/$n.st.png" "$snip/$n.gv.png" \
+    && same=$((same+1)) || { echo "FAIL $n: glslViewer wrapper renders differently from render.mjs"; fail=1; }
+done
+echo "OK   $same/$tot glslViewer wrappers render pixel-identical to render.mjs (t=2, 256x256)"
+printf 'void mainImage(out vec4 fragColor, in vec2 fragCoord){ fragColor = vec4(texture(iChannel0, fragCoord/iResolution.xy).rgb, 1.0); }\n' > "$snip/pass.frag"
+if node "$here/render.mjs" "$snip/pass.frag" --bufA "$skill/examples/feedback/bufA.frag" --out "$snip/fb.st.png" --size 256x256 --time 3 >/dev/null \
+   && node "$here/glslviewer-render.mjs" "$snip/bufA.gv.frag" --out "$snip/fb.gv.png" --size 256x256 --time 3 >/dev/null \
+   && python3 -c 'import sys; from PIL import Image, ImageChops as C; a,b=(Image.open(x).convert("RGB") for x in sys.argv[1:]); sys.exit(C.difference(a,b).getbbox() is not None)' "$snip/fb.st.png" "$snip/fb.gv.png"; then
+  echo "OK   feedback as DOUBLE_BUFFER_0 matches render.mjs --bufA after 91 frames"
+else echo "FAIL feedback DOUBLE_BUFFER_0 mapping"; fail=1; fi
+gv="$skill/examples/glslviewer/ink-swirl.frag"
+for d in BUFFER_0 DOUBLE_BUFFER_0 MAIN; do
+  (printf '#version 120\n#define %s\n' "$d"; cat "$gv") > "$snip/ink-$d.frag"
+  glslangValidator "$snip/ink-$d.frag" >/dev/null || { echo "FAIL ink-swirl $d pass compile (GLSL 1.20)"; fail=1; }
+done
+if node "$here/glslviewer-render.mjs" "$gv" --out "$out/glslviewer-ink-swirl.png" --size 600x600 --time 5 \
+   && node "$here/glslviewer-render.mjs" "$gv" --out "$snip/ink-2.png" --size 600x600 --time 5 >/dev/null \
+   && node "$here/glslviewer-render.mjs" "$gv" --out "$snip/ink-t3.png" --size 600x600 --time 3 >/dev/null; then
+  cmp -s "$out/glslviewer-ink-swirl.png" "$snip/ink-2.png" && echo "OK   ink-swirl repeats byte-identically" || { echo "FAIL ink-swirl not deterministic"; fail=1; }
+  cmp -s "$out/glslviewer-ink-swirl.png" "$snip/ink-t3.png" && { echo "GLSLVIEWER STATIC: t=3 and t=5 identical"; fail=1; }
+  imgs+=("$out/glslviewer-ink-swirl.png")
+else echo "RENDER FAIL glslviewer ink-swirl"; fail=1; fi
 echo "== blank check (grayscale stddev >= 3)"
 python3 - "${imgs[@]}" <<'PY' || fail=1
 import sys

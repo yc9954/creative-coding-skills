@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-14: glslViewer and KodeLife workflow (glsl-shaders)
+- Added: `scripts/port-host.mjs` (wraps a `mainImage` shader for glslViewer's `u_*` uniforms or KodeLife's `#version 150` parameters; self-feedback becomes `DOUBLE_BUFFER_0` / `prevFrame`), `scripts/glslviewer-render.mjs` (headless stand-in for glslViewer's one-file `BUFFER_N` / `DOUBLE_BUFFER_N` passes), `examples/glslviewer/ink-swirl.frag` (three passes from one source), `references/glslviewer-kodelife.md`; verify steps; one render in `gallery/glsl-shaders/`
+- Sources: glslViewer wiki (Using, Interacting, UNIFORMS, DEFINES, Multiple render passes and Buffers, index) and README; KodeLife manual parameter pages; two published KodeLife sketches for uniform names
+- Checked: 11/11 shaders wrapped for both hosts compile with glslangValidator; the 10 glslViewer wrappers render pixel-identical to `render.mjs`; feedback mapped to `DOUBLE_BUFFER_0` matches `render.mjs --bufA` after 91 frames; `ink-swirl.frag` compiles per pass as GLSL 1.20, renders, viewed, repeats byte-identically, t=3 differs from t=5. Untested: glslViewer itself (not in apt or PyPI here) and KodeLife (desktop app); the stand-in's pass order and 8-bit buffers are my choices
+- Coverage: ShaderTool, KodeLife, glslViewer row gap -> partial, removed from the gap queue
+
 ## 2026-12-14: DrawBot, shoebot and basil.js (typography-and-textmode)
 - Added: `examples/python-vector/drawbot_poster.py` (plain DrawBot API, run on drawbot-skia: dot field on a radial wave, variable-font weight ramp, ring of letters; PNG, PDF and SVG) and `examples/python-vector/shoebot_grid.bot` (NodeBox 1 grammar on cairo: field-driven rotated squares and text); both wired into the skill's verify with SKIPPED when the package is missing; `references/python-vector.md` with install notes and basil.js notes; two renders in `gallery/typography-and-textmode/`
 - Sources: drawbot-skia on PyPI; shoebot docs index, getting started, install and tutorial pages; basil.js 2 technical and getting-started tutorials and reference; the installed shoebot 1.4.0 and drawbot-skia 0.5.1 packages
