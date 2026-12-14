@@ -21,6 +21,7 @@ JOBS=(
   "poisson_halftone|poisson_halftone.py|"
   "circle_packing|circle_packing.py|"
   "truchet|truchet.py|"
+  "concrete_patterns|concrete_patterns.py|--sheet --randomize --width 360 --height 240 --seed 3"
   "wfc|wfc.py|"
   "cellular_automata_cyclic|cellular_automata.py|--mode cyclic"
   "cellular_automata_life|cellular_automata.py|--mode life"
@@ -63,6 +64,9 @@ EOF
   [ "$status" = ok ] || fail=1
   printf "%-32s %-6s %8s  %s\n" "$name" "$status" "$secs" "$chk"
 done
+
+echo "--- concrete pattern self-test: seams, seeds, flags (examples/concrete_patterns.py --selftest) ---"
+"$PY" "$HERE/examples/concrete_patterns.py" --selftest || fail=1
 
 echo "--- EisenScript interpreter self-test (examples/eisenscript.py --selftest) ---"
 "$PY" "$HERE/examples/eisenscript.py" --selftest || fail=1

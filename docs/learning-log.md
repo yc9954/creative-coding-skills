@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-14: Konstrukt-style seamless SVG pattern tiles (generative-algorithms)
+- Added: `examples/concrete_patterns.py` (own generator with a Konstrukt-like CLI: `--pattern`, `--width/--height`, `--seed`, `--randomize`, `--color1..3`, `--filename` SVG, `--out` PNG; patterns quarters, hexweave, zigzag; every edge-crossing shape wrapped at 9 offsets inside an SVG `<pattern>`), a "Seamless pattern tiles as SVG" section in `references/grids-and-patterns.md`, verify job + `--selftest`, `gallery/generative-algorithms/concrete_patterns.png`
+- Sources: awesome-creative-coding readme (Konstrukt entry), Konstrukt README and LICENSE
+- Checked: self-test passes: no colour jump across the tile edge in x and y for all 3 patterns, the `--naive` control shows the seam (edge jump 6.7 vs 0.0), tile (0,0) equals tile (1,1), same seed gives identical SVG bytes, another seed differs, colour flags and any output size work; contact sheet not blank and viewed. Untested: Konstrukt itself (installing and running its binary was not allowed in this environment)
+- Coverage: Konstrukt gap -> partial; eternal, JOY.JS and Fragment.tools stay in the gap queue
+
 ## 2026-12-14: Melrose and Handel, music as text to MIDI (sound-and-livecoding)
 - Added: `scripts/melrose-export/` (Go, melrose v1.0.0 as a library with a silent audio device: evaluates a `.mel` file and exports a variable to .mid), `scripts/handel-to-midi.mjs` (runs the handel-pl browser bundle in Node with a no-device Web Audio context and catches its `outputMidi` file), `examples/melrose/progression.mel`, `examples/handel/arpeggio.handel`, `examples/midi_pianoroll.py` (own small MIDI reader + piano roll), `references/text-to-midi-languages.md`, verify step 8, `gallery/sound-and-livecoding/midi_languages_roll.png` and the two .mid files
 - Sources: Melrose README, pkg.go.dev page, melrōse.org landing, tutorial (notes), introduction, DSL reference and notations pages, the module source; Handel documentation intro, handel-pl.github.io, the handel-pl 0.8.24 npm package (README, LICENSE, package.json, bundle)

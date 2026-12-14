@@ -54,6 +54,24 @@ B' = B + (dB * lap(B) + A*B^2 - (k + f)*B) * dt
 - Other tilings: diagonal-line tiles (10 PRINT), hex Truchet (3 arcs), Penrose / aperiodic (via
   substitution rules), Wang tiles (edge colours must match -> this is WFC with one constraint pass).
 
+## Seamless pattern tiles as SVG (Konstrukt-style)
+[Konstrukt](https://github.com/MarcelMue/konstrukt) (MIT, Go) is a command-line tool that writes
+"configurable reusable design, concrete art" patterns as scalable SVGs: `konstrukt gen <pattern>`
+with `--width/--height` (default 500), `--filename`, `--color1..N`, `--randomize` and `--seed`, and
+dozens of named patterns (e.g. `shining`, Hicks' Hexagon after ajstarks' svgo workshop). Its README
+was read here; the binary itself was not installed or run in this environment (untested).
+`examples/concrete_patterns.py` is our own generator with the same CLI shape (3 patterns:
+`quarters`, `hexweave`, `zigzag`), so the approach is runnable and checked:
+- Design **one motif tile** of period (pw, ph) and fill any canvas with an SVG
+  `<pattern patternUnits="userSpaceOnUse">`; output size is independent of the motif.
+- Shapes that cross the tile edge must be **emitted at all 9 offsets** (dx, dy in -P, 0, P) and
+  clipped by the pattern box, or they get cut at the seam (`--naive` shows the cut).
+- Hex grids: pick a rectangular period of w x ~sqrt(3)w containing 2 hex centres (corners + middle).
+- Seeded palettes: `random.Random(seed)` -> HLS hues spaced ~120 deg, light/mid/dark lightness;
+  `--randomize` ignores explicit colours, as Konstrukt documents.
+- Check: rasterise 2x2 periods with cairosvg; the colour jump across the tile edge column/row must be no
+  larger than ordinary in-tile edges, and tile (0,0) must equal tile (1,1) (`--selftest`).
+
 ## Wave function collapse (simple tiled model)
 Loop (Robert Heaton's explanation of Maxim Gumin's algorithm):
 1. every cell starts as the set of all tiles;

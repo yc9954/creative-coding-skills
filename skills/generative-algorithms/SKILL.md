@@ -1,6 +1,6 @@
 ---
 name: generative-algorithms
-description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, cellular automata (Game of Life, cyclic, elementary), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), Structure Synth / EisenScript 3D rule grammars, cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 16 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
+description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, seamless SVG concrete-art pattern tiles (Konstrukt-style CLI), cellular automata (Game of Life, cyclic, elementary), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), Structure Synth / EisenScript 3D rule grammars, cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 17 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
 ---
 
 # Generative algorithms
@@ -41,6 +41,7 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
 | even scatter, halftone | Poisson-disc (Bridson) | r, k=30 | `poisson_halftone.py` |
 | bubbles, dots | circle packing | rMin/rMax, gap, attempts | `circle_packing.py` |
 | woven tubes, mazes | Truchet tiles | tile count, tile mix, colour per strand | `truchet.py` |
+| wallpaper / concrete-art pattern SVGs | one motif tile wrapped into an SVG `<pattern>` | period, 3 colours, seed / --randomize, any width x height | `concrete_patterns.py` |
 | constrained tilings, pipes, levels | wave function collapse | tile weights, sockets, border rules | `wfc.py` |
 | spirals, pixel patterns | cellular automata (cyclic / Life / elementary) | states 14, threshold 1, neighbourhood; rule number | `cellular_automata.py` |
 | brain coral, folded lines | differential growth | R > maxEdge, growth rate, speed clamp | `differential_growth.py` |
@@ -72,7 +73,7 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
 ## Where to look next
 - `references/noise-and-fields.md` -- noise types, fBm, domain warping, flow fields, curl noise.
 - `references/agents-and-growth.md` -- particles/forces, boids, DLA, differential growth, space colonization, L-systems.
-- `references/grids-and-patterns.md` -- reaction-diffusion presets table, CA rules, Truchet/tilings, WFC.
+- `references/grids-and-patterns.md` -- reaction-diffusion presets table, CA rules, Truchet/tilings, seamless pattern tiles (Konstrukt), WFC.
 - `references/geometry-and-sampling.md` -- Poisson-disc, Voronoi/Delaunay/Lloyd, circle packing, attractor sets.
 - `references/color-and-composition.md` -- cosine palettes, OKLab, curated palettes, composition heuristics.
 - `references/grammars.md` -- EisenScript / Structure Synth rule grammar: syntax, semantics, recipes, OBJ export.

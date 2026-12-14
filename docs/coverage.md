@@ -155,7 +155,7 @@ LiveCodeLab and Shelly are in the gap queue.
 | ISF | visual-programming-and-av-tools | verified |
 | shoebot, DrawBot, basil.js | typography-and-textmode | partial (DrawBot API via drawbot-skia and shoebot rendered and verified; basil.js notes only, needs InDesign) |
 | Klak | visual-programming-and-av-tools | reference |
-| Konstrukt | generative-algorithms | gap |
+| Konstrukt | generative-algorithms | partial (own Konstrukt-style seamless SVG pattern generator verified; Konstrukt binary not run here) |
 
 ## awesome-creative-coding: Learning sections
 
@@ -211,7 +211,7 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. eternal, JOY.JS, Konstrukt, Fragment.tools
+1. eternal, JOY.JS, Fragment.tools
 2. PixelKit, AsyncGraphics
 3. lightgl.js, Alfrid
 4. Real-browser checks for the partial rows (needs a browser in the checker)

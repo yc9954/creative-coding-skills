@@ -47,3 +47,10 @@
   order, rule choice by weight, the chained-loop colour-cube example.
 The interpreter in `examples/eisenscript.py` is our own code written from these pages; no Structure
 Synth source code was read or copied.
+
+## Konstrukt-style pattern tiles (2026-12-14)
+- https://raw.githubusercontent.com/terkelg/awesome-creative-coding/master/readme.md -- lists Konstrukt as a
+  command-line tool that generates scalable patterns as SVGs.
+- https://github.com/MarcelMue/konstrukt (README and LICENSE) -- `konstrukt gen <pattern>`, flags
+  `--filename`, `--width/--height` (default 500), `--color1..N`, `--randomize`, `--seed`; pattern list;
+  MIT licence. Our generator is original code; no Konstrukt code or pattern designs were copied.
