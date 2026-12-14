@@ -1,6 +1,6 @@
 ---
 name: generative-algorithms
-description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, cellular automata (Game of Life, cyclic, elementary), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 15 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
+description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, cellular automata (Game of Life, cyclic, elementary), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), Structure Synth / EisenScript 3D rule grammars, cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 16 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
 ---
 
 # Generative algorithms
@@ -47,6 +47,7 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
 | trees, veins, roots | space colonization | attract ~9x seg, kill ~1.8x seg, attractor shape | `space_colonization.py` |
 | silky abstract forms | Clifford / De Jong attractors | (a,b,c,d) sets, 10^7 points, log tone map | `strange_attractor.py` |
 | flocks, swarms, trails | particles + Reynolds steering / boids | weights sep 1.6 / ali 1 / coh 0.9, radii | `boids.py` |
+| 3D branching, towers, recursive structures | EisenScript-style rule grammar (Structure Synth) | rule weights, per-step scale 0.98-0.995, maxdepth, minsize | `eisenscript.py` + `examples/eisenscript/*.es` |
 
 ## Core patterns
 - **Seeded everything**; expose `--seed`; render a seed sweep before tuning by hand.
@@ -74,6 +75,7 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
 - `references/grids-and-patterns.md` -- reaction-diffusion presets table, CA rules, Truchet/tilings, WFC.
 - `references/geometry-and-sampling.md` -- Poisson-disc, Voronoi/Delaunay/Lloyd, circle packing, attractor sets.
 - `references/color-and-composition.md` -- cosine palettes, OKLab, curated palettes, composition heuristics.
+- `references/grammars.md` -- EisenScript / Structure Synth rule grammar: syntax, semantics, recipes, OBJ export.
 - `references/js-snippets.md` -- vanilla JS for all core algorithms (p5.js / three.js / canvas / Node).
 - `references/sources.md` -- URLs consulted.
 - Gallery of the current renders: `../../gallery/generative-algorithms/`.
@@ -90,5 +92,12 @@ Run here (Linux, Python 3.13, numpy 2.5, Pillow 13, Node 22) on 2026-12-12:
   CA rules, WFC socket consistency, OKLab round trip, ...).
 - All six reaction-diffusion presets were rendered (200 grid, 4000 steps) and inspected; all stable.
 - Every gallery PNG was opened and visually reviewed; several examples were reworked after review.
+- 2026-12-14: `examples/eisenscript.py` (own EisenScript-subset interpreter + numpy z-buffer renderer)
+  added; `--selftest` passes 9/9 checks taken from the Structure Synth reference/Learn pages (loop
+  counts, transform order, weights 3:1, `md > substitute`, maxdepth, maxobjects, minsize, seeded
+  repeatability); the three `.es` scripts render and were viewed; OBJ face/line counts matched the
+  object counts (122 boxes -> 732 faces, 240 grids -> 2880 lines). Not checked against the real
+  Structure Synth app (not installed); its raytracer, `triangle`, `mesh`, `set colorpool image:` and
+  animation are not implemented.
 - Reference-only (not executed): the p5.js usage block in `js-snippets.md` (needs a browser) and the
   three.js remark; JS snippets were run in Node, not inside p5/three.

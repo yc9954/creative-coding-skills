@@ -34,3 +34,16 @@
   points to Ottosson's article for the matrices.
 - https://docs.rs/crate/oklab/latest/source/src/lib.rs -- the numeric OKLab <-> linear sRGB
   coefficients used in the examples and JS snippets (an implementation of Ottosson's reference code).
+
+## EisenScript / Structure Synth (2026-12-14)
+- https://github.com/terkelg/awesome-creative-coding -- lists Structure Synth under generative tools.
+- https://structuresynth.sourceforge.net/ -- what Structure Synth is, GPL/LGPL licence, inspired by
+  Context Free (CFDG); exports to raytracers.
+- https://structuresynth.sourceforge.net/reference.php -- `set` actions (maxdepth, maxobjects,
+  minsize/maxsize as unit-cube diagonal length, seed, background, colorpool kinds), rule modifiers
+  (w, md, `> substitute`), transformations (x y z rx ry rz s m fx fy fz, hue sat b a color blend),
+  primitives, `#define`.
+- https://structuresynth.sourceforge.net/learn.php -- loop semantics (`3 * { x 2 } box`), transform
+  order, rule choice by weight, the chained-loop colour-cube example.
+The interpreter in `examples/eisenscript.py` is our own code written from these pages; no Structure
+Synth source code was read or copied.

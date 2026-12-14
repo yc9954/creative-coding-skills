@@ -146,7 +146,7 @@ Vertexshaderart, LiveCodeLab and Shelly are in the gap queue.
 
 | Entry | Skill | Status |
 |---|---|---|
-| Structure Synth | generative-algorithms | gap |
+| Structure Synth | generative-algorithms | verified (own EisenScript-subset interpreter, not the app) |
 | F3 | (not identified) | gap |
 | ShaderTool, KodeLife, glslViewer | glsl-shaders | gap (shaders written for them are plain GLSL, verified) |
 | Syphon / Spout / NDI | visual-programming-and-av-tools | reference |
@@ -209,19 +209,18 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. Structure Synth / EisenScript-style grammar
-2. css-doodle
-3. luma.gl
-4. picogl.js
-5. stack.gl
-6. Shader Park
-7. OPENRNDR
-8. Vertexshaderart
-9. Puck.js, BeagleBoard, Phidgets
-10. shoebot / DrawBot / basil.js
-11. KodeLife / glslViewer workflow
-12. handel, Melrose
-13. eternal, JOY.JS, Konstrukt, Fragment.tools
-14. PixelKit, AsyncGraphics
-15. lightgl.js, Alfrid
-16. Real-browser checks for the partial rows (needs a browser in the checker)
+1. css-doodle
+2. luma.gl
+3. picogl.js
+4. stack.gl
+5. Shader Park
+6. OPENRNDR
+7. Vertexshaderart
+8. Puck.js, BeagleBoard, Phidgets
+9. shoebot / DrawBot / basil.js
+10. KodeLife / glslViewer workflow
+11. handel, Melrose
+12. eternal, JOY.JS, Konstrukt, Fragment.tools
+13. PixelKit, AsyncGraphics
+14. lightgl.js, Alfrid
+15. Real-browser checks for the partial rows (needs a browser in the checker)

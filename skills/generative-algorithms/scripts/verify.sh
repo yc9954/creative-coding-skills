@@ -30,6 +30,9 @@ JOBS=(
   "strange_attractor|strange_attractor.py|--kind clifford"
   "strange_attractor_dejong|strange_attractor.py|--kind dejong --seed 3"
   "boids|boids.py|"
+  "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
+  "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
+  "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
 )
 
 fail=0
@@ -60,6 +63,9 @@ EOF
   [ "$status" = ok ] || fail=1
   printf "%-32s %-6s %8s  %s\n" "$name" "$status" "$secs" "$chk"
 done
+
+echo "--- EisenScript interpreter self-test (examples/eisenscript.py --selftest) ---"
+"$PY" "$HERE/examples/eisenscript.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"
