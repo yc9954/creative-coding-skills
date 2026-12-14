@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Verify the sound-and-livecoding skill headlessly. Usage: scripts/verify.sh <outdir>
 # Needs: node >= 18 + npm (network for the first install), python3 + numpy + Pillow.
-# Optional: glslangValidator (compiles Hydra shaders), ruby (syntax of the Sonic Pi file), ffmpeg (m4a previews).
+# Optional: glslangValidator (compiles Hydra shaders), ruby (syntax of the Sonic Pi file), ffmpeg (m4a previews),
+#           go >= 1.24 + ALSA headers (libasound2-dev, for Melrose's cgo MIDI driver) to build scripts/melrose-export.
 # Env: SL_DEPS=<dir>    reuse an install of scripts/package.json (default: fresh temp dir)
 #      WEBAUDIO_LIBDIR  extra LD_LIBRARY_PATH for node-web-audio-api (it links libpipewire-0.3.so.0)
 #      REQUIRE_RENDER=1 fail instead of skipping when node-web-audio-api cannot load
@@ -26,9 +27,9 @@ EOF
 done
 if command -v ruby >/dev/null; then ruby -c "$EX/sonicpi-osc.rb"; else echo "ruby not found: Sonic Pi file not checked"; fi
 
-echo "== 2. pinned npm packages (tone, @strudel/core+mini, hydra-synth, node-web-audio-api)"
+echo "== 2. pinned npm packages (tone, @strudel/core+mini, hydra-synth, node-web-audio-api, handel-pl)"
 DEPS=${SL_DEPS:-$WORK/deps}
-if [ ! -d "$DEPS/node_modules/tone" ]; then
+if [ ! -d "$DEPS/node_modules/tone" ] || [ ! -d "$DEPS/node_modules/handel-pl" ]; then
   mkdir -p "$DEPS" && cp "$HERE/scripts/package.json" "$DEPS/"
   (cd "$DEPS" && npm install --silent --no-audit --no-fund >/dev/null)
 fi
@@ -76,4 +77,54 @@ for p in sys.argv[1:]:
 sys.exit(1 if bad else 0)
 EOF
 fi
+echo "== 8. text-to-MIDI languages: Melrose (Go) and Handel (npm handel-pl) -> .mid -> note check + piano roll"
+MIDS=()
+if command -v go >/dev/null; then
+  if (cd "$HERE/scripts/melrose-export" && go build -o "$WORK/melrose-export" . ) >"$WORK/melrose-build.log" 2>&1; then
+    (cd "$WORK" && ./melrose-export -var song -o "$OUT/melrose_progression.mid" "$EX/melrose/progression.mel" | tail -1)
+    python3 - "$EX/midi_pianoroll.py" "$OUT/melrose_progression.mid" <<'EOF'
+import sys, importlib.util
+spec = importlib.util.spec_from_file_location("roll", sys.argv[1]); r = importlib.util.module_from_spec(spec); spec.loader.exec_module(r)
+n = r.read_smf(sys.argv[2])
+tr = lambda i: [x for x in n if x[0] == i]
+chords = [sorted(x[3] for x in tr(0) if x[1] == t) for t in (0.0, 2.5, 5.0)]
+assert chords == [[62, 65, 69], [67, 71, 74], [60, 64, 67]], chords            # Dm G C, whole notes at bpm 96
+assert [x[3] for x in tr(1)] == [77, 81, 84, 83, 81, 79, 77, 74, 76], tr(1)       # 8f5 8a5 c6+ 8b5 8a5 g5 = 8f5 8d5 2.e5
+assert [x[1] for x in tr(1)][6] == 3.125 and tr(1)[-1][2] - tr(1)[-1][1] == 1.875   # the rest pushes f5 to beat 6 (3.125 s); dotted half = 1.875 s
+assert tr(1)[2][4] > tr(1)[0][4], "c6+ should be louder"
+assert [x[3] for x in tr(2)] == [38, 31, 36], tr(2)                                # octave(-1, d3 g2 c3)
+print("Melrose MIDI: 21 notes match the notation (chords, melody, rest, dot, dynamic, octave)")
+EOF
+    MIDS+=("$OUT/melrose_progression.mid")
+  else
+    echo "SKIPPED: melrose-export did not build (needs network for the Go module and ALSA headers, libasound2-dev, for cgo)"; tail -3 "$WORK/melrose-build.log"; skips=$((skips+1))
+  fi
+else echo "SKIPPED: go not found (Melrose)"; skips=$((skips+1)); fi
+set +e
+for i in 1 2; do
+  LD_LIBRARY_PATH="${WEBAUDIO_LIBDIR:-}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
+    node "$HERE/scripts/handel-to-midi.mjs" "$DEPS" "$EX/handel/arpeggio.handel" "$WORK/handel_$i.mid" 2>&1 | grep -v "^ALSA\|Tone.js\|Handel v"
+  hrc=${PIPESTATUS[0]}; [ $hrc = 0 ] || break
+done
+set -e
+if [ $hrc = 3 ]; then
+  echo "SKIPPED: node-web-audio-api did not load, Handel not run (set WEBAUDIO_LIBDIR)"; skips=$((skips+1))
+elif [ $hrc != 0 ]; then exit 1
+else
+  cmp -s "$WORK/handel_1.mid" "$WORK/handel_2.mid" && echo "Handel MIDI: two runs byte-identical" || { echo "Handel MIDI differs between runs"; exit 1; }
+  cp "$WORK/handel_1.mid" "$OUT/handel_arpeggio.mid"
+  python3 - "$EX/midi_pianoroll.py" "$OUT/handel_arpeggio.mid" <<'EOF'
+import sys, importlib.util
+spec = importlib.util.spec_from_file_location("roll", sys.argv[1]); r = importlib.util.module_from_spec(spec); spec.loader.exec_module(r)
+n = r.read_smf(sys.argv[2])
+keys = [x for x in n if x[3] >= 59]; bass = [x for x in n if x[3] < 40]
+starts = sorted({x[1] for x in keys})
+assert starts == [round(1.2 * k, 4) for k in range(8)], starts                    # play 1b + rest 1b at bpm 100 = 1.2 s
+assert [sorted(x[3] for x in keys if x[1] == t) for t in starts[:2]] == [[60, 64, 67], [59, 62, 67]]
+assert [x[3] for x in bass] == [36, 31] * 4 and bass[1][1] == 1.2, bass           # C2 G1 for 2b, loop for 4
+print(f"Handel MIDI: {len(keys)} chord notes + {len(bass)} bass notes match the program")
+EOF
+  MIDS+=("$OUT/handel_arpeggio.mid")
+fi
+if [ ${#MIDS[@]} -gt 0 ]; then python3 "$EX/midi_pianoroll.py" "$OUT/midi_languages_roll.png" "${MIDS[@]}"; fi
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi

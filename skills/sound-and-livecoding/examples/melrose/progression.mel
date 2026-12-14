@@ -1,0 +1,19 @@
+// Melrose example: a ii-V-I in C with a melody and a bass line.
+// Render headlessly:  scripts/melrose-export -var song -o song.mid progression.mel
+bpm(96)
+biab(4)
+
+// three chords as whole notes (1 = whole, 2 = half, 4 = quarter, 8 = eighth)
+chords = fraction(1, progression('c', 'ii V I'))
+
+// melody: eighths and quarters, '.' dots, '=' is a rest, '+' / '-' set dynamics
+melody = sequence('8f5 8a5 c6+ 8b5 8a5 g5 = 8f5 8d5 2.e5 4=')
+
+// bass: chord roots one octave down
+bass = octave(-1, sequence('1d3 1g2 1c3'))
+
+// continuation lines must start with a TAB or four spaces
+song = multitrack(
+    track('chords', 1, onbar(1, chords)),
+    track('melody', 2, onbar(1, melody)),
+    track('bass', 3, onbar(1, bass)))

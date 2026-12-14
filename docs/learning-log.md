@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-14: Melrose and Handel, music as text to MIDI (sound-and-livecoding)
+- Added: `scripts/melrose-export/` (Go, melrose v1.0.0 as a library with a silent audio device: evaluates a `.mel` file and exports a variable to .mid), `scripts/handel-to-midi.mjs` (runs the handel-pl browser bundle in Node with a no-device Web Audio context and catches its `outputMidi` file), `examples/melrose/progression.mel`, `examples/handel/arpeggio.handel`, `examples/midi_pianoroll.py` (own small MIDI reader + piano roll), `references/text-to-midi-languages.md`, verify step 8, `gallery/sound-and-livecoding/midi_languages_roll.png` and the two .mid files
+- Sources: Melrose README, pkg.go.dev page, melrōse.org landing, tutorial (notes), introduction, DSL reference and notations pages, the module source; Handel documentation intro, handel-pl.github.io, the handel-pl 0.8.24 npm package (README, LICENSE, package.json, bundle)
+- Checked: Melrose example 21/21 notes as written (Dm G C chords, melody with rest, dotted half and louder note, bass octave); Handel example two runs byte-identical, 24 chord notes every 1.2 s and 8 bass notes; piano roll not blank (stddev 31.2) and viewed. Found and worked around three Node gaps in handel-pl (hanging Tone start, bare `length`, download link). Found: Melrose export puts every track on channel 1; Handel MIDI has no tempo event. Untested: live MIDI playback, Handel in a browser, Handel `rshift`/`lshift` (failed here), listening
+- Coverage: handel and Melrose rows gap -> verified, removed from the gap queue
+
 ## 2026-12-14: glslViewer and KodeLife workflow (glsl-shaders)
 - Added: `scripts/port-host.mjs` (wraps a `mainImage` shader for glslViewer's `u_*` uniforms or KodeLife's `#version 150` parameters; self-feedback becomes `DOUBLE_BUFFER_0` / `prevFrame`), `scripts/glslviewer-render.mjs` (headless stand-in for glslViewer's one-file `BUFFER_N` / `DOUBLE_BUFFER_N` passes), `examples/glslviewer/ink-swirl.frag` (three passes from one source), `references/glslviewer-kodelife.md`; verify steps; one render in `gallery/glsl-shaders/`
 - Sources: glslViewer wiki (Using, Interacting, UNIFORMS, DEFINES, Multiple render passes and Buffers, index) and README; KodeLife manual parameter pages; two published KodeLife sketches for uniform names

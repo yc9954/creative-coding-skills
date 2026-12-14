@@ -36,3 +36,19 @@
 
 ## Bridging
 - npm package `osc-js@2.4.1` (`README.md`, `lib/osc.js`) - plugins, BridgePlugin, default WebSocket port 8080.
+
+## Text-to-MIDI languages (Melrose, Handel)
+- https://raw.githubusercontent.com/emicklei/melrose/master/README.md - what melrose is, install, MIT license.
+- https://pkg.go.dev/github.com/emicklei/melrose - module v1.0.0 and its packages.
+- https://melrōse.org/ (https://xn--melrse-egb.org/) - landing page.
+- https://xn--melrse-egb.org/tutorial/basic/01-note - note syntax walk-through.
+- https://xn--melrse-egb.org/docs/newbies/introduction/ - first steps, play/loop/sequences.
+- https://xn--melrse-egb.org/docs/reference/dsl/ - function reference (sequence, progression, track, multitrack, export, ...).
+- https://xn--melrse-egb.org/docs/reference/notations/ - note, chord, scale and progression notation.
+- Go module `github.com/emicklei/melrose@v1.0.0` (`system/setup.go`, `core/beatmaster.go`, `core/interfaces.go`,
+  `core/constants.go`, `dsl/evaluator.go`, `dsl/eval_funcs.go`, `dsl/test_audiodevice.go`, `midi/file/write.go`) -
+  context setup without devices, multi-line rule, export path, channel 0 in exported tracks, default velocity.
+- https://ddj231.github.io/Handel-Documentation/docs - introduction.
+- https://handel-pl.github.io - syntax overview, RunHandel, outputMidi.
+- npm package `handel-pl@0.8.24` (`README.md`, `LICENSE`, `package.json`, `dist/HandelExport.js`) - full syntax
+  guide, exports (RunHandel, StopHandel, MakeInstrument), the outputMidi branch and exportMidi download link.

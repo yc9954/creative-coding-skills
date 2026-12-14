@@ -1,6 +1,6 @@
 ---
 name: sound-and-livecoding
-description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel / TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, and OSC / WebSocket / Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서".
+description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel / TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported headlessly to .mid, and OSC / WebSocket / Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "MIDI file", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서".
 ---
 
 # Sound and live coding
@@ -59,6 +59,12 @@ osc(20, 0.05, () => a.fft[0] * 2).kaleid(() => 3 + Math.floor(a.fft[1] * 5)).out
 Plain Web Audio voices (`examples/webaudio-voices.js`): `kick` (150->50 Hz sine drop), `hat` (high-passed
 seeded noise), `pluck` (detuned saws -> resonant low-pass with envelope -> ADSR), `fmBell` (2-op FM, ratio 3.5).
 Mini-notation cheat sheet with verified timings: `references/strudel-tidal.md`.
+```bash
+# music as text -> .mid with no sound card (references/text-to-midi-languages.md)
+/tmp/melrose-export -var song -o song.mid examples/melrose/progression.mel        # Melrose: progression('c','ii V I'), tracks
+node scripts/handel-to-midi.mjs <deps> examples/handel/arpeggio.handel out.mid  # Handel: chunks + run ... with bpm, loop
+python3 examples/midi_pianoroll.py roll.png song.mid out.mid                     # check notes / draw a piano roll
+```
 
 ## Gotchas
 - No sound before a user gesture; a page that "works on reload" may just have had a click earlier.
@@ -74,6 +80,8 @@ Mini-notation cheat sheet with verified timings: `references/strudel-tidal.md`.
   shader errors (blank canvas, warning in console).
 - SuperCollider sounds `s.latency` (0.2 s) after the language event - delay OSC to visuals by the same amount.
 - Sonic Pi receives OSC on 4560 as `"/osc*/..."` cues; remote OSC must be enabled in its preferences.
+- Melrose `export` writes all tracks on MIDI channel 1; Handel MIDI has no tempo event (times are seconds
+  at 120 bpm), velocity 127 and no instrument. Read note times in seconds.
 - Clipping: sum of voices easily exceeds 1.0 - set levels (or a master gain) and check peaks.
 
 ## Where to look next
@@ -81,13 +89,14 @@ Mini-notation cheat sheet with verified timings: `references/strudel-tidal.md`.
 - `references/strudel-tidal.md` - mini-notation table, core functions, @strudel/web usage, Tidal pointers.
 - `references/hydra.md` - embedding, all 52 functions by type, sources/feedback, audio.
 - `references/supercollider-sonicpi-max-pd.md` - SC patterns/OSC/latency, Sonic Pi OSC, Max/Pd objects, choosing.
+- `references/text-to-midi-languages.md` - Melrose and Handel syntax, the two headless MIDI exporters and their shims.
 - `references/osc-midi-sync.md` - sync strategies, OSC ports, osc-js bridge, Web MIDI + MIDI clock, latency budget.
 - `references/sources.md` - URLs and packages read.
 
 ## Verification status
 Command run: `WEBAUDIO_LIBDIR=<dir with libpipewire-0.3.so.0> bash skills/sound-and-livecoding/scripts/verify.sh gallery/sound-and-livecoding`
 (Node 22 + npm packages pinned in `scripts/package.json`: tone 15.1.22, @strudel/core/mini 1.3.0, hydra-synth
-1.4.0, node-web-audio-api 2.3.0; Python 3 + numpy + Pillow; glslangValidator 15.1; ruby; ffmpeg; Linux, no
+1.4.0, node-web-audio-api 2.3.0, handel-pl 0.8.24; Go module emicklei/melrose v1.0.0; Python 3 + numpy + Pillow; glslangValidator 15.1; ruby; ffmpeg; Linux, no
 browser, no audio device). libpipewire was extracted from the Ubuntu package into a temp dir (not installed);
 without it the render step is reported as SKIPPED. All checks passed:
 - Syntax: every `.js`/`.mjs`, the inline modules of the three HTML pages (`node --check`), `sonicpi-osc.rb` (`ruby -c`).
@@ -99,7 +108,11 @@ without it the render step is reported as SKIPPED. All checks passed:
   kicks heard within 0.36 ms of the grid, peak 0.69.
 - Tone.js song offline: 17/17 kicks within 3.06 ms, bass pitches within 0.14 %, peak 0.772, Draw hooks fired.
 - `spectrogram.png` non-blank (stddev 68.7) and visually inspected; `tone_song.m4a`, `strudel_groove.m4a` previews.
+- Text-to-MIDI (Go 1.24.7 + libasound2-dev, handel-pl 0.8.24): Melrose example 21/21 notes as written;
+  Handel example byte-identical over two runs, 24 chord + 8 bass notes on the expected 1.2 s grid;
+  `midi_languages_roll.png` non-blank (stddev 31.2) and inspected.
 Untested: real browsers and speakers (autoplay, CDN bundles `Tone.js`/`@strudel/web`/`hydra-synth`, Hydra
-WebGL rendering and mic analysis, Strudel's own `.play()` engine and samples, Web MIDI), SuperCollider and
+WebGL rendering and mic analysis, Strudel's own `.play()` engine and samples, Web MIDI), Melrose live MIDI playback and Handel in a browser, Handel `rshift`/`lshift`
+(failed in our Node run), SuperCollider and
 Sonic Pi code (not installed), Max/Pd objects (pointers only), TidalCycles, and listening quality (only numbers
 and the spectrogram were checked).

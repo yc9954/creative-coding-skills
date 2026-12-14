@@ -75,9 +75,9 @@ Status words used below:
 | Sonic Pi | visual-programming-and-av-tools | reference (snippet) |
 | Csound | visual-programming-and-av-tools | reference (snippet) |
 | Orca | visual-programming-and-av-tools | reference |
-| handel | sound-and-livecoding | gap |
+| handel | sound-and-livecoding | verified (example run through handel-pl in Node to .mid, notes checked; browser playback untested) |
 | Overtone | visual-programming-and-av-tools | reference (snippet) |
-| Melrose | sound-and-livecoding | gap |
+| Melrose | sound-and-livecoding | verified (example exported headlessly to .mid with melrose as a Go library, 21 notes checked) |
 | Glicol | visual-programming-and-av-tools | reference (snippet) |
 | Tone.js / Web Audio | sound-and-livecoding | verified (offline render) |
 
@@ -211,8 +211,7 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. handel, Melrose
-2. eternal, JOY.JS, Konstrukt, Fragment.tools
-3. PixelKit, AsyncGraphics
-4. lightgl.js, Alfrid
-5. Real-browser checks for the partial rows (needs a browser in the checker)
+1. eternal, JOY.JS, Konstrukt, Fragment.tools
+2. PixelKit, AsyncGraphics
+3. lightgl.js, Alfrid
+4. Real-browser checks for the partial rows (needs a browser in the checker)

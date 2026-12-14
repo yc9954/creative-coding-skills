@@ -1,0 +1,20 @@
+start
+    chunk keys using first, second
+        block
+            play first
+            rest for 1b
+            play second
+            rest for 1b
+        endblock loop for 2
+    endchunk
+
+    chunk bass
+        play C2 for 2b
+        play G1 for 2b
+    endchunk
+
+    save upper = C4, E4, G4 for 1b
+    save lower = B3, D4, G4 for 1b
+    run keys using upper, lower with bpm 100, loop for 2, sound piano
+    run bass with bpm 100, loop for 4, sound synth
+finish
