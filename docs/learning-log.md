@@ -14,6 +14,15 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-14: stack.gl and glslify (web-3d-engines-and-dcc)
+- Added: `examples/stackgl/stackgl-noise-bloom.mjs` (glslify inlines glsl-noise simplex 3D, glsl-hsl2rgb and
+  glsl-fast-gaussian-blur; gl-shader, gl-fbo and a-big-triangle run a field pass, a blur pass and a bloom composite on
+  headless-gl), SKILL.md patterns and gotchas, a stack.gl section in `references/web-engines.md`.
+- Sources: the READMEs of the 8 npm packages used. No web page opened.
+- Checked: 7 checks (glslify output, gl-shader reflection, determinism, time change 87.1%, bloom brightness 41.7 to 48.9);
+  `gallery/web-3d-engines-and-dcc/stackgl-noise-bloom.png` inspected visually.
+- Coverage: stack.gl gap -> verified.
+
 ## 2026-12-14: PicoGL.js (web-3d-engines-and-dcc)
 - Added: `examples/picogl/` (transform-feedback particle swirl with ping-pong buffers and RASTERIZER_DISCARD, then one
   instanced draw reading a std140 uniform block; `index.html` for the browser, `check-picogl.mjs` for Node),

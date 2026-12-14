@@ -1,6 +1,6 @@
 ---
 name: web-3d-engines-and-dcc
-description: Builds 3D creative-coding work beyond three.js — the WebGL helpers twgl.js, regl, OGL and luma.gl (instancing, framebuffers, raw GLSL), Babylon.js (scene graph, keyframe animation, Node Material built in code, headless NullEngine tests) and PlayCanvas pointers on the web, plus engine and DCC tools — Unity (GPU instancing with RenderMeshInstanced, VFX Graph and Shader Graph, Keijiro's Klak packages), Godot 4 (MultiMesh, GDScript, .gdshader, headless export), Blender Python (bpy procedural meshes, Geometry Nodes built from Python, headless Cycles render with blender -b -P or pip bpy), Houdini (hython), Unreal (editor Python, Niagara) and TiXL / Notch. Includes headless renderers (headless-gl under xvfb) and verified OGL, regl, twgl, Babylon and bpy examples. Use when the user mentions Babylon, babylon.js, OGL, regl, twgl, luma.gl, picogl, PlayCanvas, Unity, VFX Graph, Godot, gdshader, Blender Python, bpy, geometry nodes, Houdini, Unreal, TiXL, Notch, or 바빌론 / 유니티 / 고도 / 블렌더 파이썬 / 지오메트리 노드 / 언리얼 / 후디니.
+description: Builds 3D creative-coding work beyond three.js — the WebGL helpers twgl.js, regl, OGL and luma.gl (instancing, framebuffers, raw GLSL), Babylon.js (scene graph, keyframe animation, Node Material built in code, headless NullEngine tests) and PlayCanvas pointers on the web, plus engine and DCC tools — Unity (GPU instancing with RenderMeshInstanced, VFX Graph and Shader Graph, Keijiro's Klak packages), Godot 4 (MultiMesh, GDScript, .gdshader, headless export), Blender Python (bpy procedural meshes, Geometry Nodes built from Python, headless Cycles render with blender -b -P or pip bpy), Houdini (hython), Unreal (editor Python, Niagara) and TiXL / Notch. Includes headless renderers (headless-gl, Dawn WebGPU) and verified examples. Use when the user mentions Babylon, babylon.js, OGL, regl, twgl, luma.gl, picogl, stack.gl, glslify, PlayCanvas, Unity, VFX Graph, Godot, gdshader, Blender Python, bpy, geometry nodes, Houdini, Unreal, TiXL, Notch, or 바빌론 / 유니티 / 고도 / 블렌더 파이썬 / 지오메트리 노드 / 언리얼 / 후디니.
 ---
 
 # Web 3D engines and DCC tools (beyond three.js)
@@ -9,7 +9,8 @@ description: Builds 3D creative-coding work beyond three.js — the WebGL helper
 - A web 3D sketch where three.js is not the right fit: you want a thin WebGL layer (**twgl.js**), a
   functional and stateless pipeline (**regl**), a tiny scene graph with raw GLSL (**OGL**), one API over
   WebGPU and WebGL2 with WGSL or GLSL (**luma.gl**, the layer under deck.gl), a thin WebGL2 state wrapper
-  (**PicoGL.js**: uniform buffers, transform feedback, MRT), or a full engine
+  (**PicoGL.js**: uniform buffers, transform feedback, MRT), small npm modules plus GLSL from npm (**stack.gl**:
+  glslify, gl-shader, gl-fbo), or a full engine
   with tooling (**Babylon.js**, **PlayCanvas**).
 - Procedural content in **Blender** through Python (bpy), meaning meshes, Geometry Nodes and batch renders.
 - Porting a creative idea into **Unity**, **Godot**, **Houdini**, **Unreal**, **TiXL** or **Notch**.
@@ -18,10 +19,11 @@ description: Builds 3D creative-coding work beyond three.js — the WebGL helper
 
 ## Quick start
 ```bash
-cd skills/web-3d-engines-and-dcc/scripts && npm install      # gl, ogl, regl, twgl.js, babylonjs, @luma.gl/*, webgpu, picogl
+cd skills/web-3d-engines-and-dcc/scripts && npm install      # gl, ogl, regl, twgl.js, babylonjs, @luma.gl/*, webgpu, picogl, stack.gl modules
 node ../examples/regl/regl-phyllotaxis.mjs --out regl.png --size 800x800   # re-runs itself under xvfb-run
 node ../examples/ogl/ogl-instanced-city.mjs --out ogl.png
 node ../examples/twgl/twgl-torus-ring.mjs --out twgl.png --time 0.6
+node ../examples/stackgl/stackgl-noise-bloom.mjs --out stackgl.png   # glslify + gl-shader + gl-fbo, 3 passes
 node ../examples/babylon/babylon-nullengine.mjs              # scene logic checks, no GPU
 node ../examples/luma/luma-instanced-field.mjs --out-dir .   # luma.gl on headless WebGPU (Dawn), 2 PNGs + checks
 node ../examples/picogl/check-picogl.mjs                     # picogl: shader compile + recorded GL calls, no pixels
@@ -37,6 +39,7 @@ bash verify.sh                                               # everything -> gal
 | Many passes, instancing, data-viz, predictable state | regl (`regl({...})` commands with `regl.prop`) |
 | Small scene graph, your own shaders | OGL (Renderer/Camera/Transform/Mesh/Program) |
 | One codebase for WebGPU and WebGL2, WGSL, GPU data-viz layers | luma.gl (`Device` + engine `Model`, shader modules with uniform blocks) |
+| Shader building blocks from npm (noise, colour, blur), tiny single-purpose GL wrappers | stack.gl (glslify + gl-shader, gl-fbo, a-big-triangle) |
 | Raw WebGL2 features with less boilerplate: UBOs, transform feedback, MRT, instancing | PicoGL.js (`createApp`, `createDrawCall`, `createUniformBuffer`, `createTransformFeedback`) |
 | Engine with PBR, physics, GUI, node materials, XR, WebGPU | Babylon.js; PlayCanvas if you want an editor workflow |
 | Offline procedural modelling and final-quality stills or animation | Blender bpy + Geometry Nodes + Cycles |
@@ -83,6 +86,10 @@ bash verify.sh                                               # everything -> gal
   `DrawCall` takes its vertex and instance counts from it. GPU particles: two buffer pairs, a `TransformFeedback` that
   writes the other pair, `app.enable(PicoGL.RASTERIZER_DISCARD)` around the update draw, then swap.
   `createUniformBuffer([PicoGL.FLOAT_VEC4, ...]).set(i, v).update()` and `drawCall.uniformBlock('Name', ub)`.
+- **stack.gl:** `#pragma glslify: snoise = require(glsl-noise/simplex/3d)` in a shader, then
+  `glslify.compile(src, { basedir })` inlines the module with renamed symbols. `createShader(gl, vs, fs)` reflects
+  uniforms and attributes (`shader.uniforms.time = t` after `bind()`; a sampler takes `fbo.color[0].bind(unit)`).
+  `createFBO(gl, [w, h], { depth: false })`, `fbo.bind()`, and `bigTriangle(gl)` for every full-screen pass.
 - **Godot:** set the `MultiMesh` format, then `instance_count`, then `set_instance_transform` and `set_instance_color`.
   The `.gdshader` uses `INSTANCE_ID` for per-instance phase.
 
@@ -96,6 +103,9 @@ bash verify.sh                                               # everything -> gal
 - `readPixels` is bottom-up, so flip the rows before writing a PNG.
 - **luma.gl in Node:** its WebGPU device calls `navigator.gpu.getPreferredCanvasFormat()`, which Node lacks. Define
   `navigator.gpu` as the Dawn instance from the `webgpu` package before `webgpuAdapter.attach()`.
+- **stack.gl:** `glsl-fast-gaussian-blur` assumes LINEAR filtering; gl-fbo textures default to NEAREST, so set
+  `fbo.color[0].minFilter = magFilter = gl.LINEAR`. glslify's `basedir` must be the folder whose `node_modules`
+  holds the GLSL packages. Most stack.gl modules are CommonJS from 2014-2018: load them with `require`.
 - **PicoGL `createUniformBuffer` pads a vec3 to four floats**, so a `FLOAT` after a `FLOAT_VEC3` lands at float
   offset 4, while GLSL std140 packs it at 3. Use `vec4`, or put scalars before the vec3 (checked in `check-picogl.mjs`).
 - PicoGL in Node: the package `main` (UMD) touches `self` and fails; import `picogl/build/module/picogl.js`.
@@ -126,6 +136,7 @@ bash verify.sh                                               # everything -> gal
   - `examples/ogl/ogl-instanced-city.mjs`: 576 instanced boxes, wave height
   - `examples/regl/regl-phyllotaxis.mjs`: 3000 instanced petals into an FBO, then a post pass
   - `examples/twgl/twgl-torus-ring.mjs`: primitives, FBO, blit
+  - `examples/stackgl/stackgl-noise-bloom.mjs`: glslify (noise, hsl2rgb, gaussian blur) + gl-shader + gl-fbo, 3-pass bloom
   - `examples/babylon/babylon-nullengine.mjs`: graph, animation and Node Material checks
   - `examples/luma/luma-instanced-field.mjs`: luma.gl Model, 4000 instanced discs, uniform swirl, pixel checks
   - `examples/picogl/`: PicoGL transform-feedback particles + instanced draw with a uniform block (`index.html` for the
@@ -156,6 +167,10 @@ Run in this repo on Linux (node 22, Mesa llvmpipe, xvfb-run), 2026-12-12. `bash 
   - corner pixel is the clear colour; coverage 60.5%; `setInstanceCount(2000)` drops it to 27.5%
   - both frames inspected visually, stddev 58.3 and 58.6
   - Not run: the WebGL2 adapter, a browser canvas context, `AnimationLoopTemplate`, core-feature WebGPU on a real GPU.
+- **stack.gl** (2026-12-14; glslify 7.1.1, gl-shader 4.3.1, gl-fbo 2.0.5, a-big-triangle 1.0.3, glsl-noise, glsl-hsl2rgb,
+  glsl-fast-gaussian-blur) on headless-gl: 7 checks pass (no `#pragma` left, noise and hsl2rgb code inlined, gl-shader
+  reflection, same time gives identical pixels, time +2 differs on 87.1%, bloom raises mean brightness 41.7 to 48.9);
+  800x600 render inspected visually.
 - **PicoGL.js 0.17.9** (2026-12-14), **partial: no pixels.** No WebGL2 exists headless here (headless-gl is WebGL1, no browser).
   - `glslangValidator` compiles all four GLSL ES 3.00 shaders.
   - The library's own code runs on a recording stub, and 13 call checks pass: varyings `vPos`/`vVel` in SEPARATE_ATTRIBS,

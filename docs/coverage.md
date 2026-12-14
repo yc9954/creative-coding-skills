@@ -87,7 +87,7 @@ Status words used below:
 |---|---|---|
 | three.js | threejs | verified (headless WebGL render) |
 | regl | web-3d-engines-and-dcc | verified |
-| stack.gl | web-3d-engines-and-dcc | gap |
+| stack.gl | web-3d-engines-and-dcc | verified (glslify + gl-shader + gl-fbo 3-pass render on headless-gl) |
 | Paper.js | web-2d-and-cad | verified (boolean areas checked) |
 | Pixi.js | web-2d-and-cad | partial (browser page, syntax only) |
 | p5.js | p5js | verified |
@@ -209,15 +209,14 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. stack.gl
-2. Shader Park
-3. OPENRNDR
-4. Vertexshaderart
-5. Puck.js, BeagleBoard, Phidgets
-6. shoebot / DrawBot / basil.js
-7. KodeLife / glslViewer workflow
-8. handel, Melrose
-9. eternal, JOY.JS, Konstrukt, Fragment.tools
-10. PixelKit, AsyncGraphics
-11. lightgl.js, Alfrid
-12. Real-browser checks for the partial rows (needs a browser in the checker)
+1. Shader Park
+2. OPENRNDR
+3. Vertexshaderart
+4. Puck.js, BeagleBoard, Phidgets
+5. shoebot / DrawBot / basil.js
+6. KodeLife / glslViewer workflow
+7. handel, Melrose
+8. eternal, JOY.JS, Konstrukt, Fragment.tools
+9. PixelKit, AsyncGraphics
+10. lightgl.js, Alfrid
+11. Real-browser checks for the partial rows (needs a browser in the checker)

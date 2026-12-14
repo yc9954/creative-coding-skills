@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run every runnable example of web-3d-engines-and-dcc:
-#  - OGL, regl and twgl.js rendered headlessly on headless-gl (WebGL1) under xvfb-run -> PNG
+#  - OGL, regl, twgl.js and stack.gl modules (glslify, gl-shader, gl-fbo) rendered headlessly on headless-gl (WebGL1) under xvfb-run -> PNG
 #  - Babylon.js NullEngine scene-graph / animation / NodeMaterial checks (numbers, no PNG)
 #  - luma.gl v10 Model on headless WebGPU (Dawn; OpenGL compatibility backend on llvmpipe) -> 2 PNGs + pixel checks
 #  - picogl.js (WebGL2 only): GLSL ES 3.00 compile with glslangValidator + library run on a recording stub (no pixels)
@@ -26,6 +26,7 @@ echo "== WebGL1 libraries on headless-gl"
 run_gl ogl-instanced-city "$skill/examples/ogl/ogl-instanced-city.mjs" --size 800x600
 run_gl regl-phyllotaxis "$skill/examples/regl/regl-phyllotaxis.mjs" --size 800x800
 run_gl twgl-torus-ring "$skill/examples/twgl/twgl-torus-ring.mjs" --size 800x600
+run_gl stackgl-noise-bloom "$skill/examples/stackgl/stackgl-noise-bloom.mjs" --size 800x600 --time 1.3
 
 echo "== Babylon.js NullEngine (headless scene logic)"
 node "$skill/examples/babylon/babylon-nullengine.mjs" 2>&1 | grep -v '^BJS - ' ; [ "${PIPESTATUS[0]}" -eq 0 ] || { echo "FAIL babylon"; fail=1; }

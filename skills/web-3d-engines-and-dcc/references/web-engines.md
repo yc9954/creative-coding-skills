@@ -91,6 +91,23 @@ renderer.render({ scene, camera });
   OpenGL compatibility mode on Mesa llvmpipe). Define `navigator.gpu` as that Dawn instance before `attach`, because
   luma asks it for the preferred canvas format. Exit code 4 means SKIPPED when no adapter exists.
 
+## stack.gl (modules + glslify)
+- Not a framework: a set of small npm modules for WebGL (gl-shader, gl-buffer, gl-texture2d, gl-fbo, a-big-triangle,
+  ndarray-based data) plus **glslify**, "a node.js-style module system for GLSL" that pulls shader functions from npm.
+  headless-gl (`gl`) itself comes from this ecosystem.
+- **glslify:** write `#pragma glslify: name = require(package/path)` in GLSL. `glslify.compile(src, { basedir })` (Node),
+  the `glslify` CLI (`glslify in.glsl -o out.glsl`) or the browserify transform (`-t glslify`) inlines the module and
+  renames its internal symbols so two modules can't clash. Useful modules: `glsl-noise` (simplex / classic / periodic
+  2D-4D, from webgl-noise), `glsl-hsl2rgb`, `glsl-fast-gaussian-blur` (/13, /9, /5 taps; separable, wants LINEAR).
+- **gl-shader:** `createShader(gl, vs, fs)` reflects uniforms and attributes. After `shader.bind()`, assign
+  `shader.uniforms.x = value` (vectors as arrays, matrices flattened); `shader.attributes.position.pointer()` binds the
+  current ARRAY_BUFFER. `shader.types.uniforms` lists the reflected types.
+- **gl-fbo:** `createFBO(gl, [w, h], { float, color: n, depth })`, `fbo.bind()`, `fbo.color[i]` are gl-texture2d objects
+  (`tex.bind(unit)` returns the unit for a sampler uniform; set `minFilter`/`magFilter` as properties).
+- **a-big-triangle:** `bigTriangle(gl)` draws one triangle that covers the viewport (cheaper than a quad); the shader gets
+  an attribute named `position` in clip space.
+- Most modules are CommonJS and many date from 2014-2018; they target WebGL1, which is why they run on headless-gl.
+
 ## PicoGL.js (WebGL2 state wrapper)
 - "A minimal WebGL 2 rendering library" (package README), MIT, by Tarek Sherif. Not a scene graph: no transforms,
   materials or hierarchy, only objects that hold GL state (App, Program, VertexBuffer, VertexArray, UniformBuffer,

@@ -43,4 +43,6 @@ the Arch man page, the PyPI page and the local `bpy` 5.3.1 module itself.
 - npm (PicoGL.js, 2026-12-14): picogl 0.17.9 (MIT): README.md, CHANGELOG.md, build/types.d.ts and build/module/*.js
   (read: createApp canvas check, Program reflection, UniformBuffer offset rules, DrawCall.draw dispatch).
   No web page was opened for PicoGL in this run.
+- npm (stack.gl, 2026-12-14): READMEs of glslify 7.1.1, gl-shader 4.3.1, gl-fbo 2.0.5, a-big-triangle 1.0.3, gl-buffer 2.1.2,
+  glsl-noise 0.0.0, glsl-hsl2rgb 1.1.0, glsl-fast-gaussian-blur 1.0.2 (all MIT). No web page opened.
 - PyPI: bpy 5.3.1 (introspected node socket names per `data_type`, `Material.use_nodes` deprecation warning).
