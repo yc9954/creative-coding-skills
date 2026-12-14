@@ -153,7 +153,7 @@ LiveCodeLab and Shelly are in the gap queue.
 | ShaderTool, KodeLife, glslViewer | glsl-shaders | gap (shaders written for them are plain GLSL, verified) |
 | Syphon / Spout / NDI | visual-programming-and-av-tools | reference |
 | ISF | visual-programming-and-av-tools | verified |
-| shoebot, DrawBot, basil.js | typography-and-textmode, web-2d-and-cad | gap (same poster techniques verified with opentype.js and Python) |
+| shoebot, DrawBot, basil.js | typography-and-textmode | partial (DrawBot API via drawbot-skia and shoebot rendered and verified; basil.js notes only, needs InDesign) |
 | Klak | visual-programming-and-av-tools | reference |
 | Konstrukt | generative-algorithms | gap |
 
@@ -211,10 +211,9 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. shoebot / DrawBot / basil.js
-2. KodeLife / glslViewer workflow
-3. handel, Melrose
-4. eternal, JOY.JS, Konstrukt, Fragment.tools
-5. PixelKit, AsyncGraphics
-6. lightgl.js, Alfrid
-7. Real-browser checks for the partial rows (needs a browser in the checker)
+1. KodeLife / glslViewer workflow
+2. handel, Melrose
+3. eternal, JOY.JS, Konstrukt, Fragment.tools
+4. PixelKit, AsyncGraphics
+5. lightgl.js, Alfrid
+6. Real-browser checks for the partial rows (needs a browser in the checker)

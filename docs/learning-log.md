@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-14: DrawBot, shoebot and basil.js (typography-and-textmode)
+- Added: `examples/python-vector/drawbot_poster.py` (plain DrawBot API, run on drawbot-skia: dot field on a radial wave, variable-font weight ramp, ring of letters; PNG, PDF and SVG) and `examples/python-vector/shoebot_grid.bot` (NodeBox 1 grammar on cairo: field-driven rotated squares and text); both wired into the skill's verify with SKIPPED when the package is missing; `references/python-vector.md` with install notes and basil.js notes; two renders in `gallery/typography-and-textmode/`
+- Sources: drawbot-skia on PyPI; shoebot docs index, getting started, install and tutorial pages; basil.js 2 technical and getting-started tutorials and reference; the installed shoebot 1.4.0 and drawbot-skia 0.5.1 packages
+- Checked: both render, not blank, viewed (stddev 47.5 and 60.4); drawbot poster 595x842 with PDF and SVG, 6 runs byte-identical; shoebot SVG has outlined glyphs and 2 runs identical. Found: the drawbot-skia star import shadows `random`, one first-run segfault, shoebot needs girepository/Pango typelibs and setuptools<81. Untested: the DrawBot app (macOS), shoebot's window and sliders, basil.js (needs InDesign)
+- Coverage: shoebot, DrawBot, basil.js row gap -> partial, removed from the gap queue
+
 ## 2026-12-14: Puck.js, Phidgets and libgpiod (physical-computing)
 - Added: `puck/sensor_beacon.js` (Puck.js puts light, temperature, battery and a press counter in BLE
   manufacturer data under 0x0590); `examples/puck_adverts.py` (AD-structure parser, decoder, repeat and

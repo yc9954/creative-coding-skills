@@ -1,6 +1,6 @@
 ---
 name: typography-and-textmode
-description: Generative typography and text/pixel image effects. Turns font outlines into points and paths with opentype.js (also p5 textToPoints), drives variable-font axes, sets text on a path, builds grid-based posters and looping kinetic type frames. Converts images to ASCII art (measured character ramps, edge-aware), textmode/ANSI graphics (textmode.js for the browser), 1-bit dithering (Floyd-Steinberg, Atkinson, ordered Bayer), CMYK halftone dots, pixel sorting, glitch and datamosh, and limited-palette pixel art at TIC-80's 240x136. Use for kinetic typography, type posters, lettering as generative geometry, ASCII or textmode art, retro/1-bit looks, risograph-style halftone, glitch art, or when the user says 타이포그래피, 키네틱 타이포, 아스키 아트, 디더링, 하프톤, 픽셀아트, 글리치, 텍스트 모드, 폰트 아웃라인. Bundles OFL fonts (Space Grotesk variable, Space Mono), 12 seeded examples with numeric self-checks, a browser kinetic-type template and a verify script.
+description: Generative typography and text/pixel image effects. Turns font outlines into points and paths with opentype.js (also p5 textToPoints), drives variable-font axes, sets text on a path, builds grid-based posters and looping kinetic type frames. Converts images to ASCII art (measured character ramps, edge-aware), textmode/ANSI graphics (textmode.js for the browser), 1-bit dithering (Floyd-Steinberg, Atkinson, ordered Bayer), CMYK halftone dots, pixel sorting, glitch and datamosh, and limited-palette pixel art at TIC-80's 240x136. Use for kinetic typography, type posters, lettering as generative geometry, ASCII or textmode art, retro/1-bit looks, risograph-style halftone, glitch art, or when the user says 타이포그래피, 키네틱 타이포, 아스키 아트, 디더링, 하프톤, 픽셀아트, 글리치, 텍스트 모드, 폰트 아웃라인, DrawBot, shoebot, NodeBox, basil.js. Also DrawBot (drawbot-skia) and shoebot posters to PDF/SVG. Bundles OFL fonts (Space Grotesk variable, Space Mono), 14 examples with numeric self-checks, a kinetic-type template and a verify script.
 ---
 
 # Typography and textmode
@@ -48,6 +48,16 @@ Python / numpy + Pillow (all use the same synthetic test image from `testimage.p
 | `ascii_art.py` | ramp measured from the font, aspect-correct cells, Sobel edge chars, `.txt` | tone correlation 0.891 |
 | `textmode_plasma.py` | 80×36 char/colour grid, PNG + ANSI truecolour `.ans` | every ramp char used, no missing glyphs |
 
+Python vector environments (`examples/python-vector/`, notes in `references/python-vector.md`):
+
+| file | what it shows | checks (measured here) |
+|---|---|---|
+| `drawbot_poster.py` | DrawBot API on drawbot-skia: dot field on a radial wave, `wght` ramp, ring of letters; PNG + PDF + SVG | 595×842, PDF and SVG written, 6 runs byte-identical |
+| `shoebot_grid.bot` | shoebot (NodeBox 1 grammar on cairo): field-driven rotated squares and text | `sbot -o` PNG/SVG/PDF, SVG text as outlines, 2 runs identical |
+
+basil.js (InDesign's scripting API in Processing style) is covered in the same reference as notes
+only; it needs InDesign and was not run.
+
 `templates/kinetic-type.html`: browser sketch (opentype.js from jsDelivr, canvas, frame-indexed loop,
 S saves a PNG). Serve the skill folder over http so the font can be fetched.
 
@@ -82,6 +92,10 @@ Details, kernels and gotchas: `references/techniques.md`.
 - Nearest-colour-plus-dither everywhere speckles flat areas in pixel art; dither only between the
   two nearest palette colours.
 - ASCII cells are ~1:2; sampling square cells stretches the image vertically.
+- drawbot-skia: `from drawbot_skia.drawbot import *` brings in a `random` name that shadows the module;
+  it has no `textBox`/`FormattedString`/multi-line text, and its SVG keeps `<text>` (font needed to view).
+  The first run in a fresh container segfaulted once (likely font cache); later runs were fine.
+- shoebot 1.4.0 from PyPI needs `libgirepository-2.0-dev`, the Pango gir typelibs and `setuptools<81`.
 
 ## Related skills
 p5js (`textToPoints`, `textToContours` in the browser), glsl-shaders (dither/ASCII as GPU passes),
@@ -97,6 +111,10 @@ Run here (Linux, Node 22.23, Python 3.13, Pillow 13.0, numpy 2.5, cairosvg 2.9.1
   - Determinism: `dithering.py` and `glyph_points.mjs` give byte-identical output on a second run.
   - `templates/kinetic-type.html`: its module script passes `node --check`.
   - Both OFL licence files are present next to the fonts.
+- 2026-12-14: `drawbot_poster.py` (drawbot-skia 0.5.1, skia-python 144.1) and `shoebot_grid.bot`
+  (shoebot 1.4.0 in a venv, `SBOT=/path/to/sbot`) render in verify.sh; both PNGs viewed and passed the
+  image check (stddev 47.5 and 60.4). Without the packages they print SKIPPED. Not run: the DrawBot app
+  (macOS only), shoebot's window and live `var` sliders, basil.js (needs InDesign).
 - Every gallery PNG was opened and reviewed; dithering metric, halftone dot size, pixel-art
   speckle, ASCII contrast, textmode palette/frame, text-on-path colours and the kinetic contact
   sheet were reworked after review.

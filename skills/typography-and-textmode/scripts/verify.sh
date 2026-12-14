@@ -26,6 +26,32 @@ for f in "$HERE"/examples/*.py; do
 done
 [ -s "$OUT/ascii_art.txt" ] && [ -s "$OUT/textmode_plasma.ans" ] || { echo "FAIL text outputs missing"; FAIL=1; }
 
+echo "== python-vector: DrawBot API (drawbot-skia) and shoebot (NodeBox grammar)"
+PV="$HERE/examples/python-vector"
+if python3 -c "import drawbot_skia" 2>/dev/null; then
+  (cd "$PV" && python3 drawbot_poster.py --out "$OUT/drawbot_poster.png") || { echo "FAIL drawbot_poster"; FAIL=1; }
+  python3 - "$OUT" <<'PY2' || { echo "FAIL drawbot_poster outputs"; FAIL=1; }
+import sys; from PIL import Image
+o = sys.argv[1]
+assert Image.open(f"{o}/drawbot_poster.png").size == (595, 842)
+assert open(f"{o}/drawbot_poster.pdf", "rb").read(5) == b"%PDF-"
+svg = open(f"{o}/drawbot_poster.svg").read()
+assert svg.count("<ellipse") > 1000 and svg.count("<text") > 20
+print("drawbot_poster: png 595x842, pdf and svg written")
+PY2
+else
+  echo "SKIPPED drawbot_poster (pip install drawbot-skia)"
+fi
+SBOT=${SBOT:-$(command -v sbot || true)}
+if [ -n "$SBOT" ] && [ -x "$SBOT" ]; then
+  (cd "$PV" && "$SBOT" shoebot_grid.bot -o "$OUT/shoebot_grid.png" && "$SBOT" shoebot_grid.bot -o "$OUT/shoebot_grid.svg" \
+    && "$SBOT" shoebot_grid.bot -o /tmp/cc_ty_sbot2.png) >/dev/null 2>&1 || { echo "FAIL shoebot_grid"; FAIL=1; }
+  grep -q "<path" "$OUT/shoebot_grid.svg" && cmp -s /tmp/cc_ty_sbot2.png "$OUT/shoebot_grid.png" \
+    && echo "shoebot_grid: svg has paths, png identical on second run" || { echo "FAIL shoebot_grid checks"; FAIL=1; }
+else
+  echo "SKIPPED shoebot_grid (pip install shoebot; set SBOT=/path/to/sbot)"
+fi
+
 echo "== image check"
 python3 "$ROOT/scripts/check_image.py" "$OUT"/*.png || FAIL=1
 
