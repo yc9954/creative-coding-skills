@@ -51,6 +51,13 @@ gamma table, power budget. Copy it into a project as is.
 - **Browser**: `web/webserial.html` reads the same COBS frames with Web Serial and maps a MIDI CC with
   WebMIDI (secure context and a click required; limited browser support).
 
+- **Puck.js beacon**: `puck/sensor_beacon.js` packs sensors into BLE manufacturer data (Espruino ID
+  0x0590); `examples/puck_adverts.py --scan` reads it with bleak and sends OSC. No pairing, many listeners.
+- **Phidgets**: `examples/phidgets_to_osc.py` reads a VINT hub-port sensor as `VoltageRatioInput`, smooths
+  it and sends OSC. Set data interval and change trigger in the attach handler.
+- **SBC GPIO** (BeagleBone, Raspberry Pi): `examples/gpiod_button_led.py` uses libgpiod v2 edge events
+  (kernel timestamps, debounce) for a button, drives an LED and sends OSC. Find lines with `gpioinfo`.
+
 ## Gotchas
 - Never trust a bare threshold on a noisy sensor: it toggles hundreds of times when someone hovers near it
   (313 times vs 28 with hysteresis in `examples/sensor_smoothing.py`).
@@ -60,14 +67,19 @@ gamma table, power budget. Copy it into a project as is.
 - An 8-bit CRC still lets roughly 1 in 256 corrupted frames through; use CRC-16 if a bad frame is costly.
 - Serial bandwidth runs out fast with LEDs: 316 LEDs × 3 bytes × 30 fps needs ~285 kbaud, not 115200.
 - Check the LED strip's colour order (GRB vs RGB) and the board's logic level (3.3 V vs 5 V).
+- Puck.js only advertises while nothing is connected: close the Web IDE connection after uploading.
+- Phidget properties like `setDataInterval` fail before attach (EPHIDGET_NOTATTACHED).
 - UDP to `255.255.255.255` or multicast may be blocked by venue networks; test on the real network early.
 
 ## Where to look next
 - references/protocols.md: OSC, Art-Net, sACN, MIDI, serial framing, browser hardware APIs.
 - references/hardware.md: boards, sensors, addressable LEDs, power, servos and steppers.
+- references/boards-ble-phidgets-gpio.md: Puck.js (Espruino BLE), Phidgets (VINT), libgpiod on BeagleBone/Pi.
 - references/installation-ops.md: autostart, watchdog, kiosk, fail-safe, logging.
 - examples/: `osc_loopback.py`, `dmx_packets.py`, `serial_framing.py`, `midi_file.py`, `led_mapping.py`,
-  `sensor_smoothing.py`, `serial_reader.py`, `arduino_framing_check.py`.
+  `sensor_smoothing.py`, `serial_reader.py`, `arduino_framing_check.py`, `puck_adverts.py`,
+  `phidgets_to_osc.py`, `gpiod_button_led.py`.
+- puck/: `sensor_beacon.js` (Espruino script for Puck.js).
 - arduino/: `sensor_to_serial/`, `serial_to_leds/` sketches and `host_test.cpp`.
 
 ## Verification status
@@ -83,7 +95,16 @@ Verified headlessly by `scripts/verify.sh` (no hardware attached):
 - MIDI file written by pclib is read by mido 1.3 with the right notes, CC ramp, tempo (120 bpm) and length.
 - LED mapping: serpentine map visits all 256 cells with neighbouring indices adjacent; the brightness limit
   keeps the frame under the budget; preview PNG checked. Sensor smoothing numbers and plot checked.
+- Puck.js (2026-12-14): `sensor_beacon.js` run in Node against a small Espruino stand-in for 120 simulated
+  seconds; 67 setAdvertising calls turned into advertising bytes (14 bytes, under 31), decoded back with
+  every field within rounding, 6 presses forwarded once each, counter wrap handled; plot
+  `gallery/physical-computing/puck_beacon_sim.png` viewed. Not run on a Puck.js or in real Espruino.
+- Phidgets (phidget22 1.27, 2026-12-14): channel set up for a hub port; open times out with
+  EPHIDGET_TIMEOUT and setDataInterval before attach gives EPHIDGET_NOTATTACHED, as expected with no
+  device; the handler-to-OSC path checked over UDP. No Phidget attached.
+- libgpiod (gpiod 2.6.0, 2026-12-14): line settings and real `EdgeEvent` objects checked, bounce rejection
+  tested on scripted edges. No GPIO chip here, so not run on a BeagleBone or Pi.
 
 Untested: the .ino sketches on real boards (arduino-cli was not installed here), FastLED output, real serial
 ports (pyserial), real DMX nodes and consoles, multicast on a real network, WebHID/Web Bluetooth, Web Serial
-and WebMIDI in a browser, the systemd unit, Raspberry Pi GPIO.
+and WebMIDI in a browser, the systemd unit, Raspberry Pi GPIO, the Puck.js/Phidgets/gpiod examples on real hardware, `--scan` with bleak.

@@ -7,7 +7,9 @@
 | Teensy 4.x | many LEDs, fast USB serial, USB-MIDI device | 3.3 V logic; OctoWS2811 drives 8 strips in parallel |
 | ESP32 | Wi-Fi/Bluetooth sensors, Art-Net/sACN LED nodes | 3.3 V logic; WLED firmware is a ready-made LED node |
 | Raspberry Pi | the "computer" of a small installation | Linux, HDMI out, GPIO; run the app as a systemd service |
-| Puck.js / micro:bit | battery BLE buttons and sensors | Web Bluetooth from a browser |
+| Puck.js / micro:bit | battery BLE buttons and sensors | Web Bluetooth from a browser, or advertising beacons (boards-ble-phidgets-gpio.md) |
+| Phidgets (VINT hub) | plug-in sensors and relays, no soldering or firmware | Python/JS/C# library, see boards-ble-phidgets-gpio.md |
+| BeagleBone | Linux board with many GPIO and real-time PRUs | libgpiod for GPIO, see boards-ble-phidgets-gpio.md |
 | Makey Makey | touch anything conductive → keyboard keys | no code on the board |
 | Leap Motion / Ultraleap | hand tracking | see the computer-vision-input skill for camera-based tracking |
 | AxiDraw | pen plotting | see the plotter-svg skill |

@@ -14,6 +14,16 @@
 - https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html — Restart=always, RestartSec, Type=notify, WatchdogSec.
 - awesome-creative-coding readme (local clone of github.com/terkelg/awesome-creative-coding) — the Hardware list this skill covers.
 
+## Puck.js, Phidgets, libgpiod (2026-12-14)
+- https://espruino.com/BLE+Advertising — NRF.setAdvertising with manufacturer 0x0590 and manufacturerData, the DATA_SIZE warning, firmware 1v95, reading with noble, bleak and bluepy.
+- https://www.espruino.com/Puck.js — Puck.light(), E.getTemperature(), E.getBattery(), Puck.mag(), Puck.accel(), BTN with setWatch, LED1-3, advertising interval option.
+- https://espruino.com/ReferencePUCKJS — setWatch options (edge, debounce, repeat), BTN and LED variables, setInterval.
+- https://phidgets.com/docs/Voltage_Ratio_Input_Guide — what a voltage ratio is and why it is used (USB 5 V varies 4.4-5.25 V).
+- https://context7.com/websites/phidgets/llms.txt — Phidgets documentation extract: Python VoltageRatioInput with setIsHubPortDevice, setHubPort, setOnVoltageRatioChangeHandler, openWaitForAttachment, close; network server tools.
+- https://pypi.org/project/gpiod/ — libgpiod v2 Python bindings 2.6.0: request_lines, LineSettings, Direction/Value, vendored libgpiod, LGPL-2.1-or-later.
+- https://gitbook.beagleboard.org/books/beaglebone-cookbook/02sensors/code/gpiod — BeagleBone gpiod examples, gpioinfo tip, measured toggle speeds.
+- Installed packages read locally: phidget22 1.27.20261112 (method names, error codes) and gpiod 2.6.0 (EdgeEvent fields, LineSettings signature, Edge/Bias enums).
+
 Not sourced here (common practice, verify for your parts): LED current per channel, resistor/capacitor
 values, level shifting, DMX refresh rates, board RAM figures, sensor ranges, servo pulse widths, driver
 names in hardware.md. Check the datasheet of the exact part.

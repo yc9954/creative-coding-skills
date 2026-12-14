@@ -138,7 +138,7 @@ LiveCodeLab and Shelly are in the gap queue.
 | Arduino | physical-computing | partial (framing code compiled and tested on host with g++; board compile untested) |
 | Raspberry Pi | physical-computing | partial (systemd unit, serial reader self-test) |
 | Teensy | physical-computing | reference |
-| Puck.js, BeagleBoard, Phidgets | physical-computing | gap |
+| Puck.js, BeagleBoard, Phidgets | physical-computing | partial (Puck.js beacon run against an Espruino stand-in and decoded; Phidgets and libgpiod examples self-tested without hardware) |
 | Makey Makey, Leap Motion | physical-computing, computer-vision-input | reference |
 | AxiDraw | plotter-svg | verified (plot-ready SVG checks) |
 | Lightform | projection-mapping | gap (the same structured-light calibration is verified in projection-mapping) |
@@ -211,11 +211,10 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. Puck.js, BeagleBoard, Phidgets
-2. shoebot / DrawBot / basil.js
-3. KodeLife / glslViewer workflow
-4. handel, Melrose
-5. eternal, JOY.JS, Konstrukt, Fragment.tools
-6. PixelKit, AsyncGraphics
-7. lightgl.js, Alfrid
-8. Real-browser checks for the partial rows (needs a browser in the checker)
+1. shoebot / DrawBot / basil.js
+2. KodeLife / glslViewer workflow
+3. handel, Melrose
+4. eternal, JOY.JS, Konstrukt, Fragment.tools
+5. PixelKit, AsyncGraphics
+6. lightgl.js, Alfrid
+7. Real-browser checks for the partial rows (needs a browser in the checker)

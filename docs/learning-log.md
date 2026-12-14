@@ -14,6 +14,21 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-14: Puck.js, Phidgets and libgpiod (physical-computing)
+- Added: `puck/sensor_beacon.js` (Puck.js puts light, temperature, battery and a press counter in BLE
+  manufacturer data under 0x0590); `examples/puck_adverts.py` (AD-structure parser, decoder, repeat and
+  wrap handling, OSC out, `--scan` with bleak); `examples/phidgets_to_osc.py` (VINT hub-port
+  VoltageRatioInput -> 1-euro -> OSC); `examples/gpiod_button_led.py` (libgpiod v2 edge events, debounce,
+  LED, OSC); `references/boards-ble-phidgets-gpio.md`; verify.sh steps; `gallery/physical-computing/puck_beacon_sim.png`.
+- Sources: espruino.com BLE Advertising, Puck.js and Puck.js reference pages; phidgets.com Voltage Ratio
+  Input Guide and a Phidgets docs extract; pypi.org gpiod; BeagleBone Cookbook gpiod page; the installed
+  phidget22 and gpiod packages.
+- Checked: the beacon script ran in Node against an Espruino stand-in (120 simulated s, 67 adverts, every
+  field decoded within rounding, 6 presses forwarded once); phidget22 opens time out with EPHIDGET_TIMEOUT
+  and pre-attach settings raise EPHIDGET_NOTATTACHED; gpiod settings and EdgeEvent handling checked,
+  bounces rejected. Untested: any real Puck.js, Phidget, BLE adapter or GPIO chip, real Espruino firmware.
+- Coverage: Puck.js, BeagleBoard, Phidgets gap -> partial, removed from the gap queue
+
 ## 2026-12-14: Vertex shader art (glsl-shaders)
 - Added: `scripts/vsa-render.mjs`, a headless renderer for vertexId-only vertex shaders (vertexshaderart.com names:
   `vertexId`, `vertexCount`, `time`, `resolution`, `mouse`, `v_color`; seven primitive modes; header line for mode and

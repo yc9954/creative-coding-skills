@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Runs every physical-computing example without hardware: protocol round trips over UDP loopback,
-# byte-layout checks, host-compiled Arduino framing, browser decoder parity, PNG renders.
+# byte-layout checks, host-compiled Arduino framing, browser decoder parity, PNG renders, the Puck.js
+# beacon under an Espruino stand-in, and Phidgets/libgpiod self-tests.
 # Usage: bash scripts/verify.sh [outdir]   (default <repo>/gallery/physical-computing)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
@@ -28,5 +29,10 @@ new (Object.getPrototypeOf(async function(){}).constructor)(src); console.log('w
 for e in led_mapping sensor_smoothing; do
   echo "== $e"; python3 "examples/$e.py" --out "$OUT/$e.png"; python3 "$ROOT/scripts/check_image.py" "$OUT/$e.png"
 done
+echo "== puck_adverts (Puck.js beacon script run against an Espruino stand-in, adverts decoded)"
+python3 examples/puck_adverts.py --selftest --out "$OUT/puck_beacon_sim.png"; python3 "$ROOT/scripts/check_image.py" "$OUT/puck_beacon_sim.png"
+echo "== phidgets_to_osc (selftest; no Phidget attached here)"; python3 examples/phidgets_to_osc.py --selftest
+echo "== gpiod_button_led (selftest; no GPIO chip here)"; python3 examples/gpiod_button_led.py --selftest
+echo "SKIPPED Puck.js, Phidgets and BeagleBone hardware runs (no BLE adapter, Phidget or GPIO chip here)"
 echo "SKIPPED .ino compile for real boards (arduino-cli not installed here)"
 echo "verify: ALL PASSED"
