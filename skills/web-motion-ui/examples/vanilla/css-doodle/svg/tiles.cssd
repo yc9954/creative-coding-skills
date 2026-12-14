@@ -1,0 +1,10 @@
+/* A 12 x 12 grid of tiles: random palette pick (@p), random turn, size by distance from the centre.
+   Each tile is a group moved to its cell centre, so rotate and scale act about that centre. */
+svg {
+  viewBox: 0 0 120 120;
+  rect { width, height: 120; fill: #f4f1ea; }
+  g*12x12 {
+    transform: translate(@calc(@nx * 10 - 5) @calc(@ny * 10 - 5)) rotate(@p(0, 15, 30, 45)) scale(@calc(1.2 - hypot(@nx - 6.5, @ny - 6.5) * .1));
+    rect { x, y: -3; width, height: 6; fill: @p(#e07a5f, #3d405b, #81b29a, #f2cc8f); }
+  }
+}

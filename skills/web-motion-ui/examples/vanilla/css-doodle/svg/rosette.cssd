@@ -1,0 +1,14 @@
+/* Twelve petals turned 30 degrees apart; hue steps with the repeat index @n. */
+svg {
+  viewBox: -60 -60 120 120;
+  rect { x, y: -60; width, height: 120; fill: #14161c; }
+  path*12 {
+    d: M 0 0 C 14 -26 40 -16 48 0 C 40 16 14 26 0 0 Z;
+    fill: hsl(@calc(180 + @n * 12) 65% 62%);
+    fill-opacity: .55;
+    stroke: #f4f1ea;
+    stroke-width: .4;
+    transform: rotate(@calc(@n * 30));
+  }
+  circle { r: 5; fill: #f2cc8f; }
+}

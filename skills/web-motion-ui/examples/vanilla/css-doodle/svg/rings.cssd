@@ -1,0 +1,14 @@
+/* Concentric rings whose stroke width and dash are random, so each seed reads as a different record. */
+svg {
+  viewBox: 0 0 100 100;
+  rect { width, height: 100; fill: #0b132b; }
+  circle*22 {
+    cx, cy: 50;
+    r: @calc(@n * 2.1);
+    fill: none;
+    stroke: hsl(@calc(200 + @n * 5) 70% @calc(40 + @n * 1.5)%);
+    stroke-width: @r(.3, 1.4);
+    stroke-dasharray: @r(2, 18) @r(1, 6);
+    transform: rotate(@r(360) 50 50);
+  }
+}

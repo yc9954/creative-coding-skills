@@ -1,6 +1,6 @@
 ---
 name: web-motion-ui
-description: Builds animated web UI for websites and landing pages in React or plain JS/CSS - text animations (split text, blur-in, scramble, typewriter, rotating words, count-up, shiny/glitch text, scroll reveal), cursor and hover effects (trail, spark, magnet, tilt, glare, pixel transition, noise), animated components (dock, carousels, card stacks, masonry, spotlight cards, menus), WebGL/canvas section backgrounds (aurora, silk, plasma, dot grid, particles, lightning, iridescence, hyperspeed, letter glitch, ballpit) and micro interactions (switches, sliders, buttons, loaders), using GSAP, ScrollTrigger, SplitText, Motion (Framer Motion), OGL, matter-js, CSS scroll-driven animations and view transitions, accessible and reduced-motion safe. Use when the user asks for React Bits style effects, GSAP or framer motion animations, a hero background, scroll animations, smooth scroll, hover effects, or says 웹 인터랙션, 애니메이션 UI, 텍스트 애니메이션, 마이크로 인터랙션, 랜딩페이지 배경, 스크롤 애니메이션, 커서 효과.
+description: Builds animated web UI for sites in React or plain JS/CSS - text animations (split text, blur-in, scramble, typewriter, rotating words, count-up, shiny/glitch text, scroll reveal), cursor/hover effects (trail, spark, magnet, tilt, glare, pixel transition), animated components (dock, carousels, card stacks, masonry, spotlight cards, menus), WebGL/canvas section backgrounds (aurora, silk, plasma, dot grid, particles, lightning, iridescence, hyperspeed, letter glitch, ballpit) and micro interactions (switches, buttons, loaders), using GSAP, ScrollTrigger, SplitText, Motion, OGL, matter-js, CSS scroll-driven animations, view transitions and css-doodle (generative CSS grid patterns, @svg), accessible and reduced-motion safe. Use when the user asks for React Bits style effects, GSAP or framer motion animations, a hero background, scroll animations, hover effects, css-doodle, or says 웹 인터랙션, 애니메이션 UI, 텍스트 애니메이션, 마이크로 인터랙션, 랜딩페이지 배경, 스크롤 애니메이션, 커서 효과.
 ---
 
 # Web motion UI
@@ -63,6 +63,8 @@ component plus `examples/lib/motion-math.js` (and `lib/shader-wrap.js` for shade
 | Micro | Switch | `role="switch"`, layout spring, tap squash | Motion · react/spring-switch.tsx |
 | Micro | Buttons, loaders, progress | `:active` scale, CSS spinners, scroll-driven progress bar | CSS · motion.css; references/micro-interactions.md |
 | Scroll | Smooth scroll | target + exponential damp per frame | vanilla/smooth-scroll.js; Lenis for production |
+| Patterns | Generative CSS grid backgrounds (leaves, Truchet, shape fields) | CSS rules per cell + seeded `@p`/`@r`, `@random`/`@even` selectors, `@shape` | css-doodle · vanilla/css-doodle/index.html |
+| Patterns | Generated SVG (rosettes, tile grids, rings) for backgrounds/icons | `@svg` syntax: tags as selectors, `path*12`, `g*12x12`, `@n`/`@nx`/`@ny` | css-doodle generator · vanilla/css-doodle/svg/*.cssd |
 
 ## Core patterns
 **Timelines and sequencing (GSAP).** One timeline per component; position parameter for overlaps
@@ -135,11 +137,38 @@ npx jsrepo@latest add https://reactbits.dev/r/SplitText-TS-TW     # alternative
 ```
 Their README also documents adding the `@react-bits` registry to `components.json` for the shadcn MCP server.
 
+## css-doodle (generative CSS patterns)
+A `<css-doodle>` web component: CSS written once is applied to every cell of a grid, with random and
+index functions evaluated per cell. Good for pattern backgrounds, dividers, icons and posters that stay
+CSS (no canvas). Details and recipes: `references/css-doodle.md`.
+```html
+<script src="https://cdn.jsdelivr.net/npm/css-doodle@0.74.0/css-doodle.min.js"></script>  <!-- pin it -->
+<css-doodle seed="2026">            <!-- seed: same picks every load; drop it for new ones -->
+  @grid: 8 / 360px / #1d1f2b;       /* 8x8 cells, 360px square, grid background */
+  background: @p(#e07a5f, #f2cc8f, #81b29a);   /* @p: random pick per cell */
+  border-radius: @pn(100% 0, 0 100%, 50%);     /* @pn: pick in order */
+  transform: scale(@r(.45, .95)) rotate(@p(0, 90, 180, 270)deg);
+</css-doodle>
+```
+- `@random(.2) { ... }`, `@even`, `@nth(3n)`, `@at(2, 3)`, `@row(1)`, `@match(...)` select cells;
+  `@i @x @y` (and `@I @X @Y` totals) index them; `@m(n, value)` repeats a value (`@n` inside).
+- `@shape: hexagon | heart | circle | triangle | ...` clips a cell; `background: @svg(...)` / `@doodle(...)`
+  nest drawings. In JS: `el.update()` re-renders (new picks without `seed`), `el.export()` saves SVG/PNG.
+- Server/Node: `import { svg, image, prerender } from 'css-doodle/generator'` (ESM). `svg(code, {seed})`
+  returns plain SVG (rasterize with resvg, or inline it); `image()` returns one SVG whose CSS sits in a
+  `<foreignObject>` (browsers paint it, resvg/Pillow do not); `prerender()` returns HTML with a
+  declarative shadow root that paints before the script loads.
+- Gotchas: style `css-doodle:not(:defined)` with a fixed size and `visibility:hidden` to avoid a flash of
+  raw code; in `@svg`, use `rotate(a cx cy)` or a `translate`ed `<g>`, not the `transform-origin`
+  attribute (resvg ignored it here); `@n` starts at 1; large grids are real DOM nodes, keep under ~2k cells.
+
 ## Where to look next
 - references/text-animation.md · cursor-and-hover.md · scroll.md · backgrounds.md (GLSL for each
   background) · components.md · micro-interactions.md · sources.md
 - examples/react/*.tsx (15 components), examples/vanilla/*.js + motion.css, examples/shaders/*.frag (10),
   examples/lib/motion-math.js (pure math), examples/demo.html (vanilla page combining many effects)
+- examples/vanilla/css-doodle/index.html (3 seeded grid doodles) and svg/*.cssd (3 `@svg` drawings);
+  references/css-doodle.md
 - Other skills: glsl-shaders (more shader technique), threejs (3D), p5js (canvas sketches).
 
 ## Verification status
@@ -164,6 +193,15 @@ OGL 1.0.11, matter-js 0.20.0, jsdom 31.2, esbuild 0.28.2, headless-gl 8.1.6 unde
 - **Canvas 2D**: cursor trail deterministic across two runs; ballpit 70/70 balls inside, mean speed 0.014;
   pixel dissolve flips exactly 0/90/180/360 of 360 cells; letter glitch 634/800 glyphs changed (≈ 644 expected).
 - 22 PNGs (15 stills, the contact sheet and a 6-frame trail sequence) pass `scripts/check_image.py` (none blank).
+
+- **css-doodle** (added 2026-12-14, css-doodle 0.74.0, @resvg/resvg-js 2.6.2): `render-css-doodle.mjs`
+  turns the three `@svg` files into SVG with css-doodle's own generator and rasterizes them with resvg
+  (same seed identical, another seed differs, not blank, viewed); the three `<css-doodle>` grids in
+  `index.html` go through the generator's `image()`: 64/144/100 cells as the grids say, same seed
+  identical, next seed differs, no runtime-only features, no warnings, leaf colours only from the
+  palette. The page itself was not painted: no browser here, so `index.html`, `update()`/`export()`,
+  animation and `click:update` are untested; the script screenshots the page when `CHROME_PATH` points
+  at a Chromium.
 
 **Not tested here**: anything in a real browser (none available; Playwright/Chromium download is
 blocked): real layout, real scrolling and ScrollTrigger start/end positions, CSS scroll-driven animations

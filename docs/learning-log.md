@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-14: css-doodle (generative CSS grid patterns)
+- Added: css-doodle section and `references/css-doodle.md` in skills/web-motion-ui; `examples/vanilla/css-doodle/index.html` (three seeded grid doodles: leaves, Truchet arcs, random shapes) and three `@svg` drawings in `svg/*.cssd`; `scripts/render-css-doodle.mjs` wired into the skill's verify; three renders in `gallery/web-motion-ui/`
+- Sources: css-doodle.com home, getting started and reference pages; yuanchuan.dev article on the @svg syntax; the css-doodle 0.74.0 npm package (README, licence, generator type definitions, shape presets)
+- Checked: `@svg` code through css-doodle's own Node generator, rasterized with resvg, not blank, viewed, same seed identical and another seed different; the grid doodles through the generator's `image()`: cell counts match the grids, seeded output repeats, no warnings, colours from the palette; selector behaviour (@nth, @at, @row, @even, @match) checked on generated CSS. Untested: the page in a browser (no Chromium here, download hosts blocked), `update()`, `export()`, animation
+- Coverage: css-doodle row gap -> partial, removed from the gap queue
+
 ## 2026-12-14: Structure Synth / EisenScript rule grammar
 - Added: `examples/eisenscript.py` in skills/generative-algorithms, our own interpreter for an EisenScript subset (weighted rules, `md N > rule`, chained loops, geometry and HSV colour transforms, colour pools, `#define`, box/grid/sphere/line/point) with a numpy z-buffer PNG renderer and OBJ export; three scripts in `examples/eisenscript/`; `references/grammars.md`; three renders in `gallery/generative-algorithms/`
 - Sources: structuresynth.sourceforge.net home, reference and Learn pages; the Structure Synth entry in awesome-creative-coding

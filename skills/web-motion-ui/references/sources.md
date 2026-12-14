@@ -39,3 +39,13 @@ was copied, ported or paraphrased.
 - Directory names under `src/content/*` — the per-category effect list used for the category table.
 
 Every number in SKILL.md's Verification status is printed by `scripts/verify.sh`, not quoted from a source.
+
+## css-doodle (2026-12-14)
+- https://css-doodle.com/ -- what it is, MIT licence, CLI (`@css-doodle/cli`), example syntax.
+- https://css-doodle.com/getting-started -- CDN/npm/ES module loading, `@grid: 7 / 60vmin / #333`,
+  `seed` attribute, `click:update`, the `:not(:defined)` flash fix.
+- https://css-doodle.com/reference -- element attributes, selectors, functions, `update()`, `export()`.
+- https://yuanchuan.dev/experimenting-a-new-syntax-to-write-svg -- the `@svg` syntax (tags as selectors,
+  `*` repeat, `@n`, destructured attributes, inline defs).
+- npm package css-doodle 0.74.0: README, LICENSE (MIT) and `src/exports/generator/index.d.ts`
+  (`svg`, `image`, `prerender`), `src/generator/shapes.js` (preset shape names).

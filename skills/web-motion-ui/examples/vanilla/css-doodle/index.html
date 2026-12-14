@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- css-doodle: CSS rules applied to a grid of cells, with random picks. Three doodles, each seeded,
+     so the same page draws the same picture every load. Remove `seed` (or call el.update()) for new picks.
+     Library: css-doodle (MIT). Pin the version in production; the verify script serves the npm copy. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>css-doodle studies</title>
+<script src="https://cdn.jsdelivr.net/npm/css-doodle@0.74.0/css-doodle.min.js"></script>
+<style>
+  body { margin: 0; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; background: #111; }
+  /* Avoid a flash of raw code before the module defines the element. */
+  css-doodle:not(:defined) { display: block; width: 360px; height: 360px; visibility: hidden; }
+</style>
+</head>
+<body>
+
+<!-- 1. Leaves: border-radius picked in order (@pn), colour picked at random (@p), random scale. -->
+<css-doodle id="leaves" seed="2026">
+  @grid: 8 / 360px / #1d1f2b;
+  background: @p(#e07a5f, #f2cc8f, #81b29a, #f4f1de);
+  border-radius: @pn(100% 0, 0 100%, 50%);
+  transform: scale(@r(.45, .95)) rotate(@p(0, 90, 180, 270)deg);
+</css-doodle>
+
+<!-- 2. Truchet arcs: two quarter rings per cell, each cell rotated 0 or 90 degrees. -->
+<css-doodle id="truchet" seed="7">
+  @grid: 12 / 360px / #f4f1ea;
+  --ring: transparent calc(50% - 2.5px), #2b2d42 calc(50% - 2px) calc(50% + 2px), transparent calc(50% + 2.5px);
+  background:
+    radial-gradient(circle at 0 0, var(--ring)),
+    radial-gradient(circle at 100% 100%, var(--ring));
+  transform: rotate(@p(0, 90)deg);
+</css-doodle>
+
+<!-- 3. Selectors: a hue field, then about one cell in five turned into a hexagon or heart. -->
+<css-doodle id="shapes" seed="31">
+  @grid: 10 / 360px / #0b132b;
+  background: hsl(@r(190, 250) 65% @r(35, 60)%);
+  @random(.2) {
+    background: @p(#ffd166, #ef476f);
+    @shape: @p(hexagon, heart);
+  }
+  @even {
+    opacity: .85;
+  }
+</css-doodle>
+
+</body>
+</html>

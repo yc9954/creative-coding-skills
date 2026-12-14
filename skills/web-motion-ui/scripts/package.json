@@ -2,10 +2,12 @@
   "name": "cc-web-motion-ui-verify",
   "private": true,
   "type": "module",
-  "description": "Headless checks for the web-motion-ui skill: esbuild compile, react-dom/server SSR, jsdom-driven GSAP/Motion, headless-gl shader stills.",
+  "description": "Headless checks for the web-motion-ui skill: esbuild compile, react-dom/server SSR, jsdom-driven GSAP/Motion, headless-gl shader stills, css-doodle generator + resvg renders (playwright-core only drives an optional local Chromium).",
   "dependencies": {
     "@gsap/react": "^2.1.2",
     "@napi-rs/canvas": "^1.2.1",
+    "@resvg/resvg-js": "2.6.2",
+    "css-doodle": "0.74.0",
     "esbuild": "^0.28.2",
     "gl": "^8.1.6",
     "gsap": "^3.15.1",
@@ -13,6 +15,7 @@
     "matter-js": "^0.20.0",
     "motion": "^15.0.2",
     "ogl": "^1.0.11",
+    "playwright-core": "1.63.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }
