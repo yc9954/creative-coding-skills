@@ -1,6 +1,6 @@
 ---
 name: native-frameworks
-description: Compact, source-checked reference for creative coding outside the browser - Processing (Java; settings/setup/draw, PGraphics offscreen buffers, PDF/SVG vector export, processing-java and the Processing 4.4+ "processing cli" command line, headless batch export), openFrameworks (projectGenerator, ofApp setup/update/draw, addons ofxGui/ofxOsc/ofxOpenCv/ofxKinect, ofFbo, ofShader, GLSL 150), Cinder (brief), nannou (Rust, brief), py5 (Processing in Python with numpy) and pointers to Unity VFX Graph / Unreal Niagara - plus how to choose between browser, native app, TouchDesigner and game engines. Use when the user mentions Processing, py5, .pde, processing-java, openFrameworks, oF, ofApp, Cinder, nannou, a native app for an installation, C++/Java/Rust creative coding, plotter/PDF/SVG export from Processing, or asks which framework to use. For TouchDesigner use the touchdesigner skill; for browser sketches use p5js.
+description: Compact, source-checked reference for creative coding outside the browser - Processing (Java; settings/setup/draw, PGraphics offscreen buffers, PDF/SVG vector export, processing-java and the Processing 4.4+ "processing cli" command line, headless batch export), openFrameworks (projectGenerator, ofApp setup/update/draw, addons ofxGui/ofxOsc/ofxOpenCv/ofxKinect, ofFbo, ofShader, GLSL 150), Cinder (brief), nannou (Rust, brief), OPENRNDR (Kotlin/JVM, Gradle), py5 (Processing in Python with numpy) and pointers to Unity VFX Graph / Unreal Niagara - plus how to choose between browser, native app, TouchDesigner and game engines. Use when the user mentions Processing, py5, OPENRNDR, orx, .pde, processing-java, openFrameworks, oF, ofApp, Cinder, nannou, a native app for an installation, C++/Java/Rust creative coding, plotter/PDF/SVG export from Processing, or asks which framework to use. For TouchDesigner use the touchdesigner skill; for browser sketches use p5js.
 ---
 
 # Native creative-coding frameworks
@@ -23,6 +23,9 @@ technique itself (glsl-shaders skill).
 - **nannou**: copy `examples/nannou/nannou_sketch/`, `cargo run --release` (first build is long).
 - **py5** (Processing from Python): `pip install py5 numpy` (Java 17+, 21 preferred), then
   `python examples/py5/flow_field.py out.png --seed 7` (`xvfb-run -a` in front on a server).
+- **OPENRNDR 0.5** (Kotlin, JDK 17+, Gradle): copy `examples/openrndr/`, then
+  `gradle run --args="out.png 7"` (`xvfb-run -a` in front on a server). First build downloads
+  Kotlin and OPENRNDR from Maven Central.
 
 ## Workflow
 1. Pick the tool (`references/choosing.md`); prototype where you will exhibit.
@@ -73,6 +76,27 @@ imported mode (no `py5.` prefix, `py5-run-sketch`), static mode (no functions, p
 `size()` in `setup()` only works if it is the very first statement. Offscreen buffers:
 `py5.create_graphics(w, h)` and draw between `pg.begin_draw()` / `pg.end_draw()`.
 `save_frame("f_####.png")` numbers frames from 1.
+**OPENRNDR 0.5 (Kotlin)**
+```kotlin
+fun main() = application {
+    configure { width = 900; height = 900 }
+    program {
+        val rt = renderTarget(width, height) { colorBuffer(); depthBuffer() }   // offscreen
+        drawer.isolatedWithTarget(rt) {
+            clear(ColorRGBa.BLACK); fill = null; stroke = ColorRGBa.WHITE.opacify(0.2)
+            shadeStyle = shadeStyle { fragmentTransform = "x_stroke.rgb = vec3(1.0, 0.5, 0.3);" }
+            contours(listOfShapeContours)            // one batched draw; contour { moveTo(); continueTo() }
+        }
+        rt.colorBuffer(0).saveToFile(File("out.png"), async = false)
+        application.exit()                           // still: render once, save, quit
+        // for a live window, draw inside extend { ... } (runs every frame) and don't exit
+    }
+}
+```
+Shade styles inject GLSL into OPENRNDR's own shaders: `x_fill` / `x_stroke` are the colours,
+`v_viewPosition` the position, `p_<name>` the values set with `parameter("name", v)`.
+Gradle: depend on `openrndr-application` + `openrndr-application-glfw` (+ `-draw`, `-math`,
+`-shape`) and add the LWJGL `natives-<os>` jar for every LWJGL module on the runtime classpath.
 **Cinder**: `class MyApp : public App { void setup() override; void draw() override; };`
 `CINDER_APP(MyApp, RendererGl, prepareSettings)`; projects via TinderBox.
 **nannou 0.20 (Bevy-based)**: `nannou::app(model).update(update).run();`, window via
@@ -93,16 +117,22 @@ with `let draw = app.draw();`. 0.19-and-older tutorials use `view(app, model, fr
   `Unable to instantiate Java class py5.util.CheckHeadless`); on servers run under `xvfb-run -a`.
   A headless JRE package does not work at all. Every py5 release on PyPI is tagged alpha
   (0.10.12a0 on 2026-12-13); pin the version you tested.
+- OPENRNDR: `openrndr-application-glfw` alone does not put `application { }` on the compile
+  classpath; add `openrndr-application`. A missing LWJGL native (jemalloc and tinyexr are easy to
+  miss) fails at startup with `Failed to locate library`. A shade style that ignores `bounds` logs
+  a harmless "does not have a uniform called 'bounds'" warning. Maven Central can answer 429 to a
+  cold parallel resolve; `gradle --max-workers=1` and a retry got through here.
 - Unity VFX Graph / Unreal Niagara: see `references/cinder-nannou-engines.md` (pointers only).
 
 ## Where to look next
 - `references/processing.md` — renderers, PGraphics, PDF/SVG, CLI/headless, libraries.
 - `references/openframeworks.md` — projectGenerator CLI, skeleton, shaders, ofFbo, addons table.
 - `references/cinder-nannou-engines.md` — Cinder skeleton, nannou versions/skeleton, VFX Graph, Niagara.
+- `references/openrndr.md` — OPENRNDR 0.5 project setup, program structure, drawing, shade styles, orx.
 - `references/choosing.md` — browser vs native vs TouchDesigner vs engines.
 - `references/sources.md` — every URL used.
 - `examples/` — Processing (2 sketches), openFrameworks (feedbackShader), nannou (sketch),
-  py5 (`py5/flow_field.py`, see `py5/README.md`);
+  py5 (`py5/flow_field.py`, see `py5/README.md`), OPENRNDR (`openrndr/`, Gradle project);
   `scripts/check_examples.sh` runs the offline checks.
 
 ## Verification status
@@ -117,6 +147,11 @@ Checked here (Linux container, no Processing / openFrameworks / Cinder SDK, no d
   2026-12-13; the checker renders it twice with seed 7 and requires identical pixels and a
   non-blank image (`gallery/native-frameworks/py5_flow_field.png`). SVG/PDF export from py5,
   Jupyter/py5bot modes and P2D/P3D renderers are untested.
+- OPENRNDR `examples/openrndr/` (`Orbits.kt`): built with Gradle 8.14, Kotlin 2.4.21, OPENRNDR
+  0.5.0, LWJGL 3.4.3 and run on OpenJDK 21 under xvfb (Mesa llvmpipe, OpenGL 4.5 core) on
+  2026-12-14; the checker renders it twice with seed 7, requires identical pixels and a non-blank
+  image (`gallery/native-frameworks/openrndr_orbits.png`, inspected). orx extensions, live
+  windowed animation, video export and macOS/Windows natives are untested.
 - **Untested**: the openFrameworks C++ (`ofApp.h/.cpp`, `main.cpp`) was not compiled (needs
   the oF SDK); the Cinder snippet was not compiled; no sketch or app was run, so runtime
   behaviour, visuals and export files are untested. CLI flags were copied from docs/source as

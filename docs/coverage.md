@@ -37,7 +37,7 @@ Status words used below:
 | nannou | native-frameworks | reference (Rust source, not built) |
 | thi.ng | web-2d-and-cad | reference |
 | PixelKit | native-frameworks | gap |
-| OPENRNDR | native-frameworks | gap |
+| OPENRNDR | native-frameworks | verified (Kotlin/Gradle project built, rendered under xvfb, same seed gives identical pixels) |
 | Phaser | physics-simulation | reference |
 | canvas-sketch | web-2d-and-cad | verified (shim run in Node) |
 | AsyncGraphics | native-frameworks | gap |
@@ -210,13 +210,12 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. OPENRNDR
-2. Vertexshaderart
-3. Puck.js, BeagleBoard, Phidgets
-4. shoebot / DrawBot / basil.js
-5. KodeLife / glslViewer workflow
-6. handel, Melrose
-7. eternal, JOY.JS, Konstrukt, Fragment.tools
-8. PixelKit, AsyncGraphics
-9. lightgl.js, Alfrid
-10. Real-browser checks for the partial rows (needs a browser in the checker)
+1. Vertexshaderart
+2. Puck.js, BeagleBoard, Phidgets
+3. shoebot / DrawBot / basil.js
+4. KodeLife / glslViewer workflow
+5. handel, Melrose
+6. eternal, JOY.JS, Konstrukt, Fragment.tools
+7. PixelKit, AsyncGraphics
+8. lightgl.js, Alfrid
+9. Real-browser checks for the partial rows (needs a browser in the checker)

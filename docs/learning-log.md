@@ -14,6 +14,18 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-14: OPENRNDR (native-frameworks)
+- Added: `examples/openrndr/` (Gradle Kotlin project; `Orbits.kt` draws 420 seeded orbit trails around four
+  attractors as one batched `contours()` call with a position-tinting shade style, into an offscreen render
+  target, saves a PNG and exits), `references/openrndr.md`, SKILL.md quick start, skeleton and gotchas, check 5 in
+  `scripts/check_examples.sh`.
+- Sources: Maven Central metadata and POMs for OPENRNDR 0.5.0 and the sources jars of openrndr-application,
+  openrndr-application-glfw and openrndr-draw. No web page opened.
+- Checked: built with Gradle 8.14 / Kotlin 2.4.21 / OPENRNDR 0.5.0 / LWJGL 3.4.3 and run on OpenJDK 21 under xvfb
+  (llvmpipe, OpenGL 4.5 core); two renders with seed 7 are pixel-identical and not blank (stddev 44.7);
+  `gallery/native-frameworks/openrndr_orbits.png` inspected visually. orx, live windows and other OS natives untested.
+- Coverage: OPENRNDR gap -> verified.
+
 ## 2026-12-14: Shader Park (glsl-shaders)
 - Added: `examples/shader-park/coral-bloom.sp.js` (a Shader Park sculpture: noise-displaced core, 7 radially repeated
   tilted tori and a bead rim, smooth-blended, an `input()` slider), `scripts/sp-to-frag.mjs` (compiles sculpt code with

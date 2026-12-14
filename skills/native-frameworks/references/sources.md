@@ -51,3 +51,7 @@
 - https://py5coding.org/reference/sketch_create_image_from_numpy.html — bands 'L'/'RGB'/'ARGB'/'RGBA', uint8 3-D array, `dst` reuse.
 - https://py5coding.org/reference/sketch_save_frame.html — `#` frame numbering from 1, drop_alpha, use_thread.
 - https://pypi.org/project/py5/ — latest release 0.10.12a0 (2026-10-13); every release is tagged as a pre-release.
+
+## OPENRNDR (2026-12-14)
+- Maven Central `org.openrndr` metadata and POMs, 0.5.0 (`openrndr-application-glfw` dependencies: Kotlin stdlib 2.4.20, LWJGL 3.4.3; `openrndr-gl3-natives-*` last at 0.4.5), and `org.openrndr.extra:orx-noise` metadata (release 0.5.0).
+- Sources jars, read locally: `openrndr-application` 0.5.0 (`Configuration.kt`, `Application.kt`), `openrndr-application-glfw` 0.5.0 (`ApplicationGLFWGL3.kt` window hints, GL/GLES driver), `openrndr-draw-jvm` 0.5.0; `openrndr-gl-common-jvm` 0.5.0 jar for the `x_fill` / `x_stroke` shade-style names. No web page opened.

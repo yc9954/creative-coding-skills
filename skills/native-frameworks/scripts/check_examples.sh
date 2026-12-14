@@ -8,6 +8,9 @@
 #   4. py5 example      -> renders examples/py5/flow_field.py to PNG (needs py5 + Java 17+
 #                          + a display; xvfb-run is used when there is no DISPLAY), checks
 #                          it is not blank and that the same seed gives identical pixels
+#   5. OPENRNDR example -> gradle installDist (Kotlin 2.4, OPENRNDR 0.5.0 from Maven Central),
+#                          renders Orbits.kt twice under xvfb, checks not blank and identical
+#                          pixels for the same seed (SKIP_OPENRNDR=1 to skip; no gradle -> SKIPPED)
 #   C++ (openFrameworks) is NOT compiled: it needs the oF headers/libs.
 set -u
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -51,6 +54,26 @@ else
   if [ $ok = 1 ] && python3 "$here/../../scripts/check_image.py" "$tmp/a.png" && cmp -s <(python3 -c "from PIL import Image;import sys;sys.stdout.buffer.write(Image.open('$tmp/a.png').convert('RGB').tobytes())") <(python3 -c "from PIL import Image;import sys;sys.stdout.buffer.write(Image.open('$tmp/b.png').convert('RGB').tobytes())"); then
     cp "$tmp/a.png" "$gal/py5_flow_field.png"; echo "OK   py5 flow_field.py: same seed gives identical pixels"
   else echo "FAIL py5 flow_field.py"; status=1; fi
+  rm -rf "$tmp"
+fi
+
+echo "== 5. OPENRNDR (gradle build + render twice + determinism)"
+orx="$here/examples/openrndr"
+if [ "${SKIP_OPENRNDR:-0}" = 1 ] || ! command -v gradle >/dev/null; then
+  echo "SKIPPED OPENRNDR render (no gradle, or SKIP_OPENRNDR=1)"
+else
+  tmp=$(mktemp -d); ok=1
+  # build in a copy so build/ and .gradle/ never land in the repo; dependencies come from Maven Central
+  cp -r "$orx/build.gradle.kts" "$orx/settings.gradle.kts" "$orx/src" "$tmp/"
+  if (cd "$tmp" && timeout 900 gradle -q --no-daemon --max-workers=1 installDist >"$tmp/build.log" 2>&1); then
+    for f in a b; do
+      timeout 180 "${run[@]}" "$tmp/build/install/openrndr-orbits/bin/openrndr-orbits" "$tmp/$f.png" 7 >"$tmp/$f.log" 2>&1 \
+        || { ok=0; grep -vE 'JAVA_TOOL|^\s+at ' "$tmp/$f.log" | tail -5; }
+    done
+  else ok=0; grep -E '^e: |FAIL|429' "$tmp/build.log" | head -5; fi
+  if [ $ok = 1 ] && python3 "$here/../../scripts/check_image.py" "$tmp/a.png" && cmp -s <(python3 -c "from PIL import Image;import sys;sys.stdout.buffer.write(Image.open('$tmp/a.png').convert('RGB').tobytes())") <(python3 -c "from PIL import Image;import sys;sys.stdout.buffer.write(Image.open('$tmp/b.png').convert('RGB').tobytes())"); then
+    cp "$tmp/a.png" "$gal/openrndr_orbits.png"; echo "OK   OPENRNDR Orbits.kt: rendered, same seed gives identical pixels"
+  else echo "FAIL OPENRNDR Orbits.kt"; status=1; fi
   rm -rf "$tmp"
 fi
 
