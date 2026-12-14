@@ -1,6 +1,6 @@
 ---
 name: web-2d-and-cad
-description: 2D vector and canvas graphics on the web plus parametric CAD for fabrication, run headless in Node and checked. canvas-sketch posters in print units, Paper.js boolean path operations, Two.js, Zdog pseudo-3D, Rough.js hand-drawn style, Pixi.js, Pts.js, Fabric.js editors, Maker.js laser/CNC drawings exported to SVG and DXF with kerf compensation and finger joints, JSCAD parametric solids exported to STL with watertight/manifold and volume checks, thi.ng/umbrella, Turtletoy turtle graphics and tixy.land 16x16 dot sketches. Use for vector graphics, 벡터 그래픽, SVG, canvas, laser cutting, 레이저 커팅, CNC, DXF, 3D printing, 3D 프린팅, STL, parametric design, 파라메트릭 디자인, CSG, booleans, kerf, finger joint box, generative poster, hand-drawn sketch style, turtle graphics, tixy, canvas-sketch, Paper.js, Maker.js, JSCAD, OpenJSCAD, Rough.js, Zdog, Two.js, Pixi.js, Pts.js, Fabric.js.
+description: 2D vector and canvas graphics on the web plus parametric CAD for fabrication, run headless in Node and checked. canvas-sketch posters in print units, Fragment (fragment-tools) sketches with props, lifecycle and seamless loops, Paper.js boolean path operations, Two.js, Zdog pseudo-3D, Rough.js hand-drawn style, Pixi.js, Pts.js, Fabric.js editors, Maker.js laser/CNC drawings exported to SVG and DXF with kerf compensation and finger joints, JSCAD parametric solids exported to STL with watertight/manifold and volume checks, thi.ng/umbrella, Turtletoy turtle graphics and tixy.land 16x16 dot sketches. Use for vector graphics, 벡터 그래픽, SVG, canvas, laser cutting, 레이저 커팅, CNC, DXF, 3D printing, 3D 프린팅, STL, parametric design, 파라메트릭 디자인, CSG, booleans, kerf, finger joint box, generative poster, hand-drawn sketch style, turtle graphics, tixy, canvas-sketch, Fragment, fragment-tools, Paper.js, Maker.js, JSCAD, OpenJSCAD, Rough.js, Zdog, Two.js, Pixi.js, Pts.js, Fabric.js.
 ---
 
 # Web 2D graphics and parametric CAD
@@ -35,6 +35,7 @@ Open the PNG and look at it before telling the user it is done.
 | Boolean shapes (logos, stencils, venn) | `examples/paper_boolean.cjs` | Paper.js unite/intersect/subtract/exclude, area checks |
 | Hand-drawn / sketchy illustration | `examples/rough_sketch.cjs` | Rough.js generator + toPaths, seeded |
 | Print poster in cm at a set ppi | `examples/canvas_sketch_poster.js` (+ `canvas_sketch_shim.cjs`) | canvas-sketch settings/units |
+| Looping animation with GUI props (Fragment) | `examples/fragment_sketch.js` (+ `fragment_shim.mjs`) | named exports props/init/resize/update, `duration` -> playhead |
 | Flat pseudo-3D illustration | `examples/zdog_scene.cjs` | Zdog Anchor + renderGraphCanvas |
 | SVG-or-canvas scene graph | `examples/two_scene.cjs` | Two.js groups, canvas renderer in Node |
 | Turtle / L-system line art | `examples/turtle_hilbert.cjs` | Turtletoy-compatible Turtle + walk(i) |
@@ -73,10 +74,13 @@ Open the PNG and look at it before telling the user it is done.
 - Two.js: `Two.Utils.polyfill(canvas, Image)` with @napi-rs/canvas, `type: Two.Types.canvas`.
 - Zdog: skip `Illustration`; `anchor.updateGraph(); anchor.renderGraphCanvas(ctx)`.
 - canvas-sketch: the shim runs a sketch body only; use the real CLI for exports and animation.
+- Fragment: the shim runs the documented 2d lifecycle (init return spread into later hooks,
+  `fps = 0` = one update, `duration` -> playhead/playcount/frame); use `npx fragment sketch.js` for
+  the GUI, hot reload and image/video export.
 - Pixi, Pts, Fabric: browser only here (Fabric's Node build needs node-canvas).
 
 ## Where to look next
-- references/libraries.md: library table, headless recipes, canvas-sketch, thi.ng/umbrella,
+- references/libraries.md: library table, headless recipes, canvas-sketch, Fragment, thi.ng/umbrella,
   Turtletoy, tixy.land.
 - references/fabrication.md: units, layers, kerf, finger joints, DXF, STL manifold, T-junctions,
   volume checks, previews.
@@ -92,6 +96,9 @@ Open the PNG and look at it before telling the user it is done.
 - Rough.js: 95 shapes -> 188 paths; same seed byte-identical, other seed differs.
 - Hilbert order 6: 4095 segments = 4^6 - 1, length exact. tixy f = x - y: 120 / 16 / 120.
 - canvas-sketch shim: A4 at 100 ppi -> 827x1169 px.
+- Fragment shim self-test: hooks run init -> resize -> update, the step from the last frame back to
+  frame 0 matches an ordinary step (4.51 vs 4.43 mean diff), props change the picture, number props
+  clamp to max, unknown options are rejected, filenamePattern sees props, same time = same pixels.
 - Twist vase STL: 1704 triangles, 0 open edges, Euler 2, closure 6e-18, volume matches JSCAD
   (4e-6); vs analytic area x height 4.2e-3 (60 steps; 1.8e-2 at 15, 1.0e-3 at 240).
 - Lantern STL: 13103 triangles, 1715 T-junction edges (strict test fails), closure 8e-8, volume
@@ -99,6 +106,7 @@ Open the PNG and look at it before telling the user it is done.
 - SVG element counts re-parsed; rough_sketch, tixy and the lantern STL re-render byte-identical;
   every PNG passes `scripts/check_image.py`.
 
-**Not tested:** the canvas-sketch CLI/runtime; Pixi.js, Pts.js and Fabric.js (browser examples are
+**Not tested:** the canvas-sketch CLI/runtime; the Fragment CLI/GUI, its p5/three/fragment-shader
+renderers and its exports; Pixi.js, Pts.js and Fabric.js (browser examples are
 only syntax-checked: no browser here); Fabric's Node build and paper-jsdom-canvas (need
 node-canvas); thi.ng/umbrella (notes only); slicer import of the STLs; real laser/CNC/printer runs.

@@ -30,3 +30,7 @@ Local evidence (run here, Node 22 + Python 3, packages from scripts/package.json
 - roughjs 4.6.6 bundle (scripts/node_modules/roughjs/bundled/rough.cjs.js): the dots filler calls
   Math.random(); toPaths() calls opsToPath() without a precision argument.
 - T-junction / closure numbers in fabrication.md come from scripts/stl_tool.py on JSCAD output.
+- https://github.com/raphaelameaume/fragment — Fragment README: MIT licence, features (templates, GUI from props, shader reload, inputs, image/video export, static build), the 2D shape example and props syntax.
+- https://raw.githubusercontent.com/raphaelameaume/fragment/dev/docs/introduction/getting-started.md — install and `--new --template=2d`, the 2d template exports.
+- https://raw.githubusercontent.com/raphaelameaume/fragment/dev/docs/api/sketch.md — sketch exports: load/init/update/resize/dispose order, init return spread, update params, rendering values, duration, fps (0 = once), name, exportDir, filenamePattern.
+- https://www.npmjs.com/package/fragment-tools — package page: `npx fragment-tools sketch.js --new`, `fragment sketch.js`, export formats.

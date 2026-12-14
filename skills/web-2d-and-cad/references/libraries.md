@@ -6,6 +6,7 @@ ones in `scripts/package.json`.
 | Library | Model | Good at | Headless here | Example |
 |---|---|---|---|---|
 | canvas-sketch | sketch fn -> render fn, settings (dimensions, units, pixelsPerInch) | print-size posters, exports, animation loops | sketch body yes (via shim); the CLI/runtime no | `canvas_sketch_poster.js` + `canvas_sketch_shim.cjs` |
+| Fragment (fragment-tools) | ES module with named exports props / init / resize / update / rendering | live GUI from props, hot reload, image/video export, 2d / p5 / three / shader renderers | 2d sketch yes (via shim); the CLI/GUI no | `fragment_sketch.js` + `fragment_shim.mjs` |
 | Paper.js 0.17 | retained vector scene graph, Bezier paths | booleans (unite/intersect/subtract/exclude), path ops, SVG import/export | yes, `paper-jsdom` (geometry + SVG, no raster) | `paper_boolean.cjs` |
 | Two.js 0.8 | renderer-agnostic scene graph (svg / canvas / webgl) | same code for SVG and canvas, groups, simple animation | yes, canvas renderer + `Two.Utils.polyfill` on @napi-rs/canvas | `two_scene.cjs` |
 | Zdog 1.1 | flat pseudo-3D shapes, painter's sort | friendly 3D illustrations, turntables | yes, `Anchor.renderGraphCanvas(ctx)` on @napi-rs/canvas | `zdog_scene.cjs` |
@@ -61,6 +62,23 @@ A sketch exports `sketch = () => ({ context, width, height, playhead }) => { ...
 draws in those units. Run it with `npx canvas-sketch-cli sketch.js --open` (not tested here). The
 shim in examples/ reproduces only the unit scaling (A4 at 100 ppi -> 827x1169 px, checked) so the
 same sketch body renders in Node; it is not the library.
+
+## Fragment (fragment-tools)
+A Vite-based web development environment for sketches (MIT). Create one with
+`npx fragment-tools sketch.js --new --template=2d` and run it with `npx fragment sketch.js`
+(neither run here). A sketch is a plain ES module:
+- `props = { size: { value: 256, params: { min: 64, max: 512, step: 1 } }, shape: { value: 'circle',
+  params: { options: ['circle', 'square'] } } }` -- the value type picks the GUI control (colour string
+  -> colour input, number -> input, `min/max` -> slider, `options` -> select); read `props.size.value`.
+- Lifecycle `load` (may be async) -> `init` -> `resize` -> `update`; whatever `init` returns is spread
+  into the later hooks; `dispose` runs before a hot reload.
+- `update({ context, width, height, time, deltaTime, playhead, playcount, frame })`: times in ms;
+  `playhead`/`playcount`/`frame` exist only when `duration` (seconds) is set.
+- `rendering`: '2d' | 'three' | 'p5' | 'p5-webgl' | 'fragment'; `fps` undefined = display rate,
+  a number = fixed rate, 0 = update once and on prop changes; `name`, `exportDir`, `filenamePattern`.
+- Seamless loops: make every shape a function of its continuous position (here a slot index that
+  advances a whole colour period per loop), then compare the last-to-first step with a normal step.
+The shim reproduces only the 2d lifecycle above so a sketch body renders in Node; it is not the tool.
 
 ## Pixi.js v8, Pts.js, Fabric.js (browser only here)
 - Pixi v8: `const app = new Application(); await app.init({ resizeTo: window, background });

@@ -42,7 +42,7 @@ Status words used below:
 | canvas-sketch | web-2d-and-cad | verified (shim run in Node) |
 | AsyncGraphics | native-frameworks | gap |
 | Lygia | webgpu-wgsl | reference |
-| Fragment.tools | glsl-shaders | gap |
+| Fragment.tools | web-2d-and-cad | partial (2d sketch format run through a lifecycle shim and checked; the Fragment CLI/GUI and its shader renderer not run) |
 
 ### Visual programming languages
 
@@ -211,7 +211,7 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. eternal, JOY.JS, Fragment.tools
+1. eternal, JOY.JS
 2. PixelKit, AsyncGraphics
 3. lightgl.js, Alfrid
 4. Real-browser checks for the partial rows (needs a browser in the checker)

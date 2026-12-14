@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-14: Fragment (fragment-tools) sketches (web-2d-and-cad)
+- Added: `examples/fragment_sketch.js` (own looping sketch in Fragment's format: props with sliders/options, init/resize/update, `duration` -> playhead, `filenamePattern`), `examples/fragment_shim.mjs` (own headless runner of the documented 2d lifecycle with a `--selftest`), a Fragment section and table row in `references/libraries.md`, verify step, `gallery/web-2d-and-cad/fragment_sketch.png`
+- Sources: Fragment README, getting-started guide and sketch API docs, fragment-tools npm page
+- Checked: self-test passes (hook order init -> resize -> update; last-to-first step 4.51 vs normal step 4.43 mean diff, while the first draft that shifted tiles by one slot jumped by 20; props change the picture; number props clamp; unknown options rejected; filenamePattern sees props; deterministic); 4-frame strip not blank and viewed. Untested: the Fragment CLI, GUI, hot reload, exports and its p5/three/shader renderers (not installed here)
+- Coverage: Fragment.tools gap -> partial, moved to web-2d-and-cad; eternal and JOY.JS stay in the gap queue
+
 ## 2026-12-14: Konstrukt-style seamless SVG pattern tiles (generative-algorithms)
 - Added: `examples/concrete_patterns.py` (own generator with a Konstrukt-like CLI: `--pattern`, `--width/--height`, `--seed`, `--randomize`, `--color1..3`, `--filename` SVG, `--out` PNG; patterns quarters, hexweave, zigzag; every edge-crossing shape wrapped at 9 offsets inside an SVG `<pattern>`), a "Seamless pattern tiles as SVG" section in `references/grids-and-patterns.md`, verify job + `--selftest`, `gallery/generative-algorithms/concrete_patterns.png`
 - Sources: awesome-creative-coding readme (Konstrukt entry), Konstrukt README and LICENSE

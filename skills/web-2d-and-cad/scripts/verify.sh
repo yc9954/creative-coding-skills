@@ -26,6 +26,9 @@ echo "== zdog_scene";   node zdog_scene.cjs --out "$OUT/zdog_scene.png"
 echo "== two_scene";    node two_scene.cjs --out "$OUT/two_scene.png"
 echo "== tixy";         node tixy.cjs --out "$OUT/tixy.png"
 echo "== canvas_sketch_shim (canvas_sketch_poster.js)"; node canvas_sketch_shim.cjs --out "$OUT/canvas_sketch_poster.png" --ppi 100
+echo "== fragment_shim (fragment_sketch.js: lifecycle, props, seamless loop)"
+node fragment_shim.mjs fragment_sketch.js --selftest
+node fragment_shim.mjs fragment_sketch.js --out "$OUT/fragment_sketch.png" --frames 4 --size 300
 
 echo "== jscad_twist_vase (strict watertight)"
 node jscad_twist_vase.cjs --out "$OUT/jscad_twist_vase.stl"
