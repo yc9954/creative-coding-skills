@@ -2,6 +2,7 @@
 # Run every runnable example of web-3d-engines-and-dcc:
 #  - OGL, regl and twgl.js rendered headlessly on headless-gl (WebGL1) under xvfb-run -> PNG
 #  - Babylon.js NullEngine scene-graph / animation / NodeMaterial checks (numbers, no PNG)
+#  - luma.gl v10 Model on headless WebGPU (Dawn; OpenGL compatibility backend on llvmpipe) -> 2 PNGs + pixel checks
 #  - Blender bpy example (procedural mesh + Geometry Nodes + Cycles CPU) if a Python with `bpy` exists
 #    ($CC_BPY_PYTHON, else ~/.cache/cc-bpy-venv/bin/python, else `blender` on PATH)
 # then the repo's blank check on every PNG. Parts that cannot run here print SKIPPED (not a failure).
@@ -27,6 +28,12 @@ run_gl twgl-torus-ring "$skill/examples/twgl/twgl-torus-ring.mjs" --size 800x600
 
 echo "== Babylon.js NullEngine (headless scene logic)"
 node "$skill/examples/babylon/babylon-nullengine.mjs" 2>&1 | grep -v '^BJS - ' ; [ "${PIPESTATUS[0]}" -eq 0 ] || { echo "FAIL babylon"; fail=1; }
+
+echo "== luma.gl on headless WebGPU (Dawn)"
+node "$skill/examples/luma/luma-instanced-field.mjs" --out-dir "$out"; rc=$?
+if [ $rc -eq 0 ]; then imgs+=("$out/luma-field-t0.png" "$out/luma-field-t1.5.png")
+elif [ $rc -eq 4 ]; then echo "SKIPPED luma.gl (no WebGPU adapter)"
+else echo "FAIL luma.gl"; fail=1; fi
 
 echo "== Blender Python (bpy)"
 bpy_py=""

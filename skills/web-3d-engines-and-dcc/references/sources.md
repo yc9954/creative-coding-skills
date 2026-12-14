@@ -27,10 +27,17 @@ the Arch man page, the PyPI page and the local `bpy` 5.3.1 module itself.
 - https://dev.epicgames.com/documentation/en-us/unreal-engine/scripting-the-unreal-editor-using-python (editor-only Python, -run=pythonscript, init_unreal.py)
 - https://raw.githubusercontent.com/tixl3d/tixl/main/README.md (TiXL / Tooll3 features, MIT)
 - https://notch.one/ (Notch: real-time node-based motion graphics, Windows, licensing pages)
+- https://luma.gl/ (luma.gl home: WebGPU and WebGL2 toolkit, package list)
+- https://luma.gl/docs/getting-started (createDevice with webgpu/webgl2 adapters, Model with WGSL source, AnimationLoopTemplate, render pass)
+- https://luma.gl/docs/packages/engine (engine package: Model, Geometry, ShaderInputs, AnimationLoop)
+- https://luma.gl/docs/api-guide/engine/cookbook (shaderInputs.setProps, setInstanceCount)
+- https://luma.gl/docs/packages/engine/api/model (ModelProps: source, modules, vertexCount, instanceCount, attributes; draw, setInstanceCount, destroy)
 - Failed to fetch (not used as sources): docs.blender.org API and manual pages (robots-disallowed),
   docs.godotengine.org class_multimesh / using_multi_mesh_instance (body truncated), sources.debian.org (JS wall).
 
 ## Local packages (scripts/node_modules and the bpy venv)
 - npm: gl 8.1.6, ogl 1.0.11, regl 2.1.1, twgl.js 7.0.5, babylonjs 9.39.0 (read: package entry points, `NodeMaterial`
   `build`/`onBuildObservable`/`compiledShaders`, `Animation.evaluate`).
+- npm (luma.gl, 2026-12-14): @luma.gl/core 10.0.5, @luma.gl/engine 10.0.5 (MIT), webgpu 0.6.2 (read: `buffer-layout.d.ts`
+  attribute entries use `attribute`, `webgpuAdapter.attach`, the WebGPU device's `navigator.gpu` call).
 - PyPI: bpy 5.3.1 (introspected node socket names per `data_type`, `Material.use_nodes` deprecation warning).

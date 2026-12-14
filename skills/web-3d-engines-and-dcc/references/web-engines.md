@@ -67,6 +67,30 @@ renderer.render({ scene, camera });
 - Animation: `new Animation(name, 'rotation.y', fps, ANIMATIONTYPE_FLOAT, LOOPMODE)` with `setKeys`. `animation.evaluate(frame)` returns the value at a frame with no scene clock, and `scene.beginAnimation(...).goToFrame(f)` applies it. Easing functions follow `EasingFunction.EASINGMODE_*`.
 - In Node, use the UMD `babylonjs` package through `require`. `@babylonjs/core` is the ES-module version for bundlers.
 
+## luma.gl (v10)
+- What it is: "the open-source WebGPU and WebGL2 toolkit" from the vis.gl group, and the GPU layer under deck.gl. MIT.
+  Packages: `@luma.gl/core` (Device, Buffer, Texture, Framebuffer, RenderPass, the adapters), `@luma.gl/engine`
+  (Model, Geometry, ShaderInputs, AnimationLoop), `@luma.gl/shaders` (shader modules).
+- **Device:** in a browser, `await luma.createDevice({ adapters: [webgpuAdapter, webgl2Adapter], createCanvasContext: true })`
+  picks WebGPU when it exists and falls back to WebGL2. To wrap a `GPUDevice` you already own, use
+  `await webgpuAdapter.attach(gpuDevice)` (`webgpuAdapter` comes from `@luma.gl/core/webgpu` in v10.0.5).
+- **Model:** `new Model(device, { source, modules, vertexCount, instanceCount, topology, bufferLayout, attributes })`.
+  `source` is one WGSL string with `vertexMain` and `fragmentMain` (`vs`/`fs` for GLSL on WebGL2).
+  `attributes` maps buffer names to `Buffer`s; `bufferLayout` describes interleaving:
+  `{ name: 'instances', stepMode: 'instance', byteStride: 16, attributes: [{ attribute: 'center', format: 'float32x2', byteOffset: 0 }, ...] }`.
+- **Uniforms:** a shader module can carry only uniforms, `{ name: 'app', uniformTypes: { time: 'f32', spin: 'f32' } }`.
+  The WGSL declares a matching `struct` and `@group(0) @binding(0) var<uniform> app : AppUniforms;`.
+  Update with `model.shaderInputs.setProps({ app: { time } })` before `draw`.
+- **Drawing offscreen:** `device.createTexture({ format: 'rgba8unorm', width, height, usage })`,
+  `device.createFramebuffer({ width, height, colorAttachments: [tex] })`, then
+  `const pass = device.beginRenderPass({ framebuffer, clearColor }); model.draw(pass); pass.end(); device.submit();`.
+  Read pixels back with the raw WebGPU texture (`tex.handle`) and `copyTextureToBuffer`.
+- In a browser, `AnimationLoopTemplate` + `makeAnimationLoop(Template).start()` gives `onInitialize` / `onRender({ device, time })`.
+  Not run here.
+- **Node headless (examples/luma):** `scripts/webgpu-node.mjs` creates a Dawn device (Vulkan if present, else
+  OpenGL compatibility mode on Mesa llvmpipe). Define `navigator.gpu` as that Dawn instance before `attach`, because
+  luma asks it for the preferred canvas format. Exit code 4 means SKIPPED when no adapter exists.
+
 ## PlayCanvas (pointer, not run here)
 - `npm install playcanvas`, or scaffold a project with `npm create playcanvas@latest`. MIT license. Runs on WebGPU or WebGL2: `pc.createGraphicsDevice(canvas, { deviceTypes: ['webgpu', 'webgl2'] })`.
 - Build the app with `AppBase` + `AppOptions`, registering only the component systems you use (render, camera, light). Add `Entity` objects to `app.root` and animate on `app.on('update', dt => ...)`.

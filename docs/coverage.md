@@ -102,7 +102,7 @@ Status words used below:
 | Alfrid | web-3d-engines-and-dcc | gap |
 | Babylon.js | web-3d-engines-and-dcc | verified (NullEngine tests) |
 | twgl.js | web-3d-engines-and-dcc | verified |
-| luma.gl | web-3d-engines-and-dcc | gap |
+| luma.gl | web-3d-engines-and-dcc | verified (WebGPU via Dawn headless; WebGL2 adapter and browser untested) |
 | css-doodle | web-motion-ui | partial (generator + @svg renders checked; page needs a browser) |
 | OGL | web-3d-engines-and-dcc, web-motion-ui | verified |
 | Zdog | web-2d-and-cad | verified |
@@ -209,17 +209,16 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. luma.gl
-2. picogl.js
-3. stack.gl
-4. Shader Park
-5. OPENRNDR
-6. Vertexshaderart
-7. Puck.js, BeagleBoard, Phidgets
-8. shoebot / DrawBot / basil.js
-9. KodeLife / glslViewer workflow
-10. handel, Melrose
-11. eternal, JOY.JS, Konstrukt, Fragment.tools
-12. PixelKit, AsyncGraphics
-13. lightgl.js, Alfrid
-14. Real-browser checks for the partial rows (needs a browser in the checker)
+1. picogl.js
+2. stack.gl
+3. Shader Park
+4. OPENRNDR
+5. Vertexshaderart
+6. Puck.js, BeagleBoard, Phidgets
+7. shoebot / DrawBot / basil.js
+8. KodeLife / glslViewer workflow
+9. handel, Melrose
+10. eternal, JOY.JS, Konstrukt, Fragment.tools
+11. PixelKit, AsyncGraphics
+12. lightgl.js, Alfrid
+13. Real-browser checks for the partial rows (needs a browser in the checker)

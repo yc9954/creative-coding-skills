@@ -14,6 +14,17 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-14: luma.gl v10 (web-3d-engines-and-dcc)
+- Added: `examples/luma/luma-instanced-field.mjs`, a luma.gl engine `Model` with 4000 instanced discs (one interleaved
+  instance buffer, WGSL source, a uniform-only shader module driven by `shaderInputs.setProps`), rendered in Node through
+  WebGPU (Dawn) with `webgpuAdapter.attach`; `scripts/webgpu-node.mjs`; SKILL.md patterns and gotchas; a luma.gl section in
+  `references/web-engines.md`.
+- Sources: luma.gl home, getting-started, engine package page, engine cookbook, Model API page; the npm type definitions.
+- Checked: uniform triangle colour read back exactly; same time gives identical pixels, time 1.5 differs on 60.9%;
+  coverage 60.5%, `setInstanceCount(2000)` 27.5%; both frames viewed (stddev 58.3, 58.6). WebGL2 adapter, browser canvas
+  and AnimationLoop untested.
+- Coverage: luma.gl gap -> verified.
+
 ## 2026-12-14: css-doodle (generative CSS grid patterns)
 - Added: css-doodle section and `references/css-doodle.md` in skills/web-motion-ui; `examples/vanilla/css-doodle/index.html` (three seeded grid doodles: leaves, Truchet arcs, random shapes) and three `@svg` drawings in `svg/*.cssd`; `scripts/render-css-doodle.mjs` wired into the skill's verify; three renders in `gallery/web-motion-ui/`
 - Sources: css-doodle.com home, getting started and reference pages; yuanchuan.dev article on the @svg syntax; the css-doodle 0.74.0 npm package (README, licence, generator type definitions, shape presets)
