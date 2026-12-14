@@ -40,4 +40,7 @@ the Arch man page, the PyPI page and the local `bpy` 5.3.1 module itself.
   `build`/`onBuildObservable`/`compiledShaders`, `Animation.evaluate`).
 - npm (luma.gl, 2026-12-14): @luma.gl/core 10.0.5, @luma.gl/engine 10.0.5 (MIT), webgpu 0.6.2 (read: `buffer-layout.d.ts`
   attribute entries use `attribute`, `webgpuAdapter.attach`, the WebGPU device's `navigator.gpu` call).
+- npm (PicoGL.js, 2026-12-14): picogl 0.17.9 (MIT): README.md, CHANGELOG.md, build/types.d.ts and build/module/*.js
+  (read: createApp canvas check, Program reflection, UniformBuffer offset rules, DrawCall.draw dispatch).
+  No web page was opened for PicoGL in this run.
 - PyPI: bpy 5.3.1 (introspected node socket names per `data_type`, `Material.use_nodes` deprecation warning).

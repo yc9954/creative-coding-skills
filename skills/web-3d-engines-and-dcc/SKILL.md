@@ -1,6 +1,6 @@
 ---
 name: web-3d-engines-and-dcc
-description: Builds 3D creative-coding work beyond three.js — the WebGL helpers twgl.js, regl, OGL and luma.gl (instancing, framebuffers, raw GLSL), Babylon.js (scene graph, keyframe animation, Node Material built in code, headless NullEngine tests) and PlayCanvas pointers on the web, plus engine and DCC tools — Unity (GPU instancing with RenderMeshInstanced, VFX Graph and Shader Graph, Keijiro's Klak packages), Godot 4 (MultiMesh, GDScript, .gdshader, headless export), Blender Python (bpy procedural meshes, Geometry Nodes built from Python, headless Cycles render with blender -b -P or pip bpy), Houdini (hython), Unreal (editor Python, Niagara) and TiXL / Notch. Includes headless renderers (headless-gl under xvfb) and verified OGL, regl, twgl, Babylon and bpy examples. Use when the user mentions Babylon, babylon.js, OGL, regl, twgl, luma.gl, PlayCanvas, Unity, VFX Graph, Godot, gdshader, Blender Python, bpy, geometry nodes, Houdini, Unreal, TiXL, Notch, or 바빌론 / 유니티 / 고도 / 블렌더 파이썬 / 지오메트리 노드 / 언리얼 / 후디니.
+description: Builds 3D creative-coding work beyond three.js — the WebGL helpers twgl.js, regl, OGL and luma.gl (instancing, framebuffers, raw GLSL), Babylon.js (scene graph, keyframe animation, Node Material built in code, headless NullEngine tests) and PlayCanvas pointers on the web, plus engine and DCC tools — Unity (GPU instancing with RenderMeshInstanced, VFX Graph and Shader Graph, Keijiro's Klak packages), Godot 4 (MultiMesh, GDScript, .gdshader, headless export), Blender Python (bpy procedural meshes, Geometry Nodes built from Python, headless Cycles render with blender -b -P or pip bpy), Houdini (hython), Unreal (editor Python, Niagara) and TiXL / Notch. Includes headless renderers (headless-gl under xvfb) and verified OGL, regl, twgl, Babylon and bpy examples. Use when the user mentions Babylon, babylon.js, OGL, regl, twgl, luma.gl, picogl, PlayCanvas, Unity, VFX Graph, Godot, gdshader, Blender Python, bpy, geometry nodes, Houdini, Unreal, TiXL, Notch, or 바빌론 / 유니티 / 고도 / 블렌더 파이썬 / 지오메트리 노드 / 언리얼 / 후디니.
 ---
 
 # Web 3D engines and DCC tools (beyond three.js)
@@ -8,7 +8,8 @@ description: Builds 3D creative-coding work beyond three.js — the WebGL helper
 ## When to use
 - A web 3D sketch where three.js is not the right fit: you want a thin WebGL layer (**twgl.js**), a
   functional and stateless pipeline (**regl**), a tiny scene graph with raw GLSL (**OGL**), one API over
-  WebGPU and WebGL2 with WGSL or GLSL (**luma.gl**, the layer under deck.gl), or a full engine
+  WebGPU and WebGL2 with WGSL or GLSL (**luma.gl**, the layer under deck.gl), a thin WebGL2 state wrapper
+  (**PicoGL.js**: uniform buffers, transform feedback, MRT), or a full engine
   with tooling (**Babylon.js**, **PlayCanvas**).
 - Procedural content in **Blender** through Python (bpy), meaning meshes, Geometry Nodes and batch renders.
 - Porting a creative idea into **Unity**, **Godot**, **Houdini**, **Unreal**, **TiXL** or **Notch**.
@@ -17,12 +18,13 @@ description: Builds 3D creative-coding work beyond three.js — the WebGL helper
 
 ## Quick start
 ```bash
-cd skills/web-3d-engines-and-dcc/scripts && npm install      # gl, ogl, regl, twgl.js, babylonjs, @luma.gl/*, webgpu
+cd skills/web-3d-engines-and-dcc/scripts && npm install      # gl, ogl, regl, twgl.js, babylonjs, @luma.gl/*, webgpu, picogl
 node ../examples/regl/regl-phyllotaxis.mjs --out regl.png --size 800x800   # re-runs itself under xvfb-run
 node ../examples/ogl/ogl-instanced-city.mjs --out ogl.png
 node ../examples/twgl/twgl-torus-ring.mjs --out twgl.png --time 0.6
 node ../examples/babylon/babylon-nullengine.mjs              # scene logic checks, no GPU
 node ../examples/luma/luma-instanced-field.mjs --out-dir .   # luma.gl on headless WebGPU (Dawn), 2 PNGs + checks
+node ../examples/picogl/check-picogl.mjs                     # picogl: shader compile + recorded GL calls, no pixels
 python -m venv v && v/bin/pip install bpy                    # Python must match the wheel (bpy 5.3 = 3.13)
 v/bin/python ../examples/blender/bpy_knot_beads.py --out knot.png    # or: blender -b -P file.py -- --out knot.png
 bash verify.sh                                               # everything -> gallery/web-3d-engines-and-dcc/
@@ -35,6 +37,7 @@ bash verify.sh                                               # everything -> gal
 | Many passes, instancing, data-viz, predictable state | regl (`regl({...})` commands with `regl.prop`) |
 | Small scene graph, your own shaders | OGL (Renderer/Camera/Transform/Mesh/Program) |
 | One codebase for WebGPU and WebGL2, WGSL, GPU data-viz layers | luma.gl (`Device` + engine `Model`, shader modules with uniform blocks) |
+| Raw WebGL2 features with less boilerplate: UBOs, transform feedback, MRT, instancing | PicoGL.js (`createApp`, `createDrawCall`, `createUniformBuffer`, `createTransformFeedback`) |
 | Engine with PBR, physics, GUI, node materials, XR, WebGPU | Babylon.js; PlayCanvas if you want an editor workflow |
 | Offline procedural modelling and final-quality stills or animation | Blender bpy + Geometry Nodes + Cycles |
 | Native interactive installation, game-engine VFX | Unity (VFX Graph) or Godot (MultiMesh + shaders); Unreal (Niagara) |
@@ -75,6 +78,11 @@ bash verify.sh                                               # everything -> gal
   `model.shaderInputs.setProps({ app: { time } })`. Draw with `device.beginRenderPass({ framebuffer, clearColor })`,
   `model.draw(pass)`, `pass.end()`, `device.submit()`. Instances: one interleaved buffer with
   `stepMode: 'instance'`, and `model.setInstanceCount(n)` to draw fewer.
+- **PicoGL.js (WebGL2 only):** `PicoGL.createApp(canvas)`, then `await app.createPrograms([vs, fs, { transformFeedbackVaryings }], ...)`.
+  A `VertexArray` takes `vertexAttributeBuffer(loc, buf)` and `instanceAttributeBuffer(loc, buf)` (divisor 1), and the
+  `DrawCall` takes its vertex and instance counts from it. GPU particles: two buffer pairs, a `TransformFeedback` that
+  writes the other pair, `app.enable(PicoGL.RASTERIZER_DISCARD)` around the update draw, then swap.
+  `createUniformBuffer([PicoGL.FLOAT_VEC4, ...]).set(i, v).update()` and `drawCall.uniformBlock('Name', ub)`.
 - **Godot:** set the `MultiMesh` format, then `instance_count`, then `set_instance_transform` and `set_instance_color`.
   The `.gdshader` uses `INSTANCE_ID` for per-instance phase.
 
@@ -88,6 +96,10 @@ bash verify.sh                                               # everything -> gal
 - `readPixels` is bottom-up, so flip the rows before writing a PNG.
 - **luma.gl in Node:** its WebGPU device calls `navigator.gpu.getPreferredCanvasFormat()`, which Node lacks. Define
   `navigator.gpu` as the Dawn instance from the `webgpu` package before `webgpuAdapter.attach()`.
+- **PicoGL `createUniformBuffer` pads a vec3 to four floats**, so a `FLOAT` after a `FLOAT_VEC3` lands at float
+  offset 4, while GLSL std140 packs it at 3. Use `vec4`, or put scalars before the vec3 (checked in `check-picogl.mjs`).
+- PicoGL in Node: the package `main` (UMD) touches `self` and fails; import `picogl/build/module/picogl.js`.
+  The README's instanced-drawing snippet has a stray `;` mid-chain and calls `offsets` `offset`.
 - luma.gl `bufferLayout` attribute entries take `attribute:` (the type in `buffer-layout.d.ts`), not `name:`.
   Offscreen models need `colorAttachmentFormats: ['rgba8unorm']` and `depthStencilAttachmentFormat: undefined`
   to match a framebuffer with no depth texture.
@@ -116,10 +128,13 @@ bash verify.sh                                               # everything -> gal
   - `examples/twgl/twgl-torus-ring.mjs`: primitives, FBO, blit
   - `examples/babylon/babylon-nullengine.mjs`: graph, animation and Node Material checks
   - `examples/luma/luma-instanced-field.mjs`: luma.gl Model, 4000 instanced discs, uniform swirl, pixel checks
+  - `examples/picogl/`: PicoGL transform-feedback particles + instanced draw with a uniform block (`index.html` for the
+    browser, `check-picogl.mjs` for Node)
   - `examples/blender/bpy_knot_beads.py`: trefoil tube plus random beads via Geometry Nodes, rendered with Cycles
   - `examples/unity/*.cs`, `examples/godot/*`: code only
 - Helpers: `scripts/headless.mjs` (context, fake canvas, PNG writer), `scripts/webgpu-node.mjs` (Dawn device,
-  texture readback; trimmed copy of the webgpu-wgsl skill's helper) and `scripts/verify.sh`.
+  texture readback; trimmed copy of the webgpu-wgsl skill's helper), `scripts/fake-webgl2.mjs` (a recording WebGL2
+  stand-in that draws nothing) and `scripts/verify.sh`.
 
 ## Verification status
 Run in this repo on Linux (node 22, Mesa llvmpipe, xvfb-run), 2026-12-12. `bash skills/web-3d-engines-and-dcc/scripts/verify.sh` printed `verify: ALL PASSED` in about 6 s:
@@ -141,6 +156,13 @@ Run in this repo on Linux (node 22, Mesa llvmpipe, xvfb-run), 2026-12-12. `bash 
   - corner pixel is the clear colour; coverage 60.5%; `setInstanceCount(2000)` drops it to 27.5%
   - both frames inspected visually, stddev 58.3 and 58.6
   - Not run: the WebGL2 adapter, a browser canvas context, `AnimationLoopTemplate`, core-feature WebGPU on a real GPU.
+- **PicoGL.js 0.17.9** (2026-12-14), **partial: no pixels.** No WebGL2 exists headless here (headless-gl is WebGL1, no browser).
+  - `glslangValidator` compiles all four GLSL ES 3.00 shaders.
+  - The library's own code runs on a recording stub, and 13 call checks pass: varyings `vPos`/`vVel` in SEPARATE_ATTRIBS,
+    RASTERIZER_DISCARD around a POINTS draw of N, transform-feedback objects alternating per frame, an instanced
+    6-vertex draw of N with divisors 1, 32 uniform-block bytes in std140 order bound at base 0, `uniform1f` for the sim.
+  - Seeded initial data is identical for the same seed; the vec3-then-float packing mismatch is reproduced.
+  - Untested: anything drawn, `index.html` in a browser, the simulation's look.
 - **Blender bpy 5.3.1** (pip wheel, Python 3.13 venv, no Blender binary):
   - Geometry Nodes evaluated to exactly 12600 vertices (expected count)
   - Cycles CPU rendered at 24 samples, 640×480, in about 3 s, stddev 65.2, inspected visually

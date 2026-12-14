@@ -91,6 +91,28 @@ renderer.render({ scene, camera });
   OpenGL compatibility mode on Mesa llvmpipe). Define `navigator.gpu` as that Dawn instance before `attach`, because
   luma asks it for the preferred canvas format. Exit code 4 means SKIPPED when no adapter exists.
 
+## PicoGL.js (WebGL2 state wrapper)
+- "A minimal WebGL 2 rendering library" (package README), MIT, by Tarek Sherif. Not a scene graph: no transforms,
+  materials or hierarchy, only objects that hold GL state (App, Program, VertexBuffer, VertexArray, UniformBuffer,
+  Texture, Framebuffer, TransformFeedback, DrawCall, Query/Timer).
+- `PicoGL.createApp(canvasOrContext)` (v0.16+ accepts an external context). `app.createPrograms([vs, fs, opts], ...)`
+  returns a Promise and compiles in parallel when `KHR_parallel_shader_compile` exists. Options:
+  `attributeLocations` and `transformFeedbackVaryings` (v0.17 moved these into an options object), plus
+  `transformFeedbackMode` (default `SEPARATE_ATTRIBS`).
+- Draw state lives on the `DrawCall`: `.uniform(name, v)`, `.uniformBlock(name, ub)`, `.texture(name, tex)`,
+  `.transformFeedback(tf)`, `.primitive(mode)`, `.drawRanges([offset, count, instances], ...)`. Since v0.17.5 the counts
+  follow the current VertexArray unless `drawRanges` is set. With `WEBGL_multi_draw_instanced`, `draw()` uses one
+  multi-draw call.
+- App state: `app.enable(cap)`, `blendFunc`, `depthFunc`, `drawFramebuffer(fb)` / `defaultDrawFramebuffer()`, `clear()`,
+  `readPixel(x, y, out)`.
+- Uniform buffers: `createUniformBuffer(layout)` computes offsets in JS. It treats vec3 like vec4 (4 floats), so a float
+  after a vec3 does not match GLSL std140 (offset 4 vs 3). Lay blocks out with vec4s or put scalars first.
+- MRT: `app.createFramebuffer().colorTarget(0, tex0).colorTarget(1, tex1).depthTarget(depthTex)`, then bind the
+  textures to the next pass with `drawCall.texture(...)`.
+- Headless: no WebGL2 here, so `examples/picogl/check-picogl.mjs` runs PicoGL on `scripts/fake-webgl2.mjs`, which
+  parses uniforms and uniform blocks from the shader sources at link time and records every call. It proves the wiring,
+  not the image.
+
 ## PlayCanvas (pointer, not run here)
 - `npm install playcanvas`, or scaffold a project with `npm create playcanvas@latest`. MIT license. Runs on WebGPU or WebGL2: `pc.createGraphicsDevice(canvas, { deviceTypes: ['webgpu', 'webgl2'] })`.
 - Build the app with `AppBase` + `AppOptions`, registering only the component systems you use (render, camera, light). Add `Entity` objects to `app.root` and animate on `app.on('update', dt => ...)`.

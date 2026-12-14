@@ -98,7 +98,7 @@ Status words used below:
 | Sketch.js | web-2d-and-cad | reference |
 | Two.js | web-2d-and-cad | verified |
 | lightgl.js | web-3d-engines-and-dcc | gap |
-| picogl.js | web-3d-engines-and-dcc | gap |
+| picogl.js | web-3d-engines-and-dcc | partial (shaders compiled, library run on a recording WebGL2 stub; no pixels) |
 | Alfrid | web-3d-engines-and-dcc | gap |
 | Babylon.js | web-3d-engines-and-dcc | verified (NullEngine tests) |
 | twgl.js | web-3d-engines-and-dcc | verified |
@@ -209,16 +209,15 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. picogl.js
-2. stack.gl
-3. Shader Park
-4. OPENRNDR
-5. Vertexshaderart
-6. Puck.js, BeagleBoard, Phidgets
-7. shoebot / DrawBot / basil.js
-8. KodeLife / glslViewer workflow
-9. handel, Melrose
-10. eternal, JOY.JS, Konstrukt, Fragment.tools
-11. PixelKit, AsyncGraphics
-12. lightgl.js, Alfrid
-13. Real-browser checks for the partial rows (needs a browser in the checker)
+1. stack.gl
+2. Shader Park
+3. OPENRNDR
+4. Vertexshaderart
+5. Puck.js, BeagleBoard, Phidgets
+6. shoebot / DrawBot / basil.js
+7. KodeLife / glslViewer workflow
+8. handel, Melrose
+9. eternal, JOY.JS, Konstrukt, Fragment.tools
+10. PixelKit, AsyncGraphics
+11. lightgl.js, Alfrid
+12. Real-browser checks for the partial rows (needs a browser in the checker)

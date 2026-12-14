@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- picogl.js particle swirl (WebGL2). Open through any static server, e.g. `npx serve .` in this folder.
+     Not run in this repo's checker (no browser); the same module is exercised in Node by check-picogl.mjs. -->
+<html><head><meta charset="utf-8"><title>picogl.js particles</title>
+<style>html,body{margin:0;height:100%;background:#08080d}canvas{width:100%;height:100%;display:block}</style>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+import { PicoGL } from 'https://cdn.jsdelivr.net/npm/picogl@0.17.9/build/module/picogl.js';
+import { createParticles } from './picogl-particles.mjs';
+const canvas = document.getElementById('c');
+canvas.width = innerWidth * devicePixelRatio; canvas.height = innerHeight * devicePixelRatio;
+const sim = await createParticles(PicoGL, canvas, { count: 20000, seed: 7 });
+const loop = (ms) => { sim.frame(ms / 1000); requestAnimationFrame(loop); };
+requestAnimationFrame(loop);
+</script></body></html>

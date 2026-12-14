@@ -4,13 +4,14 @@
   "type": "module",
   "description": "Headless runners for OGL, regl, twgl.js (headless-gl, WebGL1), Babylon.js NullEngine and luma.gl (WebGPU via Dawn).",
   "dependencies": {
-    "gl": "8.1.6",
-    "ogl": "1.0.11",
-    "regl": "2.1.1",
-    "twgl.js": "7.0.5",
-    "babylonjs": "9.39.0",
     "@luma.gl/core": "10.0.5",
     "@luma.gl/engine": "10.0.5",
+    "babylonjs": "9.39.0",
+    "gl": "8.1.6",
+    "ogl": "1.0.11",
+    "picogl": "0.17.9",
+    "regl": "2.1.1",
+    "twgl.js": "7.0.5",
     "webgpu": "0.6.2"
   }
 }

@@ -3,6 +3,7 @@
 #  - OGL, regl and twgl.js rendered headlessly on headless-gl (WebGL1) under xvfb-run -> PNG
 #  - Babylon.js NullEngine scene-graph / animation / NodeMaterial checks (numbers, no PNG)
 #  - luma.gl v10 Model on headless WebGPU (Dawn; OpenGL compatibility backend on llvmpipe) -> 2 PNGs + pixel checks
+#  - picogl.js (WebGL2 only): GLSL ES 3.00 compile with glslangValidator + library run on a recording stub (no pixels)
 #  - Blender bpy example (procedural mesh + Geometry Nodes + Cycles CPU) if a Python with `bpy` exists
 #    ($CC_BPY_PYTHON, else ~/.cache/cc-bpy-venv/bin/python, else `blender` on PATH)
 # then the repo's blank check on every PNG. Parts that cannot run here print SKIPPED (not a failure).
@@ -34,6 +35,9 @@ node "$skill/examples/luma/luma-instanced-field.mjs" --out-dir "$out"; rc=$?
 if [ $rc -eq 0 ]; then imgs+=("$out/luma-field-t0.png" "$out/luma-field-t1.5.png")
 elif [ $rc -eq 4 ]; then echo "SKIPPED luma.gl (no WebGPU adapter)"
 else echo "FAIL luma.gl"; fail=1; fi
+
+echo "== picogl.js (WebGL2; recording stub, no pixels)"
+node "$skill/examples/picogl/check-picogl.mjs" || { echo "FAIL picogl"; fail=1; }
 
 echo "== Blender Python (bpy)"
 bpy_py=""

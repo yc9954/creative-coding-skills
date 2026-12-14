@@ -14,6 +14,17 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-14: PicoGL.js (web-3d-engines-and-dcc)
+- Added: `examples/picogl/` (transform-feedback particle swirl with ping-pong buffers and RASTERIZER_DISCARD, then one
+  instanced draw reading a std140 uniform block; `index.html` for the browser, `check-picogl.mjs` for Node),
+  `scripts/fake-webgl2.mjs` (recording WebGL2 stand-in), SKILL.md patterns and gotchas, a PicoGL section in
+  `references/web-engines.md`.
+- Sources: the picogl 0.17.9 npm package (README, CHANGELOG, types.d.ts, module sources). No web page opened.
+- Checked: glslangValidator compiles the 4 GLSL ES 3.00 shaders; 13 recorded-call checks on PicoGL's own code; seeded
+  data deterministic; found that PicoGL packs a float after a vec3 at offset 4 while std140 says 3. No pixels: no WebGL2
+  headless here (headless-gl is WebGL1, no browser), so the render is untested.
+- Coverage: picogl.js gap -> partial.
+
 ## 2026-12-14: luma.gl v10 (web-3d-engines-and-dcc)
 - Added: `examples/luma/luma-instanced-field.mjs`, a luma.gl engine `Model` with 4000 instanced discs (one interleaved
   instance buffer, WGSL source, a uniform-only shader module driven by `shaderInputs.setProps`), rendered in Node through
