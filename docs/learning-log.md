@@ -14,6 +14,17 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-14: Vertex shader art (glsl-shaders)
+- Added: `scripts/vsa-render.mjs`, a headless renderer for vertexId-only vertex shaders (vertexshaderart.com names:
+  `vertexId`, `vertexCount`, `time`, `resolution`, `mouse`, `v_color`; seven primitive modes; header line for mode and
+  count); `examples/vertexshaderart/phyllotaxis-bloom.vert` (golden-angle point spiral with a travelling ring) and
+  `harmonograph-strip.vert` (one damped harmonograph LINE_STRIP); `references/vertexshaderart.md`; a verify.sh section.
+- Sources: webglfundamentals "Drawing without data"; ossia score's Vertex Shader Art process and language pages.
+- Checked: both shaders compile as GLSL ES 1.00 vertex shaders with glslangValidator; renders at t=2 not blank
+  (stddev 47.7, 21.0), viewed, and differ from t=3.5; glsl-shaders verify passes. Untested: vertexshaderart.com
+  itself, sound/touch textures, ossia score, TRIANGLES modes.
+- Coverage: Vertexshaderart gap -> verified, removed from the gap queue
+
 ## 2026-12-14: OPENRNDR (native-frameworks)
 - Added: `examples/openrndr/` (Gradle Kotlin project; `Orbits.kt` draws 420 seeded orbit trails around four
   attractors as one batched `contours()` call with a position-tinting shade style, into an offscreen render

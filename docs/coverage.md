@@ -127,7 +127,8 @@ BBC Micro bot, Hydra, editor.textmode.art, synth.textmode.art.
 These are places to run code, not techniques. Shadertoy-style `mainImage` (glsl-shaders, verified),
 Turtletoy-style turtle and tixy.land formulas (web-2d-and-cad, verified), Hydra (sound-and-livecoding,
 reference), OpenProcessing / p5 editor sketches (p5js, verified) and Shader Park sculptures (glsl-shaders,
-verified: compiled with shader-park-core, ported to ES 1.00 and rendered) are covered. Vertexshaderart,
+verified: compiled with shader-park-core, ported to ES 1.00 and rendered) and Vertexshaderart-style
+vertexId-only shaders (glsl-shaders, verified: `vsa-render.mjs`, two examples rendered) are covered.
 LiveCodeLab and Shelly are in the gap queue.
 
 ### Hardware
@@ -210,12 +211,11 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. Vertexshaderart
-2. Puck.js, BeagleBoard, Phidgets
-3. shoebot / DrawBot / basil.js
-4. KodeLife / glslViewer workflow
-5. handel, Melrose
-6. eternal, JOY.JS, Konstrukt, Fragment.tools
-7. PixelKit, AsyncGraphics
-8. lightgl.js, Alfrid
-9. Real-browser checks for the partial rows (needs a browser in the checker)
+1. Puck.js, BeagleBoard, Phidgets
+2. shoebot / DrawBot / basil.js
+3. KodeLife / glslViewer workflow
+4. handel, Melrose
+5. eternal, JOY.JS, Konstrukt, Fragment.tools
+6. PixelKit, AsyncGraphics
+7. lightgl.js, Alfrid
+8. Real-browser checks for the partial rows (needs a browser in the checker)

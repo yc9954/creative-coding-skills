@@ -45,3 +45,8 @@
 
 ## Shader Park
 - npm package shader-park-core 0.2.8 (README and `dist/shader-park-core.esm.js`, read locally): `sculptToGLSL`, `sculptToFullGLSLSource`, the `#version 300 es` header and footer, `input()` naming from the variable declaration, `repeatRadial`, `mirrorN`, `grid` and the other sculpt functions. No web page opened.
+
+## Vertex shader art
+- https://webglfundamentals.org/webgl/lessons/webgl-drawing-without-data.html — vertexId as a float attribute in WebGL1, circles/triangles/grids from the id, aspect correction, point size limits.
+- https://ossia.io/score-docs/processes/vertex-shader-art.html — ossia score's Vertex Shader Art process.
+- https://ossia.io/score-docs/reference/languages/vertex-shader-art.html — input/output names (`vertexId`, `time`, `resolution`, `mouse`, `v_color`), primitive modes and the JSON header.

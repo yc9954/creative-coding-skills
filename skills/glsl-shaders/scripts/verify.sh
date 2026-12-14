@@ -2,7 +2,8 @@
 # Validate every example (GLSL ES 1.00 + 3.00 + WebGL1 loop lint) and compile it through the porting
 # wrappers, compile the GLSL snippets in references/, render every example (and the feedback pair with
 # --bufA) to PNG, render a 3-frame sequence of one animated example, compile the Shader Park sculpture in
-# examples/shader-park/ to GLSL with sp-to-frag.mjs and render it, and fail on any compile error,
+# examples/shader-park/ to GLSL with sp-to-frag.mjs and render it, render the vertex-shader-art examples in
+# examples/vertexshaderart/ with vsa-render.mjs, and fail on any compile error,
 # static sequence or blank image (grayscale stddev < 3).
 # Usage: scripts/verify.sh [outdir]   (default: <repo>/gallery/glsl-shaders)
 set -u
@@ -58,6 +59,17 @@ if node "$here/sp-to-frag.mjs" "$sp_src" --out "$snip/sp-discard.frag" --es300 "
     cmp -s "$out/shader-park-coral-bloom.png" "$snip/sp-t3.5.png" && { echo "SHADER PARK STATIC: t=2 and t=3.5 identical"; fail=1; }
   else echo "RENDER FAIL shader-park"; fail=1; fi
 else echo "FAIL sp-to-frag"; fail=1; fi
+echo "== vertex shader art (vertexId-only vertex shaders via vsa-render.mjs; ES 1.00 vertex compile, render at t=2 and t=3.5)"
+for f in "$skill"/examples/vertexshaderart/*.vert; do
+  n="vsa-$(basename "$f" .vert)"
+  if node "$here/vsa-render.mjs" "$f" --out "$out/$n.png" --size 640x640 --time 2 --glsl-out "$snip/$n.vert" \
+     && node "$here/vsa-render.mjs" "$f" --out "$snip/$n-t3.5.png" --size 640x640 --time 3.5; then
+    { (printf '#version 100\n'; cat "$snip/$n.vert") > "$snip/$n-100.vert" && glslangValidator -S vert "$snip/$n-100.vert" >/dev/null \
+      && echo "OK   $n compiles as a GLSL ES 1.00 vertex shader"; } || { echo "FAIL $n glslangValidator"; fail=1; }
+    imgs+=("$out/$n.png")
+    cmp -s "$out/$n.png" "$snip/$n-t3.5.png" && { echo "VSA STATIC: $n t=2 and t=3.5 identical"; fail=1; }
+  else echo "RENDER FAIL $n"; fail=1; fi
+done
 echo "== blank check (grayscale stddev >= 3)"
 python3 - "${imgs[@]}" <<'PY' || fail=1
 import sys

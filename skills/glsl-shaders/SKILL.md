@@ -1,6 +1,6 @@
 ---
 name: glsl-shaders
-description: Writes, validates, renders and ports GLSL fragment shaders for creative coding — ShaderToy-style mainImage shaders, 2D/3D signed distance fields (SDF), raymarching with soft shadows and AO, noise (value, gradient, simplex, Voronoi/Worley, fBm, domain warping), cosine palettes, tone mapping, kaleidoscopes, Truchet tiles, plasma, metaballs, tunnels and feedback/multipass buffers. Includes a headless renderer (PNG stills and frame sequences, no browser) and a validator for GLSL ES 1.00 + 3.00, plus porting recipes to plain WebGL, three.js ShaderMaterial, p5.js createShader/createFilterShader, TouchDesigner GLSL TOP, ISF and Hydra, and a Shader Park sculpture-to-GLSL compiler. Use when the user mentions a shader, GLSL, fragment shader, pixel shader, ShaderToy, Shader Park, raymarching, ray marching, SDF, distance field, procedural texture, noise shader, generative pattern on the GPU, or 셰이더 / 프래그먼트 셰이더 / 레이마칭.
+description: Writes, validates, renders and ports GLSL fragment shaders for creative coding — ShaderToy-style mainImage shaders, 2D/3D signed distance fields (SDF), raymarching with soft shadows and AO, noise (value, gradient, simplex, Voronoi/Worley, fBm, domain warping), cosine palettes, tone mapping, kaleidoscopes, Truchet tiles, plasma, metaballs, tunnels and feedback/multipass buffers. Includes a headless renderer (PNG stills and frame sequences, no browser) and a validator for GLSL ES 1.00 + 3.00, plus porting recipes to plain WebGL, three.js ShaderMaterial, p5.js createShader/createFilterShader, TouchDesigner GLSL TOP, ISF and Hydra, a Shader Park sculpture-to-GLSL compiler and a vertexshaderart-style renderer (vertexId-only vertex shaders). Use when the user mentions a shader, GLSL, fragment shader, pixel shader, ShaderToy, Shader Park, vertexshaderart, raymarching, ray marching, SDF, distance field, procedural texture, noise shader, generative pattern on the GPU, or 셰이더 / 프래그먼트 셰이더 / 레이마칭.
 ---
 
 # GLSL shaders (ShaderToy-style, portable)
@@ -11,6 +11,8 @@ description: Writes, validates, renders and ports GLSL fragment shaders for crea
 - Porting a ShaderToy shader to a web page, three.js, p5.js, TouchDesigner, ISF or Hydra (or back).
 - Shader Park sculptures (JS-like `sphere()`, `blend()`, `displace()` code from shaderpark.com): compile them
   to GLSL with `scripts/sp-to-frag.mjs`, then validate and render like any other shader here.
+- Vertex shader art (vertexshaderart.com): drawing with only a vertex index, no geometry. Render with
+  `scripts/vsa-render.mjs`; see `references/vertexshaderart.md`.
 - Not for scene graphs with meshes/cameras/lights — use the threejs skill (it can host these shaders);
   not for CPU canvas drawing — use the p5js skill.
 
@@ -23,6 +25,7 @@ node scripts/render.mjs my.frag --out frames/f_%04d.png --frames 90 --fps 30   #
 node scripts/render.mjs image.frag --bufA bufA.frag --time 4 --out fb.png       # feedback buffer
 bash scripts/port_check.sh my.frag              # compile through WebGL2 / three.js / TD / ISF wrappers
 node scripts/sp-to-frag.mjs sculpt.sp.js --out port.frag --bg 0.03,0.03,0.06   # Shader Park -> mainImage
+node scripts/vsa-render.mjs art.vert --out out.png --mode POINTS --count 20000 --time 2  # vertex shader art
 bash scripts/verify.sh                          # re-check every example -> gallery/glsl-shaders/
 ```
 Shader file contract (same as ShaderToy's Image tab):
@@ -91,6 +94,8 @@ Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 s
 - Shader Park: `input(value, min, max)` takes its uniform name from the variable (`let k = input(0.5)`);
   passing a name string fails with "must be constant numbers". The port freezes such uniforms at their
   default, and the miss branch `discard`s unless you pass `--bg`. Its own output is GLSL ES 3.00 only.
+- Vertex shader art: `vertexId` is a float attribute (WebGL1 has no `gl_VertexID`); point size has a
+  hardware cap and lines are 1 px, so thickness comes from more vertices. No sound/touch textures here.
 - Performance: cost = pixels × per-pixel work. Lower loop counts, octaves and raymarch steps first;
   render at half resolution and upscale for heavy scenes; avoid branches that diverge per pixel.
 
@@ -102,12 +107,13 @@ Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 s
 - `references/patterns.md` — polar/kaleidoscope, tiling, brick/mirror, Truchet, easing, seamless loops.
 - `references/multipass-feedback.md` — buffers, ping-pong, decay trails, reaction–diffusion, accumulation.
 - `references/shader-park.md` — Shader Park sculpt API, what `sp-to-frag.mjs` changes, other hosts.
+- `references/vertexshaderart.md` — vertexId-only drawing: contract, id-to-shape patterns, modes, gotchas.
 - `references/porting.md` — ShaderToy ↔ WebGL1/2 ↔ three.js ↔ p5.js 2.x ↔ TouchDesigner ↔ ISF ↔ Hydra.
 - `references/sources.md` — URLs read while writing this skill.
 - `examples/` — `domain-warp-fbm`, `sdf-2d-shapes`, `voronoi-cells`, `raymarch-scene`, `sdf-3d-blobs`,
   `kaleidoscope`, `truchet`, `plasma-palette`, `metaballs`, `tunnel`, `feedback/{bufA,image}`,
-  `shader-park/coral-bloom.sp.js` (Shader Park sculpture).
-- Scripts: `render.mjs` (headless renderer), `sp-to-frag.mjs` (Shader Park compiler + port), `validate.sh`, `lint_es1.py`, `port_check.sh`, `verify.sh`.
+  `shader-park/coral-bloom.sp.js` (Shader Park sculpture), `vertexshaderart/{phyllotaxis-bloom,harmonograph-strip}.vert`.
+- Scripts: `render.mjs` (headless renderer), `sp-to-frag.mjs` (Shader Park compiler + port), `vsa-render.mjs` (vertex shader art), `validate.sh`, `lint_es1.py`, `port_check.sh`, `verify.sh`.
 
 ## Verification status
 Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run, glslangValidator), 2026-12-12:
@@ -126,6 +132,10 @@ Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run, glslangValidat
   output passes glslangValidator; the port (with and without `--bg`) passes `validate.sh`; rendered at t=2
   (`gallery/glsl-shaders/shader-park-coral-bloom.png`, inspected) and t=3.5 (frames differ).
   Not run: Shader Park's three.js, p5, TouchDesigner and Hydra targets and its minimal browser renderer.
+- Vertex shader art (2026-12-14): `phyllotaxis-bloom.vert` (POINTS, 24000) and `harmonograph-strip.vert` (LINE_STRIP,
+  12000) compile as GLSL ES 1.00 vertex shaders (glslangValidator on the full source `vsa-render.mjs` builds) and render
+  at t=2 (`gallery/glsl-shaders/vsa-*.png`, inspected) and t=3.5 (frames differ). Not run: vertexshaderart.com itself,
+  ossia score, sound/touch inputs, TRIANGLES modes.
 - Rendering uses WebGL1/ES 1.00 (headless-gl); ES 3.00 is compile-checked only.
 - Reference-only (not executed here): the JS host snippets in `porting.md` (plain WebGL2 page, p5.js,
   TouchDesigner network setup, ISF host, Hydra) and the reaction–diffusion/particle notes in
