@@ -14,6 +14,18 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-14: Shader Park (glsl-shaders)
+- Added: `examples/shader-park/coral-bloom.sp.js` (a Shader Park sculpture: noise-displaced core, 7 radially repeated
+  tilted tori and a bead rim, smooth-blended, an `input()` slider), `scripts/sp-to-frag.mjs` (compiles sculpt code with
+  shader-park-core and ports its GLSL ES 3.00 output to a ShaderToy `mainImage` that also compiles as ES 1.00),
+  `references/shader-park.md`, SKILL.md quick start, gotchas and verification notes.
+- Sources: the shader-park-core 0.2.8 npm package (README and bundled source). No web page opened.
+- Checked: Shader Park's own ES 3.00 output compiles with glslangValidator; the port, with and without `--bg`, passes
+  `validate.sh` (ES 1.00, ES 3.00, WebGL1 loop lint); rendered on headless-gl at t=2 and t=3.5 (frames differ,
+  stddev 54.1); `gallery/glsl-shaders/shader-park-coral-bloom.png` inspected visually. Shader Park's three.js, p5,
+  TouchDesigner, Hydra and browser targets are untested.
+- Coverage: Shader Park gap -> verified (online editors section).
+
 ## 2026-12-14: stack.gl and glslify (web-3d-engines-and-dcc)
 - Added: `examples/stackgl/stackgl-noise-bloom.mjs` (glslify inlines glsl-noise simplex 3D, glsl-hsl2rgb and
   glsl-fast-gaussian-blur; gl-shader, gl-fbo and a-big-triangle run a field pass, a blur pass and a bloom composite on

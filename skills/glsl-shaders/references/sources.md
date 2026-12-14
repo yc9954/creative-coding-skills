@@ -42,3 +42,6 @@
 - https://nvoid.gitbooks.io/introduction-to-touchdesigner/content/GLSL/12-6-Importing-Shadertoy.html — ShaderToy → TD steps (iChannel → sTD2DInputs, time via `absTime.seconds`, iFrame via `absTime.frame`, Feedback TOP for buffers).
 - https://docs.isf.video/primer_chapter_2 — ISF JSON header, `isf_FragNormCoord`, `TIME`, `RENDERSIZE`, `IMG_THIS_PIXEL`, `IMG_NORM_PIXEL`, `gl_FragColor`.
 - https://hydra.ojack.xyz/docs/docs/learning/extending-hydra/glsl — Hydra `setFunction` types (src, coord, color, combine, combineCoord) and their variables.
+
+## Shader Park
+- npm package shader-park-core 0.2.8 (README and `dist/shader-park-core.esm.js`, read locally): `sculptToGLSL`, `sculptToFullGLSLSource`, the `#version 300 es` header and footer, `input()` naming from the variable declaration, `repeatRadial`, `mirrorN`, `grid` and the other sculpt functions. No web page opened.

@@ -5,6 +5,7 @@
   "description": "Headless ShaderToy-style fragment shader renderer (headless-gl, WebGL1 / GLSL ES 1.00).",
   "dependencies": {
     "@napi-rs/canvas": "^1.2.1",
-    "gl": "^8.1.6"
+    "gl": "^8.1.6",
+    "shader-park-core": "0.2.8"
   }
 }

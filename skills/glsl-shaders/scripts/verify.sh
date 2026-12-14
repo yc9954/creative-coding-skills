@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Validate every example (GLSL ES 1.00 + 3.00 + WebGL1 loop lint) and compile it through the porting
 # wrappers, compile the GLSL snippets in references/, render every example (and the feedback pair with
-# --bufA) to PNG, render a 3-frame sequence of one animated example, and fail on any compile error,
+# --bufA) to PNG, render a 3-frame sequence of one animated example, compile the Shader Park sculpture in
+# examples/shader-park/ to GLSL with sp-to-frag.mjs and render it, and fail on any compile error,
 # static sequence or blank image (grayscale stddev < 3).
 # Usage: scripts/verify.sh [outdir]   (default: <repo>/gallery/glsl-shaders)
 set -u
@@ -44,6 +45,19 @@ if node "$here/render.mjs" "$seq_src" --out "$out/seq/sdf-3d-blobs_%04d.png" --s
   imgs+=("$out"/seq/sdf-3d-blobs_000{1,2,3}.png)
   cmp -s "$out/seq/sdf-3d-blobs_0001.png" "$out/seq/sdf-3d-blobs_0003.png" && { echo "SEQUENCE STATIC: frames 1 and 3 identical"; fail=1; }
 else echo "RENDER FAIL sequence"; fail=1; fi
+echo "== Shader Park (sculpt code -> shader-park-core GLSL ES 3.00 -> ES1/ES3 mainImage port -> render)"
+sp_src="$skill/examples/shader-park/coral-bloom.sp.js"
+if node "$here/sp-to-frag.mjs" "$sp_src" --out "$snip/sp-discard.frag" --es300 "$snip/sp-es300.frag" \
+   && node "$here/sp-to-frag.mjs" "$sp_src" --out "$snip/sp-coral-bloom.frag" --bg 0.035,0.03,0.06 >/dev/null; then
+  { glslangValidator -S frag "$snip/sp-es300.frag" >/dev/null && echo "OK   Shader Park's own ES 3.00 output compiles"; } \
+    || { echo "FAIL Shader Park ES 3.00 output"; fail=1; }
+  bash "$here/validate.sh" "$snip/sp-discard.frag" "$snip/sp-coral-bloom.frag" || fail=1
+  if node "$here/render.mjs" "$snip/sp-coral-bloom.frag" --out "$out/shader-park-coral-bloom.png" --size 640x640 --time 2 \
+     && node "$here/render.mjs" "$snip/sp-coral-bloom.frag" --out "$snip/sp-t3.5.png" --size 640x640 --time 3.5; then
+    imgs+=("$out/shader-park-coral-bloom.png")
+    cmp -s "$out/shader-park-coral-bloom.png" "$snip/sp-t3.5.png" && { echo "SHADER PARK STATIC: t=2 and t=3.5 identical"; fail=1; }
+  else echo "RENDER FAIL shader-park"; fail=1; fi
+else echo "FAIL sp-to-frag"; fail=1; fi
 echo "== blank check (grayscale stddev >= 3)"
 python3 - "${imgs[@]}" <<'PY' || fail=1
 import sys
