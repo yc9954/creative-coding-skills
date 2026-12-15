@@ -1,6 +1,6 @@
 """Generates a Pure Data patch that listens for OSC on UDP 9000 (/freq <hz>, /amp <0-1>) and plays a
 smoothed sine: the receiving end for a sketch that sends OSC (see the physical-computing skill for an OSC
-encoder). Checks the patch structure and draws a diagram PNG. Opening it in Pd is untested here."""
+encoder). Checks the patch structure and draws a diagram PNG. scripts/check_pd.py runs it in Pd 0.54.1 itself."""
 import argparse, os, sys
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'scripts'))

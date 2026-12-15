@@ -14,6 +14,27 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: Pure Data patch run in Pd itself (visual-programming-and-av-tools)
+
+- The generated Pd patch had only been checked by our own `pdpatch.py`. Ubuntu ships Pd 0.54.1
+  (puredata-core), so it was installed with apt-get and the manual's chapter on running Pd was read.
+- Added `scripts/check_pd.py` (written here), wired into verify.sh; figure in
+  `gallery/visual-programming-and-av-tools/pd_osc_synth_run.png`.
+- Checked: every outlet and inlet of the 12 objects in pdpatch.py's table wired in Pd, which refuses
+  exactly the first missing port; the OSC synth fed /freq and /amp from an added oscformat chain and
+  recorded with tabwrite~ in batch mode gives 220.000 and 440.000 Hz at 0.3 times the computed lop~ gain
+  (within 1e-4), a glide midpoint of 331 Hz, silence after /amp 0, the first sound in the block of the
+  100 ms message, and a sample-identical second run; a real UDP run prints the values Python sent.
+- Learned (and fixed): pdpatch.py's table was wrong for `[loadbang]` (no inlet) and for `[route a b]`
+  (one inlet; only a single selector adds the right inlet). Pd only logs a refused wire and loads the
+  patch anyway, so the check greps for "connection failed". Comments take box numbers, and a delayed
+  message lands at the start of its 64-sample block. Recording with writesf~ in -batch mode
+  gave an empty file once while the machine was busy (it writes from a separate disk thread), so the
+  check records into a table with tabwrite~ and writes it with soundfiler at the end.
+- Untested: the patch with a sound card and the Pd GUI, objects outside the table.
+- Next in the gap queue: only the real-browser item, which is blocked here; the next run picks a
+  reference or thin partial row that can run here.
+
 ## 2026-12-15: SuperCollider rendered in non-realtime mode and measured (sound-and-livecoding)
 
 - SuperCollider was marked "not installable here", but Ubuntu ships 3.13 (supercollider-language,

@@ -28,9 +28,11 @@ class Patch:
     def save(self, path): open(path, 'w').write(self.source())
 
 # Inlet/outlet counts for the vanilla objects used in the examples ('route a b' has one outlet per
-# selector plus a reject outlet). Written from Pd's documented behaviour; not checked inside Pd here.
+# selector plus a reject outlet, and a right inlet only when it has a single selector). Checked against
+# Pd 0.54 by scripts/check_pd.py, which wires every port and reads Pd's "connection failed" lines;
+# that check found loadbang has no inlet (this table said 1) and 'route freq amp' has one inlet (2).
 IO = {'osc~': (2, 1), '*~': (2, 1), 'dac~': (2, 0), 'line~': (2, 1), 'oscparse': (1, 1),
-      'list trim': (1, 1), 'mtof': (1, 1), 'loadbang': (1, 1), 'lop~': (2, 1), 'phasor~': (2, 1)}
+      'list trim': (1, 1), 'mtof': (1, 1), 'loadbang': (0, 1), 'lop~': (2, 1), 'phasor~': (2, 1)}
 
 def records(src):
     body = re.sub(r'\\;', '\0', src)                         # keep escaped semicolons inside records
@@ -55,7 +57,9 @@ def check(src):
             kind, text = boxes[idx]
             n = None
             if kind in ('msg', 'floatatom'): n = 1
-            elif text.startswith('route '): n = (len(text.split()) - 1 + 1) if side else 2
+            elif text.startswith('route '):
+                k = len(text.split()) - 1               # number of selectors
+                n = k + 1 if side else (2 if k == 1 else 1)
             else:
                 for name, io in IO.items():
                     if text == name or text.startswith(name + ' '): n = io[side]

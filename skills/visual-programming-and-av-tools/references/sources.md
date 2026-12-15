@@ -49,3 +49,9 @@ The interpreter was written for this repo from these rules; no Orca code is copi
 - https://archive.flossmanuals.net/chuck/ch012_writing-to-disk.html — `dac => Gain g => WvOut w => blackhole;`, rec.ck, `--silent` for faster-than-real-time recording.
 - https://www.cs.princeton.edu/~prc/ChucKU/Code/CanonicalReleaseChucKExamples/basic/rec.ck — `me.arg(0)` file name, `w.wavFilename`.
 - Not from a page: `Math.srandom`, `Math.random2`, `Std.mtof`, `Std.atoi`, `me.args()`, `closeFile()` and the lost last sample of an ending shred were tried directly against the Ubuntu chuck 1.5.2.1 package (installed with apt-get); the stdlib page opened only lists class names.
+
+
+## Pure Data (2026-12-15)
+- https://msp.ucsd.edu/Pd_documentation/x3.htm — the Pd manual's chapter on running Pd: command-line flags (-nogui, -batch, -nosound, -noprefs, -stderr) and how messages are scheduled against DSP blocks.
+- https://github.com/zepadovani/pd-python_NRT — an example of driving Pd in batch (non-realtime) mode from Python and recording to a file; read for the approach only, no code copied.
+- Not from a page: inlet/outlet counts (loadbang, route with 1 and 2 selectors and the rest of pdpatch.py's table), the "connection failed" log line, comment numbering and block-start timing of delayed messages were seen directly with the Ubuntu puredata-core 0.54.1 package (installed with apt-get).

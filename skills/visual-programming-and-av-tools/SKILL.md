@@ -27,7 +27,10 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
    Preview it here with `isf.py convert` + `render.mjs` before sending it to the performer.
 3. **For patchers send OSC**: decide an address map (`/scene`, `/plate/3/fill`), send state at a steady
    rate, and build the receiving patch. For Pd, generate the `.pd` with `scripts/pdpatch.py` and run
-   `check()` on it; for Max, the `.maxpat` is JSON (boxes + patchlines) and can be generated the same way.
+   `check()` on it, then run it without a GUI: `pd -nogui -batch -nosound -noprefs -stderr patch.pd`
+   computes faster than real time; record with `[tabwrite~]` into a `[table]`, write it with
+   `[soundfiler]` (`write -wave file.wav name`) and end with a `; pd quit` message
+   (`scripts/check_pd.py` does this); for Max, the `.maxpat` is JSON (boxes + patchlines) and can be generated the same way.
 4. **For live video between apps** use Syphon (Mac) or Spout (Windows) on one machine, NDI across machines
    (references/frame-sharing.md).
 5. **For live-coded music** pick the language the performer knows; examples/livecoding has a starting
@@ -71,7 +74,12 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
 - ISF JSON must be strict JSON; one trailing comma and the host refuses the file.
 - Image/audio inputs and multi-pass ISF need a real host; the converter refuses them instead of guessing.
 - Pd wires refer to box numbers, so inserting a box in the middle renumbers everything after it; generate
-  patches from code instead of hand-editing numbers.
+  patches from code instead of hand-editing numbers. Comments (`#X text`) take a number too.
+- Pd (seen in 0.54.1): `[loadbang]` has no inlet; `[route a]` has 2 inlets but `[route a b]` has only 1;
+  a refused wire only prints `a o b i (x->y) connection failed` and the patch still loads, so grep for it.
+  A message scheduled with `[delay]` takes effect at the start of the 64-sample block that holds its time.
+  In `-batch` mode `[writesf~]` (which writes from a disk thread) once gave an empty file on a busy
+  machine; `[tabwrite~]` + `[soundfiler] write` is synchronous.
 - Hosts differ in GLSL versions and extensions; keep ISF code GLSL ES 1.00-compatible (no `texture()`,
   no `in/out`) unless the target host documents more.
 - Orca: a hand-placed `*` erases itself when its turn comes, so put it after the operator it should
@@ -93,6 +101,13 @@ Verified headlessly by `scripts/verify.sh`:
   an ISF with an image input and one with two passes are refused.
 - Pd patch generator: the OSC→sine patch has 14 boxes and 14 wires with no structural problems; a
   deliberately broken copy (wire to a missing box, wire to dac~ inlet 2) is caught; diagram PNG checked.
+- Pure Data 0.54.1 (Ubuntu puredata-core, added 2026-12-15): `check_pd.py` wires every outlet and inlet of the
+  12 objects in pdpatch.py's table and Pd refuses exactly the first missing port (this found two wrong rows,
+  loadbang and route with 2 selectors, now fixed). The generated OSC synth, fed /freq and /amp from an added
+  oscformat chain and recorded with tabwrite~ in batch mode: first sound in the 64-sample block of the 100 ms
+  message, 220.000 Hz then 440.000 Hz at amplitude 0.2998/0.2992 (0.3 times the lop~ gain, computed), glide
+  midpoint 331 Hz, silent after /amp 0; a second run is sample-identical. A real UDP run: OSC packets sent from
+  Python to port 9000 print FREQ 330, AMP 0.25, FREQ 523.25. `gallery/.../pd_osc_synth_run.png`.
 - eternal-style dataflow patch (clock -> arp -> scale -> synth, clock -> rule 90 CA + LFO -> canvas):
   rule 90 rows match Pascal's triangle mod 2, notes match the arp/scale worked by hand, the first note's
   pitch from an FFT of the rendered audio is 220.0 Hz (A3), re-setting a value runs only that node, an
@@ -117,8 +132,8 @@ Verified headlessly by `scripts/verify.sh`:
   21/21 pitch peaks; seed 7 twice is byte-identical, seed 8 keeps the rhythm. `gallery/.../chuck_polyrhythm.png`.
 
 Untested: the Orca app (desktop or web) and real MIDI output from it, and operators R `%` `!` `?` `;` `=` `$`
-(refused by the interpreter); the eternal web app itself (its graphs, Tone.js and three.js nodes); the ISF files inside VDMX/Resolume or any ISF host, the .pd patch inside Pure Data (Pd is not
-installed here), the inlet/outlet table in pdpatch.py, Max .maxpat generation (described only), every
+(refused by the interpreter); the eternal web app itself (its graphs, Tone.js and three.js nodes); the ISF files inside VDMX/Resolume or any ISF host, the .pd patch with a sound card and in the Pd GUI,
+objects outside the 12 checked in pdpatch.py's table, Max .maxpat generation (described only), every
 snippet in examples/livecoding except Csound and chuck/ (TidalCycles, Sonic Pi, Glicol, Overtone, the ChucK
 `beeps.ck` loop; none are installed or it never ends), Csound's realtime audio/MIDI and its CsoundQt/Cabbage
 front ends, ChucK with a sound card, miniAudicle, chugins, Chunity and WebChucK, Syphon/Spout/NDI, and every commercial app named in references/tools.md.

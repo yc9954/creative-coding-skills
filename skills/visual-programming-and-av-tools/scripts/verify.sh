@@ -5,7 +5,9 @@
 # when the `csound` command is installed (apt-get install csound), renders the Csound examples offline and
 # checks pitch, FM sidebands against Bessel functions, Euclidean onsets and seeded determinism, and, when
 # `chuck` is installed (apt-get install chuck), runs the ChucK polyrhythm with --silent and checks sample-exact
-# clicks from two shreds, note onsets per voice, pitch and seeded determinism.
+# clicks from two shreds, note onsets per voice, pitch and seeded determinism, and, when `pd` is installed
+# (apt-get install --no-install-recommends puredata-core), checks pdpatch.py's inlet/outlet table against Pd
+# itself and runs the generated OSC synth patch in Pd (batch mode recorded with tabwrite~, plus a real UDP run).
 # Usage: bash scripts/verify.sh [outdir]   (default <repo>/gallery/visual-programming-and-av-tools)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
@@ -64,6 +66,12 @@ if command -v chuck >/dev/null; then
   [ "${PIPESTATUS[0]}" -eq 0 ]
   python3 "$ROOT/scripts/check_image.py" "$OUT/chuck_polyrhythm.png"
 else echo "SKIPPED ChucK (chuck not installed; apt-get install chuck)"; fi
+echo "== Pd in Pd itself (IO table vs Pd, generated patch run in batch mode and over UDP)"
+if command -v pd >/dev/null; then
+  python3 -I scripts/check_pd.py --png "$OUT/pd_osc_synth_run.png" 2>&1 | grep -v -e RuntimeWarning
+  [ "${PIPESTATUS[0]}" -eq 0 ]
+  python3 "$ROOT/scripts/check_image.py" "$OUT/pd_osc_synth_run.png"
+else echo "SKIPPED Pd run (pd not installed; apt-get install --no-install-recommends puredata-core)"; fi
 rm -rf "$TMP"
-echo "SKIPPED running the patch in Pure Data, the eternal web app, ISF in a VJ host, the Orca app itself, and the other examples/livecoding snippets except Csound and ChucK (not installed here), and ChucK with real-time audio"
+echo "SKIPPED the Pd patch with real audio output and a GUI, the eternal web app, ISF in a VJ host, the Orca app itself, and the other examples/livecoding snippets except Csound and ChucK (not installed here), and ChucK with real-time audio"
 echo "verify: ALL PASSED"
