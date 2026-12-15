@@ -4,7 +4,9 @@
 # --bufA) to PNG, render a 3-frame sequence of one animated example, compile the Shader Park sculpture in
 # examples/shader-park/ to GLSL with sp-to-frag.mjs and render it, render the vertex-shader-art examples in
 # examples/vertexshaderart/ with vsa-render.mjs, and fail on any compile error,
-# static sequence or blank image (grayscale stddev < 3).
+# static sequence or blank image (grayscale stddev < 3). When spirv-cross is installed, it also ports every
+# example to HLSL with glsl-to-hlsl.mjs and checks it pixel-for-pixel through glslang's HLSL front end
+# (hlsl_roundtrip.py, with three deliberately wrong ports that must differ).
 # Usage: scripts/verify.sh [outdir]   (default: <repo>/gallery/glsl-shaders)
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"; skill="$(dirname "$here")"
@@ -107,6 +109,12 @@ if node "$here/glslviewer-render.mjs" "$gv" --out "$out/glslviewer-ink-swirl.png
   cmp -s "$out/glslviewer-ink-swirl.png" "$snip/ink-t3.png" && { echo "GLSLVIEWER STATIC: t=3 and t=5 identical"; fail=1; }
   imgs+=("$out/glslviewer-ink-swirl.png")
 else echo "RENDER FAIL glslviewer ink-swirl"; fail=1; fi
+echo "== HLSL port (glsl-to-hlsl.mjs -> glslang HLSL front end -> SPIR-V -> spirv-cross -> render; ShaderTool's HLSL side)"
+if command -v spirv-cross >/dev/null && command -v spirv-dis >/dev/null; then
+  if python3 "$here/hlsl_roundtrip.py" "$snip/hlsl" --size 256 --time 2; then
+    cp "$snip/hlsl/hlsl-roundtrip.png" "$out/hlsl-roundtrip.png" && imgs+=("$out/hlsl-roundtrip.png")
+  else echo "FAIL hlsl round trip"; fail=1; fi
+else echo "SKIPPED hlsl round trip (spirv-cross / spirv-dis not installed; apt-get install spirv-cross spirv-tools)"; fi
 echo "== blank check (grayscale stddev >= 3)"
 python3 - "${imgs[@]}" <<'PY' || fail=1
 import sys

@@ -14,6 +14,25 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: ShaderTool, GLSL to HLSL ports (glsl-shaders)
+
+- Read: the awesome-creative-coding entry and ShaderTool's Steam page (Windows, DX11/OpenGL 4.3, HLSL and GLSL
+  editors, node pipeline, audio input, shader export; marked final). The app can't run here, so the work went
+  into its HLSL side.
+- Added `scripts/glsl-to-hlsl.mjs`: ports ShaderToy `mainImage` shaders to an HLSL pixel shader (types and
+  built-ins renamed, `atan2`, `glsl_mod`, matrix products to `mul()` with the operands swapped because HLSL
+  constructors fill rows, scalar casts, `static` globals, `SV_Position` y flip). Refuses textures, arrays and
+  stpq swizzles with the line.
+- Added `scripts/hlsl_roundtrip.py`: HLSL -> glslang HLSL front end -> SPIR-V -> spirv-cross -> render, compared
+  with the GLSL render. All 10 examples are pixel-identical. Negative controls differ: GLSL matrix order (10.6 and
+  46.6 mean diff), no y flip (40.7).
+- Learned: glslang lowers HLSL `fmod` to `OpFMod`, which has GLSL `mod` semantics, so the round trip can't catch a
+  fmod-for-mod port. The first `--naive-mod` control passed silently for that reason; it is now a printed blind
+  spot instead of a control.
+- Untested: ShaderTool itself, fxc/dxc and a D3D11 device, Unity/Unreal custom nodes.
+- Gallery: `gallery/glsl-shaders/hlsl-roundtrip.png`. Wired into the skill's `verify.sh` (skipped when
+  spirv-cross is missing). Gap queue: F3 is next.
+
 ## 2026-12-15: LiveCodeLab play patterns rendered to audio (sound-and-livecoding)
 - Added: `examples/livecode-playgrounds/lcl-sound.mjs` (quarter-beat clock with LiveCodeLab's bpm rules, pattern player, per-frame queue rebuilt from the program, sample-bank name check, own synthesized drum and click voices, WAV writer, onset detector, step-grid + waveform + spectrogram picture), `play` builtin in `lcl-lang.mjs`, `drum-loop.lcl` and `drum-loop-b.lcl` (live edit), a sound section in `references/livecode-playgrounds.md`, SKILL.md lines, verify step 9, `gallery/sound-and-livecoding/livecodelab-drum-loop.png` (the `.m4a` preview is made by the checker but not committed, like the other audio)
 - Sources: LiveCodeLab sound-system, pattern-player, samplebank, time-keeper, livecodelab-core and animation-loop sources (raw GitHub)

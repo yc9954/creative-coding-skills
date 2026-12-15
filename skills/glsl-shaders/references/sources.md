@@ -63,3 +63,8 @@
 - https://hexler.net/docs/kodelife-parameters-built-in — KodeLife built-in parameters (time, frame, previous frame, previous render pass, audio, input).
 - https://gist.github.com/keijiro/07eea800c0758a7f81871fb9d81f7cc1 — a KodeLife sketch header (`#version 150`, `time`, `resolution`, `spectrum`, `prevFrame`, `out vec4 fragColor`); read for names only.
 - https://gist.github.com/CharStiles/b3df69a4e4a31a943a2153db550a606f — a KodeLife sketch with the `in VertexData` block and `prevFrame`; read for names only.
+
+## HLSL porting (ShaderTool)
+- https://raw.githubusercontent.com/terkelg/awesome-creative-coding/master/README.md — ShaderTool entry: "Modern shader IDE for programmers and FX artists", Windows.
+- https://store.steampowered.com/app/314720/ — ShaderTool store page: developers, publisher, release date, Windows 7/8/8.1 + DX11 / OpenGL 4.3, HLSL/GLSL editors, node pipeline, audio input, export for DirectX/OpenGL apps, "FINAL STATUS".
+- HLSL semantics in the mapping table (row-filled matrix constructors, component-wise `*`, `fmod` sign) were checked empirically with glslangValidator's HLSL front end, spirv-dis and spirv-cross in this repo, not taken from prose.

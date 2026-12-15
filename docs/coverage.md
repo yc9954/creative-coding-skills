@@ -154,7 +154,7 @@ with onsets checked against the schedule (`lcl-sound.mjs`; its own samples and b
 |---|---|---|
 | Structure Synth | generative-algorithms | verified (own EisenScript-subset interpreter, not the app) |
 | F3 | (not identified) | gap |
-| ShaderTool, KodeLife, glslViewer | glsl-shaders | partial (glslViewer and KodeLife wrappers compile; glslViewer one-file multipass checked with a headless stand-in; neither app run; ShaderTool not covered) |
+| ShaderTool, KodeLife, glslViewer | glsl-shaders | partial (glslViewer and KodeLife wrappers compile; glslViewer one-file multipass checked with a headless stand-in; ShaderTool's HLSL side covered by `glsl-to-hlsl.mjs`, all 10 ports pixel-identical through glslang's HLSL front end + spirv-cross; none of the three apps run) |
 | Syphon / Spout / NDI | visual-programming-and-av-tools | reference |
 | ISF | visual-programming-and-av-tools | verified |
 | shoebot, DrawBot, basil.js | typography-and-textmode | partial (DrawBot API via drawbot-skia and shoebot rendered and verified; basil.js notes only, needs InDesign) |
@@ -215,6 +215,5 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. ShaderTool (the one name in the ShaderTool / KodeLife / glslViewer row not covered yet)
-2. F3 (identify which tool the awesome-creative-coding entry means, then cover or mark out of scope)
-3. Real-browser checks for the partial rows (blocked here: browser downloads are disabled in this environment; needs a checker with a browser)
+1. F3 (identify which tool the awesome-creative-coding entry means, then cover or mark out of scope)
+2. Real-browser checks for the partial rows (blocked here: browser downloads are disabled in this environment; needs a checker with a browser)

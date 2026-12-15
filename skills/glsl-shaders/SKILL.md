@@ -1,6 +1,6 @@
 ---
 name: glsl-shaders
-description: Writes, validates, renders and ports GLSL fragment shaders for creative coding — ShaderToy-style mainImage shaders, 2D/3D signed distance fields (SDF), raymarching with soft shadows and AO, noise (value, gradient, simplex, Voronoi/Worley, fBm, domain warping), cosine palettes, tone mapping, kaleidoscopes, Truchet tiles, plasma, metaballs, tunnels and feedback/multipass buffers. Includes a headless renderer (PNG stills and sequences) and a validator for GLSL ES 1.00 + 3.00, plus porting recipes to plain WebGL, three.js ShaderMaterial, p5.js createShader/createFilterShader, TouchDesigner GLSL TOP, ISF, Hydra, glslViewer and KodeLife, a Shader Park sculpture-to-GLSL compiler and a vertexshaderart-style renderer. Use when the user mentions a shader, GLSL, fragment shader, pixel shader, ShaderToy, Shader Park, vertexshaderart, glslViewer, KodeLife, raymarching, SDF, distance field, procedural texture, noise shader, generative pattern on the GPU, or 셰이더 / 프래그먼트 셰이더 / 레이마칭.
+description: Writes, validates, renders and ports GLSL fragment shaders for creative coding — ShaderToy-style mainImage shaders, 2D/3D signed distance fields (SDF), raymarching with soft shadows and AO, noise (value, gradient, simplex, Voronoi/Worley, fBm, domain warping), cosine palettes, tone mapping, kaleidoscopes, Truchet tiles, plasma, metaballs, tunnels and feedback/multipass buffers. Includes a headless renderer (PNG stills and sequences) and a validator for GLSL ES 1.00 + 3.00, plus porting recipes to plain WebGL, three.js ShaderMaterial, p5.js createShader/createFilterShader, TouchDesigner GLSL TOP, ISF, Hydra, glslViewer, KodeLife and HLSL, a Shader Park sculpture-to-GLSL compiler and a vertexshaderart-style renderer. Use when the user mentions a shader, GLSL, fragment shader, pixel shader, ShaderToy, Shader Park, vertexshaderart, glslViewer, KodeLife, HLSL, ShaderTool, raymarching, SDF, distance field, procedural texture, noise shader, generative pattern on the GPU, or 셰이더 / 프래그먼트 셰이더 / 레이마칭.
 ---
 
 # GLSL shaders (ShaderToy-style, portable)
@@ -31,6 +31,8 @@ node scripts/sp-to-frag.mjs sculpt.sp.js --out port.frag --bg 0.03,0.03,0.06   #
 node scripts/vsa-render.mjs art.vert --out out.png --mode POINTS --count 20000 --time 2  # vertex shader art
 node scripts/port-host.mjs my.frag --to glslviewer --out my.gv.frag    # or --to kodelife (#version 150)
 node scripts/glslviewer-render.mjs my.gv.frag --time 3 --out gv.png    # glslViewer-style passes, headless
+node scripts/glsl-to-hlsl.mjs my.frag --out my.hlsl   # HLSL pixel shader for ShaderTool / D3D11 / Unity / Unreal
+python3 scripts/hlsl_roundtrip.py /tmp/hlsl           # pixel check of the HLSL ports via glslang + spirv-cross
 bash scripts/verify.sh                          # re-check every example -> gallery/glsl-shaders/
 ```
 Shader file contract (same as ShaderToy's Image tab):
@@ -119,13 +121,14 @@ Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 s
 - `references/shader-park.md` — Shader Park sculpt API, what `sp-to-frag.mjs` changes, other hosts.
 - `references/vertexshaderart.md` — vertexId-only drawing: contract, id-to-shape patterns, modes, gotchas.
 - `references/glslviewer-kodelife.md` — glslViewer uniforms, defines, one-file passes, console export; KodeLife parameters.
+- `references/hlsl-porting.md` — GLSL → HLSL table (matrix order, `mod`, casts, `SV_Position` flip), ShaderTool notes, round-trip check and its blind spot.
 - `references/porting.md` — ShaderToy ↔ WebGL1/2 ↔ three.js ↔ p5.js 2.x ↔ TouchDesigner ↔ ISF ↔ Hydra.
 - `references/sources.md` — URLs read while writing this skill.
 - `examples/` — `domain-warp-fbm`, `sdf-2d-shapes`, `voronoi-cells`, `raymarch-scene`, `sdf-3d-blobs`,
   `kaleidoscope`, `truchet`, `plasma-palette`, `metaballs`, `tunnel`, `feedback/{bufA,image}`,
   `shader-park/coral-bloom.sp.js` (Shader Park sculpture), `vertexshaderart/{phyllotaxis-bloom,harmonograph-strip}.vert`,
   `glslviewer/ink-swirl.frag` (BUFFER_0 + DOUBLE_BUFFER_0 in one file).
-- Scripts: `render.mjs` (headless renderer), `sp-to-frag.mjs` (Shader Park compiler + port), `vsa-render.mjs` (vertex shader art), `port-host.mjs` (glslViewer / KodeLife wrappers), `glslviewer-render.mjs` (glslViewer-style multipass stand-in), `validate.sh`, `lint_es1.py`, `port_check.sh`, `verify.sh`.
+- Scripts: `render.mjs` (headless renderer), `sp-to-frag.mjs` (Shader Park compiler + port), `vsa-render.mjs` (vertex shader art), `port-host.mjs` (glslViewer / KodeLife wrappers), `glslviewer-render.mjs` (glslViewer-style multipass stand-in), `glsl-to-hlsl.mjs` + `hlsl_roundtrip.py` (HLSL port and its pixel check), `validate.sh`, `lint_es1.py`, `port_check.sh`, `verify.sh`.
 
 ## Verification status
 Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run, glslangValidator), 2026-12-12:
@@ -154,6 +157,12 @@ Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run, glslangValidat
   `DOUBLE_BUFFER_0` matches `render.mjs --bufA` after 91 frames. `ink-swirl.frag` compiles per pass as GLSL 1.20,
   renders (`gallery/glsl-shaders/glslviewer-ink-swirl.png`, inspected), repeats byte-identically, and t=3 differs
   from t=5. Not run: glslViewer itself (not in apt or PyPI here; it builds from source) and KodeLife (desktop app).
+- HLSL / ShaderTool (2026-12-15, glslangValidator 15.1.0, spirv-cross 2021.01.15 from apt): all 10 single-pass
+  examples ported with `glsl-to-hlsl.mjs`, compiled by glslang's HLSL front end, decompiled with spirv-cross and
+  rendered: pixel-identical to the GLSL (mean |diff| 0.000). Wrong ports differ as they should: GLSL matrix order on
+  `sdf-2d-shapes` (10.6) and `domain-warp-fbm` (46.6), no `SV_Position` flip (40.7). Sheet:
+  `gallery/glsl-shaders/hlsl-roundtrip.png` (inspected). Blind spot: glslang maps HLSL `fmod` to `OpFMod`, so a
+  fmod-for-mod mistake is not visible here. Not run: ShaderTool (Windows app), fxc/dxc, a D3D11 device, Unity/Unreal.
 - Rendering uses WebGL1/ES 1.00 (headless-gl); ES 3.00 is compile-checked only.
 - Reference-only (not executed here): the JS host snippets in `porting.md` (plain WebGL2 page, p5.js,
   TouchDesigner network setup, ISF host, Hydra) and the reaction–diffusion/particle notes in
