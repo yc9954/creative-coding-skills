@@ -46,3 +46,10 @@ the Arch man page, the PyPI page and the local `bpy` 5.3.1 module itself.
 - npm (stack.gl, 2026-12-14): READMEs of glslify 7.1.1, gl-shader 4.3.1, gl-fbo 2.0.5, a-big-triangle 1.0.3, gl-buffer 2.1.2,
   glsl-noise 0.0.0, glsl-hsl2rgb 1.1.0, glsl-fast-gaussian-blur 1.0.2 (all MIT). No web page opened.
 - PyPI: bpy 5.3.1 (introspected node socket names per `data_type`, `Material.use_nodes` deprecation warning).
+- Alfrid and lightgl.js (2026-12-15):
+  - https://github.com/yiwenl/Alfrid — README: "A WebGL tool set", default attributes and matrix uniforms, MIT.
+  - https://awesome.ecosyste.ms/projects/github.com%2Fyiwenl%2FAlfrid — repo facts (MIT, created 2014, last push 2022-12, listed in awesome-creative-coding).
+  - npm `alfrid` 0.4.0 tarball (registry), read locally: `src/alfrid/GLTool.js`, `GLShader.js`, `FrameBuffer.js`, `Geom.js`, `helpers/Draw.js`, `shaders/bigTriangle.vert`, `alfrid.js` exports.
+  - https://github.com/evanw/lightgl.js — README: purpose, matrix stack, built-ins, immediate mode, build with `python build.py`, sample cube, MIT.
+  - lightgl.js `src/*.js` and `LICENSE` read from raw.githubusercontent.com (evanw/lightgl.js master), for the `gl_` header and the `LIGHTGL` name mangling. Not vendored, not run.
+  - npm registry metadata: `lightgl.js` 1.0.1 points to a different repository (juliendargelos/lightgl.js), so it was not installed.

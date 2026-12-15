@@ -97,9 +97,9 @@ Status words used below:
 | JSCAD | web-2d-and-cad | verified (watertight STL check) |
 | Sketch.js | web-2d-and-cad | reference |
 | Two.js | web-2d-and-cad | verified |
-| lightgl.js | web-3d-engines-and-dcc | gap |
+| lightgl.js | web-3d-engines-and-dcc | partial (not on npm, library not run; our engine on its model, matrix stack + `gl_` built-ins + immediate mode, rendered on headless-gl with a 16-check self-test) |
 | picogl.js | web-3d-engines-and-dcc | partial (shaders compiled, library run on a recording WebGL2 stub; no pixels) |
-| Alfrid | web-3d-engines-and-dcc | gap |
+| Alfrid | web-3d-engines-and-dcc | verified (0.4.0 from npm rendered on headless-gl, WebGL1 FBO depth gotcha shown with a negative control) |
 | Babylon.js | web-3d-engines-and-dcc | verified (NullEngine tests) |
 | twgl.js | web-3d-engines-and-dcc | verified |
 | luma.gl | web-3d-engines-and-dcc | verified (WebGPU via Dawn headless; WebGL2 adapter and browser untested) |
@@ -211,5 +211,6 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. lightgl.js, Alfrid
-2. Real-browser checks for the partial rows (needs a browser in the checker)
+1. LiveCodeLab, Shelly (live-coding playgrounds)
+2. Lightform (projection-mapping hardware workflow)
+3. Real-browser checks for the partial rows (needs a browser in the checker)

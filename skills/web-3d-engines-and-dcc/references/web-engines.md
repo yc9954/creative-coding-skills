@@ -130,6 +130,44 @@ renderer.render({ scene, camera });
   parses uniforms and uniform blocks from the shader sources at link time and records every call. It proves the wiring,
   not the image.
 
+## Alfrid (Yi-Wen Lin's WebGL toolkit)
+- npm `alfrid` 0.4.0 (2020), MIT. Bundled UMD build `build/alfrid.js` with gl-matrix inside; WebGL1 by default,
+  WebGL2 with `GL.init(canvas, { useWebgl2: true })` (falls back to WebGL1 when it can't get one).
+- One global `GL` (a GLTool): `GL.init(canvas)`, `GL.clear(r, g, b, a)`, `GL.setMatrices(camera)`, `GL.rotate(mat4)`
+  sets the model matrix, `GL.draw(mesh)` fills the default uniforms `uProjectionMatrix`, `uViewMatrix`, `uModelMatrix`,
+  `uNormalMatrix` (mat3 from view*model, so normals come out in view space) and `uModelViewMatrixInverse`.
+- Meshes use the default attributes `aVertexPosition`, `aTextureCoord`, `aNormal`. `Geom.plane(w, h, segs, 'xz')`,
+  `Geom.sphere(size, segs)`, `Geom.cube(w, h, d)`, `Geom.bigTriangle()` (full-screen pass, attribute `aPosition`,
+  varying `vTextureCoord`, vertex shader in `ShaderLibs.bigTriangleVert`).
+- `new GLShader(vs, fs)`, `shader.bind()`, `shader.uniform(name, type, value)` or `shader.uniform({ name: value })`
+  (type guessed from length). `new FrameBuffer(w, h)`, `fbo.bind()` / `unbind()`, `fbo.texture`.
+- `new Draw().setMesh(m).useProgram(vs, fs).uniform(...).uniformTexture(name, tex, unit).bindFrameBuffer(fbo).draw()`
+  chains a whole pass. Also `CameraPerspective` (`setPerspective(fovRadians, aspect, near, far)`, `lookAt(eye, target, up)`),
+  `OrbitalControl`, `FboPingPong`, `EaseNumber`/`TweenNumber`, `Scheduler.addEF(fn)` for the frame loop, glTF/OBJ/HDR loaders.
+- Gotchas found running it here (`examples/alfrid/alfrid-orbit-spheres.mjs`):
+  - In WebGL1 without `WEBGL_depth_texture`, `FrameBuffer` still tries a `DEPTH_COMPONENT` texture (one INVALID_ENUM) and
+    attaches no depth, so 3D drawn into it has no depth test. Attach a `DEPTH_COMPONENT16` renderbuffer yourself
+    (the example does; `--no-depth-fix` shows the broken result).
+  - `GL.useShader(s)` before `s.bind()` makes `bind()` skip `useProgram`; just call `shader.bind()`.
+  - A sampler named `texture` fails to compile on desktop Mesa (clashes with `texture()`); name it `uScene` or similar.
+  - In Node, importing the bundle starts `Scheduler`'s requestAnimationFrame loop; stub `requestAnimationFrame` and set
+    `window.innerWidth/innerHeight` (GL.init reads them). The bundle's `default.glm` is gl-matrix.
+
+## lightgl.js model (Evan Wallace, MIT, 2011)
+- "Lower level than many WebGL libraries", no scene graph. It brings back OpenGL's modelview/projection matrix stack,
+  GLSL built-ins and immediate mode. The original is a single `lightgl.js` built from `src/` with `python build.py`;
+  it is not on npm (the npm package of that name is someone else's fork).
+- API shape: `var gl = GL.create()`, `GL.Mesh.cube()` / `plane()` / `sphere()`, `new GL.Shader(vs, fs)`,
+  `shader.uniforms({...}).draw(mesh)`, `gl.onupdate = (seconds) => ...`, `gl.ondraw = () => ...`, `gl.animate()`,
+  `gl.loadIdentity()`, `gl.translate()`, `gl.rotate(degrees, x, y, z)`, `gl.pushMatrix()` / `popMatrix()`,
+  `gl.matrixMode(gl.PROJECTION)`, `gl.perspective()`, `gl.begin(gl.LINES)` ... `gl.vertex()` ... `gl.end()`.
+- Shaders may use `gl_Vertex`, `gl_Normal`, `gl_TexCoord`, `gl_Color`, `gl_ModelViewMatrix`, `gl_ProjectionMatrix`,
+  `gl_ModelViewProjectionMatrix`, `gl_NormalMatrix` and `ftransform()`. GLSL ES reserves `gl_`, so lightgl rewrites those
+  names to a `LIGHTGL` prefix and uploads only the matrices a shader mentions.
+- Here: `examples/lightgl/lgl.mjs` is our own engine on that model (`wrap(gl)` adds the stack, `L.Shader`, `Mesh`,
+  begin/end; `gl_TexCoord` is a vec2 here, vec4 in lightgl). `lightgl-matrix-tree.mjs` draws a recursive tree with
+  push/pop and has `--selftest`. Good for teaching transforms and for porting old OpenGL sketches line by line.
+
 ## PlayCanvas (pointer, not run here)
 - `npm install playcanvas`, or scaffold a project with `npm create playcanvas@latest`. MIT license. Runs on WebGPU or WebGL2: `pc.createGraphicsDevice(canvas, { deviceTypes: ['webgpu', 'webgl2'] })`.
 - Build the app with `AppBase` + `AppOptions`, registering only the component systems you use (render, camera, light). Add `Entity` objects to `app.root` and animate on `app.on('update', dt => ...)`.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run every runnable example of web-3d-engines-and-dcc:
-#  - OGL, regl, twgl.js and stack.gl modules (glslify, gl-shader, gl-fbo) rendered headlessly on headless-gl (WebGL1) under xvfb-run -> PNG
+#  - OGL, regl, twgl.js, Alfrid 0.4.0, our lightgl.js-style engine (examples/lightgl/lgl.mjs) and stack.gl modules (glslify, gl-shader, gl-fbo) rendered headlessly on headless-gl (WebGL1) under xvfb-run -> PNG
 #  - Babylon.js NullEngine scene-graph / animation / NodeMaterial checks (numbers, no PNG)
 #  - luma.gl v10 Model on headless WebGPU (Dawn; OpenGL compatibility backend on llvmpipe) -> 2 PNGs + pixel checks
 #  - picogl.js (WebGL2 only): GLSL ES 3.00 compile with glslangValidator + library run on a recording stub (no pixels)
@@ -27,6 +27,16 @@ run_gl ogl-instanced-city "$skill/examples/ogl/ogl-instanced-city.mjs" --size 80
 run_gl regl-phyllotaxis "$skill/examples/regl/regl-phyllotaxis.mjs" --size 800x800
 run_gl twgl-torus-ring "$skill/examples/twgl/twgl-torus-ring.mjs" --size 800x600
 run_gl stackgl-noise-bloom "$skill/examples/stackgl/stackgl-noise-bloom.mjs" --size 800x600 --time 1.3
+run_gl alfrid-orbit-spheres "$skill/examples/alfrid/alfrid-orbit-spheres.mjs" --size 800x600
+# negative control: without our depth renderbuffer, Alfrid's WebGL1 FrameBuffer has no depth and the check must fail
+if command -v xvfb-run >/dev/null || [ -n "${DISPLAY:-}" ]; then
+  nd=$(node "$skill/examples/alfrid/alfrid-orbit-spheres.mjs" --out "$(mktemp -d)/nd.png" --no-depth-fix 2>&1); rc=$?
+  if [ $rc -eq 1 ] && grep -q '^FAIL alfrid: depth test' <<<"$nd"; then echo "OK   alfrid negative control (no depth fix -> depth check fails)"
+  else echo "$nd"; echo "FAIL alfrid negative control"; fail=1; fi
+fi
+run_gl lightgl-matrix-tree "$skill/examples/lightgl/lightgl-matrix-tree.mjs" --size 800x600
+node "$skill/examples/lightgl/lightgl-matrix-tree.mjs" --selftest; rc=$?
+[ $rc -eq 0 ] || [ $rc -eq 4 ] || { echo "FAIL lightgl-style selftest"; fail=1; }
 
 echo "== Babylon.js NullEngine (headless scene logic)"
 node "$skill/examples/babylon/babylon-nullengine.mjs" 2>&1 | grep -v '^BJS - ' ; [ "${PIPESTATUS[0]}" -eq 0 ] || { echo "FAIL babylon"; fail=1; }

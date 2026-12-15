@@ -2,11 +2,12 @@
   "name": "cc-web-3d-engines-headless",
   "private": true,
   "type": "module",
-  "description": "Headless runners for OGL, regl, twgl.js (headless-gl, WebGL1), Babylon.js NullEngine and luma.gl (WebGPU via Dawn).",
+  "description": "Headless runners for OGL, regl, twgl.js, Alfrid (headless-gl, WebGL1), Babylon.js NullEngine and luma.gl (WebGPU via Dawn).",
   "dependencies": {
     "@luma.gl/core": "10.0.5",
     "@luma.gl/engine": "10.0.5",
     "a-big-triangle": "1.0.3",
+    "alfrid": "0.4.0",
     "babylonjs": "9.39.0",
     "gl": "8.1.6",
     "gl-buffer": "2.1.2",

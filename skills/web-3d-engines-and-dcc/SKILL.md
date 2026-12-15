@@ -1,6 +1,6 @@
 ---
 name: web-3d-engines-and-dcc
-description: Builds 3D creative-coding work beyond three.js — the WebGL helpers twgl.js, regl, OGL and luma.gl (instancing, framebuffers, raw GLSL), Babylon.js (scene graph, keyframe animation, Node Material built in code, headless NullEngine tests) and PlayCanvas pointers on the web, plus engine and DCC tools — Unity (GPU instancing with RenderMeshInstanced, VFX Graph and Shader Graph, Keijiro's Klak packages), Godot 4 (MultiMesh, GDScript, .gdshader, headless export), Blender Python (bpy procedural meshes, Geometry Nodes built from Python, headless Cycles render with blender -b -P or pip bpy), Houdini (hython), Unreal (editor Python, Niagara) and TiXL / Notch. Includes headless renderers (headless-gl, Dawn WebGPU) and verified examples. Use when the user mentions Babylon, babylon.js, OGL, regl, twgl, luma.gl, picogl, stack.gl, glslify, PlayCanvas, Unity, VFX Graph, Godot, gdshader, Blender Python, bpy, geometry nodes, Houdini, Unreal, TiXL, Notch, or 바빌론 / 유니티 / 고도 / 블렌더 파이썬 / 지오메트리 노드 / 언리얼 / 후디니.
+description: Builds 3D creative-coding work beyond three.js — the WebGL helpers twgl.js, regl, OGL, luma.gl and Alfrid (instancing, framebuffers, raw GLSL), a lightgl.js-style matrix stack, Babylon.js (scene graph, keyframe animation, Node Material in code, NullEngine tests) and PlayCanvas pointers on the web, plus engine and DCC tools — Unity (GPU instancing with RenderMeshInstanced, VFX Graph and Shader Graph, Keijiro's Klak packages), Godot 4 (MultiMesh, GDScript, .gdshader, headless export), Blender Python (bpy procedural meshes, Geometry Nodes built from Python, headless Cycles render with blender -b -P or pip bpy), Houdini (hython), Unreal (Python, Niagara), TiXL / Notch. Includes headless renderers (headless-gl, Dawn WebGPU). Use when the user mentions Babylon, babylon.js, OGL, regl, twgl, luma.gl, picogl, Alfrid, lightgl.js, stack.gl, glslify, PlayCanvas, Unity, VFX Graph, Godot, gdshader, Blender Python, bpy, geometry nodes, Houdini, Unreal, TiXL, Notch, or 바빌론 / 유니티 / 고도 / 블렌더 파이썬 / 지오메트리 노드 / 언리얼 / 후디니.
 ---
 
 # Web 3D engines and DCC tools (beyond three.js)
@@ -9,7 +9,9 @@ description: Builds 3D creative-coding work beyond three.js — the WebGL helper
 - A web 3D sketch where three.js is not the right fit: you want a thin WebGL layer (**twgl.js**), a
   functional and stateless pipeline (**regl**), a tiny scene graph with raw GLSL (**OGL**), one API over
   WebGPU and WebGL2 with WGSL or GLSL (**luma.gl**, the layer under deck.gl), a thin WebGL2 state wrapper
-  (**PicoGL.js**: uniform buffers, transform feedback, MRT), small npm modules plus GLSL from npm (**stack.gl**:
+  (**PicoGL.js**: uniform buffers, transform feedback, MRT), Yi-Wen Lin's toolkit (**Alfrid**: default
+  attributes and matrix uniforms, FrameBuffer, Draw chains), an OpenGL-style matrix stack with immediate
+  mode and `gl_Vertex`-style built-ins (**lightgl.js** model), small npm modules plus GLSL from npm (**stack.gl**:
   glslify, gl-shader, gl-fbo), or a full engine
   with tooling (**Babylon.js**, **PlayCanvas**).
 - Procedural content in **Blender** through Python (bpy), meaning meshes, Geometry Nodes and batch renders.
@@ -27,6 +29,8 @@ node ../examples/stackgl/stackgl-noise-bloom.mjs --out stackgl.png   # glslify +
 node ../examples/babylon/babylon-nullengine.mjs              # scene logic checks, no GPU
 node ../examples/luma/luma-instanced-field.mjs --out-dir .   # luma.gl on headless WebGPU (Dawn), 2 PNGs + checks
 node ../examples/picogl/check-picogl.mjs                     # picogl: shader compile + recorded GL calls, no pixels
+node ../examples/alfrid/alfrid-orbit-spheres.mjs --out alfrid.png   # Alfrid 0.4.0 on headless-gl, FBO + Draw post pass
+node ../examples/lightgl/lightgl-matrix-tree.mjs --out tree.png     # lightgl.js-style matrix stack (our lgl.mjs); --selftest
 python -m venv v && v/bin/pip install bpy                    # Python must match the wheel (bpy 5.3 = 3.13)
 v/bin/python ../examples/blender/bpy_knot_beads.py --out knot.png    # or: blender -b -P file.py -- --out knot.png
 bash verify.sh                                               # everything -> gallery/web-3d-engines-and-dcc/
@@ -141,6 +145,9 @@ bash verify.sh                                               # everything -> gal
   - `examples/luma/luma-instanced-field.mjs`: luma.gl Model, 4000 instanced discs, uniform swirl, pixel checks
   - `examples/picogl/`: PicoGL transform-feedback particles + instanced draw with a uniform block (`index.html` for the
     browser, `check-picogl.mjs` for Node)
+  - `examples/alfrid/alfrid-orbit-spheres.mjs`: Alfrid GL/GLShader/Geom/FrameBuffer/Draw, depth fix for WebGL1 FBOs
+  - `examples/lightgl/lgl.mjs` + `lightgl-matrix-tree.mjs`: our engine on lightgl.js's model (matrix stack,
+    `gl_` built-ins, immediate mode), a recursive tree drawn with push/pop
   - `examples/blender/bpy_knot_beads.py`: trefoil tube plus random beads via Geometry Nodes, rendered with Cycles
   - `examples/unity/*.cs`, `examples/godot/*`: code only
 - Helpers: `scripts/headless.mjs` (context, fake canvas, PNG writer), `scripts/webgpu-node.mjs` (Dawn device,
@@ -178,6 +185,15 @@ Run in this repo on Linux (node 22, Mesa llvmpipe, xvfb-run), 2026-12-12. `bash 
     6-vertex draw of N with divisors 1, 32 uniform-block bytes in std140 order bound at base 0, `uniform1f` for the sim.
   - Seeded initial data is identical for the same seed; the vec3-then-float packing mismatch is reproduced.
   - Untested: anything drawn, `index.html` in a browser, the simulation's look.
+- **Alfrid 0.4.0** (2026-12-15, npm, MIT) run for real on headless-gl (WebGL1): 5 checks pass (not blank, lit centre
+  sphere, vignette, nearest ball overlaps the centre sphere, depth test in the FBO). Negative control: without our depth
+  renderbuffer the depth check fails, which shows the WebGL1 FrameBuffer gotcha is real. Untested: WebGL2 path,
+  OrbitalControl / Scheduler loop in a browser, loaders (glTF, OBJ, HDR).
+- **lightgl.js** (2026-12-15): the library itself is untested (not on npm; the npm `lightgl.js` is an unrelated fork, not
+  installed). `examples/lightgl/lgl.mjs` is our own engine on its model; `--selftest` passes 16 checks (degrees in
+  rotate, post-multiply order, push/pop and per-mode stacks, perspective near/far, inverse, `gl_` name rewriting,
+  README cube draws red, `project()` matches the GPU, immediate-mode triangle, normal matrix under non-uniform scale,
+  stack left empty); the 800x600 tree render inspected visually.
 - **Blender bpy 5.3.1** (pip wheel, Python 3.13 venv, no Blender binary):
   - Geometry Nodes evaluated to exactly 12600 vertices (expected count)
   - Cycles CPU rendered at 24 samples, 640×480, in about 3 s, stddev 65.2, inspected visually

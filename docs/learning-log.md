@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: Alfrid and lightgl.js, small WebGL toolkits (web-3d-engines-and-dcc)
+- Added: `examples/alfrid/alfrid-orbit-spheres.mjs` (Alfrid 0.4.0 from npm, run for real on headless-gl: GL.init, CameraPerspective, Geom meshes, GLShader with Alfrid's default attributes and matrix uniforms, FrameBuffer, Draw post pass), `examples/lightgl/lgl.mjs` (own engine on lightgl.js's model: matrix stack, `gl_` built-ins rewritten to a prefix, immediate mode, Mesh, chained Shader.uniforms().draw()) with `lightgl-matrix-tree.mjs`, Alfrid and lightgl sections in `references/web-engines.md`, SKILL.md lines, verify steps, 2 gallery renders
+- Sources: Alfrid README and repo facts, Alfrid 0.4.0 package source, lightgl.js README and source files, npm registry metadata
+- Checked: Alfrid render passes 5 checks (not blank, lit centre sphere, vignette, nearest ball overlaps the centre sphere, depth test inside the FBO); without our depth renderbuffer the depth check fails (negative control: Alfrid's WebGL1 FrameBuffer attaches no depth when WEBGL_depth_texture is missing). lightgl-style self-test passes 16 checks (rotate in degrees, post-multiply order, push/pop, per-mode stacks, perspective near/far, inverse, name rewriting, README cube draws red, project() matches the GPU, immediate-mode triangle, normal matrix, stack left empty); both renders viewed. Untested: lightgl.js itself (not on npm), Alfrid's WebGL2 path and browser loop
+- Coverage: Alfrid gap -> verified, lightgl.js gap -> partial; added LiveCodeLab, Shelly and Lightform to the gap queue (they were gap rows but missing from the queue)
+
 ## 2026-12-15: AsyncGraphics and PixelKit, immutable GPU image chains (native-frameworks)
 - Added: `examples/graphics_chain/graphic.py` (own NumPy engine on their model: immutable `Graphic`, content circle/rectangle/gradient/noise, effects blended with 8 modes and fit/fill/center/stretch placement, blur, levels, pixelate, edge, kaleidoscope, offset; PixelKit operators `&` `+` `*` `%`; height-1, centre-origin, y-up coordinates; 8 or 16-bit render; `--selftest`), `references/pixelkit-asyncgraphics.md`, SKILL.md lines, checker step 6, `gallery/native-frameworks/graphics_chain.png`
 - Sources: AsyncGraphics README, PixelKit README (both MIT; PixelKit archived 2025-02-16 in favour of AsyncGraphics)
