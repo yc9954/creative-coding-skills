@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Converts and renders every ISF example headlessly, validates the GLSL, checks the converter's refusals,
 # builds + checks the generated Pure Data patch, runs the eternal-style dataflow graph self-test, and runs
-# an Orca grid patch headless with its own interpreter (notes checked, MIDI/WAV written, roll rendered).
+# an Orca grid patch headless with its own interpreter (notes checked, MIDI/WAV written, roll rendered), and,
+# when the `csound` command is installed (apt-get install csound), renders the Csound examples offline and
+# checks pitch, FM sidebands against Bessel functions, Euclidean onsets and seeded determinism.
 # Usage: bash scripts/verify.sh [outdir]   (default <repo>/gallery/visual-programming-and-av-tools)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
@@ -48,6 +50,12 @@ echo "== Orca grid (examples/livecoding/orca_grid.py)"
 python3 examples/livecoding/orca_grid.py --selftest
 python3 scripts/check_orca.py "$OUT/orca_melody.png" "$TMP"
 python3 "$ROOT/scripts/check_image.py" "$OUT/orca_melody.png"
+echo "== Csound (examples/livecoding/csound: tone.csd + euclid_fm.csd rendered offline, audio measured)"
+if command -v csound >/dev/null; then
+  python3 -I examples/livecoding/csound/check_csound.py --png "$OUT/csound_euclid_fm.png" 2>&1 | grep -v -e RuntimeWarning -e "Z = 10"
+  [ "${PIPESTATUS[0]}" -eq 0 ]
+  python3 "$ROOT/scripts/check_image.py" "$OUT/csound_euclid_fm.png"
+else echo "SKIPPED Csound (csound not installed; apt-get install csound)"; fi
 rm -rf "$TMP"
-echo "SKIPPED running the patch in Pure Data, the eternal web app, ISF in a VJ host, the Orca app itself, and the other examples/livecoding snippets (not installed here)"
+echo "SKIPPED running the patch in Pure Data, the eternal web app, ISF in a VJ host, the Orca app itself, and the other examples/livecoding snippets except Csound (not installed here)"
 echo "verify: ALL PASSED"

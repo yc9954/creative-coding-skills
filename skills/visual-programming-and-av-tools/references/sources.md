@@ -16,7 +16,7 @@
 - https://raw.githubusercontent.com/kousun12/eternal/master/LICENSE — MIT, Rob Cheung 2019.
 
 Not re-checked here: the inlet/outlet table in scripts/pdpatch.py (written from Pd's documented
-behaviour), Csound, Overtone, Orca and Sonic Pi sample names in examples/livecoding (written from memory
+behaviour), Overtone, Orca and Sonic Pi sample names in examples/livecoding (written from memory
 and each project's docs), commercial app feature lists, and the Klak/ofx addon names.
 
 ## Orca (2026-12-15)
@@ -32,3 +32,12 @@ and each project's docs), commercial app feature lists, and the Klak/ofx addon n
   velocity v/16*127.
 - https://raw.githubusercontent.com/hundredrabbits/Orca/main/LICENSE.md -- MIT, Hundredrabbits 2017.
 The interpreter was written for this repo from these rules; no Orca code is copied.
+
+## Csound (2026-12-15)
+- https://csound.com/manual/opcodes/foscili/ — foscili arguments: carrier = kcps*xcar, modulator = kcps*xmod, kndx index, optional ifn/iphs.
+- https://csound.com/manual/opcodes/seed/ — seed 0 uses the clock, a nonzero seed repeats the sequence; rand/randh/randi/rnd/birnd are not affected.
+- https://csound.com/manual/opcodes/random/ — i/k/a-rate random between min and max.
+- https://csound.com/manual/opcodes/schedule/ — schedule insnum, iwhen, idur, p4...; insnum must be greater than the calling instrument.
+- https://csound.com/manual/invoke/cs-options-by-category/ — -o, -W, -d, -m, --omacro, --smacro (a stored copy of the Csound 7 manual; the installed csound is 6.18 and accepted every flag used).
+- Ubuntu package csound 1:6.18.1 (installed with apt-get): `csound --version` reports 6.18; the csound-doc HTML manual files were not present on disk.
+

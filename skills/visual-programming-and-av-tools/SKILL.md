@@ -33,6 +33,9 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
 5. **For live-coded music** pick the language the performer knows; examples/livecoding has a starting
    snippet for each. For Orca, write the grid as a `.orca` text file and run it with
    `examples/livecoding/orca_grid.py` to see its notes before opening the app (examples/livecoding/orca.md).
+   Csound renders offline with no audio device: `csound -d -m0 --omacro:SEED=7 -o out.wav piece.csd`;
+   `examples/livecoding/csound/euclid_fm.csd` builds a whole piece at i-time (a conductor instrument loops
+   over steps and calls `schedule`), so the score is one line.
 
 ## Core patterns
 - ISF generator skeleton: JSON header → `void main(){ vec2 uv = isf_FragNormCoord; ... gl_FragColor = ...; }`.
@@ -53,6 +56,10 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
   Each frame runs operators row by row from a snapshot; uppercase every frame, lowercase only next to a
   `*`; ports of an operator that ran are locked, so neighbouring letters act as data. `D4` under-left of
   `:` gives a note every 4 frames, `C` + `T` steps through a list of notes, `U` gives Euclidean rhythms.
+- Csound: `foscili(amp, kcps, car, mod, ndx)` sounds at kcps*car with sidebands kcps*(car +/- k*mod) of
+  amplitude amp*|J_k(ndx)|; `seed N` (N != 0) fixes `random`; `--omacro:NAME=VAL` / `--smacro:NAME=VAL`
+  set orchestra / score macros from the command line, and `#ifdef` in the score picks a test section.
+  `prints` lines in the log are an easy way to check generated events against the audio.
 
 ## Gotchas
 - ISF JSON must be strict JSON; one trailing comma and the host refuses the file.
@@ -68,7 +75,7 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
 
 ## Where to look next
 - references/isf.md, references/tools.md, references/frame-sharing.md, references/sources.md
-- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/livecoding/ (orca_grid.py, melody.orca),
+- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/livecoding/ (orca_grid.py, melody.orca, csound/euclid_fm.csd + check_csound.py),
   examples/dataflow/ (graph.py engine, nodes.py, av_patch.json, run_patch.py)
 
 ## Verification status
@@ -88,9 +95,15 @@ Verified headlessly by `scripts/verify.sh`:
   Bjorklund for 4 rhythms, 6 note letters to MIDI). `melody.orca` over 64 frames gives exactly C E G A
   every 4 frames and E(3,8) on channel 1 as computed without the interpreter; the .mid round-trips through
   our own reader; WAV has sound; controls: lowercase `d` gives no melody notes, T length 3 never plays A.
+- Csound 6.18 (Ubuntu package, added 2026-12-15): `check_csound.py` renders `tone.csd` (pitches 220.00, 330.00,
+  440.00 Hz) and `euclid_fm.csd`. FM test tone (kcps 100, car 5, mod 1, index 2): amplitudes at 200..800 Hz match
+  0.3*|J_k(2)| within 0.0002; index 0 leaves the 600 Hz sideband 122 dB down. The piece prints 20 notes on exactly
+  the E(5,16) steps, all in A major pentatonic; 20 onsets found in the audio within 4.5 ms of them (the pattern
+  rotated one step matches 0); 20/20 have a spectral peak at the printed pitch; SEED=7 twice is byte-identical,
+  SEED=8 keeps the rhythm and changes the pitches. Spectrogram: `gallery/visual-programming-and-av-tools/csound_euclid_fm.png`.
 
 Untested: the Orca app (desktop or web) and real MIDI output from it, and operators R `%` `!` `?` `;` `=` `$`
 (refused by the interpreter); the eternal web app itself (its graphs, Tone.js and three.js nodes); the ISF files inside VDMX/Resolume or any ISF host, the .pd patch inside Pure Data (Pd is not
 installed here), the inlet/outlet table in pdpatch.py, Max .maxpat generation (described only), every
-snippet in examples/livecoding (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Overtone; none are
-installed), Syphon/Spout/NDI, and every commercial app named in references/tools.md.
+snippet in examples/livecoding except Csound (TidalCycles, Sonic Pi, ChucK, Glicol, Overtone; none are
+installed), Csound's realtime audio/MIDI and its CsoundQt/Cabbage front ends, Syphon/Spout/NDI, and every commercial app named in references/tools.md.

@@ -14,6 +14,26 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: Csound rendered offline and measured (visual-programming-and-av-tools)
+
+- Csound was a snippet written from memory. Ubuntu ships csound 6.18, so it was installed with apt-get
+  and run. Read the csound.com manual pages for foscili, seed, random, schedule and the command-line
+  options.
+- Added `examples/livecoding/csound/euclid_fm.csd` (written here: a conductor instrument computes
+  E(5,16) and schedules FM bells with seeded pentatonic pitches; an `#ifdef FMTEST` score section plays a
+  steady FM tone) and `check_csound.py`, run from `verify.sh` when `csound` is installed; spectrogram in
+  `gallery/visual-programming-and-av-tools/csound_euclid_fm.png`. The old `tone.csd` snippet now runs too.
+- Checked: tone.csd pitches 220/330/440 Hz within 0.5 Hz; FM index 2 sideband amplitudes equal
+  0.3*|J_k(2)| within 0.0002, index 0 leaves the sideband 122 dB down; 20 printed notes sit on the E(5,16)
+  steps, 20 audio onsets within 4.5 ms of them (rotated pattern: 0 matches), every note has its pitch
+  peak; same seed is byte-identical, another seed keeps the rhythm and changes the pitches.
+- Learned: `--omacro`/`--smacro` let one .csd hold the piece and its test tone; `prints` from the
+  conductor gives an event list to check the audio against.
+- Untested: realtime audio and MIDI, CsoundQt, Cabbage, Csound 7 (the online manual is for 7).
+- Coverage: Csound row reference -> verified.
+
+Next in the gap queue: Real-browser checks (blocked here); until then, another thin row (ChucK is also in apt).
+
 ## 2026-12-15: Fabric.js 7 run in Node, including mouse-driven editing (web-2d-and-cad)
 
 - The gap queue held only the blocked real-browser item, so this run took a thin row: Fabric.js was

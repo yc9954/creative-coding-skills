@@ -1,5 +1,5 @@
 <CsoundSynthesizer>
-; Csound: run with `csound tone.csd` (writes a WAV with -o). Untested in this repo.
+; Csound: run with `csound tone.csd` (writes tone.wav). Checked: csound/check_csound.py renders it and measures the pitches.
 <CsOptions>
 -o tone.wav -W
 </CsOptions>

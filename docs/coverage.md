@@ -73,7 +73,7 @@ Status words used below:
 | ChucK | visual-programming-and-av-tools | reference (snippet) |
 | TidalCycles / Strudel | sound-and-livecoding, visual-programming-and-av-tools | partial (Strudel mini-notation examples; Tidal snippet only) |
 | Sonic Pi | visual-programming-and-av-tools | reference (snippet) |
-| Csound | visual-programming-and-av-tools | reference (snippet) |
+| Csound | visual-programming-and-av-tools | verified (csound 6.18 from apt renders offline; pitch, FM sidebands vs Bessel, Euclidean onsets and seeded determinism measured in the audio; realtime I/O and front ends untested) |
 | Orca | visual-programming-and-av-tools | partial: own headless interpreter for most operators, patch notes checked, MIDI/WAV out; the app untested |
 | handel | sound-and-livecoding | verified (example run through handel-pl in Node to .mid, notes checked; browser playback untested) |
 | Overtone | visual-programming-and-av-tools | reference (snippet) |

@@ -38,13 +38,13 @@ promising a format (ISF, FFGL, NDI version) to a client.
 
 ## Live-coding sound languages
 SuperCollider, Strudel, Hydra and Tone.js are in the sound-and-livecoding skill. Others, with a short
-example each in `examples/livecoding/` (all untested here, written from each project's docs or README):
+example each in `examples/livecoding/` (untested here except Csound, written from each project's docs or README):
 | Language | Shape of the code |
 |---|---|
 | TidalCycles | Haskell patterns: `d1 $ s "bd(3,8) [~ sn]" # gain 1.1`; mini-notation `~ [] * / <> ! ? (k,n)` |
 | Sonic Pi | Ruby-like: `live_loop :beat do sample :bd_haus; sleep 0.5 end` |
 | ChucK | strongly timed: `SinOsc s => dac; 100::ms => now;` advances time |
-| Csound | orchestra (instruments) + score in one `.csd` file |
+| Csound | orchestra (instruments) + score in one `.csd` file; renders offline to WAV, checked here (`csound/check_csound.py`) |
 | Glicol | graph chains: `o: sin 440 >> mul ~amp` with `~` reference chains |
 | Orca | grid sequencer that sends MIDI/OSC/UDP to other apps |
 | Overtone | Clojure front end for the SuperCollider server |
