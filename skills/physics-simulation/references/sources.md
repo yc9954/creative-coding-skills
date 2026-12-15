@@ -17,3 +17,5 @@
 - https://www.npmjs.com/package/box2d-wasm — box2d-wasm wraps Box2D v2.4.1 as WebAssembly.
 - https://github.com/terkelg/awesome-creative-coding — list that names Oimo.js and Ammo.js among creative-coding physics libraries.
 - Local: npm package matter-js@0.20.0 run headless in Node 22 (examples/matter_stack.mjs).
+- Local: npm package phaser@4.3.0 (MIT): README.md, LICENSE.md, src/core/CreateRenderer.js (HEADLESS returns before any renderer), src/core/Game.js (`step`, `headlessStep`), src/physics/arcade/World.js (`update`, fixed `fps` accumulator), src/device/Features.js (`Features.canvas` test), and its bundled skills/physics-arcade/SKILL.md (Phaser 4 Arcade API: groups, colliders, `setCircle`, static bodies).
+- Local: npm package jsdom@31.3.0 README, "Canvas support" (uses `@napi-rs/canvas` 1.x as its canvas and image backend).

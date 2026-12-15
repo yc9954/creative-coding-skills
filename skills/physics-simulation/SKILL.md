@@ -1,6 +1,6 @@
 ---
 name: physics-simulation
-description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, Position Based Fluids, fixed-timestep loops, and matter-js rigid bodies headless in Node; plus a guide to choosing matter-js, Rapier, cannon-es, Oimo.js, Ammo.js or Box2D. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice.
+description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, Position Based Fluids, fixed-timestep loops, matter-js rigid bodies headless in Node, and Phaser 4 Arcade Physics drawn by Phaser's own Canvas renderer on jsdom; plus a guide to choosing matter-js, Rapier, cannon-es, Oimo.js, Ammo.js or Box2D. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Phaser, Arcade Physics, 페이저, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice.
 ---
 
 # Physics simulation for creative coding
@@ -12,13 +12,15 @@ example prints a physical check (energy, constraint error, divergence, rest) and
 - Motion that should feel physical: ropes, cloth, jelly, bouncing, orbits, sprays, smoke, liquid.
 - UI / animation easing that must be smooth at any frame rate (springs).
 - Rigid stacks, dominoes, ragdoll-ish toys → an engine (matter-js here; see references/engines.md).
+- A 2D browser game or toy with sprites, colliders and tweens → Phaser 4 with Arcade Physics (`examples/phaser_galton.mjs`).
 - Flocking/boids → the generative-algorithms skill. GPU fluids/shaders → glsl-shaders skill.
 
 ## Quick start
 ```bash
 python3 examples/verlet_cloth.py --out cloth.png        # any example: --out <png>, prints its checks
-(cd scripts && npm install)                              # once: matter-js + @napi-rs/canvas
+(cd scripts && npm install)                              # once: matter-js, @napi-rs/canvas, phaser, jsdom
 node examples/matter_stack.mjs --out stack.png
+node examples/phaser_galton.mjs --out galton.png         # Phaser 4 Arcade Physics, Phaser's Canvas renderer on jsdom
 bash scripts/verify.sh                                   # everything -> <repo>/gallery/physics-simulation
 ```
 Open the PNG and look at it before telling the user it is done.
@@ -38,6 +40,7 @@ Open the PNG and look at it before telling the user it is done.
 | Smoke / ink / marbling | `examples/stable_fluids.py` | Stam's step order, semi-Lagrangian advection, FFT projection |
 | Splashy liquid | `examples/pbf.py` | Position Based Fluids: density constraint + s_corr + XSPH |
 | Boxes, stacks, dominoes | `examples/matter_stack.mjs` | matter-js headless, fixed delta, seeded |
+| Game-style toy, pachinko, Galton board | `examples/phaser_galton.mjs` | Phaser 4 Arcade Physics (AABB + circles), game `seed`, stepped by hand |
 
 ## Workflow
 1. **Pick units and dt first.** Pixels + px/s² for 2D toys, metres for engines (Box2D/Rapier/cannon).
@@ -76,6 +79,17 @@ draw(lerp(prev, cur, acc / DT))
 - Grid broadphase cell must be >= the largest diameter or contacts are missed.
 - matter-js is in pixels with gravity scale 0.001; Box2D/Rapier/cannon-es want metres.
 - Determinism needs fixed dt, same insertion order and seeded RNG; across machines record positions.
+- **Phaser in Node** (`scripts/phaser-node.mjs`): jsdom draws `<canvas>` and decodes images only with
+  `@napi-rs/canvas` installed, and Phaser's default textures are data-URI PNGs, so create the JSDOM with
+  `resources: 'usable'` or the game never reaches `ready`. Phaser's `Features.canvas` only tests that
+  `window.CanvasRenderingContext2D` exists, which jsdom lacks: define it. Make `requestAnimationFrame` a
+  no-op and call `game.step(t, dt)` (CANVAS) or `game.headlessStep(t, dt)` (HEADLESS) yourself.
+- Arcade Physics integrates with semi-implicit Euler at its own fixed `fps` (60): after n steps
+  vy = g·n·dt and y = y0 + g·dt²·n(n+1)/2 exactly. Circles need `body.setCircle(r)`, also on static bodies.
+- Arcade has no friction or rolling: a ball can sit on a flat 4 px wall top (cap walls with a small static
+  circle), heavy piles push balls through thin static floors (use the world bounds as the floor), and at
+  600 px/s² a ball has fallen only ~5 px after 8 frames, so dropping 12 px balls that often stalls them
+  at the spawn point (every 20 frames works). Some balls needed more than 12 s of steps to clear 10 peg rows here.
 
 ## Where to look next
 - references/integrators-and-constraints.md: integrators, PBD, springs, fixed step, determinism.
@@ -100,7 +114,13 @@ draw(lerp(prev, cur, acc / DT))
   field: 0.92 (20 iters), 0.65 (200 iters).
 - PBF: compression error 3.9 % → 2.1 % → 1.1 % (0 / 4 / 16 iterations), all particles in the box.
 - matter-js 0.20.0: 43 bodies at rest (max speed 1e-5 px/step), two runs bit-identical.
+- Phaser 4.3.0 + jsdom 31.3 (2026-12-15): Arcade free fall matches the closed form to 1e-9 after 45 steps;
+  `CanvasRenderer` in use, corner pixel = background, the pixel at a settled ball's body centre = its fill;
+  100 of 100 balls in the bins after 4200 steps, spread over 9 bins, mean bin 6.43 (drop point 6);
+  a HEADLESS rerun with the same seed gives identical positions for every ball; negative control without
+  the peg collider: the first 20 balls all enter bin 6 (on the board: 8 different bins). Frame inspected visually.
 - Every PNG passes `scripts/check_image.py`; springs and matter_stack re-render pixel-identical.
 
 **Not tested:** Rapier, cannon-es, Oimo.js, Ammo.js and Box2D (reference notes and snippets only;
-not installed here); real-time browser playback of any example; performance beyond the sizes shown.
+not installed here); real-time browser playback of any example; performance beyond the sizes shown;
+Phaser's WebGL renderer, Matter physics inside Phaser, input, audio and asset loading from files.

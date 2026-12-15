@@ -14,6 +14,22 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: Phaser 4 Arcade Physics in Node, drawn by Phaser itself (physics-simulation)
+
+- Read the installed phaser@4.3.0 (MIT): README, `CreateRenderer.js`, `Game.step` / `headlessStep`,
+  Arcade `World.update`, `Features.canvas`, and the Arcade skill file Phaser ships; jsdom's README on canvas.
+- Added `scripts/phaser-node.mjs` (jsdom window with `@napi-rs/canvas` behind `<canvas>` and `<img>`, a
+  loop that never ticks by itself) and `examples/phaser_galton.mjs` (written here: a Galton board with
+  static circle pegs, capped bin walls and 100 seeded balls); wired into `verify.sh`; render in
+  `gallery/physics-simulation/phaser_galton.png`.
+- Checked: Arcade free fall equals the semi-implicit Euler closed form to 1e-9; Phaser's CanvasRenderer
+  pixels match the background and a ball's fill at its body centre; all 100 balls in the bins, mean bin
+  6.43; HEADLESS rerun identical; negative control without pegs: first 20 balls all enter the centre bin.
+- Learned: the HEADLESS renderer was not needed for pixels, since jsdom + `@napi-rs/canvas` runs Phaser's
+  Canvas renderer; Arcade circles can stall at a crowded spawn point and rest on flat wall tops.
+- Untested: Phaser's WebGL renderer, Matter inside Phaser, input, audio, file asset loading.
+- Coverage: Phaser reference -> partial; gap item removed. Next in the gap queue: Lygia.
+
 ## 2026-12-15: PlayCanvas drawn headless on WebGPU (web-3d-engines-and-dcc)
 
 - Read the PlayCanvas README (AppBase, WebGPU/WebGL2, MIT) and the installed engine build

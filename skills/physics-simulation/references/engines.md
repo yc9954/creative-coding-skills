@@ -8,6 +8,7 @@ gets hard (contact manifolds, warm starting, sleeping, CCD).
 | Engine | Dim | Runtime | Pick it when | Notes |
 |---|---|---|---|---|
 | **matter-js** | 2D | plain JS (npm `matter-js`) | Browser toys, p5/canvas pieces, posters with stacks and dominoes; runs headless in Node | `Engine.update(engine, delta)`, default delta 16.666 ms; `positionIterations` 6, `velocityIterations` 4, `constraintIterations` 2 by default; gravity `scale` 0.001 (pixels, not metres). Tested here (examples/matter_stack.mjs). |
+| **Phaser 4** (Arcade Physics) | 2D | plain JS (npm `phaser`, MIT) | Game-like toys: sprites, groups, colliders and overlaps, tweens, cameras, all in one framework | Arcade is AABB + circles only, no rotation of bodies, no friction; fixed `fps` 60 by default; Phaser can also host Matter (`physics.default: 'matter'`). Tested here in Node (examples/phaser_galton.mjs). |
 | **Rapier** | 2D + 3D | Rust → WASM (npm `@dimforge/rapier2d`, `@dimforge/rapier3d`, `-compat` variants embed the WASM as base64) | Serious 2D/3D rigid bodies on the web, many bodies, joints, character controllers | Async init: `import('@dimforge/rapier2d')` or `await RAPIER.init()` for compat builds; SI units (`{x:0, y:-9.81}`); you call `world.step()` in your own loop. Not run here. |
 | **cannon-es** | 3D | plain JS (npm `cannon-es`, pmndrs fork of cannon.js) | three.js scenes with boxes, spheres, a few constraints; simple API | SI units; `world.fixedStep()` once per frame (1/60 default) or `world.step(dt, timeSinceLast)`; shapes: Sphere, Box, Plane, Cylinder, ConvexPolyhedron, Particle, Heightfield, Trimesh (some Trimesh pairs not implemented). Not run here. |
 | **Oimo.js** | 3D | plain JS (npm `oimo`) | Very light 3D (sphere/box/cylinder) when bundle size matters | Port of OimoPhysics (AS3); joints: distance, hinge, prismatic, slide, wheel; docs marked "in progress"; author points to a newer worker version. Not run here. |
@@ -52,3 +53,13 @@ world.createCollider(RAPIER.ColliderDesc.cuboid(0.5, 0.5), body);
 for (let i = 0; i < 120; i++) world.step();
 console.log(body.translation());
 ```
+
+## Phaser 4 in Node (examples/phaser_galton.mjs, scripts/phaser-node.mjs)
+- Set up a jsdom window first, then `import('phaser')`. jsdom draws `<canvas>` and decodes `<img>` only when
+  `@napi-rs/canvas` is installed; pass `resources: 'usable'` so the data-URI default textures load.
+- Define `window.CanvasRenderingContext2D` (Phaser's canvas feature test) and make `requestAnimationFrame`
+  a no-op; wait for `game.events.once('ready')`, then step: `game.step(t, 1000/60)` for `Phaser.CANVAS`,
+  `game.headlessStep(t, 1000/60)` for `Phaser.HEADLESS` (no renderer; scenes, physics and tweens still run).
+- Read pixels with `game.canvas.getContext('2d').getImageData(...)`; save with `game.canvas.toDataURL()`.
+- `seed: ['...']` in the game config seeds `Phaser.Math.RND`; with a fixed step the physics is repeatable,
+  and the CANVAS and HEADLESS runs give the same positions.

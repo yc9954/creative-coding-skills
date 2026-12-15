@@ -38,7 +38,7 @@ Status words used below:
 | thi.ng | web-2d-and-cad | partial (@thi.ng/geom + @thi.ng/random poster run in Node, areas checked against closed forms; other umbrella packages notes only) |
 | PixelKit | native-frameworks | partial (archived Swift library; its PIX chain model, operators and y-up coordinates run in our NumPy engine, PixelKit itself untested) |
 | OPENRNDR | native-frameworks | verified (Kotlin/Gradle project built, rendered under xvfb, same seed gives identical pixels) |
-| Phaser | physics-simulation | reference |
+| Phaser | physics-simulation | partial |
 | canvas-sketch | web-2d-and-cad | verified (shim run in Node) |
 | AsyncGraphics | native-frameworks | partial (Swift/Metal, not run here; same Graphic chain model runs in our NumPy engine with a 26-check self-test) |
 | Lygia | webgpu-wgsl | reference |
@@ -215,6 +215,5 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. Phaser (reference only: try its HEADLESS renderer under jsdom for scene and physics steps)
-2. Lygia (reference only: read its function docs and licence, write own GLSL in the same style and compile it with glslangValidator)
-3. Real-browser checks for the partial rows (blocked here: browser downloads are disabled in this environment; needs a checker with a browser)
+1. Lygia (reference only: read its function docs and licence, write own GLSL in the same style and compile it with glslangValidator)
+2. Real-browser checks for the partial rows (blocked here: browser downloads are disabled in this environment; needs a checker with a browser)
