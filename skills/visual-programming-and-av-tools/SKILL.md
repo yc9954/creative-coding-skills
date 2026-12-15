@@ -1,6 +1,6 @@
 ---
 name: visual-programming-and-av-tools
-description: Bridges creative code with node-based and performance tools. Writes ISF (Interactive Shader Format) shaders for VDMX, Resolume and other VJ apps and converts them to plain GLSL; generates and checks Pure Data patches from code; explains what Max/MSP/Jitter, Pure Data, vvvv, cables.gl, Notch, TiXL, ossia score, Isadora, Vuo and NodeBox are for and how to drive them with OSC/MIDI; covers VJ and mapping apps (Resolume, VDMX, MadMapper, Millumin, Modul8, Smode, Veejay), frame sharing with Syphon, Spout and NDI, and live-coding languages beyond SuperCollider (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Orca, Overtone). Use when the user mentions ISF, VJ, visuals for a gig, Resolume, VDMX, Max patch, Pd patch, node-based, Syphon, Spout, NDI, live coding music, or Korean terms like 맥스, 퓨어데이터, VJ, 레졸룸, 노드 기반, 라이브 코딩, 공연 영상.
+description: Bridges creative code with node-based and performance tools. Writes ISF (Interactive Shader Format) shaders for VDMX, Resolume and other VJ apps and converts them to plain GLSL; generates and checks Pure Data patches from code; explains what Max/MSP/Jitter, Pure Data, vvvv, cables.gl, Notch, TiXL, ossia score, Isadora, Vuo, NodeBox and eternal are for and how to drive them with OSC/MIDI; covers VJ and mapping apps (Resolume, VDMX, MadMapper, Millumin, Modul8, Smode, Veejay), a small runnable node-graph (dataflow) engine with JSON patches in the style of eternal, frame sharing with Syphon, Spout and NDI, and live-coding languages beyond SuperCollider (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Orca, Overtone). Use when the user mentions ISF, VJ, visuals for a gig, Resolume, VDMX, Max patch, Pd patch, node-based, node graph, dataflow, eternal, Syphon, Spout, NDI, live coding music, or Korean terms like 맥스, 퓨어데이터, VJ, 레졸룸, 노드 기반, 라이브 코딩, 공연 영상.
 ---
 
 # Visual programming and AV tools
@@ -43,6 +43,11 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
   Boxes are numbered in order of creation from 0; comments go last. `msg()` escapes `;` `,` `$` as Pd does.
 - OSC into Pd: `[netreceive -u -b 9000] → [oscparse] → [list trim] → [route freq amp]`
   (`examples/pd_osc_synth.py`).
+- Node graph in code (eternal-style, `examples/dataflow/`): nodes declare `inputs` / `outputs` / `state`,
+  edges join `node.out` to `node.in` (one edge per input, cycles refused), an input change recomputes
+  the node and pushes only outputs whose value changed; `start()` evaluates once in topological order;
+  the patch is JSON (`name, description, nodes[id,type,title,x,y,state], edges[from,out,to,in]`).
+  Run one offline: `python3 examples/dataflow/run_patch.py examples/dataflow/av_patch.json --out p.png --wav p.wav`.
 
 ## Gotchas
 - ISF JSON must be strict JSON; one trailing comma and the host refuses the file.
@@ -55,7 +60,8 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
 
 ## Where to look next
 - references/isf.md, references/tools.md, references/frame-sharing.md, references/sources.md
-- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/livecoding/
+- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/livecoding/,
+  examples/dataflow/ (graph.py engine, nodes.py, av_patch.json, run_patch.py)
 
 ## Verification status
 Verified headlessly by `scripts/verify.sh`:
@@ -64,8 +70,13 @@ Verified headlessly by `scripts/verify.sh`:
   an ISF with an image input and one with two passes are refused.
 - Pd patch generator: the OSC→sine patch has 14 boxes and 14 wires with no structural problems; a
   deliberately broken copy (wire to a missing box, wire to dac~ inlet 2) is caught; diagram PNG checked.
+- eternal-style dataflow patch (clock -> arp -> scale -> synth, clock -> rule 90 CA + LFO -> canvas):
+  rule 90 rows match Pascal's triangle mod 2, notes match the arp/scale worked by hand, the first note's
+  pitch from an FFT of the rendered audio is 220.0 Hz (A3), re-setting a value runs only that node, an
+  unchanged output is not pushed, JSON save -> load -> run gives identical output, bad ports / cycles /
+  a second edge into one input / unknown types are refused, editing the rule changes the picture.
 
-Untested: the ISF files inside VDMX/Resolume or any ISF host, the .pd patch inside Pure Data (Pd is not
+Untested: the eternal web app itself (its graphs, Tone.js and three.js nodes); the ISF files inside VDMX/Resolume or any ISF host, the .pd patch inside Pure Data (Pd is not
 installed here), the inlet/outlet table in pdpatch.py, Max .maxpat generation (described only), every
 snippet in examples/livecoding (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Overtone; none are
 installed), Syphon/Spout/NDI, and every commercial app named in references/tools.md.

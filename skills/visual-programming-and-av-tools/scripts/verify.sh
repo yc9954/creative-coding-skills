@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Converts and renders every ISF example headlessly, validates the GLSL, checks the converter's refusals,
-# and builds + checks the generated Pure Data patch.
+# builds + checks the generated Pure Data patch, and runs the eternal-style dataflow graph self-test.
 # Usage: bash scripts/verify.sh [outdir]   (default <repo>/gallery/visual-programming-and-av-tools)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
@@ -34,6 +34,15 @@ PY
 echo "== Pd patch"
 python3 examples/pd_osc_synth.py --out "$OUT/osc_synth.pd"
 python3 "$ROOT/scripts/check_image.py" "$OUT/osc_synth.png"
+echo "== eternal-style dataflow graph (examples/dataflow)"
+python3 examples/dataflow/run_patch.py examples/dataflow/av_patch.json --selftest
+python3 examples/dataflow/run_patch.py examples/dataflow/av_patch.json --steps 64 --out "$OUT/eternal_style_patch.png" --wav "$TMP/patch.wav"
+python3 - "$TMP/patch.wav" <<'PY'
+import sys, wave, numpy as np
+w = wave.open(sys.argv[1]); x = np.frombuffer(w.readframes(w.getnframes()), '<i2')
+rms = np.sqrt((x.astype(float) ** 2).mean()); print(f'patch.wav: {len(x) / w.getframerate():.2f} s, rms {rms:.0f}'); assert rms > 500
+PY
+python3 "$ROOT/scripts/check_image.py" "$OUT/eternal_style_patch.png"
 rm -rf "$TMP"
-echo "SKIPPED running the patch in Pure Data, ISF in a VJ host, and examples/livecoding (not installed here)"
+echo "SKIPPED running the patch in Pure Data, the eternal web app, ISF in a VJ host, and examples/livecoding (not installed here)"
 echo "verify: ALL PASSED"

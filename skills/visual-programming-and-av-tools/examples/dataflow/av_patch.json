@@ -1,0 +1,26 @@
+{
+  "name": "rule ninety, slowly",
+  "description": "A clock drives an arpeggio through a minor scale into a synth, and a 1D cellular automaton whose rows are painted in a hue that an LFO moves.",
+  "nodes": [
+    {"id": "clock", "type": "Transport", "x": 40, "y": 140, "state": {"bpm": 112}},
+    {"id": "bar", "type": "Every", "title": "every 8", "x": 230, "y": 40, "state": {"n": 8}},
+    {"id": "arp", "type": "Arp", "x": 420, "y": 60, "state": {"pattern": [0, 2, 4, 7, 4, 2, 4, 9]}},
+    {"id": "scale", "type": "Scale", "title": "A minor", "x": 600, "y": 60, "state": {"root": 57}},
+    {"id": "synth", "type": "Synth", "x": 780, "y": 100, "state": {"wave": "triangle"}},
+    {"id": "ca", "type": "CA1D", "title": "rule 90", "x": 420, "y": 220, "state": {"rule": 90, "width": 96}},
+    {"id": "lfo", "type": "LFO", "x": 420, "y": 330, "state": {"hz": 0.18}},
+    {"id": "canvas", "type": "Canvas", "x": 780, "y": 260, "state": {"rows": 64}}
+  ],
+  "edges": [
+    {"from": "clock", "out": "step", "to": "arp", "in": "step"},
+    {"from": "clock", "out": "step", "to": "bar", "in": "step"},
+    {"from": "bar", "out": "step", "to": "arp", "in": "chord"},
+    {"from": "arp", "out": "degree", "to": "scale", "in": "degree"},
+    {"from": "scale", "out": "midi", "to": "synth", "in": "midi"},
+    {"from": "clock", "out": "seconds", "to": "synth", "in": "t"},
+    {"from": "clock", "out": "step", "to": "ca", "in": "step"},
+    {"from": "clock", "out": "seconds", "to": "lfo", "in": "t"},
+    {"from": "ca", "out": "row", "to": "canvas", "in": "row"},
+    {"from": "lfo", "out": "value", "to": "canvas", "in": "hue"}
+  ]
+}

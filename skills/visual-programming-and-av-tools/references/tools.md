@@ -17,6 +17,7 @@ github.com/terkelg/awesome-creative-coding). "How to drive it from code" is the 
 | Isadora | cross-platform | scene-based media control with projection mapper | OSC, MIDI |
 | Vuo | Mac | live interactive-media environment | OSC, Syphon |
 | NodeBox | Mac, Win | node GUI for data visualisation and generative design | file export |
+| eternal | Web | art project: audio/visual processes as node graphs (synths, arps, scales, MIDI, GLSL, three.js, a 1D CA, an RNN) | runs in the browser from its repo (`yarn start`); the same model in Python is `examples/dataflow/` |
 | XOD | cross-platform | visual programming for microcontrollers | see physical-computing |
 | Quartz Composer | Mac | Apple's older graphics composer (archived docs) | legacy |
 
@@ -48,3 +49,13 @@ example each in `examples/livecoding/` (all untested here, written from each pro
 | Orca | grid sequencer that sends MIDI/OSC/UDP to other apps |
 | Overtone | Clojure front end for the SuperCollider server |
 | handel, Melrōse | small languages for songs in the browser / MIDI generation |
+
+## eternal: programs as graphs
+eternal (Rob Cheung, MIT) describes audio-visual processes as programs drawn as graphs, after Sol
+LeWitt's process art and Eno's "music as gardening"; it is deliberately not strongly typed. Its core is
+`NodeBase` (schema with input / output / state ports, a `process` hook, `onInputChange` returning which
+outputs to notify, propagation of only changed outputs along edges, a new edge pulling the source's
+current value), `Graph` (nodes with positions, edges between named ports, saved as JSON with name,
+description, nodes, edges and an optional zoom) and `AttributeType`. Example graphs ship in the app
+(`cmd/ctrl + e`). It does not stop cycles. `examples/dataflow/` is our own small engine on the same
+ideas (and refuses cycles) so a patch can be built, saved, loaded and run offline here.

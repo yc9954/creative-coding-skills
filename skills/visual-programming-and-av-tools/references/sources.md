@@ -10,6 +10,10 @@
 - https://sonic-pi.net/tutorial.html — live_loop, sample with rate:, sleep, with_fx.
 - https://spout.zeal.co/ — Spout: Windows GPU frame sharing, supporting apps.
 - https://docs.ndi.video/all/getting-started/what-is-ndi — NDI: real-time video/audio over IP, codecs.
+- https://github.com/kousun12/eternal — what eternal is (programs as graphs, process art), example graphs and their node kinds, `yarn start/build/deploy`, the three core classes.
+- https://raw.githubusercontent.com/kousun12/eternal/master/src/models/NodeBase.js — node schema (input/output/state), process hook, changed-only propagation, pull on connect, serialize.
+- https://raw.githubusercontent.com/kousun12/eternal/master/src/models/Graph.js — nodes with positions, edges between named ports, JSON form (name, description, nodes, edges, meta.zoom), no cycle check.
+- https://raw.githubusercontent.com/kousun12/eternal/master/LICENSE — MIT, Rob Cheung 2019.
 
 Not re-checked here: the inlet/outlet table in scripts/pdpatch.py (written from Pd's documented
 behaviour), Csound, Overtone, Orca and Sonic Pi sample names in examples/livecoding (written from memory

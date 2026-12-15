@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: eternal, programs as node graphs (visual-programming-and-av-tools)
+- Added: `examples/dataflow/` (own push-based dataflow engine `graph.py` on eternal's ideas: input/output/state ports, edges between named ports, only changed outputs propagate, JSON save/load, cycles refused; node types `nodes.py`; the patch `av_patch.json`; `run_patch.py` that runs it offline to a diagram + canvas PNG and a WAV, with `--selftest`), an eternal row and section in `references/tools.md`, a core-pattern note in SKILL.md, verify step, `gallery/visual-programming-and-av-tools/eternal_style_patch.png`
+- Sources: eternal README, `src/models/NodeBase.js`, `src/models/Graph.js`, LICENSE (MIT)
+- Checked: self-test passes (rule 90 rows = Pascal's triangle mod 2; 33 notes match the arp and scale worked by hand; first note 220.0 Hz from an FFT of the rendered audio; re-setting the same value runs only that node; an unchanged output is not pushed; JSON round trip gives identical output; bad port, cycle, second edge into one input and unknown type refused; rule 30 changes the picture); WAV rms 2411; PNG not blank and viewed. Found while building it: without a pull-first start, a sink fires before its upstream nodes have values (first note came out as MIDI 0). Untested: the eternal web app itself
+- Coverage: eternal gap -> partial; JOY.JS stays in the gap queue
+
 ## 2026-12-14: Fragment (fragment-tools) sketches (web-2d-and-cad)
 - Added: `examples/fragment_sketch.js` (own looping sketch in Fragment's format: props with sliders/options, init/resize/update, `duration` -> playhead, `filenamePattern`), `examples/fragment_shim.mjs` (own headless runner of the documented 2d lifecycle with a `--selftest`), a Fragment section and table row in `references/libraries.md`, verify step, `gallery/web-2d-and-cad/fragment_sketch.png`
 - Sources: Fragment README, getting-started guide and sketch API docs, fragment-tools npm page
