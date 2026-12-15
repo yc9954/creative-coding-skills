@@ -3,6 +3,7 @@
 #  - OGL, regl, twgl.js, Alfrid 0.4.0, our lightgl.js-style engine (examples/lightgl/lgl.mjs) and stack.gl modules (glslify, gl-shader, gl-fbo) rendered headlessly on headless-gl (WebGL1) under xvfb-run -> PNG
 #  - Babylon.js NullEngine scene-graph / animation / NodeMaterial checks (numbers, no PNG)
 #  - luma.gl v10 Model on headless WebGPU (Dawn; OpenGL compatibility backend on llvmpipe) -> 2 PNGs + pixel checks
+#  - PlayCanvas engine (AppBase + StandardMaterial) on the same headless WebGPU device path -> PNG + pixel checks
 #  - picogl.js (WebGL2 only): GLSL ES 3.00 compile with glslangValidator + library run on a recording stub (no pixels)
 #  - Blender bpy example (procedural mesh + Geometry Nodes + Cycles CPU) if a Python with `bpy` exists
 #    ($CC_BPY_PYTHON, else ~/.cache/cc-bpy-venv/bin/python, else `blender` on PATH)
@@ -47,6 +48,12 @@ if [ $rc -eq 0 ]; then imgs+=("$out/luma-field-t0.png" "$out/luma-field-t1.5.png
 elif [ $rc -eq 4 ]; then echo "SKIPPED luma.gl (no WebGPU adapter)"
 else echo "FAIL luma.gl"; fail=1; fi
 
+echo "== PlayCanvas on headless WebGPU (Dawn)"
+node "$skill/examples/playcanvas/playcanvas-wave-columns.mjs" --out-dir "$out"; rc=$?
+if [ $rc -eq 0 ]; then imgs+=("$out/playcanvas-wave-columns.png")
+elif [ $rc -eq 4 ]; then echo "SKIPPED playcanvas (no WebGPU adapter)"
+else echo "FAIL playcanvas"; fail=1; fi
+
 echo "== picogl.js (WebGL2; recording stub, no pixels)"
 node "$skill/examples/picogl/check-picogl.mjs" || { echo "FAIL picogl"; fail=1; }
 
@@ -75,6 +82,6 @@ echo "== blank check (grayscale stddev >= 3)"
 if [ ${#imgs[@]} -gt 0 ]; then python3 "$repo/scripts/check_image.py" "${imgs[@]}" || fail=1; fi
 echo "SKIPPED Unity C# examples/unity/*.cs (no Unity editor in this environment)"
 echo "SKIPPED Godot examples/godot/*.gd + bead.gdshader (no Godot binary in this environment)"
-echo "SKIPPED PlayCanvas / Houdini / Unreal / TiXL / Notch (pointers only, no runnable example)"
+echo "SKIPPED Houdini / Unreal / TiXL / Notch (pointers only, no runnable example); PlayCanvas in a real browser canvas not run"
 [ $fail -eq 0 ] && echo "verify: ALL PASSED" || echo "verify: FAILED"
 exit $fail

@@ -1,6 +1,6 @@
 ---
 name: web-3d-engines-and-dcc
-description: Builds 3D creative-coding work beyond three.js — the WebGL helpers twgl.js, regl, OGL, luma.gl and Alfrid (instancing, framebuffers, raw GLSL), a lightgl.js-style matrix stack, Babylon.js (scene graph, keyframe animation, Node Material in code, NullEngine tests) and PlayCanvas pointers on the web, plus engine and DCC tools — Unity (GPU instancing with RenderMeshInstanced, VFX Graph and Shader Graph, Keijiro's Klak packages), Godot 4 (MultiMesh, GDScript, .gdshader, headless export), Blender Python (bpy procedural meshes, Geometry Nodes built from Python, headless Cycles render with blender -b -P or pip bpy), Houdini (hython), Unreal (Python, Niagara), TiXL / Notch. Includes headless renderers (headless-gl, Dawn WebGPU). Use when the user mentions Babylon, babylon.js, OGL, regl, twgl, luma.gl, picogl, Alfrid, lightgl.js, stack.gl, glslify, PlayCanvas, Unity, VFX Graph, Godot, gdshader, Blender Python, bpy, geometry nodes, Houdini, Unreal, TiXL, Notch, or 바빌론 / 유니티 / 고도 / 블렌더 파이썬 / 지오메트리 노드 / 언리얼 / 후디니.
+description: Builds 3D creative-coding work beyond three.js — the WebGL helpers twgl.js, regl, OGL, luma.gl and Alfrid (instancing, framebuffers, raw GLSL), a lightgl.js-style matrix stack, Babylon.js (scene graph, keyframe animation, Node Material in code, NullEngine tests) and PlayCanvas (run on WebGPU) on the web, plus engine and DCC tools — Unity (GPU instancing with RenderMeshInstanced, VFX Graph and Shader Graph, Keijiro's Klak packages), Godot 4 (MultiMesh, GDScript, .gdshader, headless export), Blender Python (bpy procedural meshes, Geometry Nodes built from Python, headless Cycles render with blender -b -P or pip bpy), Houdini (hython), Unreal (Python, Niagara), TiXL / Notch. Includes headless renderers (headless-gl, Dawn WebGPU). Use when the user mentions Babylon, babylon.js, OGL, regl, twgl, luma.gl, picogl, Alfrid, lightgl.js, stack.gl, glslify, PlayCanvas, Unity, VFX Graph, Godot, gdshader, Blender Python, bpy, geometry nodes, Houdini, Unreal, TiXL, Notch, or 바빌론 / 유니티 / 고도 / 블렌더 파이썬 / 지오메트리 노드 / 언리얼 / 후디니.
 ---
 
 # Web 3D engines and DCC tools (beyond three.js)
@@ -28,6 +28,7 @@ node ../examples/twgl/twgl-torus-ring.mjs --out twgl.png --time 0.6
 node ../examples/stackgl/stackgl-noise-bloom.mjs --out stackgl.png   # glslify + gl-shader + gl-fbo, 3 passes
 node ../examples/babylon/babylon-nullengine.mjs              # scene logic checks, no GPU
 node ../examples/luma/luma-instanced-field.mjs --out-dir .   # luma.gl on headless WebGPU (Dawn), 2 PNGs + checks
+node ../examples/playcanvas/playcanvas-wave-columns.mjs --out-dir .   # PlayCanvas AppBase on headless WebGPU, PNG + checks
 node ../examples/picogl/check-picogl.mjs                     # picogl: shader compile + recorded GL calls, no pixels
 node ../examples/alfrid/alfrid-orbit-spheres.mjs --out alfrid.png   # Alfrid 0.4.0 on headless-gl, FBO + Draw post pass
 node ../examples/lightgl/lightgl-matrix-tree.mjs --out tree.png     # lightgl.js-style matrix stack (our lgl.mjs); --selftest
@@ -107,6 +108,11 @@ bash verify.sh                                               # everything -> gal
 - `readPixels` is bottom-up, so flip the rows before writing a PNG.
 - **luma.gl in Node:** its WebGPU device calls `navigator.gpu.getPreferredCanvasFormat()`, which Node lacks. Define
   `navigator.gpu` as the Dawn instance from the `webgpu` package before `webgpuAdapter.attach()`.
+- **PlayCanvas in Node:** it renders only through a canvas context. `scripts/playcanvas-node.mjs` gives it a fake
+  canvas whose `getContext('webgpu')` returns an object with `configure()` and `getCurrentTexture()`; add
+  `COPY_SRC` to the texture usage so you can read it back, and read with the device from `configure()` (PlayCanvas's
+  own), not the one you created: textures can't cross devices. Hand it `navigator.gpu` with a `requestAdapter` that
+  keeps Dawn's `featureLevel`. Its built-in shaders are WGSL, so glslang/twgsl are only needed for GLSL user shaders.
 - **stack.gl:** `glsl-fast-gaussian-blur` assumes LINEAR filtering; gl-fbo textures default to NEAREST, so set
   `fbo.color[0].minFilter = magFilter = gl.LINEAR`. glslify's `basedir` must be the folder whose `node_modules`
   holds the GLSL packages. Most stack.gl modules are CommonJS from 2014-2018: load them with `require`.
@@ -143,6 +149,8 @@ bash verify.sh                                               # everything -> gal
   - `examples/stackgl/stackgl-noise-bloom.mjs`: glslify (noise, hsl2rgb, gaussian blur) + gl-shader + gl-fbo, 3-pass bloom
   - `examples/babylon/babylon-nullengine.mjs`: graph, animation and Node Material checks
   - `examples/luma/luma-instanced-field.mjs`: luma.gl Model, 4000 instanced discs, uniform swirl, pixel checks
+  - `examples/playcanvas/playcanvas-wave-columns.mjs` + `scripts/playcanvas-node.mjs`: PlayCanvas AppBase, 144
+    lit StandardMaterial columns on a sine wave, an unlit marker found with `camera.worldToScreen`, pixel checks
   - `examples/picogl/`: PicoGL transform-feedback particles + instanced draw with a uniform block (`index.html` for the
     browser, `check-picogl.mjs` for Node)
   - `examples/alfrid/alfrid-orbit-spheres.mjs`: Alfrid GL/GLShader/Geom/FrameBuffer/Draw, depth fix for WebGL1 FBOs
@@ -174,6 +182,12 @@ Run in this repo on Linux (node 22, Mesa llvmpipe, xvfb-run), 2026-12-12. `bash 
   - corner pixel is the clear colour; coverage 60.5%; `setInstanceCount(2000)` drops it to 27.5%
   - both frames inspected visually, stddev 58.3 and 58.6
   - Not run: the WebGL2 adapter, a browser canvas context, `AnimationLoopTemplate`, core-feature WebGPU on a real GPU.
+- **PlayCanvas 2.24.4 on headless WebGPU** (2026-12-15; same Dawn/llvmpipe path, fake canvas context):
+  - `device.isWebGPU` is true; corner pixel equals the clear colour
+  - the unlit red marker reads (255,0,0) at the pixel `camera.worldToScreen` gives; disabling the marker removes it
+  - same time twice gives identical bytes; t=0 vs t=1 differ on 22.1% of pixels; coverage 25.3%; frame inspected visually
+  - Not run: `pc.Application` with its own rAF loop in a browser, the WebGL2 device, asset loading (glTF,
+    textures), `@playcanvas/react`, web components and the editor.
 - **stack.gl** (2026-12-14; glslify 7.1.1, gl-shader 4.3.1, gl-fbo 2.0.5, a-big-triangle 1.0.3, glsl-noise, glsl-hsl2rgb,
   glsl-fast-gaussian-blur) on headless-gl: 7 checks pass (no `#pragma` left, noise and hsl2rgb code inlined, gl-shader
   reflection, same time gives identical pixels, time +2 differs on 87.1%, bloom raises mean brightness 41.7 to 48.9);
@@ -202,5 +216,5 @@ Run in this repo on Linux (node 22, Mesa llvmpipe, xvfb-run), 2026-12-12. `bash 
 - **Untested (code only, no runtime here):**
   - Unity C# (`InstancedPhyllotaxis.cs`, `VfxGraphDriver.cs`)
   - Godot GDScript + `.gdshader`, the Godot CLI commands and export
-  - PlayCanvas, Houdini, Unreal, TiXL and Notch notes
-  - Babylon/PlayCanvas pixel rendering (not attempted; NullEngine draws nothing)
+  - Houdini, Unreal, TiXL and Notch notes
+  - Babylon pixel rendering (not attempted; NullEngine draws nothing)

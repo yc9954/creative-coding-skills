@@ -14,6 +14,20 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: PlayCanvas drawn headless on WebGPU (web-3d-engines-and-dcc)
+
+- Read the PlayCanvas README (AppBase, WebGPU/WebGL2, MIT) and the installed engine build
+  (`createGraphicsDevice`, the WebGPU canvas configure path) to see what a canvas must provide.
+- Added `scripts/playcanvas-node.mjs` (fake canvas whose WebGPU context hands out a readable texture,
+  `navigator.gpu` over Dawn) and `examples/playcanvas/playcanvas-wave-columns.mjs` (written here: 144 lit
+  columns on a sine wave, an unlit marker); wired into `verify.sh`; render in
+  `gallery/web-3d-engines-and-dcc/playcanvas-wave-columns.png`.
+- Sources: PlayCanvas README on jsDelivr (already listed), the npm package `playcanvas@2.24.4`.
+- Checked: device is WebGPU, corner = clear colour, marker red at `camera.worldToScreen` and gone when
+  disabled (negative control), same time gives identical bytes, t=0 vs t=1 differ on 22.1% of pixels;
+  frame inspected visually. Untested: `pc.Application` rAF loop in a browser, WebGL2, asset loading.
+- Coverage: PlayCanvas reference -> partial; gap item removed. Next in the gap queue: Phaser.
+
 ## 2026-12-15: Orca grid patches, run headless (visual-programming-and-av-tools)
 
 - Read Orca's README and its desktop source (orca.js, operator.js, library.js, io/midi.js, transpose.js;

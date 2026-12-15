@@ -8,7 +8,7 @@ Pick by how much engine you want. Each one is a different trade-off between cont
 | **regl** 2 | Functional and stateless: every draw call is a command built from a plain object | Many passes, instancing, data-viz, ping-pong; you want state you can predict | Yes: WebGL1 on headless-gl |
 | **OGL** 1 | Small three-like scene graph (Renderer, Camera, Transform, Mesh, Program) with raw GLSL | You want a scene graph and transforms but write the shaders yourself | Yes: falls back to WebGL1 |
 | **Babylon.js** 9 | Full engine: PBR, physics, GUI, Node Material Editor, WebGL2 and WebGPU | Games, product viewers, XR, node-based materials, tooling (Inspector) | Scene logic only: `NullEngine` |
-| **PlayCanvas** 2 | Full engine (MIT) with a browser editor, WebGL2 and WebGPU, ECS (`Entity` + components) | Team or editor workflow, glTF-heavy apps, `@playcanvas/react` or web components | Not run here (pointer) |
+| **PlayCanvas** 2 | Full engine (MIT) with a browser editor, WebGL2 and WebGPU, ECS (`Entity` + components) | Team or editor workflow, glTF-heavy apps, `@playcanvas/react` or web components | Run on headless WebGPU (Dawn), PNG + pixel checks |
 
 three.js has its own skill (`threejs`). WebGPU and WGSL are covered by the `webgpu-wgsl` skill.
 
@@ -168,13 +168,19 @@ renderer.render({ scene, camera });
   begin/end; `gl_TexCoord` is a vec2 here, vec4 in lightgl). `lightgl-matrix-tree.mjs` draws a recursive tree with
   push/pop and has `--selftest`. Good for teaching transforms and for porting old OpenGL sketches line by line.
 
-## PlayCanvas (pointer, not run here)
+## PlayCanvas (run on headless WebGPU)
 - `npm install playcanvas`, or scaffold a project with `npm create playcanvas@latest`. MIT license. Runs on WebGPU or WebGL2: `pc.createGraphicsDevice(canvas, { deviceTypes: ['webgpu', 'webgl2'] })`.
 - Build the app with `AppBase` + `AppOptions`, registering only the component systems you use (render, camera, light). Add `Entity` objects to `app.root` and animate on `app.on('update', dt => ...)`.
 - Declarative options: `@playcanvas/react` and `@playcanvas/web-components`. The editor runs in the browser at playcanvas.com.
+- In Node (`examples/playcanvas/playcanvas-wave-columns.mjs`): `createPlayCanvasApp()` in `scripts/playcanvas-node.mjs`
+  sets up a fake canvas and `navigator.gpu` over Dawn, then `pc.createGraphicsDevice(canvas, { deviceTypes: ['webgpu'] })`
+  and an `AppBase` with render/camera/light systems. Step frames yourself with `app.update(dt); app.render();`
+  instead of the rAF loop, then copy `getCurrentTexture()` back with the device PlayCanvas configured.
+- Unlit colour you can test against: `StandardMaterial` with `useLighting = false`, black `diffuse` and an `emissive`
+  colour reads back exactly; `camera.camera.worldToScreen(pos)` gives the pixel to look at (y is top-down).
 
 ## Headless harness (scripts/headless.mjs)
 - `gl` (headless-gl) gives **WebGL 1 only**, and it needs an X display, so the script re-runs itself under `xvfb-run -a` (exit code 4 means SKIPPED when xvfb is missing).
 - The fake canvas returns the same context for `getContext('webgl')`, and null for `webgl2`, so libraries fall back.
 - `readPixels` flips rows (GL's origin is bottom-left). `writePNG` has no dependencies.
-- Libraries that need WebGL2 (three r163+, PlayCanvas) cannot draw on headless-gl. Babylon pixel rendering on headless-gl was not attempted here. Test engine logic with NullEngine, and check pixels in a browser.
+- Libraries that need WebGL2 (three r163+, PlayCanvas) cannot draw on headless-gl; PlayCanvas draws on headless WebGPU instead (see above). Babylon pixel rendering on headless-gl was not attempted here. Test engine logic with NullEngine, and check pixels in a browser.

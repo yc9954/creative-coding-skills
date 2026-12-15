@@ -32,7 +32,7 @@ Status words used below:
 | C4 | native-frameworks | reference |
 | Unity | web-3d-engines-and-dcc | reference (C# source, not compiled) |
 | Godot | web-3d-engines-and-dcc | reference |
-| PlayCanvas | web-3d-engines-and-dcc | reference |
+| PlayCanvas | web-3d-engines-and-dcc | partial |
 | hg_sdf | glsl-shaders | partial (same SDF operators written from scratch, hg_sdf itself not vendored) |
 | nannou | native-frameworks | reference (Rust source, not built) |
 | thi.ng | web-2d-and-cad | partial (@thi.ng/geom + @thi.ng/random poster run in Node, areas checked against closed forms; other umbrella packages notes only) |
@@ -215,7 +215,6 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. PlayCanvas (reference only: the npm engine may run scene and animation logic in Node with its null graphics device; check before relying on it)
-2. Phaser (reference only: try its HEADLESS renderer under jsdom for scene and physics steps)
-3. Lygia (reference only: read its function docs and licence, write own GLSL in the same style and compile it with glslangValidator)
-4. Real-browser checks for the partial rows (blocked here: browser downloads are disabled in this environment; needs a checker with a browser)
+1. Phaser (reference only: try its HEADLESS renderer under jsdom for scene and physics steps)
+2. Lygia (reference only: read its function docs and licence, write own GLSL in the same style and compile it with glslangValidator)
+3. Real-browser checks for the partial rows (blocked here: browser downloads are disabled in this environment; needs a checker with a browser)
