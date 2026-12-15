@@ -1,0 +1,9 @@
+// The same loop after a live edit: a tighter kick, an open hat on the offbeat and a bell every bar.
+bpm 124
+play 'tranceKick', 'x--x --x- x--x --x-'
+play 'snare', '---- x--- ---- x--x'
+play 'highHatOpen', '--x- --x- --x- --x-'
+play 'tic', 'xxxx xxxx xxxx xxxx'
+play 'bing', 'x--- ---- ---- ----'
+fill coral
+rotate >> box 2

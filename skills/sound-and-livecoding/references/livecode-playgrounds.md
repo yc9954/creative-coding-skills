@@ -84,7 +84,38 @@ node lcl-render.mjs --selftest                      # 22 checks
 node lcl-render.mjs orbit-ring.lcl out.png          # 4 frames, 0.35 s apart
 node turtle-render.mjs --selftest                   # 10 checks
 node turtle-render.mjs garden.turtle out.png        # final drawing + 4 frames of typing it
+node lcl-sound.mjs --selftest                       # 20 checks
+node lcl-sound.mjs drum-loop.lcl out.wav out.png --seconds 8 --edit 4.3:drum-loop-b.lcl
 ```
+
+## LiveCodeLab sound: `play` and `bpm`
+
+```
+bpm 112
+play 'thump', 'x--- x--- x--- x-x-'
+play 'snare', '---- x--- ---- x---'
+```
+
+How it works in LiveCodeLab's source (sound-system, pattern-player, time-keeper, animation-loop):
+
+- A beat clock ticks every **quarter beat** (a 16th note) and emits beat values 1, 1.25, 1.5 ...
+  Default bpm is 100 (0.15 s per tick); `bpm` clamps to 20..250 and with no value goes back to 100.
+  A new bpm sets the spacing from the next tick; the tick already scheduled keeps the old spacing.
+  (The real clock fires about 20 ms before each aimed time to cover audio latency; we keep the grid.)
+- Each pattern character is one 16th: step = |((beat - 1) * 4) mod length| after removing whitespace,
+  so spaces only group visually and a 3-character pattern drifts against the bar (polyrhythm). Only a
+  lowercase `x` plays; `-`, `.`, `X` are all rests.
+- Every animation frame clears the sound queue and re-runs the program; every `play` pushes an entry
+  (no de-duplication: the same line twice fires twice). Every tick tests the queue and clears it.
+  Consequences: deleting a `play` line stops it on the next 16th; a pattern inside an `if` plays only
+  while the condition holds; below about 7 fps at 100 bpm (fewer frames than ticks) steps are dropped.
+- An empty editor puts the loop to sleep: the last queue plays once more on the next tick, then silence.
+  A syntax error keeps the last good program, so the beat carries on while you type.
+- Sample names come from a fixed bank (thump, snare, highHatClosed, highHatOpen, crash, ride, tic, toc,
+  tap, snap, beep, bing, tranceKick, scratch, DJCastro, penta0..15, tweet1..13 and more; many have
+  numbered variants like `thump2`). `lcl-sound.mjs` flags names not in the bank (typos) and synthesizes
+  its own voices for the drum and click families; other bank names are reported as silent, not faked.
+
 
 ## Gotchas
 - Our renderer is a small software rasterizer: camera, primitive sizes and default colours are ours, not
@@ -94,5 +125,5 @@ node turtle-render.mjs garden.turtle out.png        # final drawing + 4 frames o
 - In a run-as-you-type editor a ReferenceError (calling a function before its `def` is finished) is normal:
   treat it like a syntax error and keep the last frame.
 
-Untested: LiveCodeLab itself (site and its three.js renderer), its sound commands (`play`, sample patterns),
+Untested: LiveCodeLab itself (site and its three.js renderer), its own audio files and browser audio timing,
 MIDI input and the autocoder; Shelly itself and its real syntax.

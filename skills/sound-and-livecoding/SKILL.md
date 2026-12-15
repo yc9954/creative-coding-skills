@@ -1,6 +1,6 @@
 ---
 name: sound-and-livecoding
-description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel / TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported headlessly to .mid, and OSC / WebSocket / Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab/Shelly-style live playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서".
+description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서".
 ---
 
 # Sound and live coding
@@ -26,6 +26,7 @@ SuperCollider / Sonic Pi: open `examples/supercollider-osc.scd` / `examples/soni
 Run-as-you-type playgrounds (LiveCodeLab-style 3D language, Shelly-style turtle; node only):
 ```bash
 cd examples/livecode-playgrounds && node lcl-render.mjs orbit-ring.lcl /tmp/lcl.png && node turtle-render.mjs garden.turtle /tmp/turtle.png
+node lcl-sound.mjs drum-loop.lcl /tmp/loop.wav /tmp/loop.png --edit 4.3:drum-loop-b.lcl   # play/bpm patterns -> WAV
 ```
 
 ## Workflow
@@ -94,7 +95,7 @@ python3 examples/midi_pianoroll.py roll.png song.mid out.mid                    
 - `references/hydra.md` - embedding, all 52 functions by type, sources/feedback, audio.
 - `references/supercollider-sonicpi-max-pd.md` - SC patterns/OSC/latency, Sonic Pi OSC, Max/Pd objects, choosing.
 - `references/text-to-midi-languages.md` - Melrose and Handel syntax, the two headless MIDI exporters and their shims.
-- `references/livecode-playgrounds.md` - LiveCodeLab's language model (inlinable calls, `>>`, beat defaults, doOnce) and Shelly's trampolined runner, with our two runnable languages.
+- `references/livecode-playgrounds.md` - LiveCodeLab's language model (inlinable calls, `>>`, beat defaults, doOnce), its `play`/`bpm` sound path (16th-note patterns, queue cleared every tick), and Shelly's trampolined runner, with our runnable languages.
 - `references/osc-midi-sync.md` - sync strategies, OSC ports, osc-js bridge, Web MIDI + MIDI clock, latency budget.
 - `references/sources.md` - URLs and packages read.
 
@@ -121,8 +122,13 @@ without it the render step is reported as SKIPPED. All checks passed:
   `livecodelab-orbit-ring.png` 4 frames, 14 shapes each, stddev 57.6. Shelly-style turtle 10/10 checks
   (direct recursion overflows at depth 100000, the trampolined runner finishes it; runaway loop stopped by the
   step budget; every typed prefix safe); `shelly-turtle-garden.png` 1148 segments, stddev 44.0. Both inspected.
+  LiveCodeLab-style sound (`lcl-sound.mjs`) 20/20 checks (16th-note steps, whitespace ignored, only `x` plays,
+  bpm clamp 20..250 and change from the next tick, no de-duplication, edits and deletions take effect on the
+  next tick, steps dropped below the tick rate, sample-bank name check); every scheduled hit found in the
+  rendered audio within 6 ms (10/10) while a one-character-per-beat reading explains 2/10;
+  `livecodelab-drum-loop.png` + `.m4a` (8 s, live edit at 4.3 s, 89 hits), inspected.
 Untested: real browsers and speakers (autoplay, CDN bundles `Tone.js`/`@strudel/web`/`hydra-synth`, Hydra
-WebGL rendering and mic analysis, Strudel's own `.play()` engine and samples, Web MIDI), Melrose live MIDI playback and Handel in a browser, LiveCodeLab and Shelly themselves (we ran our own languages on their models), Handel `rshift`/`lshift`
+WebGL rendering and mic analysis, Strudel's own `.play()` engine and samples, Web MIDI), Melrose live MIDI playback and Handel in a browser, LiveCodeLab and Shelly themselves (we ran our own languages on their models; LiveCodeLab's own samples and timing in a browser not heard), Handel `rshift`/`lshift`
 (failed in our Node run), SuperCollider and
 Sonic Pi code (not installed), Max/Pd objects (pointers only), TidalCycles, and listening quality (only numbers
 and the spectrogram were checked).

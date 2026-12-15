@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: LiveCodeLab play patterns rendered to audio (sound-and-livecoding)
+- Added: `examples/livecode-playgrounds/lcl-sound.mjs` (quarter-beat clock with LiveCodeLab's bpm rules, pattern player, per-frame queue rebuilt from the program, sample-bank name check, own synthesized drum and click voices, WAV writer, onset detector, step-grid + waveform + spectrogram picture), `play` builtin in `lcl-lang.mjs`, `drum-loop.lcl` and `drum-loop-b.lcl` (live edit), a sound section in `references/livecode-playgrounds.md`, SKILL.md lines, verify step 9, `gallery/sound-and-livecoding/livecodelab-drum-loop.png` (the `.m4a` preview is made by the checker but not committed, like the other audio)
+- Sources: LiveCodeLab sound-system, pattern-player, samplebank, time-keeper, livecodelab-core and animation-loop sources (raw GitHub)
+- Checked: self-test 20 checks (one character per 16th, whitespace ignored, only lowercase x plays, pattern loops by its own length, bpm clamp and change from the next tick, duplicate lines fire twice, live edit and line deletion act on the next tick, empty program plays the last queue once, broken edit keeps the beat, 4 fps drops steps (16 vs 27 hits), bank names checked); all 10 scheduled hits of a groove found in the rendered audio within 6 ms, a one-character-per-beat reading explains 2 of 10; picture viewed. Untested: LiveCodeLab itself, its audio files and browser timing. Real-browser checks skipped: browser downloads are disabled here
+- Coverage: Online editors paragraph (LiveCodeLab sound covered); gap queue now ShaderTool, F3, then real-browser checks (blocked here)
+
 ## 2026-12-15: Lightform, scan a scene and map effects in projector pixels (projection-mapping)
 - Added: `examples/lightform_scan.py` (simulated projector + camera rig: Gray-code capture with ambient light, projector shadows and noise; decode; triangulation into a projector-view photo and depth map; magic wand on colour and depth; own Canny edge detector; striped mask fills and edge glow seen by the camera; wall-only corner-pin masks as the negative control), a Lightform section in `references/tools.md`, SKILL.md lines, verify loop entry, `gallery/projection-mapping/lightform_scan.png`
 - Sources: lightform.com, Lightform blog "Top 5 things to know about Lightform projected AR", SIGGRAPH 2018 Labs paper on Lightform, awesome-creative-coding entry

@@ -131,7 +131,9 @@ verified: compiled with shader-park-core, ported to ES 1.00 and rendered) and Ve
 vertexId-only shaders (glsl-shaders, verified: `vsa-render.mjs`, two examples rendered) are covered.
 LiveCodeLab-style programs (tab blocks, `>>` inlinable chains, beat-driven defaults, doOnce) and Shelly-style
 turtle programs (trampolined runner, run as you type) are covered by our own runnable languages
-(sound-and-livecoding, partial: the real LiveCodeLab and Shelly are untested).
+(sound-and-livecoding, partial: the real LiveCodeLab and Shelly are untested). LiveCodeLab's `play`/`bpm`
+sound path (16th-note patterns on a quarter-beat clock, queue rebuilt every frame) renders offline to audio
+with onsets checked against the schedule (`lcl-sound.mjs`; its own samples and browser timing untested).
 
 ### Hardware
 
@@ -213,5 +215,6 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. Real-browser checks for the partial rows (needs a browser in the checker)
-2. Sound commands of live-coding playgrounds (LiveCodeLab `play` patterns) on an offline audio render
+1. ShaderTool (the one name in the ShaderTool / KodeLife / glslViewer row not covered yet)
+2. F3 (identify which tool the awesome-creative-coding entry means, then cover or mark out of scope)
+3. Real-browser checks for the partial rows (blocked here: browser downloads are disabled in this environment; needs a checker with a browser)

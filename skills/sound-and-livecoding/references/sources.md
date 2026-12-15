@@ -66,4 +66,8 @@
 - https://shelly.dev/ - what Shelly is (turtle drawing, runs as you type).
 - https://dev.to/softwaremill/shelly-under-the-hood-15nf - Shelly's design: ANTLR grammar, translated runnable
   form, trampolining, Monaco editor, Konva rendering, challenge and creative modes.
+- `src/app/sound/sound-system.coffee`, `pattern-player.coffee`, `samplebank.js`, `src/app/core/time-keeper.coffee`
+  (beatLoop and bpm), `livecodelab-core.coffee` (requires, empty-program handling) and `animation-loop.coffee`
+  (per-frame clearPatterns) (same repo, raw, opened 2026-12-15) - play/bpm model used by `lcl-sound.mjs`;
+  only sample names were taken from the bank, no audio files.
 Read only; no code copied. Our examples use their models with our own parser, syntax (turtle) and renderer.

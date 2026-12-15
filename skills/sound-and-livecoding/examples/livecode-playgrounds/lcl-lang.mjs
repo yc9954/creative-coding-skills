@@ -261,7 +261,7 @@ export const COLOURS = { red: [255, 0, 0], orange: [255, 165, 0], yellow: [255, 
   white: [255, 255, 255], black: [0, 0, 0], gray: [128, 128, 128], gold: [255, 215, 0], coral: [255, 127, 80], teal: [0, 128, 128] };
 
 export function makeWorld({ time = 0, bpm = 120, seed = 1 } = {}) {
-  const w = { time, bpm, items: [], bg: [16, 18, 28], matrix: I4(), stack: [], fill: [255, 255, 255], stroke: null, strokeSize: 1, functions: [], inlinables: [] };
+  const w = { time, bpm, items: [], bg: [16, 18, 28], matrix: I4(), stack: [], fill: [255, 255, 255], stroke: null, strokeSize: 1, functions: [], inlinables: [], plays: [], bpmCalls: [] };
   let rs = seed >>> 0;
   const rand = () => { rs = (rs + 0x6d2b79f5) >>> 0; let t = rs; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const scope = {};
@@ -315,7 +315,9 @@ export function makeWorld({ time = 0, bpm = 120, seed = 1 } = {}) {
     for (const f of a.filter(isF)) f();
   };
   for (const k of ['box', 'ball', 'peg', 'rect', 'line']) inl(k, prim(k));
-  fn('bpm', (b) => { w.bpm = b; });
+  fn('bpm', (b) => { w.bpm = b; w.bpmCalls.push(b); });
+  // sound (LiveCodeLab's SoundSystem.play): queue a sample name + pattern for the next quarter-beat tick; see lcl-sound.mjs
+  fn('play', (name, pattern) => { if (name && pattern) w.plays.push({ name, pattern }); });
   fn('beat', () => w.beat()); fn('pulse', (f) => w.pulse(f)); fn('wave', (f) => w.wave(f));
   for (const k of ['sin', 'cos', 'tan', 'abs', 'sqrt', 'floor', 'round', 'min', 'max']) fn(k, (...a) => Math[k](...a.filter(v => !isF(v))));
   fn('random', (lo, hi) => (typeof hi === 'number' ? lo + rand() * (hi - lo) : typeof lo === 'number' ? rand() * lo : rand()));

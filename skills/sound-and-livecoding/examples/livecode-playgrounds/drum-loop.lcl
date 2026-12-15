@@ -1,0 +1,8 @@
+// LiveCodeLab-style drum loop (this repo's own). One character per 16th note; only x plays.
+// Every frame re-queues these lines, so deleting one stops it on the next 16th.
+bpm 112
+play 'thump', 'x--- x--- x--- x-x-'
+play 'snare', '---- x--- ---- x---'
+play 'highHatClosed', 'x-x- x-x- x-xx x-x-'
+fill gold
+scale 0.6 + pulse() * 0.5 >> ball 2
