@@ -1,0 +1,5 @@
+; Minimal Godot 3.5 project so `godot3 --path . -s knot_beads.gd` has a res:// root.
+config_version=4
+
+[application]
+config/name="knot-beads-godot3"

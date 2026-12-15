@@ -17,6 +17,8 @@ the Arch man page, the PyPI page and the local `bpy` 5.3.1 module itself.
 - https://docs.godotengine.org/de/4.4/_sources/tutorials/editor/command_line_tutorial.rst.txt (Godot --headless, --export-release, -s, --write-movie, --fixed-fps)
 - https://docs.godotengine.org/fr/4.5/_sources/tutorials/performance/using_multimesh.rst.txt (MultiMesh: set the format before instance_count, visible_instance_count)
 - https://docs.godotengine.org/it/4.4/_sources/tutorials/shaders/shader_reference/spatial_shader.rst.txt (spatial shader built-ins and render modes)
+- https://godot-de.readthedocs.io/de/3.5/_sources/tutorials/editor/command_line_tutorial.rst.txt (Godot 3.5 command line, opened 2026-12-15: -s runs a script that inherits SceneTree or MainLoop, --path, --no-window, --fixed-fps, --video-driver, --resolution, --audio-driver)
+- Not from a page: the Godot 3 MultiMesh/shader names, the upside-down viewport image, linear instance colours in COLOR and sRGB output were seen directly with the Ubuntu godot3 3.5.2 package (installed with apt-get), checked by examples/godot3/check_godot.py.
 - https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/graphics/rendermeshinstanced (RenderMeshInstanced signature, 1023/511 limits, enableInstancing)
 - https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@12.1/manual/ComponentAPI.html (VisualEffect: Set*/Has*, SendEvent, Reinit, seeds)
 - https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@12.1/manual/ExposedPropertyHelper.html (ExposedProperty name -> id)

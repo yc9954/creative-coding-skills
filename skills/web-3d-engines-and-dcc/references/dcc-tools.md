@@ -1,7 +1,8 @@
 # Engines and DCC tools: Unity, Godot, Blender, Houdini, Unreal, TiXL, Notch
 
-Only the Blender example was run here (the `bpy` wheel on Python 3.13). The Unity, Godot, Houdini, Unreal,
-TiXL and Notch notes are references only, and none of them was run in this repo.
+Only the Blender example (the `bpy` wheel on Python 3.13) and the Godot 3.5 port in `examples/godot3` were run
+here. The Unity, Godot 4, Houdini, Unreal, TiXL and Notch notes are references only, and none of them was run in
+this repo.
 
 ## Blender Python (bpy) — run here
 - **Two ways to run.** (1) The Blender binary: `blender -b --factory-startup -P script.py -- --out x.png`.
@@ -62,6 +63,21 @@ TiXL and Notch notes are references only, and none of them was run in this repo.
   - Run a script: `godot --headless -s res://tool.gd`. The script `extends SceneTree` or `MainLoop`.
   - Export: `godot --headless --export-release "<preset>" path/out.x86_64`. The preset must exist in `export_presets.cfg` and the target folder must exist. This also implies `--import`.
   - Offline video: `--write-movie out.png --fixed-fps 60 --quit-after N` writes a deterministic frame sequence. It probably needs a real rendering driver rather than `--headless` (untested).
+
+## Godot 3.5 — run here (Ubuntu godot3 3.5.2, GLES3 on llvmpipe under xvfb)
+- **Run a script with no scene:** `xvfb-run -a godot3 --path DIR --video-driver GLES3 --audio-driver Dummy
+  --resolution 640x480 -s tool.gd -- args`. The script `extends SceneTree`, builds nodes in `_init()` and adds them
+  to `root`; `_idle(delta)` runs once a frame, so grab the frame after a few frames, then `quit()`. Arguments after
+  `--` come back in `OS.get_cmdline_args()`. A bare `project.godot` (`config_version=4`) gives `res://`.
+- **Saving a frame:** `root.get_texture().get_data()` returns the image upside down; `flip_y()` then `save_png()`.
+- **Instancing:** same rules as Godot 4 under Godot 3 names: `MultiMeshInstance`, `transform_format`,
+  `color_format = MultiMesh.COLOR_FLOAT` (Godot 4: `use_colors`), both before `instance_count`; `Transform` not
+  `Transform3D`.
+- **Shaders:** `.shader` files (Godot 4: `.gdshader`), `hint_color` (Godot 4: `source_color`),
+  `set_shader_param` (Godot 4: `set_shader_parameter`). `INSTANCE_ID` works in `vertex()` on GLES3. The instance
+  colour is in `COLOR` in `vertex()` as a linear value, and the 3D frame is sRGB-encoded on output: our check
+  measured sRGB(colour) within 1.1/255 and colour as written off by 73/255. With `color_format` NONE, `COLOR` is 1.
+- See `examples/godot3/knot_beads.gd` and `check_godot.py`. GLES2 was not tried.
 
 ## Houdini — reference only
 - `hython` is Houdini's Python, with `hou` already imported. For plain Python, add `$HFS/houdini/pythonX.Ylibs` to `sys.path`

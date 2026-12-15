@@ -31,7 +31,7 @@ Status words used below:
 | NAP | native-frameworks | reference |
 | C4 | native-frameworks | reference |
 | Unity | web-3d-engines-and-dcc | reference (C# source, not compiled) |
-| Godot | web-3d-engines-and-dcc | reference |
+| Godot | web-3d-engines-and-dcc | partial (Godot 3.5 MultiMesh + shader port run under xvfb with GLES3 and measured; the Godot 4 example and export not run) |
 | PlayCanvas | web-3d-engines-and-dcc | partial |
 | hg_sdf | glsl-shaders | partial (same SDF operators written from scratch, hg_sdf itself not vendored) |
 | nannou | native-frameworks | reference (Rust source, not built) |

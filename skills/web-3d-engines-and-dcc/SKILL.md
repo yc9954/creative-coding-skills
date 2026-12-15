@@ -1,6 +1,6 @@
 ---
 name: web-3d-engines-and-dcc
-description: Builds 3D creative-coding work beyond three.js — the WebGL helpers twgl.js, regl, OGL, luma.gl and Alfrid (instancing, framebuffers, raw GLSL), a lightgl.js-style matrix stack, Babylon.js (scene graph, keyframe animation, Node Material in code, NullEngine tests) and PlayCanvas (run on WebGPU) on the web, plus engine and DCC tools — Unity (GPU instancing with RenderMeshInstanced, VFX Graph and Shader Graph, Keijiro's Klak packages), Godot 4 (MultiMesh, GDScript, .gdshader, headless export), Blender Python (bpy procedural meshes, Geometry Nodes built from Python, headless Cycles render with blender -b -P or pip bpy), Houdini (hython), Unreal (Python, Niagara), TiXL / Notch. Includes headless renderers (headless-gl, Dawn WebGPU). Use when the user mentions Babylon, babylon.js, OGL, regl, twgl, luma.gl, picogl, Alfrid, lightgl.js, stack.gl, glslify, PlayCanvas, Unity, VFX Graph, Godot, gdshader, Blender Python, bpy, geometry nodes, Houdini, Unreal, TiXL, Notch, or 바빌론 / 유니티 / 고도 / 블렌더 파이썬 / 지오메트리 노드 / 언리얼 / 후디니.
+description: Builds 3D creative-coding work beyond three.js — the WebGL helpers twgl.js, regl, OGL, luma.gl and Alfrid (instancing, framebuffers, raw GLSL), a lightgl.js-style matrix stack, Babylon.js (scene graph, keyframe animation, Node Material in code, NullEngine tests) and PlayCanvas (run on WebGPU) on the web, plus engine and DCC tools — Unity (GPU instancing with RenderMeshInstanced, VFX Graph and Shader Graph, Keijiro's Klak packages), Godot 4 and 3.5 (MultiMesh, GDScript, shaders, headless), Blender Python (bpy procedural meshes, Geometry Nodes built from Python, headless Cycles render with blender -b -P or pip bpy), Houdini (hython), Unreal (Python, Niagara), TiXL / Notch. Includes headless renderers (headless-gl, Dawn WebGPU). Use when the user mentions Babylon, babylon.js, OGL, regl, twgl, luma.gl, picogl, Alfrid, lightgl.js, stack.gl, glslify, PlayCanvas, Unity, VFX Graph, Godot, gdshader, Blender Python, bpy, geometry nodes, Houdini, Unreal, TiXL, Notch, or 바빌론 / 유니티 / 고도 / 블렌더 파이썬 / 지오메트리 노드 / 언리얼 / 후디니.
 ---
 
 # Web 3D engines and DCC tools (beyond three.js)
@@ -135,6 +135,10 @@ bash verify.sh                                               # everything -> gal
   The default AgX view transform lifts the blacks, so set `view_transform = 'Standard'` for graphic looks.
 - Unity throws if the material lacks `enableInstancing`. RenderMeshInstanced draws only in the current frame.
 - Godot: changing `MultiMesh.transform_format` after `instance_count` is not allowed.
+- Godot 3 (seen in 3.5.2 GLES3): MultiMesh instance colours arrive in the shader's `COLOR` as linear values
+  and the frame is sRGB-encoded on output, so `Color(0.2, ...)` shows as about 124/255, not 51; with
+  `color_format` left at NONE, `COLOR` is 1. `root.get_texture().get_data()` is upside down: call `flip_y()`.
+  Godot 3 names: `Spatial`, `Transform`, `MultiMeshInstance`, `set_shader_param`, `hint_color`, `.shader`.
   `TIME` in shaders wraps at 3600 s, so derive animation from your own uniform for long shows.
 - Unreal Python runs only in the editor, never in packaged builds. Houdini's `import hou` takes a licence.
 
@@ -157,7 +161,9 @@ bash verify.sh                                               # everything -> gal
   - `examples/lightgl/lgl.mjs` + `lightgl-matrix-tree.mjs`: our engine on lightgl.js's model (matrix stack,
     `gl_` built-ins, immediate mode), a recursive tree drawn with push/pop
   - `examples/blender/bpy_knot_beads.py`: trefoil tube plus random beads via Geometry Nodes, rendered with Cycles
-  - `examples/unity/*.cs`, `examples/godot/*`: code only
+  - `examples/godot3/`: Godot 3.5 port of the knot beads (MultiMesh, INSTANCE_ID pulse, instance colour), run under
+    xvfb with GLES3 by `check_godot.py`, which measures the renders
+  - `examples/unity/*.cs`, `examples/godot/*` (Godot 4): code only
 - Helpers: `scripts/headless.mjs` (context, fake canvas, PNG writer), `scripts/webgpu-node.mjs` (Dawn device,
   texture readback; trimmed copy of the webgpu-wgsl skill's helper), `scripts/fake-webgl2.mjs` (a recording WebGL2
   stand-in that draws nothing) and `scripts/verify.sh`.
@@ -213,8 +219,15 @@ Run in this repo on Linux (node 22, Mesa llvmpipe, xvfb-run), 2026-12-12. `bash 
   - Cycles CPU rendered at 24 samples, 640×480, in about 3 s, stddev 65.2, inspected visually
   - `verify.sh` looks for `$CC_BPY_PYTHON`, then `~/.cache/cc-bpy-venv`, then `blender`, and prints SKIPPED if none exists
   - The `blender -b -P` path itself was not run (no binary).
+- **Godot 3.5.2** (Ubuntu godot3 package, added 2026-12-15): `check_godot.py` runs `knot_beads.gd` 6 times
+  (`xvfb-run godot3 --video-driver GLES3 -s knot_beads.gd -- out.png MODE SEED`, llvmpipe). BEAD positions
+  match the knot formula; in the unshaded top view 83 unblocked bead centres sit where the orthographic camera
+  maths puts them (x mirrored: 12/83) and show the instance colour sRGB-encoded within 1.1/255 (as written: off by
+  73/255); 29 isolated beads have radius 0.12*scale within 0.6 px; the INSTANCE_ID pulse fits 21/21 within
+  0.13 px (reversed order 9/21, no pulse 4/21); with MultiMesh colours off every centre is white (254);
+  seed 7 twice gives identical pixels. `gallery/web-3d-engines-and-dcc/godot3-knot-beads.png`.
 - **Untested (code only, no runtime here):**
   - Unity C# (`InstancedPhyllotaxis.cs`, `VfxGraphDriver.cs`)
-  - Godot GDScript + `.gdshader`, the Godot CLI commands and export
+  - Godot 4 GDScript + `.gdshader` (the Godot 3 port runs), `--headless`, export, and Godot 3 with GLES2
   - Houdini, Unreal, TiXL and Notch notes
   - Babylon pixel rendering (not attempted; NullEngine draws nothing)

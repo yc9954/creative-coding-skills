@@ -14,6 +14,23 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: Godot run headless and measured (web-3d-engines-and-dcc)
+
+- Godot was reference only (a Godot 4 example nobody had run). Ubuntu packages Godot 3.5.2 (godot3), so it was
+  installed with apt-get and the 3.5 command-line page was read (`-s` runs a script that extends SceneTree).
+- Added `examples/godot3/` (written here: a Godot 3 port of the knot beads, MultiMesh with per-instance colour
+  and an INSTANCE_ID pulse in a spatial shader, built from a SceneTree script with no scene file) and
+  `check_godot.py`, wired into verify.sh; figure `gallery/web-3d-engines-and-dcc/godot3-knot-beads.png`.
+- Checked under xvfb with GLES3 on llvmpipe: bead centres land where the orthographic camera maths puts them
+  (mirrored mapping: 12/83), radii within 0.6 px, the pulse fits 21/21 isolated beads (reversed order 9/21,
+  no pulse 4/21), colours off gives white, same seed gives identical pixels.
+- Learned: instance colours reach `COLOR` as linear values and the frame is sRGB-encoded, so a centre shows
+  sRGB(colour) within 1.1/255 while the colour as written is off by up to 73/255; the viewport image comes
+  back upside down (`flip_y()`); with colours off `COLOR` is 1 and shows as 254.
+- Untested: the Godot 4 example, `--headless`, export templates, GLES2.
+- Next in the gap queue: only the real-browser item, which is blocked here; the next run picks another
+  reference or thin partial row that can run here.
+
 ## 2026-12-15: Pure Data patch run in Pd itself (visual-programming-and-av-tools)
 
 - The generated Pd patch had only been checked by our own `pdpatch.py`. Ubuntu ships Pd 0.54.1

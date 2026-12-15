@@ -7,6 +7,8 @@
 #  - picogl.js (WebGL2 only): GLSL ES 3.00 compile with glslangValidator + library run on a recording stub (no pixels)
 #  - Blender bpy example (procedural mesh + Geometry Nodes + Cycles CPU) if a Python with `bpy` exists
 #    ($CC_BPY_PYTHON, else ~/.cache/cc-bpy-venv/bin/python, else `blender` on PATH)
+#  - Godot 3.5 MultiMesh knot beads (examples/godot3) under xvfb with GLES3, measured by check_godot.py,
+#    if `godot3` is installed (apt-get install --no-install-recommends godot3)
 # then the repo's blank check on every PNG. Parts that cannot run here print SKIPPED (not a failure).
 # Usage: scripts/verify.sh [outdir]   (default: <repo>/gallery/web-3d-engines-and-dcc)
 set -u
@@ -78,10 +80,16 @@ else
   echo "SKIPPED bpy example (no Python with bpy and no blender binary; pip install bpy needs the matching Python)"
 fi
 
+echo "== Godot 3.5 (examples/godot3: MultiMesh + spatial shaders, rendered and measured)"
+if command -v godot3 >/dev/null 2>&1 && command -v xvfb-run >/dev/null 2>&1; then
+  if python3 -I "$skill/examples/godot3/check_godot.py" --png "$out/godot3-knot-beads.png"; then imgs+=("$out/godot3-knot-beads.png")
+  else echo "FAIL godot3"; fail=1; fi
+else echo "SKIPPED Godot 3 example (godot3 or xvfb-run not installed; apt-get install --no-install-recommends godot3)"; fi
+
 echo "== blank check (grayscale stddev >= 3)"
 if [ ${#imgs[@]} -gt 0 ]; then python3 "$repo/scripts/check_image.py" "${imgs[@]}" || fail=1; fi
 echo "SKIPPED Unity C# examples/unity/*.cs (no Unity editor in this environment)"
-echo "SKIPPED Godot examples/godot/*.gd + bead.gdshader (no Godot binary in this environment)"
+echo "SKIPPED Godot 4 examples/godot/*.gd + bead.gdshader (only Godot 3.5 is packaged here; examples/godot3 is the run port)"
 echo "SKIPPED Houdini / Unreal / TiXL / Notch (pointers only, no runnable example); PlayCanvas in a real browser canvas not run"
 [ $fail -eq 0 ] && echo "verify: ALL PASSED" || echo "verify: FAILED"
 exit $fail
