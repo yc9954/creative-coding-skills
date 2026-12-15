@@ -14,6 +14,23 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: Orca grid patches, run headless (visual-programming-and-av-tools)
+
+- Read Orca's README and its desktop source (orca.js, operator.js, library.js, io/midi.js, transpose.js;
+  MIT) for the frame rules: snapshot row by row, uppercase every frame, lowercase only next to a bang,
+  ports locked after an operator runs, base-36 values, note letters to MIDI.
+- Added `examples/livecoding/orca_grid.py` (written here, Python): most operators plus `:` MIDI notes,
+  .mid writer and reader, a WAV sketch synth and a grid + piano-roll picture; `melody.orca` as the example;
+  `scripts/check_orca.py` in `verify.sh`.
+- Checks: 42 single-operator self-tests (including U against Bjorklund's algorithm); the melody's notes equal
+  the closed form (C E G A every 4 frames, E(3,8) on channel 1); MIDI round trip; two negative controls.
+- Learned: a hand-placed `*` before `:` in reading order erases itself first and triggers nothing; H and I
+  as notes are A and B of the same octave; output is upper-cased only when the cell east of the operator is
+  an uppercase letter.
+- Untested: the Orca app and live MIDI from it; R and the IO operators other than `:` (refused).
+- Coverage: Orca row reference to partial.
+- Gallery: `gallery/visual-programming-and-av-tools/orca_melody.png`. Next in the gap queue: PlayCanvas.
+
 ## 2026-12-15: Theatre.js keyframes without the studio (web-motion-ui)
 
 - Read the @theatre/core API page and the projects page (exported state is passed to `getProject` in

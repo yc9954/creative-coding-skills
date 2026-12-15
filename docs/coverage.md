@@ -74,7 +74,7 @@ Status words used below:
 | TidalCycles / Strudel | sound-and-livecoding, visual-programming-and-av-tools | partial (Strudel mini-notation examples; Tidal snippet only) |
 | Sonic Pi | visual-programming-and-av-tools | reference (snippet) |
 | Csound | visual-programming-and-av-tools | reference (snippet) |
-| Orca | visual-programming-and-av-tools | reference |
+| Orca | visual-programming-and-av-tools | partial: own headless interpreter for most operators, patch notes checked, MIDI/WAV out; the app untested |
 | handel | sound-and-livecoding | verified (example run through handel-pl in Node to .mid, notes checked; browser playback untested) |
 | Overtone | visual-programming-and-av-tools | reference (snippet) |
 | Melrose | sound-and-livecoding | verified (example exported headlessly to .mid with melrose as a Go library, 21 notes checked) |
@@ -215,8 +215,7 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. Orca (reference only: the grid language can be interpreted and checked without the app)
-2. PlayCanvas (reference only: the npm engine may run scene and animation logic in Node with its null graphics device; check before relying on it)
-3. Phaser (reference only: try its HEADLESS renderer under jsdom for scene and physics steps)
-4. Lygia (reference only: read its function docs and licence, write own GLSL in the same style and compile it with glslangValidator)
-5. Real-browser checks for the partial rows (blocked here: browser downloads are disabled in this environment; needs a checker with a browser)
+1. PlayCanvas (reference only: the npm engine may run scene and animation logic in Node with its null graphics device; check before relying on it)
+2. Phaser (reference only: try its HEADLESS renderer under jsdom for scene and physics steps)
+3. Lygia (reference only: read its function docs and licence, write own GLSL in the same style and compile it with glslangValidator)
+4. Real-browser checks for the partial rows (blocked here: browser downloads are disabled in this environment; needs a checker with a browser)

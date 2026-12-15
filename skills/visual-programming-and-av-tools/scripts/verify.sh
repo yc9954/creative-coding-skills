@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Converts and renders every ISF example headlessly, validates the GLSL, checks the converter's refusals,
-# builds + checks the generated Pure Data patch, and runs the eternal-style dataflow graph self-test.
+# builds + checks the generated Pure Data patch, runs the eternal-style dataflow graph self-test, and runs
+# an Orca grid patch headless with its own interpreter (notes checked, MIDI/WAV written, roll rendered).
 # Usage: bash scripts/verify.sh [outdir]   (default <repo>/gallery/visual-programming-and-av-tools)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
@@ -43,6 +44,10 @@ w = wave.open(sys.argv[1]); x = np.frombuffer(w.readframes(w.getnframes()), '<i2
 rms = np.sqrt((x.astype(float) ** 2).mean()); print(f'patch.wav: {len(x) / w.getframerate():.2f} s, rms {rms:.0f}'); assert rms > 500
 PY
 python3 "$ROOT/scripts/check_image.py" "$OUT/eternal_style_patch.png"
+echo "== Orca grid (examples/livecoding/orca_grid.py)"
+python3 examples/livecoding/orca_grid.py --selftest
+python3 scripts/check_orca.py "$OUT/orca_melody.png" "$TMP"
+python3 "$ROOT/scripts/check_image.py" "$OUT/orca_melody.png"
 rm -rf "$TMP"
-echo "SKIPPED running the patch in Pure Data, the eternal web app, ISF in a VJ host, and examples/livecoding (not installed here)"
+echo "SKIPPED running the patch in Pure Data, the eternal web app, ISF in a VJ host, the Orca app itself, and the other examples/livecoding snippets (not installed here)"
 echo "verify: ALL PASSED"

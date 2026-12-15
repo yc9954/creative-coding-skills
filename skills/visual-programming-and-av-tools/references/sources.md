@@ -18,3 +18,17 @@
 Not re-checked here: the inlet/outlet table in scripts/pdpatch.py (written from Pd's documented
 behaviour), Csound, Overtone, Orca and Sonic Pi sample names in examples/livecoding (written from memory
 and each project's docs), commercial app feature lists, and the Klak/ofx addon names.
+
+## Orca (2026-12-15)
+- https://raw.githubusercontent.com/hundredrabbits/Orca/main/README.md -- operator list (A-Z, `*`, `#`,
+  IO `: % ! ? ; = $`), lowercase operators act on bang, MIT licence.
+- https://raw.githubusercontent.com/hundredrabbits/Orca/main/desktop/sources/scripts/core/orca.js -- frame
+  loop: parse a snapshot row by row, release locks, run passive operators or ones next to `*`; base-36 values.
+- .../core/operator.js -- listen/output/bang, port locking after an operator runs, move and explode,
+  upper-case output when the east neighbour is uppercase.
+- .../core/library.js -- ports and rules of each operator (D modulo, U bucket formula, T/P/G/Q/K/V/X/O/J/Y/Z,
+  `:` velocity default f and length default 1).
+- .../core/io/midi.js and .../core/transpose.js -- note letter + octave to MIDI number (octave*12 + note + 24),
+  velocity v/16*127.
+- https://raw.githubusercontent.com/hundredrabbits/Orca/main/LICENSE.md -- MIT, Hundredrabbits 2017.
+The interpreter was written for this repo from these rules; no Orca code is copied.

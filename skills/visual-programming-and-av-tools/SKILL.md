@@ -1,6 +1,6 @@
 ---
 name: visual-programming-and-av-tools
-description: Bridges creative code with node-based and performance tools. Writes ISF (Interactive Shader Format) shaders for VDMX, Resolume and other VJ apps and converts them to plain GLSL; generates and checks Pure Data patches from code; explains what Max/MSP/Jitter, Pure Data, vvvv, cables.gl, Notch, TiXL, ossia score, Isadora, Vuo, NodeBox and eternal are for and how to drive them with OSC/MIDI; covers VJ and mapping apps (Resolume, VDMX, MadMapper, Millumin, Modul8, Smode, Veejay), a small runnable node-graph (dataflow) engine with JSON patches in the style of eternal, frame sharing with Syphon, Spout and NDI, and live-coding languages beyond SuperCollider (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Orca, Overtone). Use when the user mentions ISF, VJ, visuals for a gig, Resolume, VDMX, Max patch, Pd patch, node-based, node graph, dataflow, eternal, Syphon, Spout, NDI, live coding music, or Korean terms like 맥스, 퓨어데이터, VJ, 레졸룸, 노드 기반, 라이브 코딩, 공연 영상.
+description: Bridges creative code with node-based and performance tools. Writes ISF (Interactive Shader Format) shaders for VDMX, Resolume and other VJ apps and converts them to plain GLSL; generates and checks Pure Data patches from code; explains what Max/MSP/Jitter, Pure Data, vvvv, cables.gl, Notch, TiXL, ossia score, Isadora, Vuo, NodeBox and eternal are for and how to drive them with OSC/MIDI; covers VJ and mapping apps (Resolume, VDMX, MadMapper, Millumin, Modul8, Smode, Veejay), a small runnable node-graph (dataflow) engine with JSON patches in the style of eternal, frame sharing with Syphon, Spout and NDI, and live-coding languages beyond SuperCollider (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Overtone, Orca with a headless grid interpreter). Use when the user mentions ISF, VJ, visuals for a gig, Resolume, VDMX, Max patch, Pd patch, node-based, node graph, dataflow, eternal, Orca, Syphon, Spout, NDI, live coding music, or Korean terms like 맥스, 퓨어데이터, VJ, 레졸룸, 노드 기반, 라이브 코딩, 공연 영상.
 ---
 
 # Visual programming and AV tools
@@ -31,7 +31,8 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
 4. **For live video between apps** use Syphon (Mac) or Spout (Windows) on one machine, NDI across machines
    (references/frame-sharing.md).
 5. **For live-coded music** pick the language the performer knows; examples/livecoding has a starting
-   snippet for each.
+   snippet for each. For Orca, write the grid as a `.orca` text file and run it with
+   `examples/livecoding/orca_grid.py` to see its notes before opening the app (examples/livecoding/orca.md).
 
 ## Core patterns
 - ISF generator skeleton: JSON header → `void main(){ vec2 uv = isf_FragNormCoord; ... gl_FragColor = ...; }`.
@@ -48,6 +49,10 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
   the node and pushes only outputs whose value changed; `start()` evaluates once in topological order;
   the patch is JSON (`name, description, nodes[id,type,title,x,y,state], edges[from,out,to,in]`).
   Run one offline: `python3 examples/dataflow/run_patch.py examples/dataflow/av_patch.json --out p.png --wav p.wav`.
+- Orca grid, headless: `python3 examples/livecoding/orca_grid.py melody.orca --frames 64 --events --mid m.mid`.
+  Each frame runs operators row by row from a snapshot; uppercase every frame, lowercase only next to a
+  `*`; ports of an operator that ran are locked, so neighbouring letters act as data. `D4` under-left of
+  `:` gives a note every 4 frames, `C` + `T` steps through a list of notes, `U` gives Euclidean rhythms.
 
 ## Gotchas
 - ISF JSON must be strict JSON; one trailing comma and the host refuses the file.
@@ -56,11 +61,14 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
   patches from code instead of hand-editing numbers.
 - Hosts differ in GLSL versions and extensions; keep ISF code GLSL ES 1.00-compatible (no `texture()`,
   no `in/out`) unless the target host documents more.
+- Orca: a hand-placed `*` erases itself when its turn comes, so put it after the operator it should
+  trigger in reading order (below it); D/U/F bangs are locked and last the whole frame. H and I as notes
+  are A and B of the same octave, not of the next.
 - Syphon/Spout share GPU textures on one machine only; NDI goes over the network and adds codec latency.
 
 ## Where to look next
 - references/isf.md, references/tools.md, references/frame-sharing.md, references/sources.md
-- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/livecoding/,
+- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/livecoding/ (orca_grid.py, melody.orca),
   examples/dataflow/ (graph.py engine, nodes.py, av_patch.json, run_patch.py)
 
 ## Verification status
@@ -75,8 +83,14 @@ Verified headlessly by `scripts/verify.sh`:
   pitch from an FFT of the rendered audio is 220.0 Hz (A3), re-setting a value runs only that node, an
   unchanged output is not pushed, JSON save -> load -> run gives identical output, bad ports / cycles /
   a second edge into one input / unknown types are refused, editing the rule changes the picture.
+- Orca grid interpreter (added 2026-12-15; rules read from the Orca desktop source, MIT): 42 self-test
+  checks on single operators (A B L M C D F E e T X V O I Z #, port locking, upper-case output, U against
+  Bjorklund for 4 rhythms, 6 note letters to MIDI). `melody.orca` over 64 frames gives exactly C E G A
+  every 4 frames and E(3,8) on channel 1 as computed without the interpreter; the .mid round-trips through
+  our own reader; WAV has sound; controls: lowercase `d` gives no melody notes, T length 3 never plays A.
 
-Untested: the eternal web app itself (its graphs, Tone.js and three.js nodes); the ISF files inside VDMX/Resolume or any ISF host, the .pd patch inside Pure Data (Pd is not
+Untested: the Orca app (desktop or web) and real MIDI output from it, and operators R `%` `!` `?` `;` `=` `$`
+(refused by the interpreter); the eternal web app itself (its graphs, Tone.js and three.js nodes); the ISF files inside VDMX/Resolume or any ISF host, the .pd patch inside Pure Data (Pd is not
 installed here), the inlet/outlet table in pdpatch.py, Max .maxpat generation (described only), every
 snippet in examples/livecoding (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Overtone; none are
 installed), Syphon/Spout/NDI, and every commercial app named in references/tools.md.
