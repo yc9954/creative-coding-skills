@@ -49,3 +49,14 @@ Every number in SKILL.md's Verification status is printed by `scripts/verify.sh`
   `*` repeat, `@n`, destructured attributes, inline defs).
 - npm package css-doodle 0.74.0: README, LICENSE (MIT) and `src/exports/generator/index.d.ts`
   (`svg`, `image`, `prerender`), `src/generator/shapes.js` (preset shape names).
+
+## Theatre.js (2026-12-15)
+- https://theatrejs.com/docs/0.5/api/core -- `getProject(id, { state })`, `project.ready`, `sheet.object`,
+  `types.*`, `sequence.position` / `play({ rate, range, iterationCount, direction, rafDriver })`,
+  `onValuesChange`, `createRafDriver`, `val` / `onChange`.
+- https://www.theatrejs.com/docs/0.5/manual/projects -- exported state JSON passed to `getProject` in
+  production without the studio.
+- npm package @theatre/core 0.7.2 (`npm view`: licence Apache-2.0) and its `dist/index.js`: the saved-state
+  layout (`sheetsById`, `tracksByObject`, `trackIdByPropPath` with JSON-encoded paths, `BasicKeyframedTrack`
+  keyframes, `connectedRight`, bezier handle order), sequence length default 10, definitionVersion 0.4.0.
+  @theatre/dataverse `Ticker.time` (play start uses `performance.now()`).

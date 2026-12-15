@@ -1,6 +1,6 @@
 ---
 name: web-motion-ui
-description: Builds animated web UI for sites in React or plain JS/CSS - text animations (split text, blur-in, scramble, typewriter, rotating words, count-up, shiny/glitch text, scroll reveal), cursor/hover effects (trail, spark, magnet, tilt, glare, pixel transition), animated components (dock, carousels, card stacks, masonry, spotlight cards, menus), WebGL/canvas section backgrounds (aurora, silk, plasma, dot grid, particles, lightning, iridescence, hyperspeed, letter glitch, ballpit) and micro interactions (switches, buttons, loaders), using GSAP, ScrollTrigger, SplitText, Motion, OGL, matter-js, CSS scroll-driven animations, view transitions and css-doodle (generative CSS grid patterns, @svg), accessible and reduced-motion safe. Use when the user asks for React Bits style effects, GSAP or framer motion animations, a hero background, scroll animations, hover effects, css-doodle, or says 웹 인터랙션, 애니메이션 UI, 텍스트 애니메이션, 마이크로 인터랙션, 랜딩페이지 배경, 스크롤 애니메이션, 커서 효과.
+description: Builds animated web UI for sites in React or plain JS/CSS - text animations (split text, blur-in, scramble, typewriter, rotating words, count-up, shiny/glitch text, scroll reveal), cursor/hover effects (trail, spark, magnet, tilt, glare, pixel transition), animated components (dock, carousels, card stacks, masonry, spotlight cards, menus), WebGL/canvas section backgrounds (aurora, silk, plasma, dot grid, particles, lightning, iridescence, hyperspeed, letter glitch, ballpit) and micro interactions (switches, buttons, loaders), using GSAP, ScrollTrigger, SplitText, Motion, OGL, matter-js, CSS scroll-driven animations, view transitions, css-doodle (generative CSS grid patterns, @svg) and Theatre.js keyframe sequences, accessible and reduced-motion safe. Use when the user asks for React Bits style effects, GSAP or framer motion animations, a hero background, scroll animations, hover effects, css-doodle, Theatre.js, or says 웹 인터랙션, 애니메이션 UI, 텍스트 애니메이션, 마이크로 인터랙션, 랜딩페이지 배경, 스크롤 애니메이션, 커서 효과.
 ---
 
 # Web motion UI
@@ -162,6 +162,31 @@ CSS (no canvas). Details and recipes: `references/css-doodle.md`.
   raw code; in `@svg`, use `rotate(a cx cy)` or a `translate`ed `<g>`, not the `transform-origin`
   attribute (resvg ignored it here); `@n` starts at 1; large grids are real DOM nodes, keep under ~2k cells.
 
+## Theatre.js (keyframed sequences from code)
+`@theatre/core` (Apache-2.0) plays keyframed sequences; `@theatre/studio` is the visual editor that
+exports them. Without the studio, write the exported state yourself and keep it in the repo.
+`examples/vanilla/theatre-sequence.js` builds that state from a short keyframe list and plays it:
+```js
+import * as core from '@theatre/core';
+import { buildState, createScene, drawScene } from './theatre-sequence.js';
+const { project, sheet, obj } = createScene(core, buildState());   // getProject(name, { state })
+obj.onValuesChange((v) => drawScene(ctx, v, canvas.width, canvas.height));
+project.ready.then(() => sheet.sequence.play({ iterationCount: Infinity }));
+// scrubbing instead: sheet.sequence.position = scrollProgress * 4;
+```
+- State layout (definitionVersion `0.4.0`): `sheetsById[sheet].sequence.tracksByObject[object]` holds
+  `trackIdByPropPath` (keys are JSON-encoded paths: `'["x"]'`, not `'x'`) and `trackData[id]` =
+  `{ type: 'BasicKeyframedTrack', keyframes: [{ id, position, value, connectedRight, handles }] }`.
+- A segment is `cubic-bezier(left.handles[2], left.handles[3], right.handles[0], right.handles[1])`:
+  each key stores its incoming handle first and its outgoing handle second. `connectedRight: false` holds
+  the left value until the next key (step animation).
+- `play()` before `project.ready` resolves logs a warning and does nothing; await it.
+- Own frame clock (tests, offline render, a game loop): `const d = core.createRafDriver({ name })`,
+  `play({ rafDriver: d })`, then `d.tick(performance.now())` each frame. `play()` stamps its start with
+  `performance.now()`, so ticks on any other timeline (a counter from 0) jump or stall.
+- Do not copy or bundle `@theatre/studio` code into a product without checking its licence (it is not the
+  Apache-2.0 core). Use it as an editor in development and ship only the exported JSON plus core.
+
 ## Where to look next
 - references/text-animation.md · cursor-and-hover.md · scroll.md · backgrounds.md (GLSL for each
   background) · components.md · micro-interactions.md · sources.md
@@ -169,12 +194,13 @@ CSS (no canvas). Details and recipes: `references/css-doodle.md`.
   examples/lib/motion-math.js (pure math), examples/demo.html (vanilla page combining many effects)
 - examples/vanilla/css-doodle/index.html (3 seeded grid doodles) and svg/*.cssd (3 `@svg` drawings);
   references/css-doodle.md
+- examples/vanilla/theatre-sequence.js (Theatre.js state builder, reference curves, draw function)
 - Other skills: glsl-shaders (more shader technique), threejs (3D), p5js (canvas sketches).
 
 ## Verification status
 Run here on 2026-12-12 (Linux, Node 22.23, React 19.3.1, GSAP 3.15.1, @gsap/react 2.1.2, Motion 15.0.2,
 OGL 1.0.11, matter-js 0.20.0, jsdom 31.2, esbuild 0.28.2, headless-gl 8.1.6 under xvfb). `bash scripts/verify.sh` → `verify: ALL PASSED`:
-- **Build**: 22 example modules (15 TSX, 5 vanilla JS, 2 lib) compile with esbuild; `motion.css` parses;
+- **Build**: 23 example modules (15 TSX, 6 vanilla JS, 2 lib) compile with esbuild; `motion.css` parses;
   the demo page's module script bundles with its importmap specifiers aliased to the installed packages
   (every imported name exists).
 - **Math** (46 checks): e.g. count-up 0→12840 at t=.1/.25/.5 = 6420/10570/12439; dock scale 1.8/1.683/1.4/1.0
@@ -202,6 +228,14 @@ OGL 1.0.11, matter-js 0.20.0, jsdom 31.2, esbuild 0.28.2, headless-gl 8.1.6 unde
   palette. The page itself was not painted: no browser here, so `index.html`, `update()`/`export()`,
   animation and `click:update` are untested; the script screenshots the page when `CHROME_PATH` points
   at a Chromium.
+
+- **Theatre.js** (added 2026-12-15, @theatre/core 0.7.2, no studio): `test-theatre.mjs` loads the
+  hand-written state through `getProject(name, { state })` after a JSON round trip and scrubs 121 positions:
+  x (linear), y (ease-in-out bezier) and size (hold keys) match our own cubic-bezier evaluation within
+  2.1e-4; a hold key switches exactly at 1.5 s. `play({ rate: 2 })` on a manual rafDriver reaches position
+  2.000 after 1 s of ticks, ends at 4 and resolves `true`. Negative controls: path `'x'` instead of
+  `'["x"]'` leaves x at its default 240; handles in CSS order give a 39.37 px y error. An 8-frame strip
+  renders identically twice. The studio editor and playback in a real browser rAF are untested.
 
 **Not tested here**: anything in a real browser (none available; Playwright/Chromium download is
 blocked): real layout, real scrolling and ScrollTrigger start/end positions, CSS scroll-driven animations

@@ -14,6 +14,23 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: Theatre.js keyframes without the studio (web-motion-ui)
+
+- Read the @theatre/core API page and the projects page (exported state is passed to `getProject` in
+  production), then read the saved-state layout from the installed @theatre/core 0.7.2 source.
+- Added `examples/vanilla/theatre-sequence.js`: builds the saved state (definitionVersion 0.4.0) from a
+  short keyframe list, creates the sheet and object, has its own cubic-bezier reference and a draw function.
+  `scripts/test-theatre.mjs` runs it in `verify.sh`.
+- Checks: 121 scrub positions for linear, ease-in-out and hold tracks match our reference within 2.1e-4;
+  `play({ rate: 2 })` on a manual rafDriver is at 2.000 after 1 s and resolves at the end; two negative
+  controls (prop path not JSON-encoded, handles in CSS order) are caught; the frame strip is deterministic.
+- Learned: prop paths in the state are JSON strings (`'["x"]'`); each key stores its incoming handle first;
+  `play()` before `project.ready` does nothing; manual ticks must use `performance.now()` time because play
+  stamps its start with it.
+- Untested: @theatre/studio (editor, not used or copied), browser rAF playback.
+- Coverage: Theatre.js row reference to partial. Gap queue refilled (PlayCanvas, Phaser, Lygia after Orca).
+- Gallery: `gallery/web-motion-ui/theatre-sequence.png`. Next in the gap queue: Orca.
+
 ## 2026-12-15: thi.ng/umbrella, @thi.ng/geom poster (web-2d-and-cad)
 
 - Read the @thi.ng/geom README (shape factories, polymorphic operations, SVG via asSvg/svgDoc, ESM only,

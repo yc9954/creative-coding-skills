@@ -107,7 +107,7 @@ Status words used below:
 | OGL | web-3d-engines-and-dcc, web-motion-ui | verified |
 | Zdog | web-2d-and-cad | verified |
 | Oimo.js / Ammo.js | physics-simulation | reference (matter-js and own solvers verified instead) |
-| Theatre.js | web-motion-ui | reference |
+| Theatre.js | web-motion-ui | partial: @theatre/core keyframes from a hand-written saved state, checked headless; studio untested |
 | textmode.js | typography-and-textmode | partial (same effects in Python, library not run) |
 | WebGPU / WGSL (not in the list) | webgpu-wgsl | verified (Dawn on llvmpipe) |
 
@@ -215,6 +215,8 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. Theatre.js (reference only: @theatre/core sequences can be stepped headlessly)
-2. Orca (reference only: the grid language can be interpreted and checked without the app)
-3. Real-browser checks for the partial rows (blocked here: browser downloads are disabled in this environment; needs a checker with a browser)
+1. Orca (reference only: the grid language can be interpreted and checked without the app)
+2. PlayCanvas (reference only: the npm engine may run scene and animation logic in Node with its null graphics device; check before relying on it)
+3. Phaser (reference only: try its HEADLESS renderer under jsdom for scene and physics steps)
+4. Lygia (reference only: read its function docs and licence, write own GLSL in the same style and compile it with glslangValidator)
+5. Real-browser checks for the partial rows (blocked here: browser downloads are disabled in this environment; needs a checker with a browser)

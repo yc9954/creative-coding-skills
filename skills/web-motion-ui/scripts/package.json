@@ -7,6 +7,7 @@
     "@gsap/react": "^2.1.2",
     "@napi-rs/canvas": "^1.2.1",
     "@resvg/resvg-js": "2.6.2",
+    "@theatre/core": "^0.7.2",
     "css-doodle": "0.74.0",
     "esbuild": "^0.28.2",
     "gl": "^8.1.6",
