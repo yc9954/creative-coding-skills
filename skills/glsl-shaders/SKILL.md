@@ -1,6 +1,6 @@
 ---
 name: glsl-shaders
-description: Writes, validates, renders and ports GLSL fragment shaders for creative coding — ShaderToy-style mainImage shaders, 2D/3D signed distance fields (SDF), raymarching with soft shadows and AO, noise (value, gradient, simplex, Voronoi/Worley, fBm, domain warping), cosine palettes, tone mapping, kaleidoscopes, Truchet tiles, plasma, metaballs, tunnels and feedback/multipass buffers. Includes a headless renderer (PNG stills and sequences) and a validator for GLSL ES 1.00 + 3.00, plus porting recipes to plain WebGL, three.js ShaderMaterial, p5.js createShader/createFilterShader, TouchDesigner GLSL TOP, ISF, Hydra, glslViewer, KodeLife and HLSL, a Shader Park sculpture-to-GLSL compiler and a vertexshaderart-style renderer. Use when the user mentions a shader, GLSL, fragment shader, pixel shader, ShaderToy, Shader Park, vertexshaderart, glslViewer, KodeLife, HLSL, ShaderTool, raymarching, SDF, distance field, procedural texture, noise shader, generative pattern on the GPU, or 셰이더 / 프래그먼트 셰이더 / 레이마칭.
+description: Writes, validates, renders and ports GLSL fragment shaders for creative coding — ShaderToy-style mainImage shaders, 2D/3D signed distance fields (SDF), raymarching with soft shadows and AO, noise (value, gradient, simplex, Voronoi/Worley, fBm, domain warping), cosine palettes, tone mapping, kaleidoscopes, Truchet tiles, plasma, metaballs, tunnels and feedback/multipass buffers. Includes a headless renderer, a GLSL ES 1.00/3.00 validator, a Lygia-style #include resolver, plus porting recipes to plain WebGL, three.js ShaderMaterial, p5.js createShader/createFilterShader, TouchDesigner GLSL TOP, ISF, Hydra, glslViewer, KodeLife and HLSL, a Shader Park sculpture-to-GLSL compiler and a vertexshaderart-style renderer. Use when the user mentions a shader, GLSL, fragment shader, pixel shader, ShaderToy, Shader Park, Lygia, vertexshaderart, glslViewer, KodeLife, HLSL, ShaderTool, raymarching, SDF, distance field, procedural texture, noise shader, generative pattern on the GPU, or 셰이더 / 프래그먼트 셰이더 / 레이마칭.
 ---
 
 # GLSL shaders (ShaderToy-style, portable)
@@ -16,6 +16,8 @@ description: Writes, validates, renders and ports GLSL fragment shaders for crea
 - Desktop live coding in glslViewer (terminal, one `.frag` with `BUFFER_n` / `DOUBLE_BUFFER_n` passes,
   `-E screenshot`) or KodeLife: wrap a `mainImage` shader with `scripts/port-host.mjs`, check a
   glslViewer-style multipass file headlessly with `scripts/glslviewer-render.mjs`; see `references/glslviewer-kodelife.md`.
+- Shader code split into `#include` modules (Lygia-style: one function per file, `FNC_` guards, option
+  defines): flatten with `scripts/glsl-include.mjs`; see `references/modular-glsl.md` and its license note.
 - Not for scene graphs with meshes/cameras/lights — use the threejs skill (it can host these shaders);
   not for CPU canvas drawing — use the p5js skill.
 
@@ -33,6 +35,8 @@ node scripts/port-host.mjs my.frag --to glslviewer --out my.gv.frag    # or --to
 node scripts/glslviewer-render.mjs my.gv.frag --time 3 --out gv.png    # glslViewer-style passes, headless
 node scripts/glsl-to-hlsl.mjs my.frag --out my.hlsl   # HLSL pixel shader for ShaderTool / D3D11 / Unity / Unreal
 python3 scripts/hlsl_roundtrip.py /tmp/hlsl           # pixel check of the HLSL ports via glslang + spirv-cross
+node scripts/glsl-include.mjs scene.frag --out flat.frag -I . -D FBM_OCTAVES=3  # resolve #include modules
+bash scripts/check_modular.sh                   # guards, options, cycles in examples/modular/
 bash scripts/verify.sh                          # re-check every example -> gallery/glsl-shaders/
 ```
 Shader file contract (same as ShaderToy's Image tab):
@@ -108,6 +112,9 @@ Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 s
   project's parameters are called (`time`, `resolution`, `prevFrame` in published sketches). Its sketches are
   `#version 150`: use `texture()` and an `out vec4`, not `texture2D`/`gl_FragColor`. `glslviewer-render.mjs` picks
   a pass order that the glslViewer wiki doesn't state.
+- `#include` modules: set an option define **before** the include (the library's `#ifndef` default wins
+  otherwise); `-D` on `glsl-include.mjs` beats both. Without `FNC_` guards a diamond include gives
+  `function already has a body`. Lygia itself is non-commercial (Prosperity 3.0.0) unless you hold its Patron license.
 - Performance: cost = pixels × per-pixel work. Lower loop counts, octaves and raymarch steps first;
   render at half resolution and upscale for heavy scenes; avoid branches that diverge per pixel.
 
@@ -122,13 +129,15 @@ Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 s
 - `references/vertexshaderart.md` — vertexId-only drawing: contract, id-to-shape patterns, modes, gotchas.
 - `references/glslviewer-kodelife.md` — glslViewer uniforms, defines, one-file passes, console export; KodeLife parameters.
 - `references/hlsl-porting.md` — GLSL → HLSL table (matrix order, `mod`, casts, `SV_Position` flip), ShaderTool notes, round-trip check and its blind spot.
+- `references/modular-glsl.md` — Lygia's file/guard/option conventions, its license, `glsl-include.mjs`, writing a module.
 - `references/porting.md` — ShaderToy ↔ WebGL1/2 ↔ three.js ↔ p5.js 2.x ↔ TouchDesigner ↔ ISF ↔ Hydra.
 - `references/sources.md` — URLs read while writing this skill.
 - `examples/` — `domain-warp-fbm`, `sdf-2d-shapes`, `voronoi-cells`, `raymarch-scene`, `sdf-3d-blobs`,
   `kaleidoscope`, `truchet`, `plasma-palette`, `metaballs`, `tunnel`, `feedback/{bufA,image}`,
   `shader-park/coral-bloom.sp.js` (Shader Park sculpture), `vertexshaderart/{phyllotaxis-bloom,harmonograph-strip}.vert`,
-  `glslviewer/ink-swirl.frag` (BUFFER_0 + DOUBLE_BUFFER_0 in one file).
-- Scripts: `render.mjs` (headless renderer), `sp-to-frag.mjs` (Shader Park compiler + port), `vsa-render.mjs` (vertex shader art), `port-host.mjs` (glslViewer / KodeLife wrappers), `glslviewer-render.mjs` (glslViewer-style multipass stand-in), `glsl-to-hlsl.mjs` + `hlsl_roundtrip.py` (HLSL port and its pixel check), `validate.sh`, `lint_es1.py`, `port_check.sh`, `verify.sh`.
+  `glslviewer/ink-swirl.frag` (BUFFER_0 + DOUBLE_BUFFER_0 in one file), `modular/ink-rings.frag` + `modular/lib/`
+  (our own Lygia-style module library: math, space, generative, color, sdf, draw).
+- Scripts: `render.mjs` (headless renderer), `sp-to-frag.mjs` (Shader Park compiler + port), `vsa-render.mjs` (vertex shader art), `port-host.mjs` (glslViewer / KodeLife wrappers), `glslviewer-render.mjs` (glslViewer-style multipass stand-in), `glsl-to-hlsl.mjs` + `hlsl_roundtrip.py` (HLSL port and its pixel check), `glsl-include.mjs` + `check_modular.sh` (#include resolver and its checks), `validate.sh`, `lint_es1.py`, `port_check.sh`, `verify.sh`.
 
 ## Verification status
 Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run, glslangValidator), 2026-12-12:
@@ -163,6 +172,13 @@ Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run, glslangValidat
   `sdf-2d-shapes` (10.6) and `domain-warp-fbm` (46.6), no `SV_Position` flip (40.7). Sheet:
   `gallery/glsl-shaders/hlsl-roundtrip.png` (inspected). Blind spot: glslang maps HLSL `fmod` to `OpFMod`, so a
   fmod-for-mod mistake is not visible here. Not run: ShaderTool (Windows app), fxc/dxc, a D3D11 device, Unity/Unreal.
+- Modular GLSL (2026-12-15): `check_modular.sh` passes. All 11 files in `examples/modular/lib/` carry the header and
+  their `FNC_<NAME>` guard and compile alone (ES 1.00 + 3.00); `ink-rings.frag` resolves to 12 files / 237 lines,
+  validates and renders (`gallery/glsl-shaders/modular-ink-rings.png`, inspected). With every include inlined
+  (4 copies of `hash21.glsl`) the guards keep one definition and pixels are identical; with guards stripped
+  glslangValidator fails with `'hash21' : function already has a body`. `-D FBM_OCTAVES=6` is byte-identical to the
+  scene's default, `FBM_OCTAVES=1` changes 97.0% of pixels and `FBM_NOISE_FNC=ridge` 97.8%; a cycle and a missing file
+  are reported. Not run: Lygia itself (not vendored, for license reasons), lygia.xyz's `resolveLygia`, bundler plugins.
 - Rendering uses WebGL1/ES 1.00 (headless-gl); ES 3.00 is compile-checked only.
 - Reference-only (not executed here): the JS host snippets in `porting.md` (plain WebGL2 page, p5.js,
   TouchDesigner network setup, ISF host, Hydra) and the reaction–diffusion/particle notes in

@@ -41,7 +41,7 @@ Status words used below:
 | Phaser | physics-simulation | partial |
 | canvas-sketch | web-2d-and-cad | verified (shim run in Node) |
 | AsyncGraphics | native-frameworks | partial (Swift/Metal, not run here; same Graphic chain model runs in our NumPy engine with a 26-check self-test) |
-| Lygia | webgpu-wgsl | reference |
+| Lygia | glsl-shaders, webgpu-wgsl | partial (conventions applied to our own #include module library, resolved and compile/render-checked; Lygia itself not vendored for licence reasons) |
 | Fragment.tools | web-2d-and-cad | partial (2d sketch format run through a lifecycle shim and checked; the Fragment CLI/GUI and its shader renderer not run) |
 
 ### Visual programming languages
@@ -215,5 +215,4 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. Lygia (reference only: read its function docs and licence, write own GLSL in the same style and compile it with glslangValidator)
-2. Real-browser checks for the partial rows (blocked here: browser downloads are disabled in this environment; needs a checker with a browser)
+1. Real-browser checks for the partial rows (blocked here: browser downloads are disabled in this environment; needs a checker with a browser)

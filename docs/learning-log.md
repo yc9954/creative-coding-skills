@@ -14,6 +14,27 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: Lygia-style #include modules for GLSL, without Lygia's code (glsl-shaders)
+
+- Read Lygia's README.md, DESIGN.md and LICENSE.md. Its licence is Prosperity 3.0.0 (noncommercial,
+  30-day commercial trial) plus a Patron licence, so nothing from it was copied.
+- Added our own module library `examples/modular/lib/` (11 files: consts, rotate2d, centerUV, hash21,
+  valueNoise, ridge, fbm with octave/gain/lacunarity/noise options, cosinePalette, circleSDF, stroke) in
+  Lygia's layout, the scene `examples/modular/ink-rings.frag`, the resolver `scripts/glsl-include.mjs`
+  (relative and -I lookup, -D overrides, dedupe, cycle and missing-file errors), `scripts/check_modular.sh`
+  wired into `verify.sh`, `references/modular-glsl.md`; render in `gallery/glsl-shaders/modular-ink-rings.png`.
+- Checked: every lib file has the header and an `FNC_<NAME>` guard and compiles alone in ES 1.00 and 3.00;
+  the scene resolves to 12 files and validates and renders; with all 4 copies of hash21 inlined the guards
+  keep pixels identical, and with guards stripped glslangValidator reports `function already has a body`;
+  `FBM_OCTAVES=6` matches the default byte for byte, `FBM_OCTAVES=1` and `FBM_NOISE_FNC=ridge` change
+  97.0% and 97.8% of pixels.
+- Learned: options only work when defined before the include, which is why the scene guards its own
+  `#define` so a resolver `-D` can still win.
+- Untested: Lygia itself, lygia.xyz's `resolveLygia`, bundler plugins (vite, esbuild, webpack).
+- Coverage: Lygia row reference -> partial.
+
+Next in the gap queue: Real-browser checks (blocked here).
+
 ## 2026-12-15: Phaser 4 Arcade Physics in Node, drawn by Phaser itself (physics-simulation)
 
 - Read the installed phaser@4.3.0 (MIT): README, `CreateRenderer.js`, `Game.step` / `headlessStep`,

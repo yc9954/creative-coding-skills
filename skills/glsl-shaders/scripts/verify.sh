@@ -6,7 +6,9 @@
 # examples/vertexshaderart/ with vsa-render.mjs, and fail on any compile error,
 # static sequence or blank image (grayscale stddev < 3). When spirv-cross is installed, it also ports every
 # example to HLSL with glsl-to-hlsl.mjs and checks it pixel-for-pixel through glslang's HLSL front end
-# (hlsl_roundtrip.py, with three deliberately wrong ports that must differ).
+# (hlsl_roundtrip.py, with three deliberately wrong ports that must differ). It also resolves the Lygia-style
+# #include library in examples/modular/ with glsl-include.mjs and runs check_modular.sh (guards, options,
+# a guard-stripped negative control, cycle and missing-file errors).
 # Usage: scripts/verify.sh [outdir]   (default: <repo>/gallery/glsl-shaders)
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"; skill="$(dirname "$here")"
@@ -115,6 +117,8 @@ if command -v spirv-cross >/dev/null && command -v spirv-dis >/dev/null; then
     cp "$snip/hlsl/hlsl-roundtrip.png" "$out/hlsl-roundtrip.png" && imgs+=("$out/hlsl-roundtrip.png")
   else echo "FAIL hlsl round trip"; fail=1; fi
 else echo "SKIPPED hlsl round trip (spirv-cross / spirv-dis not installed; apt-get install spirv-cross spirv-tools)"; fi
+echo "== modular GLSL (Lygia-style #include library in examples/modular/lib, glsl-include.mjs resolver, check_modular.sh)"
+if bash "$here/check_modular.sh" "$out"; then imgs+=("$out/modular-ink-rings.png"); else echo "FAIL modular"; fail=1; fi
 echo "== blank check (grayscale stddev >= 3)"
 python3 - "${imgs[@]}" <<'PY' || fail=1
 import sys

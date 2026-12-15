@@ -17,7 +17,8 @@
   filters) for GLSL and HLSL, with WGSL (and Metal/CUDA) ports that are less complete.
 - WGSL usage: copy the needed functions into your shader (they are self-contained), or use the newer
   WESL (`.wesl`) version with a linker (`npm install lygia`, `import lygia::...`). The GLSL side uses
-  `#include` resolved locally or with `resolveLygia()` from lygia.xyz.
+  `#include` resolved locally or with `resolveLygia()` from lygia.xyz. The glsl-shaders skill shows the same
+  layout with its own modules and a local resolver (`examples/modular/`, `references/modular-glsl.md`).
 - License: Prosperity License (non-commercial) + Patron License for sponsors; check before using in
   paid work, and `color/mixBox` has its own non-commercial terms.
 

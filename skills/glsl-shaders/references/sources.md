@@ -68,3 +68,9 @@
 - https://raw.githubusercontent.com/terkelg/awesome-creative-coding/master/README.md — ShaderTool entry: "Modern shader IDE for programmers and FX artists", Windows.
 - https://store.steampowered.com/app/314720/ — ShaderTool store page: developers, publisher, release date, Windows 7/8/8.1 + DX11 / OpenGL 4.3, HLSL/GLSL editors, node pipeline, audio input, export for DirectX/OpenGL apps, "FINAL STATUS".
 - HLSL semantics in the mapping table (row-filled matrix constructors, component-wise `*`, `fmod` sign) were checked empirically with glslangValidator's HLSL front end, spirv-dis and spirv-cross in this repo, not taken from prose.
+
+## Lygia-style modular GLSL (2026-12-15)
+- https://raw.githubusercontent.com/patriciogonzalezvivo/lygia/main/README.md — how to include it, local clone vs the lygia.xyz resolver (`resolveLygia`, `resolveLygiaAsync`, versioned paths), bundler plugins, dual license and how sponsors/contributors get the Patron license.
+- https://raw.githubusercontent.com/patriciogonzalezvivo/lygia/main/LICENSE.md — Prosperity Public License 3.0.0: noncommercial use, a 30-day commercial trial per company.
+- https://raw.githubusercontent.com/patriciogonzalezvivo/lygia/main/DESIGN.md — one function per file, collection files, multi-language files, header fields, `FNC_` guards, `#define` options prefixed with the function name, argument order.
+No Lygia code was copied; `examples/modular/lib/` is written for this repo.
