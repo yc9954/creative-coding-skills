@@ -6,7 +6,7 @@ HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
 OUT="$ROOT/gallery/projection-mapping"; mkdir -p "$OUT"
 cd "$HERE"
 python3 -c 'import numpy, PIL' 2>/dev/null || { echo "need: pip install numpy pillow"; exit 1; }
-for e in corner_pin edge_blend graycode_calibrate table_space; do
+for e in corner_pin edge_blend graycode_calibrate table_space lightform_scan; do
   echo "== $e"; python3 "examples/$e.py" --out "$OUT/$e.png"
   python3 "$ROOT/scripts/check_image.py" "$OUT/$e.png"
 done

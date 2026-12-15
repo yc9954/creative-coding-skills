@@ -7,3 +7,9 @@
 
 Everything numeric in the examples (homography error, blend sum, Gray-code recovery error) is
 computed by the code here, not quoted from a source.
+
+Lightform workflow (`examples/lightform_scan.py`, the Lightform section of tools.md):
+- Lightform home page (product line, Scan / Create / Publish, closure notice): https://lightform.com/
+- Lightform blog, "Top 5 things to know about Lightform projected AR" (visible structured light, scan timing, projector-camera stereo, colour + depth selection): https://lightform.com/blog/top-5-things-to-know-about-lightform-projected-ar
+- SIGGRAPH 2018 Labs, Factura, "Lightform" (dense correspondence after Yamazaki et al. 2011, projector image, Canny "TRON" effect, magic wand style tools, Shadertoy GLSL): https://history.siggraph.org/wp-content/uploads/2022/06/2018-Labs-Factura_Lightform.pdf
+- awesome-creative-coding, Lightform entry: https://github.com/terkelg/awesome-creative-coding

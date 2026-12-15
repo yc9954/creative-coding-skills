@@ -143,7 +143,7 @@ turtle programs (trampolined runner, run as you type) are covered by our own run
 | Puck.js, BeagleBoard, Phidgets | physical-computing | partial (Puck.js beacon run against an Espruino stand-in and decoded; Phidgets and libgpiod examples self-tested without hardware) |
 | Makey Makey, Leap Motion | physical-computing, computer-vision-input | reference |
 | AxiDraw | plotter-svg | verified (plot-ready SVG checks) |
-| Lightform | projection-mapping | gap (the same structured-light calibration is verified in projection-mapping) |
+| Lightform | projection-mapping | partial (own scan -> projector image -> magic wand -> Canny edge pipeline verified on a simulated rig; Lightform hardware and Creator untested, company closed 2022) |
 | OSC, MIDI files, Art-Net, sACN, COBS, SLIP | physical-computing | verified (loopback and cross-checks) |
 
 ### Other tools
@@ -213,6 +213,5 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. Lightform (projection-mapping hardware workflow)
-2. Real-browser checks for the partial rows (needs a browser in the checker)
-3. Sound commands of live-coding playgrounds (LiveCodeLab `play` patterns) on an offline audio render
+1. Real-browser checks for the partial rows (needs a browser in the checker)
+2. Sound commands of live-coding playgrounds (LiveCodeLab `play` patterns) on an offline audio render

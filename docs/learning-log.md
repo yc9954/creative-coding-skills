@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: Lightform, scan a scene and map effects in projector pixels (projection-mapping)
+- Added: `examples/lightform_scan.py` (simulated projector + camera rig: Gray-code capture with ambient light, projector shadows and noise; decode; triangulation into a projector-view photo and depth map; magic wand on colour and depth; own Canny edge detector; striped mask fills and edge glow seen by the camera; wall-only corner-pin masks as the negative control), a Lightform section in `references/tools.md`, SKILL.md lines, verify loop entry, `gallery/projection-mapping/lightform_scan.png`
+- Sources: lightform.com, Lightform blog "Top 5 things to know about Lightform projected AR", SIGGRAPH 2018 Labs paper on Lightform, awesome-creative-coding entry
+- Checked: 32 patterns decode 47832 of 47832 lit camera pixels, median 0.40 px error, no false decodes in shadow; 96.3% of projector pixels get depth, median error 12.8 mm (95th pct 33.3 mm); magic-wand IoU orange box 0.915, blue box 0.985, ball 0.907; Canny 91.0% precision, 91.6% recall against object and texture edges; corner-pin masks score lower on every object (ball 0.498); 6-panel sheet not blank and viewed. Untested: Lightform devices and Creator (company closed 2022-08-12), a real projector and camera
+- Coverage: Lightform gap -> partial; gap queue item removed
+
 ## 2026-12-15: LiveCodeLab and Shelly, run-as-you-type playgrounds (sound-and-livecoding)
 - Added: `examples/livecode-playgrounds/` with a LiveCodeLab-style language (`lcl-lang.mjs`: own recursive-descent parser for tab blocks, inlinable calls chained with `>>`, `times with`, if/then/else, lambdas, lazy `<app>`, lists, doOnce/✓; interpreter with child scopes and block-as-argument; beat clock with LiveCodeLab's pulse/wave formulas; own software renderer) and a Shelly-style turtle language (`turtle-lang.mjs`: own syntax, trampolined runner, step budget, fill blocks), a shared rasterizer/PNG writer, two example programs, `references/livecode-playgrounds.md`, SKILL.md lines, verify step 9, 2 gallery renders
 - Sources: awesome-creative-coding entries, livecodelab.net, LiveCodeLab README, LICENSE, package.json, livelangv2 grammar and interpreter, matrix/time/scope command files, shelly.dev, SoftwareMill's "Shelly under the hood"

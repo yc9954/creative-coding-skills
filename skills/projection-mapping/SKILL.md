@@ -1,6 +1,6 @@
 ---
 name: projection-mapping
-description: Projection mapping for tables, walls and objects. Corner pin / keystone via homography (Python + browser CSS matrix3d), authoring content in physical centimetres, multi-projector edge blending with gamma-correct Bourke ramps (Python + GLSL), Gray-code structured-light calibration, throw ratio / pixel density / lux calculator, anamorphic table content in the Le Petit Chef style. Use for projection mapping, 프로젝션 매핑, 테이블 매핑, table projection, dinner show, keystone, corner pin, warp, edge blend, 엣지 블렌딩, projector calibration, 프로젝터 설치, structured light, anamorphic, MadMapper/Resolume/TouchDesigner mapping prep.
+description: Projection mapping for tables, walls and objects. Corner pin / keystone via homography (Python + browser CSS matrix3d), authoring content in physical centimetres, multi-projector edge blending with gamma-correct Bourke ramps (Python + GLSL), Gray-code structured-light calibration, throw ratio / pixel density / lux calculator, anamorphic table content in the Le Petit Chef style, Lightform-style scan (projector-view depth, magic-wand masks, Canny edge effects). Use for projection mapping, 프로젝션 매핑, 테이블 매핑, table projection, dinner show, keystone, corner pin, warp, edge blend, 엣지 블렌딩, projector calibration, 프로젝터 설치, structured light, anamorphic, Lightform, projector camera scan, magic wand mask, MadMapper/Resolume/TouchDesigner mapping prep.
 ---
 
 # Projection mapping
@@ -17,7 +17,8 @@ laptop with no install beyond `pip install numpy pillow`.
 | Two or more projectors side by side | `examples/edge_blend.py`, `templates/edge_blend.frag` |
 | Calibrate with a camera instead of by hand | `examples/graycode_calibrate.py` (swap `capture()` for a real grab) |
 | Choose projector / mounting height | `examples/throw_calc.py --width-cm 180 --ratio 1.2 --res 1920x1200 --lumens 4800` |
-| Theory, Le Petit Chef notes, non-flat surfaces | `references/concepts.md`; tool names in `references/tools.md` |
+| Scan a scene, then mask objects and draw edge effects in projector pixels (Lightform-style) | `examples/lightform_scan.py` (swap `capture()` for a real camera) |
+| Theory, Le Petit Chef notes, non-flat surfaces | `references/concepts.md`; tool names and the Lightform workflow in `references/tools.md` |
 
 ## Workflow
 1. **Measure the surface** in cm and decide px/cm for authoring (6 to 10 px/cm is plenty for a table).
@@ -47,6 +48,6 @@ Browser: `scripts/cornerpin.js` → `homography`, `applyH`, `cssMatrix3d(w, h, c
 to 1.000000 in linear light (naive ramp dips to 0.435); simulated Gray-code calibration with blur,
 ambient light and noise recovers the homography to 0.66 px mean / 0.73 px max error; table-space
 round trip 3e-14 cm; JS and Python homographies agree to 1e-13 and produce the same CSS string;
-`cornerpin.html` script parses; `edge_blend.frag` compiles as GLSL ES 1.00 (glslangValidator).
-**Not tested:** a real projector or camera, `cornerpin.html` in a real browser (no browser here),
+`cornerpin.html` script parses; Lightform-style scan on a simulated projector + camera rig decodes 100% of lit camera pixels at 0.40 px median error, depth error median 12.8 mm, magic-wand masks IoU 0.907 to 0.985, Canny edges 91% precision and 91.6% recall, and beats a wall-only corner-pin mask on every object (ball IoU 0.907 vs 0.498); `edge_blend.frag` compiles as GLSL ES 1.00 (glslangValidator).
+**Not tested:** a real projector or camera, Lightform hardware and Lightform Creator (company closed in 2022), `cornerpin.html` in a real browser (no browser here),
 the shader on real hardware, any MadMapper/Resolume/TouchDesigner project file.
