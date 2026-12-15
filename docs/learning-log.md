@@ -14,6 +14,27 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: ChucK run offline and measured (visual-programming-and-av-tools)
+
+- ChucK was a snippet written from memory. Ubuntu ships chuck 1.5.2.1, so it was installed with apt-get
+  and run. Read the ChucK pages on time, spork and command-line options, the FLOSS manual chapter on
+  writing to disk and the rec.ck example.
+- Added `examples/livecoding/chuck/polyrhythm.ck` (written here: two sporked shreds, 3 and 4 notes per
+  1.2 s bar, seeded pentatonic pitches, every note printed with its sample; `clicks` and `tone` test
+  modes) and `check_chuck.py`, run from `verify.sh` when `chuck` is installed; spectrogram in
+  `gallery/visual-programming-and-av-tools/chuck_polyrhythm.png`.
+- Checked: test tone 440.000 Hz at 0.5000; two click shreds land on exactly samples 1000, 1500, 2000,
+  3000, 4000, summing to 1.0 at 3000; 21 notes at exactly k*17640 and k*13230 samples; each voice's
+  frequency band has one onset per note 27 to 50 samples later (the 2 ms attack), half-step-shifted grid
+  0 matches; 21/21 pitch peaks; same seed byte-identical, another seed keeps the rhythm.
+- Learned: a shred's own UGens leave the graph when it ends, before the sample it just set is computed,
+  so the last click of a shred vanished until it waited one more sample (the check keeps a control run
+  without that wait). `file.ck:a:b` passes arguments, read with `me.arg(i)`.
+- Untested: real-time audio, miniAudicle, chugins, Chunity, WebChucK; `beeps.ck` (an endless loop).
+- Coverage: ChucK row reference -> verified.
+
+Next in the gap queue: Real-browser checks (blocked here); until then, another thin row that can run here.
+
 ## 2026-12-15: Csound rendered offline and measured (visual-programming-and-av-tools)
 
 - Csound was a snippet written from memory. Ubuntu ships csound 6.18, so it was installed with apt-get

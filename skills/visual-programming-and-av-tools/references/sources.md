@@ -41,3 +41,11 @@ The interpreter was written for this repo from these rules; no Orca code is copi
 - https://csound.com/manual/invoke/cs-options-by-category/ — -o, -W, -d, -m, --omacro, --smacro (a stored copy of the Csound 7 manual; the installed csound is 6.18 and accepted every flag used).
 - Ubuntu package csound 1:6.18.1 (installed with apt-get): `csound --version` reports 6.18; the csound-doc HTML manual files were not present on disk.
 
+
+## ChucK (2026-12-15)
+- https://chuck.stanford.edu/doc/language/time.html — `now`, durations (samp, ms, second), chucking a duration to `now` suspends the shred.
+- https://chuck.stanford.edu/doc/language/spork.html — `spork ~ f()`, child shreds exit with their parent, sample-synchronous non-preemptive scheduling, `me.yield()`.
+- https://chuck.stanford.edu/doc/program/options.html — `--silent` (no real-time audio, `now` still works; for rendering to file), `--srate:N`, `--halt` default.
+- https://archive.flossmanuals.net/chuck/ch012_writing-to-disk.html — `dac => Gain g => WvOut w => blackhole;`, rec.ck, `--silent` for faster-than-real-time recording.
+- https://www.cs.princeton.edu/~prc/ChucKU/Code/CanonicalReleaseChucKExamples/basic/rec.ck — `me.arg(0)` file name, `w.wavFilename`.
+- Not from a page: `Math.srandom`, `Math.random2`, `Std.mtof`, `Std.atoi`, `me.args()`, `closeFile()` and the lost last sample of an ending shred were tried directly against the Ubuntu chuck 1.5.2.1 package (installed with apt-get); the stdlib page opened only lists class names.

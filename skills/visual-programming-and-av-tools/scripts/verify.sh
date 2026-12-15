@@ -3,7 +3,9 @@
 # builds + checks the generated Pure Data patch, runs the eternal-style dataflow graph self-test, and runs
 # an Orca grid patch headless with its own interpreter (notes checked, MIDI/WAV written, roll rendered), and,
 # when the `csound` command is installed (apt-get install csound), renders the Csound examples offline and
-# checks pitch, FM sidebands against Bessel functions, Euclidean onsets and seeded determinism.
+# checks pitch, FM sidebands against Bessel functions, Euclidean onsets and seeded determinism, and, when
+# `chuck` is installed (apt-get install chuck), runs the ChucK polyrhythm with --silent and checks sample-exact
+# clicks from two shreds, note onsets per voice, pitch and seeded determinism.
 # Usage: bash scripts/verify.sh [outdir]   (default <repo>/gallery/visual-programming-and-av-tools)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
@@ -56,6 +58,12 @@ if command -v csound >/dev/null; then
   [ "${PIPESTATUS[0]}" -eq 0 ]
   python3 "$ROOT/scripts/check_image.py" "$OUT/csound_euclid_fm.png"
 else echo "SKIPPED Csound (csound not installed; apt-get install csound)"; fi
+echo "== ChucK (examples/livecoding/chuck: polyrhythm.ck run with --silent, recorded with WvOut, audio measured)"
+if command -v chuck >/dev/null; then
+  python3 -I examples/livecoding/chuck/check_chuck.py --png "$OUT/chuck_polyrhythm.png" 2>&1 | grep -v -e RuntimeWarning -e "Z = 10"
+  [ "${PIPESTATUS[0]}" -eq 0 ]
+  python3 "$ROOT/scripts/check_image.py" "$OUT/chuck_polyrhythm.png"
+else echo "SKIPPED ChucK (chuck not installed; apt-get install chuck)"; fi
 rm -rf "$TMP"
-echo "SKIPPED running the patch in Pure Data, the eternal web app, ISF in a VJ host, the Orca app itself, and the other examples/livecoding snippets except Csound (not installed here)"
+echo "SKIPPED running the patch in Pure Data, the eternal web app, ISF in a VJ host, the Orca app itself, and the other examples/livecoding snippets except Csound and ChucK (not installed here), and ChucK with real-time audio"
 echo "verify: ALL PASSED"

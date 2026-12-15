@@ -35,7 +35,9 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
    `examples/livecoding/orca_grid.py` to see its notes before opening the app (examples/livecoding/orca.md).
    Csound renders offline with no audio device: `csound -d -m0 --omacro:SEED=7 -o out.wav piece.csd`;
    `examples/livecoding/csound/euclid_fm.csd` builds a whole piece at i-time (a conductor instrument loops
-   over steps and calls `schedule`), so the score is one line.
+   over steps and calls `schedule`), so the score is one line. ChucK also runs without a sound card:
+   `chuck --silent --srate:44100 polyrhythm.ck:out.wav:7` (`file.ck:arg:arg` passes arguments, read with
+   `me.arg(i)`); `examples/livecoding/chuck/polyrhythm.ck` records `dac => WvOut w => blackhole`.
 
 ## Core patterns
 - ISF generator skeleton: JSON header → `void main(){ vec2 uv = isf_FragNormCoord; ... gl_FragColor = ...; }`.
@@ -60,6 +62,10 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
   amplitude amp*|J_k(ndx)|; `seed N` (N != 0) fixes `random`; `--omacro:NAME=VAL` / `--smacro:NAME=VAL`
   set orchestra / score macros from the command line, and `#ifdef` in the score picks a test section.
   `prints` lines in the log are an easy way to check generated events against the audio.
+- ChucK: each `spork ~ f()` is a shred with its own clock; `step => now` suspends it until then, and the
+  VM interleaves shreds sample-exactly, so two loops of 0.4 s and 0.3 s stay a 3-against-4 polyrhythm with
+  no shared clock. `Math.srandom(seed)` fixes `Math.random2`; `<<< "NOTE", (now/samp)$int >>>` prints the
+  exact sample of each event. Children end when the parent shred ends, so the parent waits for the piece.
 
 ## Gotchas
 - ISF JSON must be strict JSON; one trailing comma and the host refuses the file.
@@ -71,11 +77,13 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
 - Orca: a hand-placed `*` erases itself when its turn comes, so put it after the operator it should
   trigger in reading order (below it); D/U/F bangs are locked and last the whole frame. H and I as notes
   are A and B of the same octave, not of the next.
+- ChucK: UGens declared inside a shred leave the graph when the shred ends, before the sample it just set
+  is computed, so a shred whose last act is `x => imp.next` is never heard; advance `1::samp => now` first.
 - Syphon/Spout share GPU textures on one machine only; NDI goes over the network and adds codec latency.
 
 ## Where to look next
 - references/isf.md, references/tools.md, references/frame-sharing.md, references/sources.md
-- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/livecoding/ (orca_grid.py, melody.orca, csound/euclid_fm.csd + check_csound.py),
+- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/livecoding/ (orca_grid.py, melody.orca, csound/euclid_fm.csd + check_csound.py, chuck/polyrhythm.ck + check_chuck.py),
   examples/dataflow/ (graph.py engine, nodes.py, av_patch.json, run_patch.py)
 
 ## Verification status
@@ -101,9 +109,16 @@ Verified headlessly by `scripts/verify.sh`:
   the E(5,16) steps, all in A major pentatonic; 20 onsets found in the audio within 4.5 ms of them (the pattern
   rotated one step matches 0); 20/20 have a spectral peak at the printed pitch; SEED=7 twice is byte-identical,
   SEED=8 keeps the rhythm and changes the pitches. Spectrogram: `gallery/visual-programming-and-av-tools/csound_euclid_fm.png`.
+- ChucK 1.5.2.1 (Ubuntu package, added 2026-12-15): `check_chuck.py` runs `polyrhythm.ck` with `--silent`. Test
+  tone 440.000 Hz at amplitude 0.5000; two click shreds give non-zero samples at exactly 1000, 1500, 2000, 3000,
+  4000 with 1.0 at 3000 (both shreds on one sample); control without the 1-sample hold loses 4000 and half of
+  3000. The piece prints 21 notes at exactly k*17640 and k*13230 samples, all C major pentatonic; each voice's
+  band has one onset per note 27 to 50 samples after it (2 ms attack), the half-step-shifted grid matches 0;
+  21/21 pitch peaks; seed 7 twice is byte-identical, seed 8 keeps the rhythm. `gallery/.../chuck_polyrhythm.png`.
 
 Untested: the Orca app (desktop or web) and real MIDI output from it, and operators R `%` `!` `?` `;` `=` `$`
 (refused by the interpreter); the eternal web app itself (its graphs, Tone.js and three.js nodes); the ISF files inside VDMX/Resolume or any ISF host, the .pd patch inside Pure Data (Pd is not
 installed here), the inlet/outlet table in pdpatch.py, Max .maxpat generation (described only), every
-snippet in examples/livecoding except Csound (TidalCycles, Sonic Pi, ChucK, Glicol, Overtone; none are
-installed), Csound's realtime audio/MIDI and its CsoundQt/Cabbage front ends, Syphon/Spout/NDI, and every commercial app named in references/tools.md.
+snippet in examples/livecoding except Csound and chuck/ (TidalCycles, Sonic Pi, Glicol, Overtone, the ChucK
+`beeps.ck` loop; none are installed or it never ends), Csound's realtime audio/MIDI and its CsoundQt/Cabbage
+front ends, ChucK with a sound card, miniAudicle, chugins, Chunity and WebChucK, Syphon/Spout/NDI, and every commercial app named in references/tools.md.

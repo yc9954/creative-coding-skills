@@ -70,7 +70,7 @@ Status words used below:
 | Entry | Skill | Status |
 |---|---|---|
 | SuperCollider | sound-and-livecoding | reference (sclang not installable here) |
-| ChucK | visual-programming-and-av-tools | reference (snippet) |
+| ChucK | visual-programming-and-av-tools | verified (chuck 1.5.2.1 from apt runs with --silent and records with WvOut; sample-exact clicks from two shreds, per-voice onsets of a 3-against-4 polyrhythm, pitch and seeded determinism measured in the audio; sound card, miniAudicle, chugins untested) |
 | TidalCycles / Strudel | sound-and-livecoding, visual-programming-and-av-tools | partial (Strudel mini-notation examples; Tidal snippet only) |
 | Sonic Pi | visual-programming-and-av-tools | reference (snippet) |
 | Csound | visual-programming-and-av-tools | verified (csound 6.18 from apt renders offline; pitch, FM sidebands vs Bessel, Euclidean onsets and seeded determinism measured in the audio; realtime I/O and front ends untested) |
