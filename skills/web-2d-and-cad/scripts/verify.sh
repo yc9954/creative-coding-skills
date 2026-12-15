@@ -4,6 +4,8 @@
 #   - STL: watertight/manifold + volume via stl_tool.py (lantern: closure test, CSG T-junctions)
 #   - DXF: entity counts re-parsed independently; SVG: well-formed XML + drawable element counts
 #   - every PNG through <repo>/scripts/check_image.py
+#   - F3-style SDF modeller: self-test (sphere/torus/CSG volumes and Euler numbers, a broken mesher as control),
+#     vessel STL re-checked by stl_tool.py, OBJ material groups, preview determinism, --watch live reload
 # examples/browser/*.html (Pixi, Pts, Fabric) need a browser: only their inline JS is syntax-checked.
 # Usage: bash scripts/verify.sh [outdir]      (default: <repo>/gallery/web-2d-and-cad)
 set -euo pipefail
@@ -75,6 +77,41 @@ echo "== determinism (re-render -> identical bytes/pixels)"
 node rough_sketch.cjs --out /tmp/cc_web2d_det.svg >/dev/null && cmp /tmp/cc_web2d_det.svg "$OUT/rough_sketch.svg" && echo "  rough_sketch.svg identical"
 node tixy.cjs --out /tmp/cc_web2d_det.png >/dev/null && cmp /tmp/cc_web2d_det.png "$OUT/tixy.png" && echo "  tixy.png identical"
 node jscad_lantern.cjs --out /tmp/cc_web2d_det.stl >/dev/null && cmp /tmp/cc_web2d_det.stl "$LSTL" && echo "  jscad_lantern.stl identical"
+
+echo "== F3-style SDF modeller (examples/f3_sdf: self-test, vessel scene -> preview + STL/OBJ, live reload)"
+F3D="$(mktemp -d)"; F3="$HERE/examples/f3_sdf"
+python3 "$F3/f3.py" --selftest
+python3 "$F3/f3.py" "$F3/vessel.f3.py" --png "$F3D/vessel.png" --stl "$F3D/vessel.stl" --obj "$F3D/vessel.obj" --res 80 | tee "$F3D/f3.log"
+python3 "$S/stl_tool.py" "$F3D/vessel.stl" --png "$F3D/vessel_mesh.png" | tee "$F3D/stl.log"
+grep -q 'watertight manifold: True' "$F3D/stl.log"
+python3 - "$F3D" <<'PY2'
+import re, sys
+d = sys.argv[1]
+mine = float(re.search(r"'volume': ([0-9.]+)", open(f'{d}/f3.log').read()).group(1))
+theirs = float(re.search(r'volume ([0-9.]+)', open(f'{d}/stl.log').read()).group(1))
+print(f'  volume f3 {mine:.4f} vs stl_tool {theirs:.4f}'); assert abs(mine - theirs) < 1e-3
+obj = open(f'{d}/vessel.obj').read()
+groups = re.findall(r'^usemtl (\w+)', obj, re.M); faces = len(re.findall(r'^f ', obj, re.M))
+stl_faces = open(f'{d}/vessel.stl').read().count('facet normal')
+print(f'  OBJ: {len(groups)} material groups {groups}, {faces} faces (STL {stl_faces})'); assert len(groups) == 3 and faces == stl_faces
+from PIL import Image
+a = Image.open(f'{d}/vessel.png').convert('RGB'); b = Image.open(f'{d}/vessel_mesh.png').convert('RGB').resize(a.size)
+sheet = Image.new('RGB', (a.width * 2 + 8, a.height), (255, 255, 255)); sheet.paste(a, (0, 0)); sheet.paste(b, (a.width + 8, 0))
+sheet.save(sys.argv[1] + '/sheet.png')
+PY2
+cp "$F3D/sheet.png" "$OUT/f3_vessel.png"
+python3 "$F3/f3.py" "$F3/vessel.f3.py" --png "$F3D/vessel2.png" >/dev/null && cmp -s "$F3D/vessel.png" "$F3D/vessel2.png" && echo "  preview re-renders byte-identically"
+cp "$F3/vessel.f3.py" "$F3D/live.f3.py"
+(timeout 60 python3 "$F3/f3.py" "$F3D/live.f3.py" --watch --png "$F3D/live.png" > "$F3D/live.log" 2>&1 &)
+for i in $(seq 100); do grep -q "morph" "$F3D/live.log" 2>/dev/null && break; sleep 0.2; done
+cp "$F3D/live.png" "$F3D/live1.png"; sleep 1.1
+sed -i "s/'morph': 0.35/'morph': 0.9/" "$F3D/live.f3.py"
+for i in $(seq 100); do [ "$(grep -c morph "$F3D/live.log")" -ge 2 ] && break; sleep 0.2; done
+pkill -f "f3.py $F3D/live.f3.py" || true
+cat "$F3D/live.log"
+[ "$(grep -c morph "$F3D/live.log")" -ge 2 ] && grep -q "'morph': 0.9" "$F3D/live.log" && ! cmp -s "$F3D/live1.png" "$F3D/live.png" \
+  && echo "  --watch re-ran on save and the preview changed" || { echo "FAIL f3 --watch live reload"; exit 1; }
+rm -rf "$F3D"
 
 echo "== image checks"
 python3 "$ROOT/scripts/check_image.py" "$OUT"/*.png

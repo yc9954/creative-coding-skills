@@ -14,6 +14,27 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: F3, form from function (web-2d-and-cad)
+
+- Identified the awesome-creative-coding entry: F3 ("Form From Function") is Reza Ali's Mac app, sold on the
+  Mac App Store 2016 to December 2020. It modelled 3D forms with signed distance functions (booleans,
+  blends, morphs, materials), live-coded with immediate feedback, and exported OBJ/STL for rendering and
+  3D printing. Source: the author's own project page.
+- Added `examples/f3_sdf/f3.py` (NumPy only) and `vessel.f3.py`: scene files with PARAMS, `--watch` re-runs
+  on save, sphere-traced preview with material colours, marching tetrahedra mesh, z-up ASCII STL and OBJ/MTL
+  with one group per material.
+- Self-test: sphere (watertight, Euler 2, volume error 0.08%), torus (Euler 0), box minus sphere (Euler -8),
+  blend adds volume, morph endpoints exact, two materials on the mesh. Control: an alternating tetrahedron
+  split is not watertight (56264 open edges). The vessel STL is watertight in `stl_tool.py` as well, with the
+  same volume.
+- Learned: orienting triangles by the field gradient breaks at sharp CSG creases, and orienting with the
+  interpolated vertices breaks on near-degenerate triangles; orienting from the tetrahedron, measured on edge
+  midpoints, is exact. Thin lattice struts change topology with grid resolution.
+- Untested: F3 itself, its GPU renderer, slicing or printing the meshes.
+- Gallery: `gallery/web-2d-and-cad/f3_vessel.png` (preview and mesh side by side). With F3 done the queue was down to
+  the blocked real-browser item, so three thin "reference" rows that can run here (thi.ng/umbrella,
+  Theatre.js, Orca) were added ahead of it.
+
 ## 2026-12-15: ShaderTool, GLSL to HLSL ports (glsl-shaders)
 
 - Read: the awesome-creative-coding entry and ShaderTool's Steam page (Windows, DX11/OpenGL 4.3, HLSL and GLSL

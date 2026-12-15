@@ -1,6 +1,6 @@
 ---
 name: web-2d-and-cad
-description: 2D vector and canvas graphics on the web plus parametric CAD for fabrication, run headless in Node and checked. canvas-sketch posters in print units, Fragment (fragment-tools) sketches with props, lifecycle and seamless loops, Paper.js boolean path operations, Two.js, Zdog pseudo-3D, Rough.js hand-drawn style, Pixi.js, Pts.js, Fabric.js editors, Maker.js laser/CNC drawings exported to SVG and DXF with kerf compensation and finger joints, JSCAD parametric solids exported to STL with watertight/manifold and volume checks, thi.ng/umbrella, Turtletoy turtle graphics, JOY.JS-style click-built programs and tixy.land 16x16 dot sketches. Use for vector graphics, 벡터 그래픽, SVG, canvas, laser cutting, 레이저 커팅, CNC, DXF, 3D printing, 3D 프린팅, STL, parametric design, 파라메트릭 디자인, CSG, booleans, kerf, finger joint box, generative poster, hand-drawn sketch style, turtle graphics, tixy, JOY.JS, canvas-sketch, Fragment, fragment-tools, Paper.js, Maker.js, JSCAD, OpenJSCAD, Rough.js, Zdog, Two.js, Pixi.js, Pts.js, Fabric.js.
+description: 2D vector and canvas graphics on the web plus parametric CAD for fabrication, run headless in Node and checked. canvas-sketch posters in print units, Fragment (fragment-tools) sketches with props, lifecycle and seamless loops, Paper.js boolean path operations, Two.js, Zdog pseudo-3D, Rough.js hand-drawn style, Pixi.js, Pts.js, Fabric.js editors, Maker.js laser/CNC drawings exported to SVG and DXF with kerf compensation and finger joints, JSCAD parametric solids exported to STL with watertight/manifold and volume checks, thi.ng/umbrella, F3 SDF forms, Turtletoy, JOY.JS-style click-built programs and tixy.land 16x16 dot sketches. Use for vector graphics, 벡터 그래픽, SVG, canvas, laser cutting, 레이저 커팅, CNC, DXF, 3D printing, 3D 프린팅, STL, parametric design, 파라메트릭 디자인, CSG, SDF to mesh, kerf, finger joint box, generative poster, hand-drawn sketch style, turtle graphics, tixy, JOY.JS, canvas-sketch, Fragment, fragment-tools, Paper.js, Maker.js, JSCAD, OpenJSCAD, Rough.js, Zdog, Two.js, Pixi.js, Pts.js, Fabric.js.
 ---
 
 # Web 2D graphics and parametric CAD
@@ -23,6 +23,8 @@ node examples/makerjs_panel.cjs --out panel                    # panel.svg + pan
 python3 scripts/svg2png.py panel.svg panel.png 1000 '#f6f3ec'  # look at it
 node examples/jscad_twist_vase.cjs --out vase.stl
 python3 scripts/stl_tool.py vase.stl --png vase.png --expect-volume 155146.9732 --tol 1e-5
+python3 examples/f3_sdf/f3.py examples/f3_sdf/vessel.f3.py --png v.png --stl v.stl --obj v.obj   # F3-style SDF form
+python3 examples/f3_sdf/f3.py examples/f3_sdf/vessel.f3.py --watch --png v.png                  # live: re-runs on save
 bash scripts/verify.sh                                         # everything -> <repo>/gallery/web-2d-and-cad
 ```
 Open the PNG and look at it before telling the user it is done.
@@ -43,6 +45,7 @@ Open the PNG and look at it before telling the user it is done.
 | Tiny formula animations | `examples/tixy.cjs` | f(t, i, x, y) on a 16x16 grid |
 | 3D-printable parametric solid | `examples/jscad_twist_vase.cjs` | extrudeLinear with twist: strictly manifold |
 | CSG part (holes, unions) | `examples/jscad_lantern.cjs` | subtract/union; closure check, T-junctions |
+| Form from functions (F3-style): blends, morphs, lattices, materials -> STL/OBJ | `examples/f3_sdf/vessel.f3.py` + `f3.py` | live-coded SDF scene, sphere-traced preview, marching tetrahedra mesh |
 | Sprites / particles in WebGL | `examples/browser/pixi_particles.html` | Pixi v8 `await app.init()` |
 | Pointer geometry study | `examples/browser/pts_pointer.html` | Pts quickStart, space/form |
 | Drag-and-drop editor | `examples/browser/fabric_editor.html` | Fabric canvas, toSVG |
@@ -85,6 +88,7 @@ Open the PNG and look at it before telling the user it is done.
   Turtletoy, tixy.land.
 - references/fabrication.md: units, layers, kerf, finger joints, DXF, STL manifold, T-junctions,
   volume checks, previews.
+- references/sdf-modelling.md: F3-style form from function: scene files, operators, meshing, materials, export.
 - references/sources.md: what each claim rests on.
 
 ## Verification status
@@ -108,10 +112,16 @@ Open the PNG and look at it before telling the user it is done.
   (4e-6); vs analytic area x height 4.2e-3 (60 steps; 1.8e-2 at 15, 1.0e-3 at 240).
 - Lantern STL: 13103 triangles, 1715 T-junction edges (strict test fails), closure 8e-8, volume
   matches JSCAD (1e-5) -> passes with `--allow-tjunctions` only.
+- F3-style SDF modeller (2026-12-15): self-test meshes a sphere (watertight, Euler 2, volume error 0.08%,
+  vertices within 0.0006 of r), a torus (Euler 0, volume within 0.2%), box minus sphere (Euler -8, genus 5,
+  volume within 0.6%); smooth blend adds volume over a hard union; morph endpoints equal their inputs; two
+  materials reach the mesh. Control: an alternating tetrahedron split leaves 56264 open edges. The vessel at
+  res 80: 171224 faces, watertight in `stl_tool.py` too, same volume (1.5756) in both, OBJ with 3 material
+  groups, preview byte-identical on re-render, `--watch` re-ran on save and the preview changed.
 - SVG element counts re-parsed; rough_sketch, tixy and the lantern STL re-render byte-identical;
   every PNG passes `scripts/check_image.py`.
 
-**Not tested:** JOY.JS itself (a browser library); the canvas-sketch CLI/runtime; the Fragment CLI/GUI, its p5/three/fragment-shader
+**Not tested:** F3 itself (Mac app, off sale since 2020), its GPU renderer and material export; JOY.JS itself (a browser library); the canvas-sketch CLI/runtime; the Fragment CLI/GUI, its p5/three/fragment-shader
 renderers and its exports; Pixi.js, Pts.js and Fabric.js (browser examples are
 only syntax-checked: no browser here); Fabric's Node build and paper-jsdom-canvas (need
 node-canvas); thi.ng/umbrella (notes only); slicer import of the STLs; real laser/CNC/printer runs.

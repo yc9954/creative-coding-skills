@@ -153,7 +153,7 @@ with onsets checked against the schedule (`lcl-sound.mjs`; its own samples and b
 | Entry | Skill | Status |
 |---|---|---|
 | Structure Synth | generative-algorithms | verified (own EisenScript-subset interpreter, not the app) |
-| F3 | (not identified) | gap |
+| F3 (Form From Function, Reza Ali) | web-2d-and-cad | partial (own F3-style SDF modeller: live-coded scene file, blends, morphs, materials, sphere-traced preview, watertight STL/OBJ export verified; F3 itself untested, off sale since 2020) |
 | ShaderTool, KodeLife, glslViewer | glsl-shaders | partial (glslViewer and KodeLife wrappers compile; glslViewer one-file multipass checked with a headless stand-in; ShaderTool's HLSL side covered by `glsl-to-hlsl.mjs`, all 10 ports pixel-identical through glslang's HLSL front end + spirv-cross; none of the three apps run) |
 | Syphon / Spout / NDI | visual-programming-and-av-tools | reference |
 | ISF | visual-programming-and-av-tools | verified |
@@ -215,5 +215,7 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. F3 (identify which tool the awesome-creative-coding entry means, then cover or mark out of scope)
-2. Real-browser checks for the partial rows (blocked here: browser downloads are disabled in this environment; needs a checker with a browser)
+1. thi.ng/umbrella (reference only: its packages are on npm and can run headless in Node)
+2. Theatre.js (reference only: @theatre/core sequences can be stepped headlessly)
+3. Orca (reference only: the grid language can be interpreted and checked without the app)
+4. Real-browser checks for the partial rows (blocked here: browser downloads are disabled in this environment; needs a checker with a browser)

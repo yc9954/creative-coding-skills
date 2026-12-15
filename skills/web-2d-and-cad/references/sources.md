@@ -37,3 +37,5 @@ Local evidence (run here, Node 22 + Python 3, packages from scripts/package.json
 - https://ncase.me/joy/ — JOY.JS introduction: edit by clicking/dragging/hovering, step-number previews, data stored in the URL, examples (turtle art, music, nonlinear dynamics), public domain.
 - https://ncase.me/joy/getting-started — `Joy({...})` options, actor types (number, color, choose, string, actions, save), `Joy.add`, `Joy.module`, built-in modules, `onupdate` and `act(target)`.
 - https://raw.githubusercontent.com/ncase/joy/master/README.md — "version zero", CC0 dedication.
+- https://www.syedrezaali.com/work/f3/ — F3 (Form From Function): Reza Ali's Mac app, Mac App Store 2016 to December 2020; SDF (F-Rep) modelling with booleans, blends, morphs and materials; live coding with immediate feedback and a GPU renderer; OBJ/STL export; influences (Processing, OpenSCAD, Inventing on Principle) and the author's lessons.
+- https://raw.githubusercontent.com/terkelg/awesome-creative-coding/master/README.md — the F3 entry ("Powerful 3D design app that enables you to live code 3D form", Mac) that the gap queue asked to identify.
