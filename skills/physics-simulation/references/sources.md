@@ -30,3 +30,9 @@
 - https://rapier.rs/javascript2d/enums/CoefficientCombineRule.html — enum members Average, Min, Multiply, Max.
 - https://pmndrs.github.io/cannon-es/docs — `world.fixedStep()` vs `world.step(dt, timeSinceLast)`.
 - Local: npm packages @dimforge/rapier3d-compat@0.21.0 (Apache-2.0; README: -compat embeds the WASM, main build is locally but not cross-platform deterministic, a -deterministic build exists) and cannon-es@0.20.0 (MIT; dist/cannon-es.cjs.js read for `World.step` without timeSinceLastCalled = one internal step, damping `pow(1 - linearDamping, dt)` before integration, solver iterations 10, material restitution and friction multiplied) run in Node 22.
+
+## Box2D and Planck.js run (2026-12-16)
+- https://lusito.github.io/box2d.ts/core/hello.html — Box2D v2.4 hello world (TypeScript port docs): 1/60 s step, 8 velocity / 3 position iterations suggested, metres-kilograms-seconds.
+- https://unpkg.com/planck@1.5.1/docs/pages/world/simulation.md — Planck `world.step(timeStep, velocityIterations, positionIterations)`, fixed 1/60 s, 8 and 3 suggested.
+- https://app.unpkg.com/planck@1.4.2/files/docs/pages/fixture.md — friction mixed by geometric mean, restitution by max, inelastic below `Settings.velocityThreshold`.
+- Local: npm box2d-wasm@7.0.0 (Zlib, links MIT Box2D; README: Box2D v2.4.1, Box2D.d.ts read for `restitutionThreshold`) and planck@1.5.1 (MIT; dist/planck.js read for mixFriction, mixRestitution, `velocityThreshold` 1, `maxTranslation` 2) run in Node 22.

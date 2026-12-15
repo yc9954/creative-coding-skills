@@ -108,6 +108,7 @@ Status words used below:
 | Zdog | web-2d-and-cad | verified |
 | Oimo.js / Ammo.js | physics-simulation | verified (same 3D scenes run in both in Node: integrator, restitution rule, stack, dominoes with control, determinism measured; Oimo joints and Ammo soft bodies/vehicles not run) |
 | Rapier / cannon-es | physics-simulation | verified (same 3D scenes run in both in Node: integrator and substeps, restitution rule with controls, damping, stack creep, dominoes with control, determinism measured; joints, character controllers and the Rapier deterministic build not run) |
+| Box2D / Planck.js | physics-simulation | verified (Box2D 2.4.1 via box2d-wasm and Planck.js run on the same 2D scenes in Node: integrator, restitution rule, restitution threshold with control, speed cap with control, contact skin, stack, dominoes with control, determinism; Box2D v3 and joints not run) |
 | Theatre.js | web-motion-ui | partial: @theatre/core keyframes from a hand-written saved state, checked headless; studio untested |
 | textmode.js | typography-and-textmode | partial (same effects in Python, library not run) |
 | WebGPU / WGSL (not in the list) | webgpu-wgsl | verified (Dawn on llvmpipe) |

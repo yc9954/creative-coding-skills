@@ -7,10 +7,12 @@
     "@dimforge/rapier3d-compat": "^0.21.0",
     "@napi-rs/canvas": "^1.2.1",
     "ammojs-typed": "^1.1.0",
+    "box2d-wasm": "^7.0.0",
     "cannon-es": "^0.20.0",
     "jsdom": "^31.3.0",
     "matter-js": "^0.20.0",
     "oimo": "^1.0.9",
-    "phaser": "^4.3.0"
+    "phaser": "^4.3.0",
+    "planck": "^1.5.1"
   }
 }

@@ -1,6 +1,6 @@
 ---
 name: physics-simulation
-description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, Position Based Fluids, fixed-timestep loops, matter-js rigid bodies headless in Node, Oimo.js, Ammo.js, Rapier and cannon-es 3D rigid bodies, and Phaser 4 Arcade Physics drawn by Phaser's own Canvas renderer on jsdom; plus a guide to choosing an engine, Box2D included. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Phaser, Arcade Physics, 페이저, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice.
+description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, Position Based Fluids, fixed-timestep loops, matter-js rigid bodies headless in Node, 3D rigid bodies in Oimo.js, Ammo.js, Rapier and cannon-es, 2D in Box2D (WASM) and Planck.js, and Phaser 4 Arcade Physics drawn by Phaser's own Canvas renderer on jsdom; plus a guide to choosing an engine. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Phaser, Arcade Physics, 페이저, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice.
 ---
 
 # Physics simulation for creative coding
@@ -42,6 +42,7 @@ Open the PNG and look at it before telling the user it is done.
 | Boxes, stacks, dominoes | `examples/matter_stack.mjs` | matter-js headless, fixed delta, seeded |
 | 3D rigid bodies | `examples/rigid3d_oimo_ammo.mjs` | the same scenes in Oimo.js and Ammo.js, measured |
 | 3D rigid bodies on the web (WASM / three.js) | `examples/rigid3d_rapier_cannon.mjs` | the same scenes in Rapier and cannon-es, measured |
+| 2D rigid bodies, Box2D-style | `examples/rigid2d_box2d_planck.mjs` | Box2D 2.4.1 (WASM) and Planck.js, same scenes, measured |
 | Game-style toy, pachinko, Galton board | `examples/phaser_galton.mjs` | Phaser 4 Arcade Physics (AABB + circles), game `seed`, stepped by hand |
 
 ## Workflow
@@ -98,6 +99,13 @@ draw(lerp(prev, cur, acc / DT))
   a centred 5-box stack creeps sideways (72 mm in 3 s at 10 iterations, 20 mm at 30), and a domino row
   stalls: only the first falls (4 of 12 with `contactEquationRelaxation` 1 and 20 iterations). Use Rapier
   or Ammo for chains.
+- Box2D 2.4 and Planck.js take the larger restitution of the two (a bouncy ball on a dead floor still
+  bounces) and the geometric mean of friction. Impacts slower than 1 m/s never bounce (per-fixture
+  `restitutionThreshold` in box2d-wasm, global `Settings.velocityThreshold` in Planck). A body moves at most
+  2 m per step (120 m/s at 60 Hz), so pixel units make everything crawl. Polygons carry a 0.01 m skin:
+  a box rests 15 mm above the ground and a circle 5 mm, so draw with that gap in mind.
+- box2d-wasm in Node 22: its loader `fetch()`es the .wasm by path and fails; pass
+  `{ wasmBinary: readFileSync(...) }` to the factory (the SIMD build when WebAssembly SIMD validates).
 - **Phaser in Node** (`scripts/phaser-node.mjs`): jsdom draws `<canvas>` and decodes images only with
   `@napi-rs/canvas` installed, and Phaser's default textures are data-URI PNGs, so create the JSDOM with
   `resources: 'usable'` or the game never reaches `ready`. Phaser's `Features.canvas` only tests that
@@ -148,8 +156,14 @@ draw(lerp(prev, cur, acc / DT))
   with equal product or equal mean show Average (Rapier) and product (cannon-es); Rapier with Multiply
   bounces to 0.195 (e^2 0.203); cannon's default damping matches v <- 0.99^dt v then gravity; Rapier 12/12
   dominoes, cannon-es 1/12; 1.3 m control: only the first falls in both; second runs identical.
+- box2d-wasm 7.0.0 (Box2D 2.4.1) and Planck.js 1.5.1, added 2026-12-16 (`rigid2d_box2d_planck.mjs`):
+  both follow semi-implicit Euler (Planck to 1e-14, Box2D's floats to 7e-6; the two differ by 6.5e-6 m);
+  bounce peaks for four pairs fit only the max rule, height max(e)^2 within 0.004; with e 0.9 a 0.82 m/s
+  impact leaves at 0, a 1.96 m/s one at 0.900, and the slow one at 0.900 once the threshold is 0.5 m/s;
+  300 m/s becomes exactly 2 m per step and 120 m/s (60 m/s untouched); skin 15 mm box, 5 mm circle;
+  12/12 dominoes in both, 1.3 m control only the first; second runs identical.
 - Every PNG passes `scripts/check_image.py`; springs and matter_stack re-render pixel-identical.
 
-**Not tested:** Box2D, Rapier and cannon-es joints, character controllers and the Rapier deterministic build, Oimo.js joints and Ammo.js soft bodies, vehicles and the WASM build (reference notes and snippets only;
+**Not tested:** Box2D v3 (only 2.4.1 runs here), joints in any engine, Rapier and cannon-es character controllers and the Rapier deterministic build, Ammo.js soft bodies, vehicles and the WASM build (reference notes and snippets only;
 not installed here); real-time browser playback of any example; performance beyond the sizes shown;
 Phaser's WebGL renderer, Matter physics inside Phaser, input, audio and asset loading from files.

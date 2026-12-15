@@ -14,6 +14,26 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: Box2D (WASM) and Planck.js run and compared (physics-simulation)
+
+- Box2D was the last engine in the guide marked "not run here". box2d-wasm 7.0.0 (Box2D 2.4.1, Zlib) and
+  Planck.js 1.5.1 (MIT, a JavaScript rewrite of Box2D) were installed in the skill's scripts/; the Box2D
+  hello-world docs and Planck's simulation and fixture pages were read, and Planck's source checked.
+- Added `examples/rigid2d_box2d_planck.mjs` (written here, one interface over both), wired into verify.sh;
+  figure `gallery/physics-simulation/rigid2d_box2d_planck.png`.
+- Checked: both integrate with semi-implicit Euler and agree to 6.5e-6 m (Box2D uses 32-bit floats);
+  bounce peaks for four restitution pairs fit only max(a, b), height max(e)^2 within 0.004; with e 0.9 a
+  0.82 m/s impact does not bounce while 1.96 m/s leaves at 0.900 of its speed, and lowering the threshold
+  to 0.5 m/s makes the slow one bounce at 0.900 too; a body launched at 300 m/s moves exactly 2 m in a step
+  and leaves at 120 m/s (60 m/s untouched); 12/12 dominoes, 1.3 m control only the first; runs repeat.
+- Learned: polygons carry a 0.01 m skin and contacts settle at 0.005 m overlap, so a box rests 15 mm and a
+  circle 5 mm above the ground and a 5-box stack stands 46 mm taller than drawn. The 2 m per step cap is the
+  concrete reason pixel units fail. box2d-wasm's loader cannot fetch its .wasm in Node 22; pass wasmBinary.
+- Untested: Box2D v3, joints, continuous collision (bullets), the browser build.
+- Coverage: new row Box2D / Planck.js, verified.
+- Next in the gap queue: only the real-browser item, which is blocked here; the next run picks another
+  reference or thin partial row that can run here (Sonic Pi via apt, Pixi.js, openFrameworks).
+
 ## 2026-12-16: Rapier and cannon-es run and compared (physics-simulation)
 
 - Rapier and cannon-es were in the engine guide as "not run here". Both are on npm
