@@ -13,7 +13,7 @@ ones in `scripts/package.json`.
 | Rough.js 4.6 | generator -> drawables -> paths | hand-drawn / sketchy look, hachure fills | yes, `rough.generator()` + `toPaths()` | `rough_sketch.cjs` |
 | Pixi.js 8 | WebGL/WebGPU sprite + Graphics scene graph | thousands of moving sprites, filters | no (needs a GPU context) | `browser/pixi_particles.html` (untested) |
 | Pts.js | space / form / Pt vectors | pointer-driven geometry studies | no (DOM canvas) | `browser/pts_pointer.html` (untested) |
-| Fabric.js 7 | interactive object canvas | editors: select, drag, scale, rotate, toSVG/toJSON | Node build needs node-canvas, not installed | `browser/fabric_editor.html` (untested) |
+| Fabric.js 7 | interactive object canvas | editors: select, drag, scale, rotate, toSVG/toJSON | `fabric/node` (jsdom + node-canvas): rendered, dragged and round-tripped | `fabric_poster_editor.mjs` (checked), `browser/fabric_editor.html` (untested) |
 | Maker.js 0.19 | plain-object models of paths (line/arc/circle) | laser / CNC drawings, DXF + SVG export, outlines (kerf) | yes | `makerjs_panel.cjs`, `makerjs_finger_box.cjs` |
 | JSCAD (@jscad/modeling 2.13) | functional solid modelling, CSG | 3D-printable parametric parts, STL | yes, + `@jscad/stl-serializer` | `jscad_twist_vase.cjs`, `jscad_lantern.cjs` |
 
@@ -93,13 +93,22 @@ registers an action; `Joy.module(name, fn)` groups them. Not run here (browser l
 `examples/joy_turtle.cjs` is our own engine on the same model (typed fields, action lists, modules,
 step-limited previews, deflate + base64url program data in `#joy=`), runnable and checked in Node.
 
-## Pixi.js v8, Pts.js, Fabric.js (browser only here)
+## Pixi.js v8, Pts.js (browser only here), Fabric.js (also in Node)
 - Pixi v8: `const app = new Application(); await app.init({ resizeTo: window, background });
   document.body.appendChild(app.canvas);` then `app.ticker.add(ticker => ...)`.
 - Pts: `Pts.quickStart('#el', bg)` creates `space` and `form`; `space.add({ start, animate })`,
   `space.bindMouse().bindTouch().play()`.
 - Fabric 6+/7: named ES exports (`import { Canvas, Rect } from 'fabric'`), interactive by default;
-  `canvas.toSVG()` / `toJSON()` to save. `fabric/node` renders in Node but needs node-canvas.
+  `canvas.toSVG()` / `toJSON()` to save, `canvas.loadFromJSON(json)` (a Promise) to load.
+- Fabric in Node: `import * as fabric from 'fabric/node'` (needs the `canvas` and `jsdom` packages; `canvas`
+  ships prebuilt binaries for common platforms). `new fabric.StaticCanvas(null, { width, height })` renders;
+  `canvas.toDataURL({ format: 'png' })`, `createPNGStream()` or `toSVG()` export.
+  `new fabric.Canvas(null, ...)` is the interactive one: its `upperCanvasEl` lives in a jsdom document, so
+  `el.dispatchEvent(new window.MouseEvent('mousedown', { clientX, clientY, bubbles: true }))` followed by
+  `mousemove`/`mouseup` on the document drives drag, selection and `object:modified` (as in
+  `fabric_poster_editor.mjs`). Filters use `Canvas2dFilterBackend` there.
+- Fabric 7 breaking change (CHANGELOG): `originX`/`originY` are deprecated and default to `'center'`, so
+  `left`/`top` place an object's centre. Code written for v5/v6 (top-left origin) shifts by half the size.
 
 ## thi.ng/umbrella
 A large monorepo of small, composable TypeScript packages (data, geometry, color, SVG, pen

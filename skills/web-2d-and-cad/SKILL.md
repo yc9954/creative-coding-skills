@@ -49,7 +49,8 @@ Open the PNG and look at it before telling the user it is done.
 | Form from functions (F3-style): blends, morphs, lattices, materials -> STL/OBJ | `examples/f3_sdf/vessel.f3.py` + `f3.py` | live-coded SDF scene, sphere-traced preview, marching tetrahedra mesh |
 | Sprites / particles in WebGL | `examples/browser/pixi_particles.html` | Pixi v8 `await app.init()` |
 | Pointer geometry study | `examples/browser/pts_pointer.html` | Pts quickStart, space/form |
-| Drag-and-drop editor | `examples/browser/fabric_editor.html` | Fabric canvas, toSVG |
+| Drag-and-drop editor (headless, checked) | `examples/fabric_poster_editor.mjs` | Fabric 7 `fabric/node`: StaticCanvas render, mouse-event drag on Canvas, Group, toJSON/loadFromJSON, toSVG, Grayscale filter |
+| Drag-and-drop editor (browser page) | `examples/browser/fabric_editor.html` | Fabric canvas, toSVG |
 
 ## Workflow
 1. Fix units and output first: mm for fabrication (Maker.js `unitType.Millimeter`, JSCAD in mm),
@@ -82,7 +83,10 @@ Open the PNG and look at it before telling the user it is done.
 - Fragment: the shim runs the documented 2d lifecycle (init return spread into later hooks,
   `fps = 0` = one update, `duration` -> playhead/playcount/frame); use `npx fragment sketch.js` for
   the GUI, hot reload and image/video export.
-- Pixi, Pts, Fabric: browser only here (Fabric's Node build needs node-canvas).
+- Fabric: `import * as fabric from 'fabric/node'` gives a jsdom window and node-canvas; `StaticCanvas` to
+  render, `Canvas` for interaction (dispatch jsdom `MouseEvent`s on `upperCanvasEl`, moves/ups on the document).
+  Fabric 7 defaults `originX/originY` to `'center'`: `left/top` are the object's centre, not its corner.
+- Pixi, Pts: browser only here.
 
 ## Where to look next
 - references/libraries.md: library table, headless recipes, canvas-sketch, Fragment, thi.ng/umbrella,
@@ -126,7 +130,14 @@ Open the PNG and look at it before telling the user it is done.
 - SVG element counts re-parsed; rough_sketch, tixy and the lantern STL re-render byte-identical;
   every PNG passes `scripts/check_image.py`.
 
+- Fabric.js 7.4.0 (2026-12-15) via `fabric/node` (node-canvas 3.2.5): `fabric_poster_editor.mjs` passes 10 checks.
+  A rect's centre pixel equals its fill; a 45-degree 120x40 rect's bbox is (w+h)/sqrt2 = 113.137085; mouse events on the
+  interactive Canvas drag the sun by exactly the pointer delta (-73, 41), select it and fire one `object:modified`,
+  while a drag on empty canvas moves nothing; a group scaled x2 doubles a child's distance (44 -> 88); toJSON ->
+  loadFromJSON renders with 0 differing bytes; toSVG through cairosvg differs from Fabric's render by mean 0.016
+  (0.007% of pixels off by >48), the sun moved 60 px gives 6.2%; Grayscale (Canvas2dFilterBackend) makes r = g = b.
+
 **Not tested:** F3 itself (Mac app, off sale since 2020), its GPU renderer and material export; JOY.JS itself (a browser library); the canvas-sketch CLI/runtime; the Fragment CLI/GUI, its p5/three/fragment-shader
 renderers and its exports; Pixi.js, Pts.js and Fabric.js (browser examples are
-only syntax-checked: no browser here); Fabric's Node build and paper-jsdom-canvas (need
-node-canvas); thi.ng/umbrella beyond `@thi.ng/geom` and `@thi.ng/random` (hiccup-svg, axidraw, pixel); slicer import of the STLs; real laser/CNC/printer runs.
+only syntax-checked: no browser here; Fabric's Node build is run, see above), Fabric text editing (IText/Textbox
+keyboard input), touch gestures and the WebGL filter backend; paper-jsdom-canvas; thi.ng/umbrella beyond `@thi.ng/geom` and `@thi.ng/random` (hiccup-svg, axidraw, pixel); slicer import of the STLs; real laser/CNC/printer runs.

@@ -14,6 +14,25 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: Fabric.js 7 run in Node, including mouse-driven editing (web-2d-and-cad)
+
+- The gap queue held only the blocked real-browser item, so this run took a thin row: Fabric.js was
+  browser-only (syntax check). Read the installed fabric@7.4.0 README, CHANGELOG and package.json.
+- Added `examples/fabric_poster_editor.mjs` (written here: a sticker poster with a rounded card, circle,
+  star polygon, striped group and line), `canvas` (node-canvas) in `scripts/package.json`, the run in
+  `verify.sh`; render in `gallery/web-2d-and-cad/fabric_poster_editor.png`.
+- Checked (10 checks): fill and background pixels; a 45-degree 120x40 rect's bbox equals (w+h)/sqrt2;
+  jsdom mouse events drag an object by exactly the pointer delta, select it and fire one
+  `object:modified`, while an empty drag moves nothing; group x2 scale doubles a child's offset;
+  toJSON -> loadFromJSON is byte-identical; toSVG rasterized by cairosvg is within mean 0.016 of
+  Fabric's render while a moved object gives 6.2% off; Grayscale filter output is grey.
+- Learned: Fabric 7 made `'center'` the default origin, so `left`/`top` are centres; the interactive
+  Canvas works in Node because its upper canvas lives in a jsdom document.
+- Untested: the browser page, text editing by keyboard, touch gestures, the WebGL filter backend.
+- Coverage: Fabric.js row partial -> verified.
+
+Next in the gap queue: Real-browser checks (blocked here); until then, another thin row.
+
 ## 2026-12-15: Lygia-style #include modules for GLSL, without Lygia's code (glsl-shaders)
 
 - Read Lygia's README.md, DESIGN.md and LICENSE.md. Its licence is Prosperity 3.0.0 (noncommercial,

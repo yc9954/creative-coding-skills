@@ -7,6 +7,8 @@
 #   - thi.ng/umbrella poster: closed-form area checks of the @thi.ng/geom calls, seeded determinism
 #   - F3-style SDF modeller: self-test (sphere/torus/CSG volumes and Euler numbers, a broken mesher as control),
 #     vessel STL re-checked by stl_tool.py, OBJ material groups, preview determinism, --watch live reload
+#   - Fabric.js 7 via fabric/node: pixels, rotated bbox closed form, mouse-event drag on the interactive Canvas
+#     (+ empty-drag control), group scaling, toJSON/loadFromJSON pixel-identical, toSVG vs own render, Grayscale filter
 # examples/browser/*.html (Pixi, Pts, Fabric) need a browser: only their inline JS is syntax-checked.
 # Usage: bash scripts/verify.sh [outdir]      (default: <repo>/gallery/web-2d-and-cad)
 set -euo pipefail
@@ -73,6 +75,8 @@ for name, n in want_svg.items():
     print(f'  {name}.svg drawable elements {k} (expected {n})'); assert k == n
 PY
 
+echo "== fabric_poster_editor (Fabric.js 7 in Node: fabric/node = jsdom + node-canvas)"
+node fabric_poster_editor.mjs --out "$OUT/fabric_poster_editor.png"
 echo "== browser examples: inline JS syntax (not executed - no browser)"
 for f in browser/*.html; do
   python3 -c "import re,sys; s=open(sys.argv[1]).read(); open(sys.argv[2],'w').write('\n'.join(re.findall(r'<script(?: type=\"module\")?>(.*?)</script>', s, re.S)))" "$f" /tmp/cc_web2d_chk.mjs

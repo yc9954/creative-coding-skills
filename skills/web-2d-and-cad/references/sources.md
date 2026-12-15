@@ -40,3 +40,6 @@ Local evidence (run here, Node 22 + Python 3, packages from scripts/package.json
 - https://www.syedrezaali.com/work/f3/ — F3 (Form From Function): Reza Ali's Mac app, Mac App Store 2016 to December 2020; SDF (F-Rep) modelling with booleans, blends, morphs and materials; live coding with immediate feedback and a GPU renderer; OBJ/STL export; influences (Processing, OpenSCAD, Inventing on Principle) and the author's lessons.
 - https://raw.githubusercontent.com/terkelg/awesome-creative-coding/master/README.md — the F3 entry ("Powerful 3D design app that enables you to live code 3D form", Mac) that the gap queue asked to identify.
 - https://raw.githubusercontent.com/thi-ng/umbrella/develop/packages/geom/README.md — @thi.ng/geom: shape factories, polymorphic operations (asSvg, svgDoc, area, clipConvex, offset, resample, simplify, convexHull), ESM usage, Apache-2.0. Package versions and the ESM-only exports field were read from npm (`npm view`, installed package.json).
+
+## Fabric.js in Node (2026-12-15)
+- npm package fabric@7.4.0 (MIT), installed here: README (Node.js section: `fabric/node`, node-canvas and jsdom), CHANGELOG (v7: `originX`/`originY` deprecated, default `'center'`), `package.json` (exports `./node`, optional dependencies `canvas` and `jsdom`).

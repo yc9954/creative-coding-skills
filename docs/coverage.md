@@ -92,7 +92,7 @@ Status words used below:
 | Pixi.js | web-2d-and-cad | partial (browser page, syntax only) |
 | p5.js | p5js | verified |
 | Pts.js | web-2d-and-cad | verified |
-| Fabric.js | web-2d-and-cad | partial (browser page, syntax only) |
+| Fabric.js | web-2d-and-cad | verified (Fabric 7 via fabric/node: render, mouse-event drag, groups, JSON round trip, SVG export and a filter checked in Node; the browser page itself untested) |
 | Maker.js | web-2d-and-cad | verified (DXF output) |
 | JSCAD | web-2d-and-cad | verified (watertight STL check) |
 | Sketch.js | web-2d-and-cad | reference |
@@ -214,5 +214,7 @@ categories and points to React Bits' own CLI for the real components.
 The daily knowledge routine takes the first open item, adds a runnable example where the
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
+
+When only blocked items are left, a run picks a `reference` or thin `partial` row above that can be run here.
 
 1. Real-browser checks for the partial rows (blocked here: browser downloads are disabled in this environment; needs a checker with a browser)
