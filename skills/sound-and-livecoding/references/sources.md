@@ -52,3 +52,18 @@
 - https://handel-pl.github.io - syntax overview, RunHandel, outputMidi.
 - npm package `handel-pl@0.8.24` (`README.md`, `LICENSE`, `package.json`, `dist/HandelExport.js`) - full syntax
   guide, exports (RunHandel, StopHandel, MakeInstrument), the outputMidi branch and exportMidi download link.
+
+## Live-coding playgrounds: LiveCodeLab and Shelly (2026-12-15)
+- https://raw.githubusercontent.com/terkelg/awesome-creative-coding/master/readme.md - both listed as online playgrounds.
+- https://livecodelab.net/ - what LiveCodeLab is, maintainers, credits (three.js, CoffeeScript, CodeMirror, Buzz.js).
+- https://raw.githubusercontent.com/davidedc/livecodelab/master/README.md - purpose, libraries, contributors.
+- https://raw.githubusercontent.com/davidedc/livecodelab/master/LICENSE and `package.json` - MIT.
+- `src/app/languages/livelangv2/grammar.pegjs` and `interpreter.js` (same repo, raw) - statements, inlinable
+  calls, `>>`, times/with, if/then/else, lambdas, lazy `<app>`, doOnce / ✓, child scopes, block-as-argument.
+- `src/app/core/matrix-commands.coffee`, `global-scope.coffee`, `time-keeper.coffee`, `livecodelab-core.coffee`,
+  and the `scope.add...` lines of `graphics-commands.coffee`, `background-painter.coffee`, `colour-literals.coffee`,
+  `other-commands.coffee` (same repo, raw) - command names, argument defaults, beat/pulse/wave formulas.
+- https://shelly.dev/ - what Shelly is (turtle drawing, runs as you type).
+- https://dev.to/softwaremill/shelly-under-the-hood-15nf - Shelly's design: ANTLR grammar, translated runnable
+  form, trampolining, Monaco editor, Konva rendering, challenge and creative modes.
+Read only; no code copied. Our examples use their models with our own parser, syntax (turtle) and renderer.

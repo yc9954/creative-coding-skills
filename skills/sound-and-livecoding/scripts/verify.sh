@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Verify the sound-and-livecoding skill headlessly. Usage: scripts/verify.sh <outdir>
 # Needs: node >= 18 + npm (network for the first install), python3 + numpy + Pillow.
+# Step 9 (live-coding playgrounds) needs only node.
 # Optional: glslangValidator (compiles Hydra shaders), ruby (syntax of the Sonic Pi file), ffmpeg (m4a previews),
 #           go >= 1.24 + ALSA headers (libasound2-dev, for Melrose's cgo MIDI driver) to build scripts/melrose-export.
 # Env: SL_DEPS=<dir>    reuse an install of scripts/package.json (default: fresh temp dir)
@@ -127,4 +128,12 @@ EOF
   MIDS+=("$OUT/handel_arpeggio.mid")
 fi
 if [ ${#MIDS[@]} -gt 0 ]; then python3 "$EX/midi_pianoroll.py" "$OUT/midi_languages_roll.png" "${MIDS[@]}"; fi
+
+echo "== 9. live-coding playgrounds: LiveCodeLab-style language and Shelly-style turtle (no npm, no browser)"
+LP="$EX/livecode-playgrounds"
+for f in "$LP"/*.mjs; do node --check "$f"; done
+node "$LP/lcl-render.mjs" --selftest | tail -1
+node "$LP/lcl-render.mjs" "$LP/orbit-ring.lcl" "$OUT/livecodelab-orbit-ring.png"
+node "$LP/turtle-render.mjs" --selftest | tail -1
+node "$LP/turtle-render.mjs" "$LP/garden.turtle" "$OUT/shelly-turtle-garden.png"
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi

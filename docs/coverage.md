@@ -129,7 +129,9 @@ Turtletoy-style turtle and tixy.land formulas (web-2d-and-cad, verified), Hydra 
 reference), OpenProcessing / p5 editor sketches (p5js, verified) and Shader Park sculptures (glsl-shaders,
 verified: compiled with shader-park-core, ported to ES 1.00 and rendered) and Vertexshaderart-style
 vertexId-only shaders (glsl-shaders, verified: `vsa-render.mjs`, two examples rendered) are covered.
-LiveCodeLab and Shelly are in the gap queue.
+LiveCodeLab-style programs (tab blocks, `>>` inlinable chains, beat-driven defaults, doOnce) and Shelly-style
+turtle programs (trampolined runner, run as you type) are covered by our own runnable languages
+(sound-and-livecoding, partial: the real LiveCodeLab and Shelly are untested).
 
 ### Hardware
 
@@ -211,6 +213,6 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. LiveCodeLab, Shelly (live-coding playgrounds)
-2. Lightform (projection-mapping hardware workflow)
-3. Real-browser checks for the partial rows (needs a browser in the checker)
+1. Lightform (projection-mapping hardware workflow)
+2. Real-browser checks for the partial rows (needs a browser in the checker)
+3. Sound commands of live-coding playgrounds (LiveCodeLab `play` patterns) on an offline audio render

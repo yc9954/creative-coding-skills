@@ -1,0 +1,47 @@
+# Shelly-style turtle sketch (this repo's own syntax): a recursive tree over a field of filled flowers.
+def tree(len, depth)
+  if depth == 0
+    return
+  end
+  width depth * 0.8
+  forward len
+  left 22
+  tree(len * 0.72, depth - 1)
+  right 44
+  tree(len * 0.72, depth - 1)
+  left 22
+  back len
+end
+
+pen brown
+tree(60, 9)
+
+def flower(r)
+  fill pink
+    repeat 6
+      forward r
+      right 60
+    end
+  end
+  pen coral
+  repeat 6
+    right 60
+    forward r * 0.5
+    back r * 0.5
+  end
+end
+
+penup
+goto -120, -20
+pendown
+let i = 0
+repeat 7
+  pen gold
+  flower(8 + i * 2)
+  penup
+  right 90
+  forward 40
+  left 90
+  pendown
+  i = i + 1
+end

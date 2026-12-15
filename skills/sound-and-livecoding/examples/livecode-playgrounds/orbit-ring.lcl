@@ -1,0 +1,12 @@
+// LiveCodeLab-style sketch (this repo's own): a pulsing ball inside a ring of tumbling boxes.
+// Tabs make blocks; `>>` chains calls; numbers left out fall back to the beat clock.
+bpm 100
+fill gold
+scale 0.8 + pulse() * 0.4 >> ball 1.6
+12 times with i
+	rotate 0.5, 0, i * pi / 6 + time * 0.4
+		move 2.4, 0, 0
+			fill 255, 90 + i * 12, 60 + i * 8
+				rotate time * 2, i, 0 >> box 0.6
+stroke white
+noFill >> rotate >> box 4.4

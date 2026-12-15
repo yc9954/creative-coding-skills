@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: LiveCodeLab and Shelly, run-as-you-type playgrounds (sound-and-livecoding)
+- Added: `examples/livecode-playgrounds/` with a LiveCodeLab-style language (`lcl-lang.mjs`: own recursive-descent parser for tab blocks, inlinable calls chained with `>>`, `times with`, if/then/else, lambdas, lazy `<app>`, lists, doOnce/✓; interpreter with child scopes and block-as-argument; beat clock with LiveCodeLab's pulse/wave formulas; own software renderer) and a Shelly-style turtle language (`turtle-lang.mjs`: own syntax, trampolined runner, step budget, fill blocks), a shared rasterizer/PNG writer, two example programs, `references/livecode-playgrounds.md`, SKILL.md lines, verify step 9, 2 gallery renders
+- Sources: awesome-creative-coding entries, livecodelab.net, LiveCodeLab README, LICENSE, package.json, livelangv2 grammar and interpreter, matrix/time/scope command files, shelly.dev, SoftwareMill's "Shelly under the hood"
+- Checked: LiveCodeLab-style self-test 22 checks (scoped vs persistent transforms, one-number repeat, `>>` nesting, rotate/scale beat defaults against the source formulas, wave, times with, if/else, lambda + list index, lazy lambda, fill scope, doOnce, indentation error line, typing every prefix keeps the last good frame, ✓ marking); turtle self-test 10 checks (direct recursion throws RangeError at depth 100000, trampolined runner finishes it; both runners draw the same garden; runaway loop stopped by the budget; every typed prefix safe); both renders viewed. Untested: LiveCodeLab and Shelly themselves (sites unreachable here, Shelly source not public), LiveCodeLab sound
+- Coverage: Online editors paragraph (LiveCodeLab, Shelly now partial); gap queue item removed, LiveCodeLab sound added
+
 ## 2026-12-15: Alfrid and lightgl.js, small WebGL toolkits (web-3d-engines-and-dcc)
 - Added: `examples/alfrid/alfrid-orbit-spheres.mjs` (Alfrid 0.4.0 from npm, run for real on headless-gl: GL.init, CameraPerspective, Geom meshes, GLShader with Alfrid's default attributes and matrix uniforms, FrameBuffer, Draw post pass), `examples/lightgl/lgl.mjs` (own engine on lightgl.js's model: matrix stack, `gl_` built-ins rewritten to a prefix, immediate mode, Mesh, chained Shader.uniforms().draw()) with `lightgl-matrix-tree.mjs`, Alfrid and lightgl sections in `references/web-engines.md`, SKILL.md lines, verify steps, 2 gallery renders
 - Sources: Alfrid README and repo facts, Alfrid 0.4.0 package source, lightgl.js README and source files, npm registry metadata
