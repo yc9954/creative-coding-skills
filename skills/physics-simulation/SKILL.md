@@ -1,6 +1,6 @@
 ---
 name: physics-simulation
-description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, Position Based Fluids, fixed-timestep loops, matter-js rigid bodies headless in Node, Oimo.js and Ammo.js 3D rigid bodies, and Phaser 4 Arcade Physics drawn by Phaser's own Canvas renderer on jsdom; plus a guide to choosing matter-js, Rapier, cannon-es, Oimo.js, Ammo.js or Box2D. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Phaser, Arcade Physics, 페이저, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice.
+description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, Position Based Fluids, fixed-timestep loops, matter-js rigid bodies headless in Node, Oimo.js, Ammo.js, Rapier and cannon-es 3D rigid bodies, and Phaser 4 Arcade Physics drawn by Phaser's own Canvas renderer on jsdom; plus a guide to choosing an engine, Box2D included. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Phaser, Arcade Physics, 페이저, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice.
 ---
 
 # Physics simulation for creative coding
@@ -41,6 +41,7 @@ Open the PNG and look at it before telling the user it is done.
 | Splashy liquid | `examples/pbf.py` | Position Based Fluids: density constraint + s_corr + XSPH |
 | Boxes, stacks, dominoes | `examples/matter_stack.mjs` | matter-js headless, fixed delta, seeded |
 | 3D rigid bodies | `examples/rigid3d_oimo_ammo.mjs` | the same scenes in Oimo.js and Ammo.js, measured |
+| 3D rigid bodies on the web (WASM / three.js) | `examples/rigid3d_rapier_cannon.mjs` | the same scenes in Rapier and cannon-es, measured |
 | Game-style toy, pachinko, Galton board | `examples/phaser_galton.mjs` | Phaser 4 Arcade Physics (AABB + circles), game `seed`, stepped by hand |
 
 ## Workflow
@@ -87,6 +88,16 @@ draw(lerp(prev, cur, acc / DT))
 - Oimo.js `world.add` takes full box sizes and `rot` in degrees; set `random: false` for repeatable runs.
   Even a perfectly centred 5-box stack slides sideways a few mm in both engines (Oimo 10.8, Ammo 4.8 in 3 s),
   and Oimo boxes sink about 2 cm into each other.
+- Rapier averages restitution by default (0.9 and 0.5 act as 0.7: bounce to 0.48 of the drop); set
+  `setRestitutionCombineRule(CoefficientCombineRule.Multiply)` to match Bullet. Each `world.step()` is
+  `integrationParameters.numSolverIterations` (default 4) substeps of semi-implicit Euler, so free fall is
+  not the one-step formula. `-compat` builds need `await RAPIER.init()`.
+- cannon-es multiplies material friction and restitution; a `ContactMaterial` for the pair overrides them
+  only when the materials leave them unset (-1). Bodies have `linearDamping`/`angularDamping` 0.01 by
+  default; set 0 for exact ballistics. Soft (SPOOK) contacts add about 0.045 of the drop to every bounce,
+  a centred 5-box stack creeps sideways (72 mm in 3 s at 10 iterations, 20 mm at 30), and a domino row
+  stalls: only the first falls (4 of 12 with `contactEquationRelaxation` 1 and 20 iterations). Use Rapier
+  or Ammo for chains.
 - **Phaser in Node** (`scripts/phaser-node.mjs`): jsdom draws `<canvas>` and decodes images only with
   `@napi-rs/canvas` installed, and Phaser's default textures are data-URI PNGs, so create the JSDOM with
   `resources: 'usable'` or the game never reaches `ready`. Phaser's `Features.canvas` only tests that
@@ -131,8 +142,14 @@ draw(lerp(prev, cur, acc / DT))
   in both is semi-implicit Euler (y = y0 - g·dt²·n(n+1)/2 to 1e-14 in Oimo, 7e-6 in Ammo's floats; explicit
   Euler off by 0.08 m); bounce peaks fit sqrt(product) restitution (Oimo) and product (Ammo); 5-box stacks
   stay up; 12 dominoes 0.6 m apart all fall in both, spaced 1.3 m only the first falls; second runs identical.
+- Rapier 0.21.0 (`@dimforge/rapier3d-compat`) and cannon-es 0.20.0, added 2026-12-16
+  (`rigid3d_rapier_cannon.mjs`): Rapier free fall fits 4-substep semi-implicit Euler to 2e-5 m (1 substep
+  when numSolverIterations = 1), cannon-es fits 1-step semi-implicit Euler to 1e-14; bounce peaks for pairs
+  with equal product or equal mean show Average (Rapier) and product (cannon-es); Rapier with Multiply
+  bounces to 0.195 (e^2 0.203); cannon's default damping matches v <- 0.99^dt v then gravity; Rapier 12/12
+  dominoes, cannon-es 1/12; 1.3 m control: only the first falls in both; second runs identical.
 - Every PNG passes `scripts/check_image.py`; springs and matter_stack re-render pixel-identical.
 
-**Not tested:** Rapier, cannon-es and Box2D, Oimo.js joints and Ammo.js soft bodies, vehicles and the WASM build (reference notes and snippets only;
+**Not tested:** Box2D, Rapier and cannon-es joints, character controllers and the Rapier deterministic build, Oimo.js joints and Ammo.js soft bodies, vehicles and the WASM build (reference notes and snippets only;
 not installed here); real-time browser playback of any example; performance beyond the sizes shown;
 Phaser's WebGL renderer, Matter physics inside Phaser, input, audio and asset loading from files.

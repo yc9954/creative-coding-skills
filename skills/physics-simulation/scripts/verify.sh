@@ -7,7 +7,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
 OUT="${1:-$ROOT/gallery/physics-simulation}"; mkdir -p "$OUT"
 python3 -c 'import numpy, PIL' 2>/dev/null || { echo "need: pip install numpy pillow"; exit 1; }
-[ -d "$HERE/scripts/node_modules/matter-js" ] && [ -d "$HERE/scripts/node_modules/phaser" ] && [ -d "$HERE/scripts/node_modules/jsdom" ] && [ -d "$HERE/scripts/node_modules/oimo" ] && [ -d "$HERE/scripts/node_modules/ammojs-typed" ] || (cd "$HERE/scripts" && npm install --no-audit --no-fund >/dev/null)
+[ -d "$HERE/scripts/node_modules/matter-js" ] && [ -d "$HERE/scripts/node_modules/phaser" ] && [ -d "$HERE/scripts/node_modules/jsdom" ] && [ -d "$HERE/scripts/node_modules/oimo" ] && [ -d "$HERE/scripts/node_modules/ammojs-typed" ] && [ -d "$HERE/scripts/node_modules/@dimforge/rapier3d-compat" ] && [ -d "$HERE/scripts/node_modules/cannon-es" ] || (cd "$HERE/scripts" && npm install --no-audit --no-fund >/dev/null)
 cd "$HERE/examples"
 for e in integrators fixed_timestep springs verlet_rope verlet_cloth soft_body particles nbody collisions stable_fluids pbf; do
   echo "== $e"; python3 "$e.py" --out "$OUT/$e.png"
@@ -15,6 +15,7 @@ done
 echo "== matter_stack"; node matter_stack.mjs --out "$OUT/matter_stack.png"
 echo "== phaser_galton (Phaser 4 Arcade Physics, Phaser CanvasRenderer on jsdom)"; node phaser_galton.mjs --out "$OUT/phaser_galton.png"
 echo "== rigid3d_oimo_ammo (Oimo.js and Ammo.js 3D rigid bodies, same scenes, measured)"; node rigid3d_oimo_ammo.mjs --out "$OUT/rigid3d_oimo_ammo.png"
+echo "== rigid3d_rapier_cannon (Rapier and cannon-es 3D rigid bodies, same scenes, measured)"; node rigid3d_rapier_cannon.mjs --out "$OUT/rigid3d_rapier_cannon.png"
 echo "== image checks"
 python3 "$ROOT/scripts/check_image.py" "$OUT"/*.png
 echo "== determinism (same inputs -> identical pixels)"

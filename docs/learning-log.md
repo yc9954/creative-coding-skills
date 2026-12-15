@@ -14,6 +14,28 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: Rapier and cannon-es run and compared (physics-simulation)
+
+- Rapier and cannon-es were in the engine guide as "not run here". Both are on npm
+  (@dimforge/rapier3d-compat 0.21.0, Apache-2.0; cannon-es 0.20.0, MIT), so they were installed in the
+  skill's scripts/, the Rapier collider guide and cannon-es docs read, and cannon-es's source checked.
+- Added `examples/rigid3d_rapier_cannon.mjs` (written here: the scenes of rigid3d_oimo_ammo.mjs over two new
+  adapters), wired into verify.sh; figure `gallery/physics-simulation/rigid3d_rapier_cannon.png`.
+- Checked: Rapier free fall fits semi-implicit Euler split into 4 substeps per step (2e-5 m), and with
+  numSolverIterations = 1 it fits the one-step formula; cannon-es fits one-step semi-implicit Euler to
+  1e-14. Bounce peaks for four restitution pairs (equal product, equal mean) group as Average in Rapier and
+  product in cannon-es; controls: Rapier with Multiply bounces to 0.195 of the drop (e^2 0.203), a cannon
+  ContactMaterial with e 0.5 bounces exactly like materials 1.0 and 0.5. cannon's default damping 0.01
+  matches v <- 0.99^dt v before gravity. Second runs identical.
+- Learned: cannon-es's soft contacts add about 0.045 of the drop to every bounce, a centred 5-box stack creeps
+  72 mm sideways in 3 s (20 mm at 30 iterations), and a domino row stalls after the first (4 of 12 with
+  relaxation 1 and 20 iterations), while Rapier topples all 12 and its stack drifts 0.7 mm. Friction
+  values did not change the cannon stall at all.
+- Untested: joints, character controllers, the Rapier deterministic and 2D builds, Box2D.
+- Coverage: new row Rapier / cannon-es, verified.
+- Next in the gap queue: only the real-browser item, which is blocked here; the next run picks another
+  reference or thin partial row that can run here (Box2D via box2d-wasm, Sonic Pi via apt, Pixi.js).
+
 ## 2026-12-15: Oimo.js and Ammo.js run and compared (physics-simulation)
 
 - Oimo.js and Ammo.js were reference only. Both are on npm (oimo 1.0.9; Ammo.js as ammojs-typed 1.1.0), so

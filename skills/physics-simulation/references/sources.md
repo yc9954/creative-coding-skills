@@ -24,3 +24,9 @@
 - https://github.com/lo-th/Oimo.js — README: `new OIMO.World({timestep, iterations, broadphase, worldscale, random, info, gravity})`, `world.add({type, size, pos, rot (degrees), move, density, friction, restitution})`, `world.step()`, `getPosition`/`getQuaternion`, SI units 0.1–10 m, MIT.
 - https://gitee.com/mirrors_kripken/ammo.js — a mirror of the ammo.js README: zlib licence, `new Ammo.btVector3(...)`, `get_m_*`/`set_m_*`, only classes in ammo.idl are bound, 16 MB default heap, examples/hello_world.js.
 - Local: npm packages oimo@1.0.9 (MIT, build/oimo.js) and ammojs-typed@1.1.0 (MIT wrapper; its Readme.md: the default export is an init function, `await Ammo()` returns the API) run in Node 22. Integrator, restitution rule, stack drift and penetration were measured with examples/rigid3d_oimo_ammo.mjs, not taken from a page.
+
+## Rapier and cannon-es run (2026-12-16)
+- https://rapier.rs/docs/user_guides/javascript/colliders — restitution and friction combine rules (default Average; `setRestitutionCombineRule`), default density 1, friction 0.5 in the example.
+- https://rapier.rs/javascript2d/enums/CoefficientCombineRule.html — enum members Average, Min, Multiply, Max.
+- https://pmndrs.github.io/cannon-es/docs — `world.fixedStep()` vs `world.step(dt, timeSinceLast)`.
+- Local: npm packages @dimforge/rapier3d-compat@0.21.0 (Apache-2.0; README: -compat embeds the WASM, main build is locally but not cross-platform deterministic, a -deterministic build exists) and cannon-es@0.20.0 (MIT; dist/cannon-es.cjs.js read for `World.step` without timeSinceLastCalled = one internal step, damping `pow(1 - linearDamping, dt)` before integration, solver iterations 10, material restitution and friction multiplied) run in Node 22.
