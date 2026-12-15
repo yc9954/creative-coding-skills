@@ -29,6 +29,9 @@ echo "== canvas_sketch_shim (canvas_sketch_poster.js)"; node canvas_sketch_shim.
 echo "== fragment_shim (fragment_sketch.js: lifecycle, props, seamless loop)"
 node fragment_shim.mjs fragment_sketch.js --selftest
 node fragment_shim.mjs fragment_sketch.js --out "$OUT/fragment_sketch.png" --frames 4 --size 300
+echo "== joy_turtle (JOY.JS-style action lists: validate, preview, URL round trip)"
+node joy_turtle.cjs --selftest
+node joy_turtle.cjs --out "$OUT/joy_turtle.png" --size 300
 
 echo "== jscad_twist_vase (strict watertight)"
 node jscad_twist_vase.cjs --out "$OUT/jscad_twist_vase.stl"

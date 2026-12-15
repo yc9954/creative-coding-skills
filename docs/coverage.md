@@ -62,7 +62,7 @@ Status words used below:
 | cables | visual-programming-and-av-tools | reference |
 | eternal | visual-programming-and-av-tools | partial (own eternal-style dataflow engine and JSON patch verified; the eternal web app not run) |
 | Notch Builder | visual-programming-and-av-tools | reference |
-| JOY.JS | web-2d-and-cad | gap |
+| JOY.JS | web-2d-and-cad | partial (own JOY.JS-style action-list engine with URL saving verified; the JOY.JS browser library not run) |
 | TIC-80 | typography-and-textmode | verified (palette + 240x136 constraint emulated in Python) |
 
 ### Sound programming languages
@@ -211,7 +211,6 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. JOY.JS
-2. PixelKit, AsyncGraphics
-3. lightgl.js, Alfrid
-4. Real-browser checks for the partial rows (needs a browser in the checker)
+1. PixelKit, AsyncGraphics
+2. lightgl.js, Alfrid
+3. Real-browser checks for the partial rows (needs a browser in the checker)

@@ -34,3 +34,6 @@ Local evidence (run here, Node 22 + Python 3, packages from scripts/package.json
 - https://raw.githubusercontent.com/raphaelameaume/fragment/dev/docs/introduction/getting-started.md — install and `--new --template=2d`, the 2d template exports.
 - https://raw.githubusercontent.com/raphaelameaume/fragment/dev/docs/api/sketch.md — sketch exports: load/init/update/resize/dispose order, init return spread, update params, rendering values, duration, fps (0 = once), name, exportDir, filenamePattern.
 - https://www.npmjs.com/package/fragment-tools — package page: `npx fragment-tools sketch.js --new`, `fragment sketch.js`, export formats.
+- https://ncase.me/joy/ — JOY.JS introduction: edit by clicking/dragging/hovering, step-number previews, data stored in the URL, examples (turtle art, music, nonlinear dynamics), public domain.
+- https://ncase.me/joy/getting-started — `Joy({...})` options, actor types (number, color, choose, string, actions, save), `Joy.add`, `Joy.module`, built-in modules, `onupdate` and `act(target)`.
+- https://raw.githubusercontent.com/ncase/joy/master/README.md — "version zero", CC0 dedication.

@@ -80,6 +80,19 @@ A Vite-based web development environment for sketches (MIT). Create one with
   advances a whole colour period per loop), then compare the last-to-first step with a normal step.
 The shim reproduces only the 2d lifecycle above so a sketch body renders in Node; it is not the tool.
 
+## JOY.JS (programs without typing)
+JOY.JS (Nicky Case, CC0) is "a tool for making tools": the user edits a program by clicking, dragging
+and hovering instead of typing, and sees the result at once; hovering a step number previews the
+program built up to that step; program data is stored in the URL, so sharing needs no server. From
+the getting-started guide: `Joy({ container, init, data: Joy.loadFromURL(), modules: ['instructions',
+'math', 'random'], onupdate(my) { ... } })`. `init` is a sentence with embedded actors
+(`{id, type}`): `number` (min, max), `color` ([hue, saturation, value]), `choose` (options), `string`,
+`actions` (an editable list run with `my.<id>.act(target)`) and `save` (save/share button).
+`Joy.add({ name, type: 'turtle/forward', tags: ['action'], init, onact(my) { my.target ... } })`
+registers an action; `Joy.module(name, fn)` groups them. Not run here (browser library).
+`examples/joy_turtle.cjs` is our own engine on the same model (typed fields, action lists, modules,
+step-limited previews, deflate + base64url program data in `#joy=`), runnable and checked in Node.
+
 ## Pixi.js v8, Pts.js, Fabric.js (browser only here)
 - Pixi v8: `const app = new Application(); await app.init({ resizeTo: window, background });
   document.body.appendChild(app.canvas);` then `app.ticker.add(ticker => ...)`.

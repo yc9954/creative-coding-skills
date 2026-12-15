@@ -1,6 +1,6 @@
 ---
 name: web-2d-and-cad
-description: 2D vector and canvas graphics on the web plus parametric CAD for fabrication, run headless in Node and checked. canvas-sketch posters in print units, Fragment (fragment-tools) sketches with props, lifecycle and seamless loops, Paper.js boolean path operations, Two.js, Zdog pseudo-3D, Rough.js hand-drawn style, Pixi.js, Pts.js, Fabric.js editors, Maker.js laser/CNC drawings exported to SVG and DXF with kerf compensation and finger joints, JSCAD parametric solids exported to STL with watertight/manifold and volume checks, thi.ng/umbrella, Turtletoy turtle graphics and tixy.land 16x16 dot sketches. Use for vector graphics, 벡터 그래픽, SVG, canvas, laser cutting, 레이저 커팅, CNC, DXF, 3D printing, 3D 프린팅, STL, parametric design, 파라메트릭 디자인, CSG, booleans, kerf, finger joint box, generative poster, hand-drawn sketch style, turtle graphics, tixy, canvas-sketch, Fragment, fragment-tools, Paper.js, Maker.js, JSCAD, OpenJSCAD, Rough.js, Zdog, Two.js, Pixi.js, Pts.js, Fabric.js.
+description: 2D vector and canvas graphics on the web plus parametric CAD for fabrication, run headless in Node and checked. canvas-sketch posters in print units, Fragment (fragment-tools) sketches with props, lifecycle and seamless loops, Paper.js boolean path operations, Two.js, Zdog pseudo-3D, Rough.js hand-drawn style, Pixi.js, Pts.js, Fabric.js editors, Maker.js laser/CNC drawings exported to SVG and DXF with kerf compensation and finger joints, JSCAD parametric solids exported to STL with watertight/manifold and volume checks, thi.ng/umbrella, Turtletoy turtle graphics, JOY.JS-style click-built programs and tixy.land 16x16 dot sketches. Use for vector graphics, 벡터 그래픽, SVG, canvas, laser cutting, 레이저 커팅, CNC, DXF, 3D printing, 3D 프린팅, STL, parametric design, 파라메트릭 디자인, CSG, booleans, kerf, finger joint box, generative poster, hand-drawn sketch style, turtle graphics, tixy, JOY.JS, canvas-sketch, Fragment, fragment-tools, Paper.js, Maker.js, JSCAD, OpenJSCAD, Rough.js, Zdog, Two.js, Pixi.js, Pts.js, Fabric.js.
 ---
 
 # Web 2D graphics and parametric CAD
@@ -39,6 +39,7 @@ Open the PNG and look at it before telling the user it is done.
 | Flat pseudo-3D illustration | `examples/zdog_scene.cjs` | Zdog Anchor + renderGraphCanvas |
 | SVG-or-canvas scene graph | `examples/two_scene.cjs` | Two.js groups, canvas renderer in Node |
 | Turtle / L-system line art | `examples/turtle_hilbert.cjs` | Turtletoy-compatible Turtle + walk(i) |
+| Beginner tool: edit a program by clicking, share it as a link (JOY.JS) | `examples/joy_turtle.cjs` | typed fields + action lists, step previews, program data in the URL hash |
 | Tiny formula animations | `examples/tixy.cjs` | f(t, i, x, y) on a 16x16 grid |
 | 3D-printable parametric solid | `examples/jscad_twist_vase.cjs` | extrudeLinear with twist: strictly manifold |
 | CSG part (holes, unions) | `examples/jscad_lantern.cjs` | subtract/union; closure check, T-junctions |
@@ -96,6 +97,10 @@ Open the PNG and look at it before telling the user it is done.
 - Rough.js: 95 shapes -> 188 paths; same seed byte-identical, other seed differs.
 - Hilbert order 6: 4095 segments = 4^6 - 1, length exact. tixy f = x - y: 120 / 16 / 120.
 - canvas-sketch shim: A4 at 100 ppi -> 827x1169 px.
+- JOY.JS-style turtle: a 4 x (forward, turn 90) square closes exactly; the example runs 765 actions
+  into 264 segments; a preview stops after N actions; the program survives a URL round trip (323
+  chars) with identical pixels; out-of-range numbers clamp; unknown actions, bad options, missing
+  fields and text in number fields are refused.
 - Fragment shim self-test: hooks run init -> resize -> update, the step from the last frame back to
   frame 0 matches an ordinary step (4.51 vs 4.43 mean diff), props change the picture, number props
   clamp to max, unknown options are rejected, filenamePattern sees props, same time = same pixels.
@@ -106,7 +111,7 @@ Open the PNG and look at it before telling the user it is done.
 - SVG element counts re-parsed; rough_sketch, tixy and the lantern STL re-render byte-identical;
   every PNG passes `scripts/check_image.py`.
 
-**Not tested:** the canvas-sketch CLI/runtime; the Fragment CLI/GUI, its p5/three/fragment-shader
+**Not tested:** JOY.JS itself (a browser library); the canvas-sketch CLI/runtime; the Fragment CLI/GUI, its p5/three/fragment-shader
 renderers and its exports; Pixi.js, Pts.js and Fabric.js (browser examples are
 only syntax-checked: no browser here); Fabric's Node build and paper-jsdom-canvas (need
 node-canvas); thi.ng/umbrella (notes only); slicer import of the STLs; real laser/CNC/printer runs.

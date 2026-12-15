@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: JOY.JS, programs built by clicking and shared as a link (web-2d-and-cad)
+- Added: `examples/joy_turtle.cjs` (own engine on JOY.JS's model: typed fields number/choose/color, editable action lists, modules turtle/instructions/math, step-limited previews like Joy's hover on a step number, program data deflated into a `#joy=` URL hash; a turtle example program and `--selftest`), a JOY.JS section in `references/libraries.md`, a SKILL.md row, verify step, `gallery/web-2d-and-cad/joy_turtle.png`
+- Sources: JOY.JS introduction page, getting-started guide, repo README (CC0)
+- Checked: self-test passes (a 4 x forward/turn-90 square closes exactly; the example runs 765 actions into 264 segments; pen up moves without drawing; a preview stops after N actions; URL round trip gives the same program and identical pixels at 323 chars; numbers clamp; unknown actions, bad options, missing fields, text in number fields and URLs without data are refused); strip of 3 previews + final render not blank and viewed. Untested: the JOY.JS library itself (browser only)
+- Coverage: JOY.JS gap -> partial; the gap queue now starts with PixelKit, AsyncGraphics
+
 ## 2026-12-15: eternal, programs as node graphs (visual-programming-and-av-tools)
 - Added: `examples/dataflow/` (own push-based dataflow engine `graph.py` on eternal's ideas: input/output/state ports, edges between named ports, only changed outputs propagate, JSON save/load, cycles refused; node types `nodes.py`; the patch `av_patch.json`; `run_patch.py` that runs it offline to a diagram + canvas PNG and a WAV, with `--selftest`), an eternal row and section in `references/tools.md`, a core-pattern note in SKILL.md, verify step, `gallery/visual-programming-and-av-tools/eternal_style_patch.png`
 - Sources: eternal README, `src/models/NodeBase.js`, `src/models/Graph.js`, LICENSE (MIT)
