@@ -5,8 +5,10 @@
   "description": "Headless physics examples: matter-js rigid bodies rendered with @napi-rs/canvas; Phaser 4 Arcade Physics on jsdom.",
   "dependencies": {
     "@napi-rs/canvas": "^1.2.1",
+    "ammojs-typed": "^1.1.0",
     "jsdom": "^31.3.0",
     "matter-js": "^0.20.0",
+    "oimo": "^1.0.9",
     "phaser": "^4.3.0"
   }
 }

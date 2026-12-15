@@ -1,6 +1,6 @@
 ---
 name: physics-simulation
-description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, Position Based Fluids, fixed-timestep loops, matter-js rigid bodies headless in Node, and Phaser 4 Arcade Physics drawn by Phaser's own Canvas renderer on jsdom; plus a guide to choosing matter-js, Rapier, cannon-es, Oimo.js, Ammo.js or Box2D. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Phaser, Arcade Physics, 페이저, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice.
+description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, Position Based Fluids, fixed-timestep loops, matter-js rigid bodies headless in Node, Oimo.js and Ammo.js 3D rigid bodies, and Phaser 4 Arcade Physics drawn by Phaser's own Canvas renderer on jsdom; plus a guide to choosing matter-js, Rapier, cannon-es, Oimo.js, Ammo.js or Box2D. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Phaser, Arcade Physics, 페이저, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice.
 ---
 
 # Physics simulation for creative coding
@@ -40,6 +40,7 @@ Open the PNG and look at it before telling the user it is done.
 | Smoke / ink / marbling | `examples/stable_fluids.py` | Stam's step order, semi-Lagrangian advection, FFT projection |
 | Splashy liquid | `examples/pbf.py` | Position Based Fluids: density constraint + s_corr + XSPH |
 | Boxes, stacks, dominoes | `examples/matter_stack.mjs` | matter-js headless, fixed delta, seeded |
+| 3D rigid bodies | `examples/rigid3d_oimo_ammo.mjs` | the same scenes in Oimo.js and Ammo.js, measured |
 | Game-style toy, pachinko, Galton board | `examples/phaser_galton.mjs` | Phaser 4 Arcade Physics (AABB + circles), game `seed`, stepped by hand |
 
 ## Workflow
@@ -79,6 +80,13 @@ draw(lerp(prev, cur, acc / DT))
 - Grid broadphase cell must be >= the largest diameter or contacts are missed.
 - matter-js is in pixels with gravity scale 0.001; Box2D/Rapier/cannon-es want metres.
 - Determinism needs fixed dt, same insertion order and seeded RNG; across machines record positions.
+- Restitution combines differently per engine (measured): Ammo.js/Bullet multiplies the two bodies'
+  values, Oimo.js takes the square root of the product. With 0.9 and 0.5 a ball bounces to 0.21 of the drop
+  in Ammo and 0.46 in Oimo, so tune per engine. Ammo: call `stepSimulation(dt, 1, dt)` for exactly one
+  fixed substep; `await Ammo()` from `ammojs-typed` returns the API (it is not attached to `Ammo`).
+- Oimo.js `world.add` takes full box sizes and `rot` in degrees; set `random: false` for repeatable runs.
+  Even a perfectly centred 5-box stack slides sideways a few mm in both engines (Oimo 10.8, Ammo 4.8 in 3 s),
+  and Oimo boxes sink about 2 cm into each other.
 - **Phaser in Node** (`scripts/phaser-node.mjs`): jsdom draws `<canvas>` and decodes images only with
   `@napi-rs/canvas` installed, and Phaser's default textures are data-URI PNGs, so create the JSDOM with
   `resources: 'usable'` or the game never reaches `ready`. Phaser's `Features.canvas` only tests that
@@ -119,8 +127,12 @@ draw(lerp(prev, cur, acc / DT))
   100 of 100 balls in the bins after 4200 steps, spread over 9 bins, mean bin 6.43 (drop point 6);
   a HEADLESS rerun with the same seed gives identical positions for every ball; negative control without
   the peg collider: the first 20 balls all enter bin 6 (on the board: 8 different bins). Frame inspected visually.
+- Oimo.js 1.0.9 and Ammo.js (ammojs-typed 1.1.0), added 2026-12-15 (`rigid3d_oimo_ammo.mjs`): free fall
+  in both is semi-implicit Euler (y = y0 - g·dt²·n(n+1)/2 to 1e-14 in Oimo, 7e-6 in Ammo's floats; explicit
+  Euler off by 0.08 m); bounce peaks fit sqrt(product) restitution (Oimo) and product (Ammo); 5-box stacks
+  stay up; 12 dominoes 0.6 m apart all fall in both, spaced 1.3 m only the first falls; second runs identical.
 - Every PNG passes `scripts/check_image.py`; springs and matter_stack re-render pixel-identical.
 
-**Not tested:** Rapier, cannon-es, Oimo.js, Ammo.js and Box2D (reference notes and snippets only;
+**Not tested:** Rapier, cannon-es and Box2D, Oimo.js joints and Ammo.js soft bodies, vehicles and the WASM build (reference notes and snippets only;
 not installed here); real-time browser playback of any example; performance beyond the sizes shown;
 Phaser's WebGL renderer, Matter physics inside Phaser, input, audio and asset loading from files.

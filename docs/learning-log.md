@@ -14,6 +14,22 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: Oimo.js and Ammo.js run and compared (physics-simulation)
+
+- Oimo.js and Ammo.js were reference only. Both are on npm (oimo 1.0.9; Ammo.js as ammojs-typed 1.1.0), so
+  they were installed in the skill's scripts/ and their READMEs read.
+- Added `examples/rigid3d_oimo_ammo.mjs` (written here: one small interface over both engines and the same
+  scenes in each), wired into verify.sh; figure `gallery/physics-simulation/rigid3d_oimo_ammo.png`.
+- Checked: free fall in both follows semi-implicit Euler (explicit Euler and the exact parabola are off by
+  0.08 and 0.04 m after 30 steps); 5-box stacks stay up; 12 dominoes 0.6 m apart all fall in both, and at
+  1.3 m apart (wider than their height) only the first falls; a second run gives identical numbers.
+- Learned: the two engines combine restitution differently. With 0.9 (ground) and 0.5 (ball) the bounce
+  reaches 0.208 of the drop in Ammo (product rule, 0.203) and 0.462 in Oimo (square root of the product,
+  0.450). A centred stack still slides 5 to 11 mm in 3 s, and Oimo boxes sink about 2 cm.
+- Untested: Oimo joints, Ammo soft bodies, vehicles and its WASM build.
+- Next in the gap queue: only the real-browser item, which is blocked here; the next run picks another
+  reference or thin partial row that can run here.
+
 ## 2026-12-15: Godot run headless and measured (web-3d-engines-and-dcc)
 
 - Godot was reference only (a Godot 4 example nobody had run). Ubuntu packages Godot 3.5.2 (godot3), so it was

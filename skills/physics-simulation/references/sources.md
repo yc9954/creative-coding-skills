@@ -19,3 +19,8 @@
 - Local: npm package matter-js@0.20.0 run headless in Node 22 (examples/matter_stack.mjs).
 - Local: npm package phaser@4.3.0 (MIT): README.md, LICENSE.md, src/core/CreateRenderer.js (HEADLESS returns before any renderer), src/core/Game.js (`step`, `headlessStep`), src/physics/arcade/World.js (`update`, fixed `fps` accumulator), src/device/Features.js (`Features.canvas` test), and its bundled skills/physics-arcade/SKILL.md (Phaser 4 Arcade API: groups, colliders, `setCircle`, static bodies).
 - Local: npm package jsdom@31.3.0 README, "Canvas support" (uses `@napi-rs/canvas` 1.x as its canvas and image backend).
+
+## Oimo.js and Ammo.js run (2026-12-15)
+- https://github.com/lo-th/Oimo.js — README: `new OIMO.World({timestep, iterations, broadphase, worldscale, random, info, gravity})`, `world.add({type, size, pos, rot (degrees), move, density, friction, restitution})`, `world.step()`, `getPosition`/`getQuaternion`, SI units 0.1–10 m, MIT.
+- https://gitee.com/mirrors_kripken/ammo.js — a mirror of the ammo.js README: zlib licence, `new Ammo.btVector3(...)`, `get_m_*`/`set_m_*`, only classes in ammo.idl are bound, 16 MB default heap, examples/hello_world.js.
+- Local: npm packages oimo@1.0.9 (MIT, build/oimo.js) and ammojs-typed@1.1.0 (MIT wrapper; its Readme.md: the default export is an init function, `await Ammo()` returns the API) run in Node 22. Integrator, restitution rule, stack drift and penetration were measured with examples/rigid3d_oimo_ammo.mjs, not taken from a page.

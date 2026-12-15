@@ -106,7 +106,7 @@ Status words used below:
 | css-doodle | web-motion-ui | partial (generator + @svg renders checked; page needs a browser) |
 | OGL | web-3d-engines-and-dcc, web-motion-ui | verified |
 | Zdog | web-2d-and-cad | verified |
-| Oimo.js / Ammo.js | physics-simulation | reference (matter-js and own solvers verified instead) |
+| Oimo.js / Ammo.js | physics-simulation | verified (same 3D scenes run in both in Node: integrator, restitution rule, stack, dominoes with control, determinism measured; Oimo joints and Ammo soft bodies/vehicles not run) |
 | Theatre.js | web-motion-ui | partial: @theatre/core keyframes from a hand-written saved state, checked headless; studio untested |
 | textmode.js | typography-and-textmode | partial (same effects in Python, library not run) |
 | WebGPU / WGSL (not in the list) | webgpu-wgsl | verified (Dawn on llvmpipe) |
