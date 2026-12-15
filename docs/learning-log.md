@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: AsyncGraphics and PixelKit, immutable GPU image chains (native-frameworks)
+- Added: `examples/graphics_chain/graphic.py` (own NumPy engine on their model: immutable `Graphic`, content circle/rectangle/gradient/noise, effects blended with 8 modes and fit/fill/center/stretch placement, blur, levels, pixelate, edge, kaleidoscope, offset; PixelKit operators `&` `+` `*` `%`; height-1, centre-origin, y-up coordinates; 8 or 16-bit render; `--selftest`), `references/pixelkit-asyncgraphics.md`, SKILL.md lines, checker step 6, `gallery/native-frameworks/graphics_chain.png`
+- Sources: AsyncGraphics README, PixelKit README (both MIT; PixelKit archived 2025-02-16 in favour of AsyncGraphics)
+- Checked: self-test passes 26 checks (blend modes on constants, source-over at 50% alpha, operators equal modes, fit letterboxes and fill covers a 2:1 layer, a circle at v=+0.25 lands in the upper half, origin centred on a 2:1 frame, blur keeps flat colour flat and is symmetric, 16-bit keeps 4096 levels where 8-bit keeps 256, graphics can't be changed, seeded noise repeats, kaleidoscope repeats per wedge, bad arguments refused); 3-panel sheet not blank and viewed. Untested: the Swift libraries (no Swift or Metal here)
+- Coverage: PixelKit and AsyncGraphics gap -> partial; the gap queue now starts with lightgl.js, Alfrid
+
 ## 2026-12-15: JOY.JS, programs built by clicking and shared as a link (web-2d-and-cad)
 - Added: `examples/joy_turtle.cjs` (own engine on JOY.JS's model: typed fields number/choose/color, editable action lists, modules turtle/instructions/math, step-limited previews like Joy's hover on a step number, program data deflated into a `#joy=` URL hash; a turtle example program and `--selftest`), a JOY.JS section in `references/libraries.md`, a SKILL.md row, verify step, `gallery/web-2d-and-cad/joy_turtle.png`
 - Sources: JOY.JS introduction page, getting-started guide, repo README (CC0)

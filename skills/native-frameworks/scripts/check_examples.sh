@@ -11,6 +11,8 @@
 #   5. OPENRNDR example -> gradle installDist (Kotlin 2.4, OPENRNDR 0.5.0 from Maven Central),
 #                          renders Orbits.kt twice under xvfb, checks not blank and identical
 #                          pixels for the same seed (SKIP_OPENRNDR=1 to skip; no gradle -> SKIPPED)
+#   6. graphics_chain -> our NumPy model of AsyncGraphics/PixelKit chains: --selftest, then
+#                        renders the gallery sheet and checks it is not blank
 #   C++ (openFrameworks) is NOT compiled: it needs the oF headers/libs.
 set -u
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -76,6 +78,21 @@ else
   else echo "FAIL OPENRNDR Orbits.kt"; status=1; fi
   rm -rf "$tmp"
 fi
+
+echo "== 6. graphics_chain (AsyncGraphics/PixelKit-style NumPy model: selftest + render)"
+gc="$here/examples/graphics_chain/graphic.py"
+if python3 "$gc" --selftest > /tmp/gc_selftest.$$ 2>&1 && grep -q '^0 failed' /tmp/gc_selftest.$$; then
+  echo "OK   graphics_chain selftest ($(grep -c '^OK' /tmp/gc_selftest.$$) checks)"
+else
+  cat /tmp/gc_selftest.$$; echo "FAIL graphics_chain selftest"; status=1
+fi
+rm -f /tmp/gc_selftest.$$
+if python3 "$gc" --out "$gal/graphics_chain.png" >/dev/null && python3 -c "
+import sys, numpy as np; from PIL import Image
+a = np.asarray(Image.open(sys.argv[1]).convert('RGB'), float)
+sys.exit(0 if a.std() > 20 else 1)" "$gal/graphics_chain.png"; then
+  echo "OK   graphics_chain render (gallery/native-frameworks/graphics_chain.png, not blank)"
+else echo "FAIL graphics_chain render"; status=1; fi
 
 echo "== openFrameworks C++ / Cinder: not compiled (no SDK here) -> untested"
 exit $status

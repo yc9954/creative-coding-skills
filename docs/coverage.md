@@ -36,11 +36,11 @@ Status words used below:
 | hg_sdf | glsl-shaders | partial (same SDF operators written from scratch, hg_sdf itself not vendored) |
 | nannou | native-frameworks | reference (Rust source, not built) |
 | thi.ng | web-2d-and-cad | reference |
-| PixelKit | native-frameworks | gap |
+| PixelKit | native-frameworks | partial (archived Swift library; its PIX chain model, operators and y-up coordinates run in our NumPy engine, PixelKit itself untested) |
 | OPENRNDR | native-frameworks | verified (Kotlin/Gradle project built, rendered under xvfb, same seed gives identical pixels) |
 | Phaser | physics-simulation | reference |
 | canvas-sketch | web-2d-and-cad | verified (shim run in Node) |
-| AsyncGraphics | native-frameworks | gap |
+| AsyncGraphics | native-frameworks | partial (Swift/Metal, not run here; same Graphic chain model runs in our NumPy engine with a 26-check self-test) |
 | Lygia | webgpu-wgsl | reference |
 | Fragment.tools | web-2d-and-cad | partial (2d sketch format run through a lifecycle shim and checked; the Fragment CLI/GUI and its shader renderer not run) |
 
@@ -211,6 +211,5 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. PixelKit, AsyncGraphics
-2. lightgl.js, Alfrid
-3. Real-browser checks for the partial rows (needs a browser in the checker)
+1. lightgl.js, Alfrid
+2. Real-browser checks for the partial rows (needs a browser in the checker)

@@ -55,3 +55,7 @@
 ## OPENRNDR (2026-12-14)
 - Maven Central `org.openrndr` metadata and POMs, 0.5.0 (`openrndr-application-glfw` dependencies: Kotlin stdlib 2.4.20, LWJGL 3.4.3; `openrndr-gl3-natives-*` last at 0.4.5), and `org.openrndr.extra:orx-noise` metadata (release 0.5.0).
 - Sources jars, read locally: `openrndr-application` 0.5.0 (`Configuration.kt`, `Application.kt`), `openrndr-application-glfw` 0.5.0 (`ApplicationGLFWGL3.kt` window hints, GL/GLES driver), `openrndr-draw-jvm` 0.5.0; `openrndr-gl-common-jvm` 0.5.0 jar for the `x_fill` / `x_stroke` shade-style names. No web page opened.
+
+## AsyncGraphics and PixelKit (2026-12-15)
+- https://github.com/heestand-xyz/AsyncGraphics — README: MIT, iOS 17 / macOS 14 / tvOS 17 / visionOS 1, `Graphic` backed by a Metal texture, async content and effect functions, `blended(with:blendingMode:placement:)`, camera as an async sequence, SwiftUI `AGView` family, v4 Codable `Angle` in radians.
+- https://github.com/heestand-xyz/PixelKit — README: MIT, archived 2025-02-16 pointing to AsyncGraphics; PIX node types (content, effect single/merger/multi, output), operators `&` `+` `*` `**` `%` `<>`, default fit placement, height-1 centre-origin y-up coordinates, `PixelKit.main.render.bits`.

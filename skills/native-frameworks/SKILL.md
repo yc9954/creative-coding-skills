@@ -1,6 +1,6 @@
 ---
 name: native-frameworks
-description: Compact, source-checked reference for creative coding outside the browser - Processing (Java; settings/setup/draw, PGraphics offscreen buffers, PDF/SVG vector export, processing-java and the Processing 4.4+ "processing cli" command line, headless batch export), openFrameworks (projectGenerator, ofApp setup/update/draw, addons ofxGui/ofxOsc/ofxOpenCv/ofxKinect, ofFbo, ofShader, GLSL 150), Cinder (brief), nannou (Rust, brief), OPENRNDR (Kotlin/JVM, Gradle), py5 (Processing in Python with numpy) and pointers to Unity VFX Graph / Unreal Niagara - plus how to choose between browser, native app, TouchDesigner and game engines. Use when the user mentions Processing, py5, OPENRNDR, orx, .pde, processing-java, openFrameworks, oF, ofApp, Cinder, nannou, a native app for an installation, C++/Java/Rust creative coding, plotter/PDF/SVG export from Processing, or asks which framework to use. For TouchDesigner use the touchdesigner skill; for browser sketches use p5js.
+description: Compact, source-checked reference for creative coding outside the browser - Processing (Java; settings/setup/draw, PGraphics offscreen buffers, PDF/SVG vector export, processing-java and the Processing 4.4+ "processing cli" command line, headless batch export), openFrameworks (projectGenerator, ofApp setup/update/draw, addons ofxGui/ofxOsc/ofxOpenCv/ofxKinect, ofFbo, ofShader, GLSL 150), Cinder, nannou (Rust), OPENRNDR (Kotlin/JVM, Gradle), py5 (Processing in Python with numpy), AsyncGraphics/PixelKit (Swift image chains; NumPy model) and pointers to Unity VFX Graph / Unreal Niagara - plus choosing browser vs native vs TouchDesigner vs game engines. Use when the user mentions Processing, py5, OPENRNDR, orx, AsyncGraphics, PixelKit, .pde, processing-java, openFrameworks, oF, ofApp, Cinder, nannou, a native app for an installation, C++/Java/Rust creative coding, plotter/PDF/SVG export from Processing, or asks which framework to use. For TouchDesigner use the touchdesigner skill; for browser sketches use p5js.
 ---
 
 # Native creative-coding frameworks
@@ -26,6 +26,8 @@ technique itself (glsl-shaders skill).
 - **OPENRNDR 0.5** (Kotlin, JDK 17+, Gradle): copy `examples/openrndr/`, then
   `gradle run --args="out.png 7"` (`xvfb-run -a` in front on a server). First build downloads
   Kotlin and OPENRNDR from Maven Central.
+- **AsyncGraphics / PixelKit** (Swift, Apple GPUs): see `references/pixelkit-asyncgraphics.md`;
+  to try the chain model anywhere: `python3 examples/graphics_chain/graphic.py --out sheet.png`.
 
 ## Workflow
 1. Pick the tool (`references/choosing.md`); prototype where you will exhibit.
@@ -129,10 +131,13 @@ with `let draw = app.draw();`. 0.19-and-older tutorials use `view(app, model, fr
 - `references/openframeworks.md` — projectGenerator CLI, skeleton, shaders, ofFbo, addons table.
 - `references/cinder-nannou-engines.md` — Cinder skeleton, nannou versions/skeleton, VFX Graph, Niagara.
 - `references/openrndr.md` — OPENRNDR 0.5 project setup, program structure, drawing, shade styles, orx.
+- `references/pixelkit-asyncgraphics.md` — AsyncGraphics/PixelKit chain model, coordinates,
+  blend operators, and the runnable NumPy model `examples/graphics_chain/graphic.py`.
 - `references/choosing.md` — browser vs native vs TouchDesigner vs engines.
 - `references/sources.md` — every URL used.
 - `examples/` — Processing (2 sketches), openFrameworks (feedbackShader), nannou (sketch),
-  py5 (`py5/flow_field.py`, see `py5/README.md`), OPENRNDR (`openrndr/`, Gradle project);
+  py5 (`py5/flow_field.py`, see `py5/README.md`), OPENRNDR (`openrndr/`, Gradle project),
+  graphics_chain (`graphics_chain/graphic.py`, AsyncGraphics/PixelKit-style chain in NumPy);
   `scripts/check_examples.sh` runs the offline checks.
 
 ## Verification status
@@ -152,6 +157,11 @@ Checked here (Linux container, no Processing / openFrameworks / Cinder SDK, no d
   2026-12-14; the checker renders it twice with seed 7, requires identical pixels and a non-blank
   image (`gallery/native-frameworks/openrndr_orbits.png`, inspected). orx extensions, live
   windowed animation, video export and macOS/Windows natives are untested.
+- graphics_chain `examples/graphics_chain/graphic.py` (our NumPy model of AsyncGraphics /
+  PixelKit chains): `--selftest` passes 26 checks (blend maths, fit/fill, centre-origin y-up
+  coordinates, blur symmetry, 8 vs 16-bit, immutability, seeded noise) on 2026-12-15; the
+  checker renders `gallery/native-frameworks/graphics_chain.png` and requires it non-blank.
+  AsyncGraphics and PixelKit themselves are untested (no Swift or Metal here).
 - **Untested**: the openFrameworks C++ (`ofApp.h/.cpp`, `main.cpp`) was not compiled (needs
   the oF SDK); the Cinder snippet was not compiled; no sketch or app was run, so runtime
   behaviour, visuals and export files are untested. CLI flags were copied from docs/source as
