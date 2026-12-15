@@ -35,7 +35,7 @@ Status words used below:
 | PlayCanvas | web-3d-engines-and-dcc | reference |
 | hg_sdf | glsl-shaders | partial (same SDF operators written from scratch, hg_sdf itself not vendored) |
 | nannou | native-frameworks | reference (Rust source, not built) |
-| thi.ng | web-2d-and-cad | reference |
+| thi.ng | web-2d-and-cad | partial (@thi.ng/geom + @thi.ng/random poster run in Node, areas checked against closed forms; other umbrella packages notes only) |
 | PixelKit | native-frameworks | partial (archived Swift library; its PIX chain model, operators and y-up coordinates run in our NumPy engine, PixelKit itself untested) |
 | OPENRNDR | native-frameworks | verified (Kotlin/Gradle project built, rendered under xvfb, same seed gives identical pixels) |
 | Phaser | physics-simulation | reference |
@@ -215,7 +215,6 @@ The daily knowledge routine takes the first open item, adds a runnable example w
 environment allows it (or a sourced reference where it doesn't), updates the row above and
 logs it in `docs/learning-log.md`.
 
-1. thi.ng/umbrella (reference only: its packages are on npm and can run headless in Node)
-2. Theatre.js (reference only: @theatre/core sequences can be stepped headlessly)
-3. Orca (reference only: the grid language can be interpreted and checked without the app)
-4. Real-browser checks for the partial rows (blocked here: browser downloads are disabled in this environment; needs a checker with a browser)
+1. Theatre.js (reference only: @theatre/core sequences can be stepped headlessly)
+2. Orca (reference only: the grid language can be interpreted and checked without the app)
+3. Real-browser checks for the partial rows (blocked here: browser downloads are disabled in this environment; needs a checker with a browser)

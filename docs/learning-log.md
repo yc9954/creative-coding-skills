@@ -14,6 +14,21 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: thi.ng/umbrella, @thi.ng/geom poster (web-2d-and-cad)
+
+- Read the @thi.ng/geom README (shape factories, polymorphic operations, SVG via asSvg/svgDoc, ESM only,
+  Apache-2.0) and checked the installed versions with npm (geom 8.3.39, random 4.1.54).
+- Added `examples/thing_geom_poster.mjs`: a seeded poster of stars and smoothed polygons clipped to 48-gon
+  windows, plus a convex hull of a point cloud, written as SVG and rasterized for the gallery.
+- Checks: circle, star and N-gon areas against closed forms; clipConvex overlaps exact; every clipped shape's
+  area equals our own shoelace sum; the hull holds all cloud points (own edge test); same seed gives an
+  identical SVG and another seed differs.
+- Learned: the packages are ESM-only, `asPolygon` and `clipConvex` return arrays, and `offset()` on a polygon
+  edits its input in place and moves vertices along the bisector (a 10 x 10 square offset by 2 has area 164.50,
+  not 196). Use copies and check areas before fabrication.
+- Untested: other umbrella packages (hiccup-svg directly, axidraw, pixel).
+- Gallery: `gallery/web-2d-and-cad/thing_geom_poster.png` (and its SVG). Next in the gap queue: Theatre.js.
+
 ## 2026-12-15: F3, form from function (web-2d-and-cad)
 
 - Identified the awesome-creative-coding entry: F3 ("Form From Function") is Reza Ali's Mac app, sold on the

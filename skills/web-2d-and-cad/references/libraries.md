@@ -103,9 +103,34 @@ step-limited previews, deflate + base64url program data in `#joy=`), runnable an
 
 ## thi.ng/umbrella
 A large monorepo of small, composable TypeScript packages (data, geometry, color, SVG, pen
-plotters, pixels). Development moved to Codeberg; the GitHub repo is a read-only mirror. Packages worth a
-look for this skill: `@thi.ng/hiccup-svg` (SVG from arrays),
-`@thi.ng/axidraw` (plotter control), `@thi.ng/pixel` (pixel buffers). Not installed or tested here.
+plotters, pixels). Development moved to Codeberg; the GitHub repo is a read-only mirror. Packages are
+ESM-only (`exports: {".": {default: "./index.js"}}`), so `require()` fails: use `import`, or from a `.cjs`
+file a dynamic `import()` of the file URL. Apache-2.0, so using them as dependencies is fine.
+
+Run here: `examples/thing_geom_poster.mjs` (`@thi.ng/geom` 8.3.39, `@thi.ng/random` 4.1.54).
+
+```js
+import * as g from '@thi.ng/geom';
+import { Smush32 } from '@thi.ng/random';
+const rnd = new Smush32(7);                                    // seeded, same output every run
+const win = g.asPolygon(g.circle([300, 300], 50), 48)[0];      // asPolygon returns an ARRAY
+const star = g.translate(g.rotate(g.star(60, 7, [1, 0.4]), rnd.float() * Math.PI), [300, 300]);
+const parts = g.clipConvex(star, win);                         // also an array; the clip window must be convex
+const svg = g.asSvg(g.svgDoc({ width: 600, height: 600 }, g.group({ fill: '#e63946' }, parts)));
+```
+
+Measured in 8.3.39 (all asserted or printed by the example):
+- `area`, `arcLength` of a circle are exact; `star(r, n, [1, k])` area = n r (k r) sin(pi/n);
+  `asPolygon(circle, N)` area = N/2 r^2 sin(2pi/N); `clipConvex` of two squares and of a square with an
+  N-gon centred on its corner give the exact overlap; every clipped poster shape's `area` equals our own
+  shoelace sum.
+- `simplify(resample(circle, {num: 400}), 0.05)` keeps 48 vertices and the area within 1%.
+- `offset(polygon, d)` changes the input polygon in place and moves each vertex by d along the angle
+  bisector, so a 10 x 10 square offset by 2 has area 164.50, not the mitred 196. Pass a copy, and
+  check the result's area before you cut or plot it.
+
+Other packages worth a look, not installed or tested here: `@thi.ng/hiccup-svg` (SVG from arrays;
+`asSvg` already converts for you), `@thi.ng/axidraw` (plotter control), `@thi.ng/pixel` (pixel buffers).
 
 ## Turtletoy and tixy.land
 - Turtletoy (turtletoy.net): JS turtle sketches on a -100..100 canvas, a `walk(i)` function called

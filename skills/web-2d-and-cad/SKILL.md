@@ -42,6 +42,7 @@ Open the PNG and look at it before telling the user it is done.
 | SVG-or-canvas scene graph | `examples/two_scene.cjs` | Two.js groups, canvas renderer in Node |
 | Turtle / L-system line art | `examples/turtle_hilbert.cjs` | Turtletoy-compatible Turtle + walk(i) |
 | Beginner tool: edit a program by clicking, share it as a link (JOY.JS) | `examples/joy_turtle.cjs` | typed fields + action lists, step previews, program data in the URL hash |
+| Seeded geometry poster with clipping and hulls (thi.ng/umbrella) | `examples/thing_geom_poster.mjs` | `@thi.ng/geom` shapes, `clipConvex`, `convexHull`, `asSvg(svgDoc(...))`, `@thi.ng/random` seeds |
 | Tiny formula animations | `examples/tixy.cjs` | f(t, i, x, y) on a 16x16 grid |
 | 3D-printable parametric solid | `examples/jscad_twist_vase.cjs` | extrudeLinear with twist: strictly manifold |
 | CSG part (holes, unions) | `examples/jscad_lantern.cjs` | subtract/union; closure check, T-junctions |
@@ -112,6 +113,10 @@ Open the PNG and look at it before telling the user it is done.
   (4e-6); vs analytic area x height 4.2e-3 (60 steps; 1.8e-2 at 15, 1.0e-3 at 240).
 - Lantern STL: 13103 triangles, 1715 T-junction edges (strict test fails), closure 8e-8, volume
   matches JSCAD (1e-5) -> passes with `--allow-tjunctions` only.
+- thi.ng/umbrella poster (2026-12-15, @thi.ng/geom 8.3.39): circle, star, N-gon, clipConvex and convexHull
+  areas match closed forms; 20 clipped poster shapes match our own shoelace area; the hull holds all 60
+  cloud points; same seed gives an identical SVG, another seed differs. `offset()` on a polygon was
+  found to edit its input and is printed as a gotcha.
 - F3-style SDF modeller (2026-12-15): self-test meshes a sphere (watertight, Euler 2, volume error 0.08%,
   vertices within 0.0006 of r), a torus (Euler 0, volume within 0.2%), box minus sphere (Euler -8, genus 5,
   volume within 0.6%); smooth blend adds volume over a hard union; morph endpoints equal their inputs; two
@@ -124,4 +129,4 @@ Open the PNG and look at it before telling the user it is done.
 **Not tested:** F3 itself (Mac app, off sale since 2020), its GPU renderer and material export; JOY.JS itself (a browser library); the canvas-sketch CLI/runtime; the Fragment CLI/GUI, its p5/three/fragment-shader
 renderers and its exports; Pixi.js, Pts.js and Fabric.js (browser examples are
 only syntax-checked: no browser here); Fabric's Node build and paper-jsdom-canvas (need
-node-canvas); thi.ng/umbrella (notes only); slicer import of the STLs; real laser/CNC/printer runs.
+node-canvas); thi.ng/umbrella beyond `@thi.ng/geom` and `@thi.ng/random` (hiccup-svg, axidraw, pixel); slicer import of the STLs; real laser/CNC/printer runs.
