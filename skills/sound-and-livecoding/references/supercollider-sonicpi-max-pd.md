@@ -1,4 +1,4 @@
-# SuperCollider, Sonic Pi, Max/MSP, Pure Data (reference only - none installed or tested here)
+# SuperCollider, Sonic Pi, Max/MSP, Pure Data (SuperCollider NRT rendering is run and checked here; the rest is reference only)
 
 ## SuperCollider (sclang language + scsynth server)
 - Boot: `s.boot;`. Stop everything: Cmd/Ctrl + `.`.
@@ -16,6 +16,26 @@
 - Audio-visual sync: patterns run on the language clock and sound `s.latency` (default 0.2 s) later on the
   server. Delay the visual message by the same latency (`SystemClock.sched(s.latency, { ...; nil })`) or send
   timestamped OSC bundles. Example: `examples/supercollider-osc.scd`.
+
+### Non-realtime (NRT) rendering: no sound card, same file every run
+- A `Score` is a list of `[time, oscMessage]`; `scsynth -N` plays it as fast as the CPU allows and writes a
+  sound file. The NRT server starts empty, so the score must load its SynthDefs: `[0, ['/d_recv', def.asBytes]]`.
+- From a pattern: `pattern.asScore(lengthInBeats, timeOffset: 0.001, server: Server(\nrt, options: ...))`;
+  the offset keeps `/d_recv` sorting first. Then `score.add(...)`, `score.sort`, and
+  `score.recordNRT(outputFilePath: p, headerFormat: "wav", sampleFormat: "int16", options: o,
+  sampleRate: 44100, duration: len, action: { 0.exit })`. `duration` adds the final dummy command;
+  synthesis stops at the last command.
+- `def.add` before `asScore`: the event looks up the SynthDesc to know which args to send. Without it only the
+  default instrument's `out freq amp pan` are sent (checked here: a `harm` arg kept its default).
+- `asScore` writes command numbers: 9 = `/s_new`, 15 = `/n_set` (the release: `[15, id, 'gate', 0]` at
+  start + sustain). Reading them back gives an exact note list to check the audio against.
+- Sample accuracy: bundles run at control-block boundaries (64 samples). `OffsetOut.ar` moves the synth's
+  output to the exact sample (first sound at floor(t*sr)+1 in our run); `Out.ar` starts with the block that
+  holds t, up to 1.45 ms early. The gate-off is block-quantised either way.
+- `Pseed(Pn(seed, 1), pattern)` makes the random choices repeat: same seed, byte-identical WAV here.
+- Example and checks: `examples/supercollider/nrt_pbind.scd`, `check_supercollider.py` (verify.sh step 10).
+- Headless notes: sclang is a Qt program here; set `QT_QPA_PLATFORM=offscreen`. As root it aborts (Qt
+  WebEngine wants its sandbox), so run it as an ordinary user.
 
 ## Sonic Pi (Ruby DSL)
 - `live_loop :name do ... sleep 1 end` - re-running the buffer swaps the loop body in time.

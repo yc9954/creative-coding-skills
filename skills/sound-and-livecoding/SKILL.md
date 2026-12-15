@@ -22,7 +22,9 @@ Offline render + measurement in Node (what `verify.sh` runs):
 mkdir deps && cp scripts/package.json deps/ && (cd deps && npm install)
 cd examples && node test_render_node.mjs ../deps /tmp/out && python3 spectrogram.py /tmp/out/s.png /tmp/out/tone_song.wav
 ```
-SuperCollider / Sonic Pi: open `examples/supercollider-osc.scd` / `examples/sonicpi-osc.rb` in their editors.
+SuperCollider without an audio device: `sclang examples/supercollider/nrt_pbind.scd out.wav 7` turns a Pbind
+into a Score and renders it with `scsynth -N` (non-realtime). Live OSC sketch: `examples/supercollider-osc.scd`;
+Sonic Pi: `examples/sonicpi-osc.rb` (open them in their editors).
 Run-as-you-type playgrounds (LiveCodeLab-style 3D language, Shelly-style turtle; node only):
 ```bash
 cd examples/livecode-playgrounds && node lcl-render.mjs orbit-ring.lcl /tmp/lcl.png && node turtle-render.mjs garden.turtle /tmp/turtle.png
@@ -84,6 +86,12 @@ python3 examples/midi_pianoroll.py roll.png song.mid out.mid                    
 - Hydra's `a` is microphone-only, and `a.fft[0]` without an arrow function is read once. `out()` swallows
   shader errors (blank canvas, warning in console).
 - SuperCollider sounds `s.latency` (0.2 s) after the language event - delay OSC to visuals by the same amount.
+- SuperCollider NRT: `pattern.asScore(len, timeOffset: 0.001)` + `[0, ['/d_recv', def.asBytes]]` + `sort` +
+  `recordNRT(..., duration: len)`. Call `def.add` first, or the event sends only the default instrument's
+  controls (out, freq, amp, pan) and your own args keep their defaults. Use `OffsetOut.ar`: `Out.ar` starts
+  a note with its 64-sample control block (up to 1.45 ms early); gate-off still lands on a block. In the
+  Score, commands are numbers (9 = /s_new, 15 = /n_set). As root, sclang (Qt WebEngine) will not start; run
+  it as an ordinary user.
 - Sonic Pi receives OSC on 4560 as `"/osc*/..."` cues; remote OSC must be enabled in its preferences.
 - Melrose `export` writes all tracks on MIDI channel 1; Handel MIDI has no tempo event (times are seconds
   at 120 bpm), velocity 127 and no instrument. Read note times in seconds.
@@ -127,8 +135,15 @@ without it the render step is reported as SKIPPED. All checks passed:
   next tick, steps dropped below the tick rate, sample-bank name check); every scheduled hit found in the
   rendered audio within 6 ms (10/10) while a one-character-per-beat reading explains 2/10;
   `livecodelab-drum-loop.png` + `.m4a` (8 s, live edit at 4.3 s, 89 hits), inspected.
+- SuperCollider 3.13 (Ubuntu packages, step 10, added 2026-12-15): `check_supercollider.py` renders
+  `nrt_pbind.scd` with sclang + `scsynth -N`. Test note 440.000 Hz, peak 0.2500, silent after its release.
+  16 printed notes start at 0.001 + the sum of 0.25 0.25 0.5 with sustain dur*legato, all C minor
+  pentatonic (worked out from MIDI numbers here). In the audio each note's first sample is exactly
+  floor(start*44100)+1 and it lasts sustain + 50 ms within 1.51 ms; 16/16 pitch peaks; with `Out.ar` the
+  same notes start on 64-sample block boundaries. Seed 7 twice is byte-identical; seed 8 keeps the times.
+  `supercollider-nrt-pbind.png` inspected.
 Untested: real browsers and speakers (autoplay, CDN bundles `Tone.js`/`@strudel/web`/`hydra-synth`, Hydra
 WebGL rendering and mic analysis, Strudel's own `.play()` engine and samples, Web MIDI), Melrose live MIDI playback and Handel in a browser, LiveCodeLab and Shelly themselves (we ran our own languages on their models; LiveCodeLab's own samples and timing in a browser not heard), Handel `rshift`/`lshift`
-(failed in our Node run), SuperCollider and
-Sonic Pi code (not installed), Max/Pd objects (pointers only), TidalCycles, and listening quality (only numbers
+(failed in our Node run), SuperCollider with a sound card and the live `supercollider-osc.scd` (only the NRT
+example was run), scide, Sonic Pi (not installed), Max/Pd objects (pointers only), TidalCycles, and listening quality (only numbers
 and the spectrogram were checked).

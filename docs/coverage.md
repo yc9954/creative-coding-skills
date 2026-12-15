@@ -69,7 +69,7 @@ Status words used below:
 
 | Entry | Skill | Status |
 |---|---|---|
-| SuperCollider | sound-and-livecoding | reference (sclang not installable here) |
+| SuperCollider | sound-and-livecoding | verified for non-realtime rendering (sclang + scsynth 3.13 from apt: a Pbind turned into a Score and rendered with `scsynth -N`; note times, sustains, pitches, sample-exact OffsetOut onsets and seeded determinism measured in the audio; realtime server, scide and the live OSC sketch untested) |
 | ChucK | visual-programming-and-av-tools | verified (chuck 1.5.2.1 from apt runs with --silent and records with WvOut; sample-exact clicks from two shreds, per-voice onsets of a 3-against-4 polyrhythm, pitch and seeded determinism measured in the audio; sound card, miniAudicle, chugins untested) |
 | TidalCycles / Strudel | sound-and-livecoding, visual-programming-and-av-tools | partial (Strudel mini-notation examples; Tidal snippet only) |
 | Sonic Pi | visual-programming-and-av-tools | reference (snippet) |

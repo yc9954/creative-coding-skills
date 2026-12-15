@@ -71,3 +71,8 @@
   (per-frame clearPatterns) (same repo, raw, opened 2026-12-15) - play/bpm model used by `lcl-sound.mjs`;
   only sample names were taken from the bank, no audio files.
 Read only; no code copied. Our examples use their models with our own parser, syntax (turtle) and renderer.
+
+## SuperCollider NRT (2026-12-15)
+- https://docs.supercollider.online/Guides/Non-Realtime-Synthesis.html — Score as [time, message], `/d_recv` + `asBytes`, `recordNRT` arguments, the dummy end command, `Server(\nrt, options:)`, `Pattern.asScore` with `timeOffset`.
+- https://docs.supercollider.online/Classes/Score.html — `recordNRT` signature, final dummy event, `add`, `sort`.
+- Not from a page: OffsetOut vs Out.ar onsets, the 9/15 command numbers in `asScore` output, `def.add` controlling which args are sent, and sclang aborting as root were seen directly with the Ubuntu supercollider-language/-server 3.13.0 packages (installed with apt-get).

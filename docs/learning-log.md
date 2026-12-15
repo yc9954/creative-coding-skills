@@ -14,6 +14,29 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-15: SuperCollider rendered in non-realtime mode and measured (sound-and-livecoding)
+
+- SuperCollider was marked "not installable here", but Ubuntu ships 3.13 (supercollider-language,
+  supercollider-server), so it was installed with apt-get. Read the Non-Realtime Synthesis guide and the
+  Score class page.
+- Added `examples/supercollider/nrt_pbind.scd` (written here: a seeded Pbind in C minor pentatonic with a
+  short-short-long dur cell, turned into a Score with `asScore` and rendered by `scsynth -N`; `tone` and
+  `block` modes) and `check_supercollider.py`, verify.sh step 10; spectrogram in
+  `gallery/sound-and-livecoding/supercollider-nrt-pbind.png`.
+- Checked: test note 440.000 Hz at peak 0.2500, silent after its release; 16 notes at exactly 0.001 + the
+  running dur sum with sustain dur*legato, pitches match MIDI numbers worked out here; every note's first
+  sample is floor(start*44100)+1 and it sounds sustain + 50 ms within 1.51 ms; 16/16 pitch peaks; with
+  Out.ar the onsets sit on 64-sample blocks; same seed byte-identical, another seed keeps the times.
+- Learned: without `def.add` the event sends only out/freq/amp/pan, so a custom arg silently kept its
+  default (the test tone peaked at 0.284 instead of 0.25 until this was fixed). `asScore` writes command
+  numbers (9 /s_new, 15 /n_set). Out.ar starts a note with its control block, up to 1.45 ms early;
+  OffsetOut is sample-exact. sclang aborts as root (Qt WebEngine), so the check runs it as `nobody`.
+- Untested: the realtime server and sound card, scide, `supercollider-osc.scd`, Quarks.
+- Coverage: SuperCollider row reference -> verified for non-realtime rendering.
+
+Next in the gap queue: Real-browser checks (blocked here); until then, another thin row that can run here
+(Pure Data is in apt, and would let the generated .pd patches run in Pd itself).
+
 ## 2026-12-15: ChucK run offline and measured (visual-programming-and-av-tools)
 
 - ChucK was a snippet written from memory. Ubuntu ships chuck 1.5.2.1, so it was installed with apt-get

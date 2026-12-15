@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Verify the sound-and-livecoding skill headlessly. Usage: scripts/verify.sh <outdir>
 # Needs: node >= 18 + npm (network for the first install), python3 + numpy + Pillow.
-# Step 9 (live-coding playgrounds) needs only node.
+# Step 9 (live-coding playgrounds) needs only node. Step 10 needs sclang + scsynth (apt-get install
+# supercollider-language supercollider-server); without them it is SKIPPED.
 # Optional: glslangValidator (compiles Hydra shaders), ruby (syntax of the Sonic Pi file), ffmpeg (m4a previews),
 #           go >= 1.24 + ALSA headers (libasound2-dev, for Melrose's cgo MIDI driver) to build scripts/melrose-export.
 # Env: SL_DEPS=<dir>    reuse an install of scripts/package.json (default: fresh temp dir)
@@ -142,4 +143,10 @@ python3 "$HERE/../../scripts/check_image.py" "$OUT/livecodelab-drum-loop.png"
 if command -v ffmpeg >/dev/null; then
   ffmpeg -loglevel error -y -i "$OUT/livecodelab-drum-loop.wav" -c:a aac -b:a 96k "$OUT/livecodelab-drum-loop.m4a" && rm "$OUT/livecodelab-drum-loop.wav"
 fi
+echo "== 10. SuperCollider: Pbind -> Score -> scsynth -N (non-realtime render), notes and timing measured in the audio"
+if command -v sclang >/dev/null && command -v scsynth >/dev/null; then
+  python3 -I "$EX/supercollider/check_supercollider.py" --png "$OUT/supercollider-nrt-pbind.png" 2>&1 | grep -v -e RuntimeWarning -e "Z = 10"
+  [ "${PIPESTATUS[0]}" -eq 0 ]
+  python3 "$HERE/../../scripts/check_image.py" "$OUT/supercollider-nrt-pbind.png"
+else echo "SKIPPED: sclang/scsynth not installed (apt-get install supercollider-language supercollider-server)"; skips=$((skips+1)); fi
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi
