@@ -4,6 +4,8 @@
 # Step 9 (live-coding playgrounds) needs only node. Step 10 needs sclang + scsynth (apt-get install
 # supercollider-language supercollider-server); without them it is SKIPPED. Step 11 needs the Sonic Pi
 # server and JACK (apt-get install sonic-pi-server jackd2; no GUI, no sound card); without them it is SKIPPED.
+# Step 12 needs ghc + libghc-colour-dev (apt) and network for tidal-core from Hackage (or TIDAL_CORE_SRC);
+# without ghc it is SKIPPED.
 # Optional: xvfb-run (step 4b renders hydra-synth on headless-gl; without it SKIPPED), glslangValidator (compiles Hydra shaders), ruby (syntax of the Sonic Pi file), ffmpeg (m4a previews),
 #           go >= 1.24 + ALSA headers (libasound2-dev, for Melrose's cgo MIDI driver) to build scripts/melrose-export.
 # Env: SL_DEPS=<dir>    reuse an install of scripts/package.json (default: fresh temp dir)
@@ -163,4 +165,10 @@ if [ -f /usr/lib/sonic-pi/app/server/ruby/bin/sonic-pi-server.rb ] && command -v
   [ "${PIPESTATUS[0]}" -eq 0 ]
   python3 "$HERE/../../scripts/check_image.py" "$OUT/sonicpi-live-loops.png"
 else echo "SKIPPED: Sonic Pi server not installed (apt-get install sonic-pi-server jackd2)"; skips=$((skips+1)); fi
+echo "== 12. TidalCycles: tidal-core patterns queried in Haskell and checked, then compared with Strudel"
+if command -v ghc >/dev/null && ghc-pkg list colour 2>/dev/null | grep -q colour; then
+  bash "$EX/tidal/run_tidal.sh" "$DEPS" "$OUT/tidal-vs-strudel.png" 2>&1 | grep -v -e RuntimeWarning
+  [ "${PIPESTATUS[0]}" -eq 0 ]
+  python3 "$HERE/../../scripts/check_image.py" "$OUT/tidal-vs-strudel.png"
+else echo "SKIPPED: ghc or the colour library not installed (apt-get install ghc libghc-colour-dev)"; skips=$((skips+1)); fi
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi

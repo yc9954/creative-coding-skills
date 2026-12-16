@@ -14,6 +14,22 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: TidalCycles pattern engine run and compared with Strudel (sound-and-livecoding)
+- Gap taken: openFrameworks was next, but building it means running a release tarball from outside an
+  official package registry, which the routine doesn't allow; it stays at "example source, not built".
+  Took TidalCycles instead (Tidal was a snippet only).
+- tidal-core 1.10.2 (Hackage, GPL-3, not vendored) compiles with apt's GHC 9.4 + libghc-colour-dev; Ubuntu's
+  cabal 3.8 failed Hackage's index signature check, so run_tidal.sh fetches the tarball with a pinned sha256.
+- `examples/tidal/TidalCases.hs`: 18 exact checks, including the docs' Euclid rotation table and that `?` is
+  degradeBy 0.5 with randomness a pure function of time.
+- `cases.mjs` runs the same 18 patterns in Strudel 1.3.0: 14 identical (Strudel (k,n,n-r) = Tidal (k,n,r)). Strudel rotates `(k,n,r)` right where
+  Tidal rotates left, and its random stream differs, so Tidal patterns using these sound different in Strudel.
+- Untested: GHCi with SuperDirt (no sound), Tidal 1.9 `tidal` package with Ableton Link.
+- Sources: tidalcycles.org mini-notation reference, strudel.cc mini-notation, Hackage tidal-core page + source.
+- Coverage: TidalCycles / Strudel row -> verified for the pattern engines.
+- Next in the gap queue: real-browser rendering stays blocked; openFrameworks needs Alex's OK to build from
+  its release tarball; next runnable candidates are Glicol (crates.io / npm), Overtone, Processing Sound.
+
 ## 2026-12-16: Sonic Pi run headless and measured (sound-and-livecoding)
 - Gap taken: Sonic Pi was a syntax-checked snippet only. Installed Ubuntu's `sonic-pi-server` 3.2.2 (no Qt GUI)
   and ran its Ruby server on JACK's dummy driver, sending `/run-code` and the recorder commands over OSC.

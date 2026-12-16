@@ -60,4 +60,22 @@ groove -> 16 bd / 8 sd / 16 hh / 32 pluck / 6 bell events, rendered kicks within
 Tidal runs in GHCi and sends OSC to **SuperDirt** inside SuperCollider (sclang port 57120); visuals can listen
 to the same `/dirt/play` messages by forwarding them (SuperDirt can be told to send to extra addresses) or by
 putting a small OSC proxy in between. Mini-notation is the same as above (`d1 $ sound "bd*2 [~ sd]"`).
-Not installed or tested here.
+GHCi, SuperDirt and sound are not tested here; the pattern engine is (next section).
+
+### Tidal's pattern engine without sound (run here, tidal-core 1.10.2)
+- `tidal-core` (Hackage, GPL-3) is Tidal's pure pattern library: mini-notation parser, `fast`/`rev`/`every`/
+  `iter`/`ply`/`degradeBy`, scales. Its deps are GHC's own plus `colour`, so on Ubuntu
+  `apt-get install ghc libghc-colour-dev` is enough to compile against the unpacked source with
+  `ghc -i<tidal-core>/src`. (Ubuntu's cabal 3.8 could not verify Hackage's index signatures here, so
+  `examples/tidal/run_tidal.sh` fetches the tarball over https and checks a pinned sha256.)
+- Query a pattern with `queryArc pat (Arc 0 1)` with `OverloadedStrings`; each event has `whole` (its full
+  span, `Nothing` for continuous patterns), `part` and `value`. An onset is `start whole == start part`.
+- Measured with exact rationals: `bd(3,8)` = 0 3/8 3/4; the third Euclid parameter rotates **left**, matching
+  the docs' table (`(3,8,1)` = `~ ~ x ~ ~ x ~ x`); `{a b c}%4` 8 onsets over two cycles; `every 3 rev` acts on
+  cycles 0 and 3; `x*8?` is exactly `degradeBy 0.5`; randomness is a pure function of time (one cycle queried
+  alone equals that cycle inside a 64-cycle query); `scale "major" "0 .. 7"` = 0 2 4 5 7 9 11 12.
+- Same patterns in Strudel 1.3.0 (`examples/tidal/cases.mjs`): 14 of 18 cases identical. Different:
+  `bd(5,8,2)` (Strudel's third Euclid parameter rotates **right**: `(3,8,1)` gives 1/8 1/2 7/8), and `?`,
+  `degradeBy`, `[a|b|c]` (both deterministic, but the random streams differ). So a Tidal pattern that uses
+  rotation or randomness sounds different when pasted into Strudel; Strudel `(k,n,n-r)` reproduces Tidal's `(k,n,r)` (checked for (5,8,2) vs (5,8,6)).
+- Example and checks: `examples/tidal/` (verify step 12, `tidal-vs-strudel.png`).

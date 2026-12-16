@@ -85,3 +85,8 @@ Read only; no code copied. Our examples use their models with our own parser, sy
 - https://magazine.raspberrypi.com/articles/surfing-random-streams - Sam Aaron: 441,000 pre-generated values, the stream resets each Run, first rand is 0.75006103515625, use_random_seed picks the start.
 - https://sonic-pi.net/tutorial.html - Record button writes a WAV of what is playing; with_fx :reverb and mix: values.
 - Installed package `sonic-pi-server` 3.2.2 (Ubuntu), read locally: `app/server/ruby/bin/sonic-pi-server.rb` (OSC commands /run-code, /start-recording, /save-recording), `lib/sonicpi/scsynthexternal.rb` (starts JACK only if none runs), `core.rb` (rand-stream.wav table).
+
+## TidalCycles (run here 2026-12-16)
+- https://tidalcycles.org/docs/reference/mini_notation/ - Euclid third parameter "moving the pattern left by the number of steps" with the (3,8,1..3) table; `?`, `|`, `{}%`, `@`, `!`.
+- https://strudel.cc/learn/mini-notation - Strudel's offset text ("controls the starting position"), `?` 50% removal, `|` random choice.
+- https://hackage.haskell.org/package/tidal-core - versions (1.10.2 latest) and the package page; tarball tidal-core-1.10.2 (GPL-3) read locally: tidal-core.cabal dependencies, Sound/Tidal/*.hs (scale signature, iter/rotL).

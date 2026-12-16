@@ -22,6 +22,8 @@ Offline render + measurement in Node (what `verify.sh` runs):
 mkdir deps && cp scripts/package.json deps/ && (cd deps && npm install)
 cd examples && node test_render_node.mjs ../deps /tmp/out && python3 spectrogram.py /tmp/out/s.png /tmp/out/tone_song.wav
 ```
+TidalCycles patterns without sound: `bash examples/tidal/run_tidal.sh <strudelDepsDir> out.png` (needs
+`apt-get install ghc libghc-colour-dev`) compiles against tidal-core, checks it and compares it with Strudel.
 Sonic Pi without its GUI or a sound card: `python3 -I examples/sonicpi/run_sonicpi.py --png out.png` (needs
 `apt-get install sonic-pi-server jackd2`) runs `checks.rb` and `piece.rb` on the headless server and measures them.
 SuperCollider without an audio device: `sclang examples/supercollider/nrt_pbind.scd out.wav 7` turns a Pbind
@@ -161,8 +163,13 @@ without it the render step is reported as SKIPPED. All checks passed:
   `rand` is 0.75006103515625 every time (the value Sam Aaron's article gives); use_random_seed repeats a
   stream, another seed changes it, choose() follows it. The seeded live_loop piece (`piece.rb`) correlates 0.96
   with itself across two takes and 0.79 with seed 7. `sonicpi-live-loops.png` inspected.
+- TidalCycles pattern engine (tidal-core 1.10.2 from Hackage, GHC 9.4 + libghc-colour-dev from apt, step 12,
+  added 2026-12-16): `examples/tidal/TidalCases.hs` 18/18 exact checks (subdivision, Bjorklund and the docs'
+  rotation table, alternation, polymeter, every/iter, `?` = degradeBy 0.5, time-pure randomness, scales).
+  The same 18 patterns in Strudel 1.3.0: 14 identical (Strudel (5,8,6) = Tidal (5,8,2)); Euclid rotation runs the other way in Strudel and the
+  random streams differ (recorded in `compare_tidal_strudel.py`). `tidal-vs-strudel.png` inspected.
 Untested: real browsers and speakers (autoplay, CDN bundles `Tone.js`/`@strudel/web`/`hydra-synth`, Hydra
 in a browser (it was rendered on headless-gl), its camera/video/image sources and mic analysis, Strudel's own `.play()` engine and samples, Web MIDI), Melrose live MIDI playback and Handel in a browser, LiveCodeLab and Shelly themselves (we ran our own languages on their models; LiveCodeLab's own samples and timing in a browser not heard), Handel `rshift`/`lshift`
 (failed in our Node run), SuperCollider with a sound card and the live `supercollider-osc.scd` (only the NRT
-example was run), scide, Sonic Pi's Qt GUI, live_loop hot-swapping while running, OSC in/out and MIDI from Sonic Pi (`sonicpi-osc.rb` is syntax-checked only), Sonic Pi 4.x, Max/Pd objects (pointers only), TidalCycles, and listening quality (only numbers
+example was run), scide, Sonic Pi's Qt GUI, live_loop hot-swapping while running, OSC in/out and MIDI from Sonic Pi (`sonicpi-osc.rb` is syntax-checked only), Sonic Pi 4.x, Max/Pd objects (pointers only), TidalCycles in GHCi with SuperDirt (only its pattern engine was run), and listening quality (only numbers
 and the spectrogram were checked).
