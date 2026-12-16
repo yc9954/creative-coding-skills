@@ -98,6 +98,20 @@ xvfb-run -a java -Djava.library.path=<natives/linux-amd64> \
 - `createShape(GROUP)` + `addChild(createShape(BOX, s))` keeps one retained shape you draw
   with a single `shape()` call. Example: `examples/processing/HeadlessJava/P3DChecks.java`.
 
+## PShader (run here)
+- Shader types (PShader tutorial): POINT, LINE and TRIANGLE; TRIANGLE splits into COLOR, LIGHT,
+  TEXTURE, TEXLIGHT. Hint the type with `#define PROCESSING_TEXTURE_SHADER` etc.; a shader whose
+  type does not match the current lights/texture state is ignored.
+- Names Processing fills in: uniforms `transform`, `modelview`, `projection`, `normalMatrix`,
+  `texMatrix`, `texture`, `texOffset`; attributes `vertex`, `color`, `normal`, `texCoord`;
+  a fragment-only shader must use the default varyings `vertColor` and `vertTexCoord`.
+- `shader.set("name", ...)` for floats, vec2/3/4 (several floats) and `PImage` samplers;
+  `resetShader()` goes back to the built-in shaders.
+- Measured (P2D, Mesa): `gl_FragCoord.y` grows upwards in a PGraphics; `texOffset` =
+  (1/width, 1/height) inside `filter()`; `filter(PShader)` is exact away from colour edges but
+  blends pixels within about 2 px of an edge, so do not rely on it for pixel-exact copies.
+- Example: `examples/processing/HeadlessJava/ShaderChecks.java` + `shaders/*.glsl`.
+
 ## Plain Java against core.jar (run here)
 ```
 javac -cp core.jar HeadlessChecks.java

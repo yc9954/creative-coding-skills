@@ -25,6 +25,9 @@
 #   9. Processing P3D   -> javac P3DChecks.java, run with JOGL natives under xvfb: 7 checks (flat fill,
 #                          documented default camera/perspective via screenX/Y, ortho, depth test and
 #                          DISABLE_DEPTH_TEST, lights shading, PShape group, deterministic poster)
+#  10. Processing PShader -> javac ShaderChecks.java (shaders in HeadlessJava/shaders/), run with P2D under
+#                          xvfb: 5 checks (set() uniforms + resetShader, gl_FragCoord direction, filter()
+#                          identity/invert away from edges, automatic texOffset, deterministic poster)
 #   C++ (openFrameworks) is NOT compiled: it needs the oF headers/libs.
 set -u
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -195,6 +198,26 @@ else
     echo "OK   Processing P3DChecks.java: $(grep -c '^PASS' "$tmp/run.log") checks pass"
   else
     grep -vE 'JAVA_TOOL|^\s+at |X11Util|libEGL' "$tmp/build.log" "$tmp/run.log" 2>/dev/null | tail -12; echo "FAIL Processing P3DChecks.java"; status=1
+  fi
+  rm -rf "$tmp"
+fi
+
+echo "== 10. Processing PShader (javac ShaderChecks.java + run with P2D under xvfb)"
+if [ -z "$jars" ] || [ ! -f "$jars/core.jar" ] || [ -z "$natives" ] || [ ! -d "$natives" ] || ! command -v javac >/dev/null \
+   || { [ -z "${DISPLAY:-}" ] && ! command -v xvfb-run >/dev/null; }; then
+  echo "SKIPPED Processing PShader (same requirements as step 9)"
+else
+  tmp=$(mktemp -d); hj="$here/examples/processing/HeadlessJava"
+  if javac -d "$tmp/cls" -cp "$jars/core.jar" "$hj/ShaderChecks.java" >"$tmp/build.log" 2>&1 \
+     && timeout 180 "${run[@]}" java -Djava.library.path="$natives" -cp "$jars/core.jar:$jars/jogl-all.jar:$jars/gluegen-rt.jar:$tmp/cls" \
+          ShaderChecks "$hj/shaders" "$tmp/out" >"$tmp/run.log" 2>&1 \
+     && grep -q '^ALL OK' "$tmp/run.log" \
+     && python3 "$here/../../scripts/check_image.py" "$tmp/out/processing-shader-warp.png"; then
+    grep -E '^PASS' "$tmp/run.log" | sed 's/^/     /'
+    cp "$tmp/out/processing-shader-warp.png" "$gal/processing_shader_warp.png"
+    echo "OK   Processing ShaderChecks.java: $(grep -c '^PASS' "$tmp/run.log") checks pass"
+  else
+    grep -vE 'JAVA_TOOL|^\s+at |X11Util|libEGL' "$tmp/build.log" "$tmp/run.log" 2>/dev/null | tail -12; echo "FAIL Processing ShaderChecks.java"; status=1
   fi
   rm -rf "$tmp"
 fi

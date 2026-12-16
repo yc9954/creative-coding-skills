@@ -14,6 +14,24 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: Processing PShader run and measured (native-frameworks)
+
+- Read the "Shaders in Processing" tutorial (shader types, PROCESSING_*_SHADER defines, the uniform and varying
+  names Processing fills in, set()). Wrote `examples/processing/HeadlessJava/ShaderChecks.java` and six fragment
+  shaders in `HeadlessJava/shaders/` (all written here); check_examples.sh step 10 runs them with P2D under xvfb.
+  Poster: `gallery/native-frameworks/processing_shader_warp.png` (domain-warped value noise).
+- Checked (5/5): set() reaches a vec3 uniform exactly (51,153,255) and resetShader() returns to fill();
+  gl_FragCoord.y grows upwards in a PGraphics; filter(PShader) identity/invert are exact in flat areas;
+  texOffset is (1/width, 1/height) inside filter(); the poster renders identically twice.
+- Learned: my first filter check failed: filter(identity) changed about 3000 of 10800 pixels. Following it up
+  showed a plain beginDraw/endDraw changes nothing, there is no 1 px shift or flip, and the changes are confined
+  to pixels within 2 px of a colour edge (a 3x3 flat test still saw 194 changes, 5x5 saw none), with or without
+  smooth() or textureSampling(POINT). So filter() is a blur-safe post-process but not a pixel-exact copy.
+- Untested: vertex shaders, LIGHT/TEXLIGHT/LINE/POINT types, PImage sampler uniforms, shaders in P3D.
+- Coverage: Processing row extended with PShader.
+- Next in the gap queue: real-browser rendering stays blocked; next runnable candidates are Sonic Pi (apt),
+  openFrameworks, Processing Video/Sound libraries.
+
 ## 2026-12-16: Processing P3D checked against its documented camera (native-frameworks)
 
 - P3D was untested. Read the camera() and perspective() reference pages, then wrote

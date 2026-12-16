@@ -161,6 +161,16 @@ Checked here (Linux container, no Processing / openFrameworks / Cinder SDK, no d
   shades a sphere (centre 220, near the rim 199) while `noLights()` stays flat 220; a
   `createShape(GROUP)` of 12 boxes draws all 12; the lit lattice poster renders identically
   twice (`gallery/native-frameworks/processing_p3d_lattice.png`).
+- Processing **PShader** `examples/processing/HeadlessJava/ShaderChecks.java` with fragment
+  shaders in `HeadlessJava/shaders/` (all written here), P2D under xvfb (2026-12-16). 5 checks
+  pass: `set("tint", 0.2, 0.6, 1.0)` gives exactly 51,153,255 and `resetShader()` returns to
+  `fill()`; in a PGraphics `gl_FragCoord.y` grows **upwards** (row 0 of `pixels[]` is the top,
+  so flip y when porting Shadertoy-style code that assumes otherwise); `filter(PShader)` with
+  `PROCESSING_TEXTURE_SHADER` copies pixels exactly (identity) or as 255 - x (invert) wherever
+  the 5x5 neighbourhood is one colour, but blends pixels on and next to colour edges (up to
+  46/255 here, with or without `smooth()`); `texOffset` is set to (1/width, 1/height) for you;
+  the domain-warp poster renders identically twice
+  (`gallery/native-frameworks/processing_shader_warp.png`).
 - Processing plain Java `examples/processing/HeadlessJava/HeadlessChecks.java` (a `PApplet`
   subclass): compiled with javac against the real `core.jar` that py5 0.10.12a0 bundles and run
   on OpenJDK 21 under xvfb on 2026-12-16 (default JAVA2D renderer). 11 checks pass: exact
@@ -190,8 +200,8 @@ Checked here (Linux container, no Processing / openFrameworks / Cinder SDK, no d
   checker renders `gallery/native-frameworks/graphics_chain.png` and requires it non-blank.
   AsyncGraphics and PixelKit themselves are untested (no Swift or Metal here).
 - **Untested**: the Processing PDE itself and its real preprocessor (PdeBuild covers only the
-  rewrites listed above, not static-mode sketches); P3D shaders, textures and
-  `PShape` OBJ loading; `processing cli`; live interaction
+  rewrites listed above, not static-mode sketches); vertex shaders and
+  LIGHT/TEXLIGHT/LINE/POINT shader types, textures and `PShape` OBJ loading; `processing cli`; live interaction
   beyond the scripted key presses. The openFrameworks C++ (`ofApp.h/.cpp`, `main.cpp`) was not compiled (needs
   the oF SDK) and the Cinder snippet was not compiled, so their runtime behaviour, visuals and
   export files are untested. CLI flags were copied from docs/source as
