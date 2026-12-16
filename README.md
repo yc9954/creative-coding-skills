@@ -31,7 +31,7 @@ Blender(bpy) 예제는 Python 3.13 가상환경에 `pip install bpy`가 있을 �
 
 ## 스킬 / Skills
 
-마지막 전체 검증(2026-12-16): 검사가 있는 스킬 23개 모두 PASS(허브 스킬 creative-coding은 문서만 있음), 갤러리 PNG 228장. 앱·브라우저·장치가 필요한 부분은 SKIPPED로 따로 표시됩니다.
+마지막 전체 검증(2026-12-16): 검사가 있는 스킬 23개 모두 PASS(허브 스킬 creative-coding은 문서만 있음), 갤러리 PNG 229장. 앱·브라우저·장치가 필요한 부분은 SKIPPED로 따로 표시됩니다.
 
 
 | 스킬 | 내용 | 검증 방법 (이 레포에서 실제로 돌린 것) |
@@ -50,7 +50,7 @@ Blender(bpy) 예제는 Python 3.13 가상환경에 `pip install bpy`가 있을 �
 | `sound-and-livecoding` | Tone.js, Web Audio, Strudel, TidalCycles, Hydra, SuperCollider, Sonic Pi | Strudel 26/26, Hydra 헤드리스 렌더 7/7, Tone.js 타이밍 3.06ms 이내, Sonic Pi 헤드리스 서버 녹음 측정, Tidal과 Strudel 패턴 비교 18건 |
 | `export-and-delivery` | 프레임→MP4/WebM/GIF/ProRes, 루프 이음새 검사, 인쇄 해상도 | ffmpeg 인코딩 후 ffprobe로 코덱·프레임 수 확인 |
 | `webgpu-wgsl` | WebGPU 캔버스 설정, WGSL 컴퓨트(파티클, 보이드, 반응확산, 라이프 게임, prefix sum) | Tint로 WGSL 8개 검증(잘못된 4개 거부 확인), Dawn으로 실행해 CPU 결과와 비교 |
-| `web-3d-engines-and-dcc` | OGL, regl, twgl, Babylon.js, PlayCanvas, Blender bpy(지오메트리 노드), Unity/Godot 안내 | 헤드리스 렌더, Babylon NullEngine 10개 검사, bpy 지오메트리 노드 + Cycles 렌더 |
+| `web-3d-engines-and-dcc` | OGL, regl, twgl, Babylon.js, PlayCanvas(glTF 불러오기·내보내기), Blender bpy(지오메트리 노드), Unity/Godot 안내 | 헤드리스 렌더, Babylon NullEngine 10개 검사, bpy 지오메트리 노드 + Cycles 렌더 |
 | `web-2d-and-cad` | canvas-sketch, Paper.js 불리언, Two.js, Zdog, Rough.js, 터틀, tixy, Maker.js·JSCAD 제작용 CAD | 불리언 면적 오차 4e-4 이내, DXF 출력, STL 수밀성 검사 |
 | `web-motion-ui` | 웹사이트 모션 UI: 텍스트 애니메이션, 커서, 스크롤, 배경 셰이더, 컴포넌트 (React Bits 계열을 직접 구현) | 22개 모듈 컴파일, 스프링이 Motion과 3.1e-3 이내, 컴포넌트 15종 SSR, jsdom 인터랙션 13개, 셰이더 10개 렌더 |
 | `data-art` | D3, Observable Plot, Vega-Lite, 지도·지구본, 트리맵·생키·코드 다이어그램, 스티플링 | 레이아웃을 숫자로 검사 (원 912개 겹침 0, 생키 유량 보존 등) |

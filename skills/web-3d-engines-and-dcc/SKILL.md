@@ -29,6 +29,7 @@ node ../examples/stackgl/stackgl-noise-bloom.mjs --out stackgl.png   # glslify +
 node ../examples/babylon/babylon-nullengine.mjs              # scene logic checks, no GPU
 node ../examples/luma/luma-instanced-field.mjs --out-dir .   # luma.gl on headless WebGPU (Dawn), 2 PNGs + checks
 node ../examples/playcanvas/playcanvas-wave-columns.mjs --out-dir .   # PlayCanvas AppBase on headless WebGPU, PNG + checks
+node ../examples/playcanvas/playcanvas-gltf-roundtrip.mjs --out-dir .  # glTF in (container asset), anim, GltfExporter out
 node ../examples/picogl/check-picogl.mjs                     # picogl: shader compile + recorded GL calls, no pixels
 node ../examples/alfrid/alfrid-orbit-spheres.mjs --out alfrid.png   # Alfrid 0.4.0 on headless-gl, FBO + Draw post pass
 node ../examples/lightgl/lightgl-matrix-tree.mjs --out tree.png     # lightgl.js-style matrix stack (our lgl.mjs); --selftest
@@ -113,6 +114,13 @@ bash verify.sh                                               # everything -> gal
   `COPY_SRC` to the texture usage so you can read it back, and read with the device from `configure()` (PlayCanvas's
   own), not the one you created: textures can't cross devices. Hand it `navigator.gpu` with a `requestAdapter` that
   keeps Dawn's `featureLevel`. Its built-in shaders are WGSL, so glslang/twgsl are only needed for GLSL user shaders.
+- **PlayCanvas glTF:** a GLB needs no server: `new pc.Asset(name, 'container', { url: name, filename: name, contents:
+  arrayBuffer })` is loaded by the real ContainerHandler (register `pc.ContainerHandler`, and `pc.AnimComponentSystem`
+  to play clips). Three surprises, all measured: LINEAR rotation keys are blended component-wise and normalised (nlerp),
+  not slerped, up to 2.2 deg off between 120 deg keys, so key rotations closer together if the path matters;
+  `KHR_materials_unlit` turns lighting off but leaves diffuse white, so scene ambient is still added (set the unlit
+  material's `diffuse` to black for exact colours); `GltfExporter` writes the current pose without the animation and
+  writes a mesh shared by two nodes twice.
 - **stack.gl:** `glsl-fast-gaussian-blur` assumes LINEAR filtering; gl-fbo textures default to NEAREST, so set
   `fbo.color[0].minFilter = magFilter = gl.LINEAR`. glslify's `basedir` must be the folder whose `node_modules`
   holds the GLSL packages. Most stack.gl modules are CommonJS from 2014-2018: load them with `require`.
@@ -155,6 +163,9 @@ bash verify.sh                                               # everything -> gal
   - `examples/luma/luma-instanced-field.mjs`: luma.gl Model, 4000 instanced discs, uniform swirl, pixel checks
   - `examples/playcanvas/playcanvas-wave-columns.mjs` + `scripts/playcanvas-node.mjs`: PlayCanvas AppBase, 144
     lit StandardMaterial columns on a sine wave, an unlit marker found with `camera.worldToScreen`, pixel checks
+  - `examples/playcanvas/playcanvas-gltf-roundtrip.mjs`: a GLB written byte by byte (hierarchy, two materials, LINEAR /
+    STEP / CUBICSPLINE samplers) loaded as a container asset, played on the anim component, exported with
+    `pc.GltfExporter`, read back with an independent GLB reader and loaded again
   - `examples/picogl/`: PicoGL transform-feedback particles + instanced draw with a uniform block (`index.html` for the
     browser, `check-picogl.mjs` for Node)
   - `examples/alfrid/alfrid-orbit-spheres.mjs`: Alfrid GL/GLShader/Geom/FrameBuffer/Draw, depth fix for WebGL1 FBOs
@@ -192,8 +203,21 @@ Run in this repo on Linux (node 22, Mesa llvmpipe, xvfb-run), 2026-12-12. `bash 
   - `device.isWebGPU` is true; corner pixel equals the clear colour
   - the unlit red marker reads (255,0,0) at the pixel `camera.worldToScreen` gives; disabling the marker removes it
   - same time twice gives identical bytes; t=0 vs t=1 differ on 22.1% of pixels; coverage 25.3%; frame inspected visually
-  - Not run: `pc.Application` with its own rAF loop in a browser, the WebGL2 device, asset loading (glTF,
-    textures), `@playcanvas/react`, web components and the editor.
+  - Not run: `pc.Application` with its own rAF loop in a browser, the WebGL2 device, textures and images inside
+    glTF (no `createImageBitmap` in Node), skinning and morph targets, `@playcanvas/react`, web components and the editor.
+- **PlayCanvas glTF in and out** (2026-12-16, 2.24.4, same WebGPU path): `playcanvas-gltf-roundtrip.mjs` passes 25 checks.
+  - a 5160-byte hand-written GLB loads as a container asset from memory: 2 renders, 2 materials, 1 animation; vertex and
+    index counts (38/72, 24/36) and every node's name, parent, translation and scale equal what was written
+  - baseColorFactor (linear) becomes `diffuse` = sRGB-encoded factor (1e-6); roughness becomes gloss with glossInvert;
+    the unlit material gets `useLighting = false` with the colour in `emissive` and diffuse left white
+  - LINEAR rotation equals nlerp to 2.4e-6 deg and is up to 2.21 deg off slerp between 120 deg keys (0 at the keys);
+    a key stored as +350 deg turns the short way (-5 deg at mid-time); STEP holds each key; CUBICSPLINE scale equals the
+    glTF Hermite formula with tangents times key spacing (2e-8); the clip loops after 2 s
+  - the unlit beacon reads 89,188,252 under ambient 0.25,0.25,0.3 = sRGB(factor + linear ambient), and 63,179,243 =
+    sRGB(factor) once its diffuse is black; the clear colour is written unencoded (0.07 -> 18)
+  - `GltfExporter` output (4036 bytes) parses with our own reader: names, counts, KHR_materials_unlit and the linear
+    factors back to 1e-6; it has no animations and 3 meshes for 2 (arm and tip each get a copy); loaded again it renders
+    byte-identically to the original; the 4-pose strip renders identically twice
 - **stack.gl** (2026-12-14; glslify 7.1.1, gl-shader 4.3.1, gl-fbo 2.0.5, a-big-triangle 1.0.3, glsl-noise, glsl-hsl2rgb,
   glsl-fast-gaussian-blur) on headless-gl: 7 checks pass (no `#pragma` left, noise and hsl2rgb code inlined, gl-shader
   reflection, same time gives identical pixels, time +2 differs on 87.1%, bloom raises mean brightness 41.7 to 48.9);

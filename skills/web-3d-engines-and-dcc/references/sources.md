@@ -55,3 +55,7 @@ the Arch man page, the PyPI page and the local `bpy` 5.3.1 module itself.
   - https://github.com/evanw/lightgl.js — README: purpose, matrix stack, built-ins, immediate mode, build with `python build.py`, sample cube, MIT.
   - lightgl.js `src/*.js` and `LICENSE` read from raw.githubusercontent.com (evanw/lightgl.js master), for the `gl_` header and the `LIGHTGL` name mangling. Not vendored, not run.
   - npm registry metadata: `lightgl.js` 1.0.1 points to a different repository (juliendargelos/lightgl.js), so it was not installed.
+
+## PlayCanvas glTF (2026-12-16)
+- https://github.com/KhronosGroup/glTF/blob/27988cbe931308c7b57bdfae3e4ca9e1a34292e1/specification/2.0/schema/animation.sampler.schema.json — glTF 2.0 sampler schema: LINEAR ("When targeting a rotation, spherical linear interpolation (slerp) should be used"), STEP, CUBICSPLINE (in-tangent, value, out-tangent per key).
+- npm package playcanvas@2.24.4 (MIT), `build/playcanvas.mjs` read locally: `Asset.fetchArrayBuffer` (uses `file.contents` when present), `GlbContainerParser`/`GlbParser.parse`, material creation (`baseColorFactor` -> `diffuse.gamma()`), `KHR_materials_unlit`, animation track creation (quaternion sign flip), `AnimCache` (LINEAR = per-component lerp, CUBIC Hermite weights), `GltfExporter.build` and `writeStandardMaterial`, `linearToSrgb`.

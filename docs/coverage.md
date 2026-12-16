@@ -32,7 +32,7 @@ Status words used below:
 | C4 | native-frameworks | reference |
 | Unity | web-3d-engines-and-dcc | reference (C# source, not compiled) |
 | Godot | web-3d-engines-and-dcc | partial (Godot 3.5 MultiMesh + shader port run under xvfb with GLES3 and measured; the Godot 4 example and export not run) |
-| PlayCanvas | web-3d-engines-and-dcc | partial |
+| PlayCanvas | web-3d-engines-and-dcc | partial (engine on headless WebGPU with pixel checks; glTF loaded from memory as a container asset, LINEAR/STEP/CUBICSPLINE anim checked against references, GltfExporter round trip; browser, textures in glTF, skinning, editor untested) |
 | hg_sdf | glsl-shaders | partial (same SDF operators written from scratch, hg_sdf itself not vendored) |
 | nannou | native-frameworks | verified (nannou_render built with 0.20/Bevy, rendered headless on lavapipe Vulkan, 14 pixel checks; opt-in in verify because the first build is long) |
 | thi.ng | web-2d-and-cad | partial (@thi.ng/geom + @thi.ng/random poster run in Node, areas checked against closed forms; pixel-dither FS/Atkinson/Bayer equal an own reference pixel for pixel with flat-field tone measured; geom-axidraw + axidraw run on MOCK_SERIAL with pen, distance, timing and step-drift checks; no real plotter, hiccup-svg notes only) |

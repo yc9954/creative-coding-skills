@@ -4,6 +4,7 @@
 #  - Babylon.js NullEngine scene-graph / animation / NodeMaterial checks (numbers, no PNG)
 #  - luma.gl v10 Model on headless WebGPU (Dawn; OpenGL compatibility backend on llvmpipe) -> 2 PNGs + pixel checks
 #  - PlayCanvas engine (AppBase + StandardMaterial) on the same headless WebGPU device path -> PNG + pixel checks
+#  - PlayCanvas glTF: a hand-written GLB loaded as a container asset, anim samplers vs references, GltfExporter round trip
 #  - picogl.js (WebGL2 only): GLSL ES 3.00 compile with glslangValidator + library run on a recording stub (no pixels)
 #  - Blender bpy example (procedural mesh + Geometry Nodes + Cycles CPU) if a Python with `bpy` exists
 #    ($CC_BPY_PYTHON, else ~/.cache/cc-bpy-venv/bin/python, else `blender` on PATH)
@@ -55,6 +56,12 @@ node "$skill/examples/playcanvas/playcanvas-wave-columns.mjs" --out-dir "$out"; 
 if [ $rc -eq 0 ]; then imgs+=("$out/playcanvas-wave-columns.png")
 elif [ $rc -eq 4 ]; then echo "SKIPPED playcanvas (no WebGPU adapter)"
 else echo "FAIL playcanvas"; fail=1; fi
+
+echo "== PlayCanvas glTF: in-memory GLB as a container asset, anim samplers, GltfExporter round trip"
+node "$skill/examples/playcanvas/playcanvas-gltf-roundtrip.mjs" --out-dir "$out"; rc=$?
+if [ $rc -eq 0 ]; then imgs+=("$out/playcanvas-gltf-roundtrip.png")
+elif [ $rc -eq 4 ]; then echo "SKIPPED playcanvas glTF (no WebGPU adapter)"
+else echo "FAIL playcanvas glTF"; fail=1; fi
 
 echo "== picogl.js (WebGL2; recording stub, no pixels)"
 node "$skill/examples/picogl/check-picogl.mjs" || { echo "FAIL picogl"; fail=1; }

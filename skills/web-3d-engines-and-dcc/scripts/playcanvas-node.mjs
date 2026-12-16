@@ -5,7 +5,7 @@
 // The engine needs no glslang/twgsl for its built-in WGSL shaders (only GLSL user shaders need them).
 import { getDevice, readTextureRGBA8 } from './webgpu-node.mjs';
 
-export async function createPlayCanvasApp({ width, height, clear = [0.06, 0.07, 0.09] }) {
+export async function createPlayCanvasApp({ width, height, clear = [0.06, 0.07, 0.09], systems = [], handlers = [] }) {
   const g = await getDevice();
   if (!g) return null;
   let cfg = null, tex = null;
@@ -38,8 +38,9 @@ export async function createPlayCanvasApp({ width, height, clear = [0.06, 0.07, 
   const device = await pc.createGraphicsDevice(canvas, { deviceTypes: ['webgpu'], antialias: false });
   const opts = new pc.AppOptions();
   opts.graphicsDevice = device;
-  opts.componentSystems = [pc.RenderComponentSystem, pc.CameraComponentSystem, pc.LightComponentSystem];
-  opts.resourceHandlers = [];
+  // extra systems/handlers are given by name, e.g. systems: ['AnimComponentSystem'], handlers: ['ContainerHandler']
+  opts.componentSystems = [pc.RenderComponentSystem, pc.CameraComponentSystem, pc.LightComponentSystem, ...systems.map((n) => pc[n])];
+  opts.resourceHandlers = handlers.map((n) => pc[n]);
   const app = new pc.AppBase(canvas);
   app.init(opts);
   app.start();

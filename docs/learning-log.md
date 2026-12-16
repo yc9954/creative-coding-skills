@@ -14,6 +14,27 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: PlayCanvas glTF in, animation and out (web-3d-engines-and-dcc)
+- Gap taken: the queue holds only blocked items; last run named PlayCanvas asset loading as the next thin row.
+- `examples/playcanvas/playcanvas-gltf-roundtrip.mjs`: a GLB written byte by byte (node hierarchy, a lit and a
+  KHR_materials_unlit material, LINEAR / STEP / CUBICSPLINE samplers) loaded from memory as a container asset,
+  played on the anim component, exported with `pc.GltfExporter`, read back with our own GLB reader and loaded
+  again; `gallery/web-3d-engines-and-dcc/playcanvas-gltf-roundtrip.png` (4 poses). `createPlayCanvasApp` now
+  takes extra component systems and resource handlers.
+- Checked (25): counts, names, parents, TRS; sRGB mapping of baseColorFactor; LINEAR = nlerp to 2.4e-6 deg;
+  short-way sign flip; STEP holds; CUBICSPLINE = Hermite (2e-8); loop; pixel colours; export parse, linear
+  factors back to 1e-6; re-import renders 0 values different; PNG twice identical.
+- Found on the way: LINEAR rotations are nlerp, not the slerp the glTF sampler schema asks for (2.21 deg off
+  between 120 deg keys); unlit materials keep a white diffuse so scene ambient is added (89,188,252 instead of
+  63,179,243 until diffuse is set black); the clear colour is not sRGB-encoded; the exporter drops the clip and
+  writes a mesh shared by two nodes twice.
+- Untested: images and textures inside glTF (no createImageBitmap in Node), skinning, morph targets, Draco,
+  the WebGL2 device, the browser loop, the editor.
+- Sources: glTF 2.0 animation.sampler schema; playcanvas 2.24.4 package source read locally.
+- Coverage: PlayCanvas row extended; still partial.
+- Next in the gap queue: real-browser rendering stays blocked; openFrameworks needs Alex's OK; the next run
+  takes another thin partial row that runs here.
+
 ## 2026-12-16: thi.ng dithering and AxiDraw pen-plotter commands (web-2d-and-cad)
 - Gap taken: the queue holds only blocked items; the thi.ng row was thin (geom + random only, axidraw and
   pixel named as untested).

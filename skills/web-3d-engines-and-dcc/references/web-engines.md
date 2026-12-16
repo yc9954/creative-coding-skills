@@ -179,6 +179,36 @@ renderer.render({ scene, camera });
 - Unlit colour you can test against: `StandardMaterial` with `useLighting = false`, black `diffuse` and an `emissive`
   colour reads back exactly; `camera.camera.worldToScreen(pos)` gives the pixel to look at (y is top-down).
 
+### glTF in and out (`examples/playcanvas/playcanvas-gltf-roundtrip.mjs`)
+```js
+const ctx = await createPlayCanvasApp({ width, height, systems: ['AnimComponentSystem'], handlers: ['ContainerHandler'] });
+const asset = new pc.Asset('totem.glb', 'container', { url: 'totem.glb', filename: 'totem.glb', contents: glbArrayBuffer });
+asset.once('load', () => {
+  const e = asset.resource.instantiateRenderEntity(); app.root.addChild(e);
+  e.addComponent('anim', { activate: true });
+  e.anim.assignAnimation('spin', asset.resource.animations[0].resource);
+  e.anim.baseLayer.activeStateCurrentTime = 1.25;   // pose at a chosen time, then app.update(0)
+});
+app.assets.add(asset); app.assets.load(asset);       // `contents` skips the download, the real GlbParser runs
+const glb = await new pc.GltfExporter().build(entity); // ArrayBuffer, the current pose
+```
+Measured (all asserted):
+- Materials: glTF `baseColorFactor` and `emissiveFactor` are linear and PlayCanvas stores colours sRGB-encoded, so
+  `material.diffuse` = sRGB(factor); the exporter converts back (1e-6). `roughnessFactor` lands in `gloss` with
+  `glossInvert = true`.
+- `KHR_materials_unlit`: `useLighting = false`, colour moved to `emissive`, `diffuse` left at white, and the ambient
+  term still uses diffuse. Under ambient 0.25,0.25,0.3 the beacon read sRGB(factor + linear ambient). Set the
+  material's `diffuse` to black after loading for true unlit colour.
+- Samplers: LINEAR on `rotation` is component lerp + normalise (nlerp), not the slerp the glTF sampler schema says
+  should be used: up to 2.21 deg off between keys 120 deg apart, 0 at keys. The parser flips the sign of a key whose dot
+  with the previous one is negative, so a +350 deg key goes the short way (-10 deg). STEP and CUBICSPLINE match the
+  spec formulas; clips loop by default.
+- The camera clear colour is written as given (no sRGB encoding), unlike material colours.
+- `GltfExporter.build(entity)` returns a GLB of the current pose: no animations, and one mesh per mesh instance (a
+  mesh shared by two nodes comes out twice). Re-imported, it renders byte-identically to the original.
+- Not run: textures and images inside glTF (the parser decodes images with `createImageBitmap`/`Image`, which Node
+  lacks), skinning, morph targets, Draco/meshopt compression.
+
 ## Headless harness (scripts/headless.mjs)
 - `gl` (headless-gl) gives **WebGL 1 only**, and it needs an X display, so the script re-runs itself under `xvfb-run -a` (exit code 4 means SKIPPED when xvfb is missing).
 - The fake canvas returns the same context for `getContext('webgl')`, and null for `webgl2`, so libraries fall back.
