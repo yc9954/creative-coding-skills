@@ -14,6 +14,29 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: Lenia, continuous cellular automata (generative-algorithms)
+- Gap taken: the queue holds only blocked items; Lenia (Bert Chan's smooth, continuous Game of Life) was not
+  in the repo.
+- `examples/lenia.py`: ring kernel and growth map from the paper, FFT convolution, Game of Life as the R = T = 1
+  case, a seed search for moving creatures, and a 5-panel render (kernel, growth map, glider trail, the
+  glider's mu/sigma niche, soups at three mu). Section in `references/grids-and-patterns.md`;
+  `gallery/generative-algorithms/lenia.png`.
+- Checked (10): kernel sum, zeros and ring peaks (also two rings, beta 1 and 1/2); G(mu) = 1; FFT equals a
+  direct sum; 100 Life steps identical to B3/S23; rotation and mirror commute with 60 steps; the seed-354
+  glider keeps mass 71.1 (0.19% spread) at 0.615 px/step; two more seeds grow the same creature; it dies at
+  mu 0.17 / sigma 0.013 and fills the world at mu 0.11 / sigma 0.025; scaled 1.5x and 2x with R it keeps
+  speed/R 0.0473 and mass x f^2; it lives at T 5 to 35 and dies at T 40.
+- Found on the way: isolated squares of uniform noise always died; only smooth random blobs (low-passed noise
+  in a cone) grew into gliders, 2 in 400 seeds. Measuring motion over 100 steps hid a glider that wraps half
+  the 64-cell world, so the search measures 10-step hops.
+- Untested: GPU or shader Lenia, multi-kernel/multi-channel and 3D Lenia, the Orbium data from the Lenia
+  project (not used, so our glider is only presumed to be that species).
+- Sources: Chan, "Lenia: Biology of Artificial Life" (arXiv 1812.05433); Chan, "Lenia and Expanded Universe"
+  (arXiv 2005.03742).
+- Coverage: new Lenia row.
+- Next in the gap queue: real-browser rendering stays blocked; openFrameworks needs Alex's OK; next missing
+  techniques that run here: slit-scan, hydraulic erosion, particle life.
+
 ## 2026-12-16: Oscilloscope music, drawing with stereo audio (sound-and-livecoding)
 - Gap taken: the queue holds only blocked items; oscilloscope music (left channel on X, right on Y) was not
   in the repo at all.

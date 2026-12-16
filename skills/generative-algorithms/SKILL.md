@@ -1,6 +1,6 @@
 ---
 name: generative-algorithms
-description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, Physarum slime-mould transport networks, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, seamless SVG concrete-art pattern tiles (Konstrukt-style CLI), cellular automata (Game of Life, cyclic, elementary), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), Structure Synth / EisenScript 3D rule grammars, cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 17 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
+description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, Physarum slime-mould transport networks, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, seamless SVG concrete-art pattern tiles (Konstrukt-style CLI), cellular automata (Game of Life, cyclic, elementary), Lenia continuous cellular automata (smooth Life, gliders/solitons), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), Structure Synth / EisenScript 3D rule grammars, cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 19 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
 ---
 
 # Generative algorithms
@@ -44,6 +44,7 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
 | wallpaper / concrete-art pattern SVGs | one motif tile wrapped into an SVG `<pattern>` | period, 3 colours, seed / --randomize, any width x height | `concrete_patterns.py` |
 | constrained tilings, pipes, levels | wave function collapse | tile weights, sockets, border rules | `wfc.py` |
 | spirals, pixel patterns | cellular automata (cyclic / Life / elementary) | states 14, threshold 1, neighbourhood; rule number | `cellular_automata.py` |
+| soft organic "creatures", gliders, smooth-life blobs | Lenia: ring kernel K by FFT, A += G(K*A)/T clipped to [0,1] | R 13, T 10, mu 0.15, sigma 0.015 (glider lives mu ~0.13-0.16, sigma ~0.014-0.02), beta rings | `lenia.py` |
 | brain coral, folded lines | differential growth | R > maxEdge, growth rate, speed clamp | `differential_growth.py` |
 | trees, veins, roots | space colonization | attract ~9x seg, kill ~1.8x seg, attractor shape | `space_colonization.py` |
 | silky abstract forms | Clifford / De Jong attractors | (a,b,c,d) sets, 10^7 points, log tone map | `strange_attractor.py` |
@@ -72,12 +73,15 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
 - Physarum agents that skip a blocked move still deposit in naive code; the model deposits only on a
   successful move, and one agent per cell. Measure the network against the same agents with their sensors
   ignored: a walk alone already concentrates the trail (19% of it in the top 10% of cells here).
+- Lenia creatures live in a narrow (mu, sigma, T) band: the glider here dies at mu 0.17 or sigma 0.013,
+  fills the world at mu 0.11 or sigma 0.025, and dies at T 40 although it lives from T 5 to 35. Isolated
+  noisy squares die too; smooth blobs found by a seed search (`lenia.py --search`) grow into the glider.
 - Noise ranges differ between libraries ([0,1] in p5 `noise()`, ~[-1,1] here); check before mapping.
 
 ## Where to look next
 - `references/noise-and-fields.md` -- noise types, fBm, domain warping, flow fields, curl noise.
 - `references/agents-and-growth.md` -- particles/forces, boids, Physarum, DLA, differential growth, space colonization, L-systems.
-- `references/grids-and-patterns.md` -- reaction-diffusion presets table, CA rules, Truchet/tilings, seamless pattern tiles (Konstrukt), WFC.
+- `references/grids-and-patterns.md` -- reaction-diffusion presets table, CA rules, Lenia, Truchet/tilings, seamless pattern tiles (Konstrukt), WFC.
 - `references/geometry-and-sampling.md` -- Poisson-disc, Voronoi/Delaunay/Lloyd, circle packing, attractor sets.
 - `references/color-and-composition.md` -- cosine palettes, OKLab, curated palettes, composition heuristics.
 - `references/grammars.md` -- EisenScript / Structure Synth rule grammar: syntax, semantics, recipes, OBJ export.
@@ -115,5 +119,16 @@ Run here (Linux, Python 3.13, numpy 2.5, Pillow 13, Node 22) on 2026-12-12:
   The render (`physarum.png`, 6000 agents on 300 x 300, plus 6 food sources) takes about 20 s and is
   identical on two runs. Agents move together with a random priority, not one at a time as in the paper,
   and decay is multiplicative. Untested: a GPU or p5.js version, 3D Physarum, light and repellent stimuli.
+- 2026-12-16: `examples/lenia.py` (Lenia continuous CA after Bert Chan, FFT convolution) added;
+  `--selftest` passes 10 checks in about 3 s: kernel shell sums to 1, zero at the centre and past R, ring
+  peaks at r 6 (R 13) and two rings at r 6 / 19 with height ratio 0.5 for beta (1, 1/2); G(mu) = 1; FFT
+  potential equals a direct circular sum (5.6e-16); Game of Life is the R = T = 1 case (100 steps identical
+  to B3/S23); rotating or mirroring a soup commutes with 60 steps (error 1.7e-12); a glider grown from seed
+  354 keeps its mass (71.1, spread 0.19%) and moves at 0.615 px/step; seeds 149 and 642 at sigma 0.016 /
+  0.017 grow the same creature (speed 0.627 / 0.642, mass 73.6 / 75.8); it dies at mu 0.17 or sigma
+  0.013 and fills the world at mu 0.11 or sigma 0.025; scaled 1.5x and 2x with R scaled too it keeps
+  speed/R 0.0473 and mass x f^2 exactly; it lives at T 5, 20, 35 and dies at T 40. `--search 400`
+  finds 2 gliders (seeds 329, 354). The render is identical on two runs. No creature data was copied
+  from the Lenia project. Untested: a GPU/shader version, multi-channel and 3D Lenia, other species.
 - Reference-only (not executed): the p5.js usage block in `js-snippets.md` (needs a browser) and the
   three.js remark; JS snippets were run in Node, not inside p5/three.

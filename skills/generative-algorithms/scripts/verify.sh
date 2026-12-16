@@ -32,6 +32,7 @@ JOBS=(
   "strange_attractor_dejong|strange_attractor.py|--kind dejong --seed 3"
   "boids|boids.py|"
   "physarum|physarum.py|"
+  "lenia|lenia.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -74,6 +75,9 @@ echo "--- EisenScript interpreter self-test (examples/eisenscript.py --selftest)
 
 echo "--- Physarum model self-test: sensing rule, trail bookkeeping, network vs blind control, RA/SA, food (examples/physarum.py --selftest) ---"
 "$PY" "$HERE/examples/physarum.py" --selftest || fail=1
+
+echo "--- Lenia self-test: kernel, growth map, FFT, Life as Lenia, symmetry, glider, niche, scale, time step (examples/lenia.py --selftest) ---"
+"$PY" "$HERE/examples/lenia.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

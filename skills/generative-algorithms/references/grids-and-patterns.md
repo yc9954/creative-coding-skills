@@ -42,6 +42,21 @@ B' = B + (dB * lap(B) + A*B^2 - (k + f)*B) * dt
 - Render cells with nearest-neighbour upscaling (crisp) or blur + threshold for organic blobs.
 - Use toroidal wrap (`np.roll`) to avoid edge artefacts. Example: `examples/cellular_automata.py`.
 
+## Lenia (continuous cellular automata, Bert Chan)
+- State in [0, 1]; each step `U = K * A`, `A = clip(A + G(U) / T, 0, 1)`. Convolve with an FFT
+  (precompute `fft2(ifftshift(K))`), so a big kernel costs the same as a small one.
+- Kernel: rings of radius R. Core `K_C(r) = exp(4 - 1/(r(1-r)))` on r in (0, 1); with peaks beta
+  (B rings) `K_S(r) = beta[floor(B r)] * K_C(B r mod 1)`; normalise to sum 1.
+- Growth: `G(u) = 2 exp(-(u - mu)^2 / (2 sigma^2)) - 1`, so G(mu) = 1 and far from mu it is -1.
+- Measured here at R 13, T 10, mu 0.15, sigma 0.015: a glider of mass ~71 moving 0.615 px/step
+  (0.047 R per step). It lives for mu ~0.13-0.16 and sigma ~0.014-0.02, dies above, fills the world below
+  (see the niche panel of `gallery/generative-algorithms/lenia.png`). Scaling a creature by f together
+  with R keeps it alive with mass x f^2 and the same speed in units of R; changing T is not free (T 40
+  kills it).
+- Random soups: mu 0.10 -> a field of small spots, 0.15 -> worms and labyrinths, 0.20 -> empty.
+- Game of Life is Lenia with R = T = 1: 3x3 kernel with centre 1/2 and ring 1 (sum 8.5), rectangular
+  growth +1 for u in [0.28, 0.42] else -1. Example: `examples/lenia.py` (`--selftest`, `--search N`).
+
 ## Truchet tiles and other tilings
 - **Smith tiles**: two quarter-circle arcs per tile joining edge midpoints; random orientation per tile
   still yields continuous curves because every tile connects all four midpoints.

@@ -55,6 +55,14 @@ Synth source code was read or copied.
   `--filename`, `--width/--height` (default 500), `--color1..N`, `--randomize`, `--seed`; pattern list;
   MIT licence. Our generator is original code; no Konstrukt code or pattern designs were copied.
 
+## Lenia (2026-12-16)
+- https://export.arxiv.org/pdf/1812.05433 -- Bert Wang-Chak Chan, "Lenia: Biology of Artificial Life"
+  (Complex Systems, 2019): kernel core and shell formulas, growth maps, update with dt = 1/T and clip,
+  normalisation, Game of Life as R = T = 1 with mu 0.35 / sigma 0.07, Orbium settings (mu 0.15,
+  sigma 0.016 at R 185), continuum limits in R and T reported as empirical.
+- https://ar5iv.labs.arxiv.org/html/2005.03742 -- Chan, "Lenia and Expanded Universe" (2020): the update
+  equation and the Game of Life mapping (survival 0, birth +1, death -1). No code or creature data copied.
+
 ## Physarum transport networks (2026-12-16)
 - https://arxiv.org/pdf/0901.4556 -- Jeff Jones et al., "Programmable reconfiguration of Physarum
   machines": the multi-agent model (three forward sensors, sensor angle 30 deg, offset 9 px, rotation 45 deg,
