@@ -14,6 +14,26 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: Raspberry Pi with gpiozero on its MockFactory (physical-computing)
+- Gap taken: the queue holds only blocked items; the Raspberry Pi row was thin (systemd unit and a serial
+  reader only) and gpiozero, the usual Pi library, was not covered.
+- `examples/gpiozero_mock_rig.py`: a breathing lamp (`PWMLED.pulse`), a visitor button with a bounce guard
+  and a hold, an HC-SR04 `DistanceSensor` driving a second lamp through `source = inverted(sensor)` and
+  `when_in_range`, and an `AngularServo`, all on gpiozero's `MockFactory`;
+  `gallery/physical-computing/gpiozero_mock_rig.png` (4 panels, drawn on fixed grids so it renders the same).
+- Checked (16): the fps=25 pulse staircase and its step timing; 3 presses + a hold; distance within the
+  measured echo widths x 343.26/2; the lamp follows 1 - value; `when_in_range` fires once; servo duty exact
+  at 50 Hz; `detach()`; the factory's PWM/non-PWM refusals.
+- Found on the way: MockPin stores `bounce_time` but never applies it, so a 3-bounce press fires
+  `when_pressed` 3 times; the mock echo thread runs ~160 us long, so 0.687 m reads 0.710 m; a MockFactory
+  refuses to reuse a pin as the other PWM kind, so the HC-SR04 and PWM devices need `pin_class` switched in
+  between; the first PNG moved one bar between runs until the pings were counted from the step.
+- Untested: a real Pi, the lgpio and pigpio factories, real sensors and servos.
+- Sources: gpiozero docs (API - Pins, source/values); gpiozero 2.0.1 package source read locally.
+- Coverage: Raspberry Pi row extended; still partial.
+- Next in the gap queue: real-browser rendering stays blocked; openFrameworks needs Alex's OK; the next run
+  takes another thin partial row that runs here.
+
 ## 2026-12-16: PlayCanvas glTF in, animation and out (web-3d-engines-and-dcc)
 - Gap taken: the queue holds only blocked items; last run named PlayCanvas asset loading as the next thin row.
 - `examples/playcanvas/playcanvas-gltf-roundtrip.mjs`: a GLB written byte by byte (node hierarchy, a lit and a

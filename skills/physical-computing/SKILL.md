@@ -70,6 +70,11 @@ gamma table, power budget. Copy it into a project as is.
   it and sends OSC. Set data interval and change trigger in the attach handler.
 - **SBC GPIO** (BeagleBone, Raspberry Pi): `examples/gpiod_button_led.py` uses libgpiod v2 edge events
   (kernel timestamps, debounce) for a button, drives an LED and sends OSC. Find lines with `gpioinfo`.
+- **Raspberry Pi with gpiozero**: `examples/gpiozero_mock_rig.py` builds a small piece from gpiozero devices
+  (breathing `PWMLED.pulse`, `Button` with a hold, HC-SR04 `DistanceSensor` driving a lamp through
+  `lamp.source = inverted(sensor)` plus `when_in_range`, `AngularServo`) and runs it on gpiozero's
+  `MockFactory`, which records every pin change, so the timing is checked with no Pi. The same device code
+  runs on a Pi with the default lgpio factory.
 
 ## Gotchas
 - XOD's `Continuously` is `setTimeout(ctx, 0)`, and a timeout fires only once `millis()` has moved on, so
@@ -99,7 +104,7 @@ gamma table, power budget. Copy it into a project as is.
 - references/installation-ops.md: autostart, watchdog, kiosk, fail-safe, logging.
 - examples/: `osc_loopback.py`, `dmx_packets.py`, `serial_framing.py`, `midi_file.py`, `led_mapping.py`,
   `sensor_smoothing.py`, `serial_reader.py`, `arduino_framing_check.py`, `puck_adverts.py`,
-  `phidgets_to_osc.py`, `gpiod_button_led.py`.
+  `phidgets_to_osc.py`, `gpiod_button_led.py`, `gpiozero_mock_rig.py`.
 - puck/: `sensor_beacon.js` (Espruino script for Puck.js).
 - arduino/: `sensor_to_serial/`, `serial_to_leds/` sketches and `host_test.cpp`; `sim/` runs a sketch on a
   simulated Uno (`sim/run_avr_sim.sh out.png`: arduino-mk build, simavr harness `sim_sensor.c`, `check_avr_sim.py`).
@@ -142,8 +147,16 @@ Verified headlessly by `scripts/verify.sh` (no hardware attached):
   device; the handler-to-OSC path checked over UDP. No Phidget attached.
 - libgpiod (gpiod 2.6.0, 2026-12-14): line settings and real `EdgeEvent` objects checked, bounce rejection
   tested on scripted edges. No GPIO chip here, so not run on a BeagleBone or Pi.
+- gpiozero (2.0.1, 2026-12-16) on its MockFactory, 16 checks: `pulse(1, 1)` writes the fps=25 staircase
+  (50 changes, 40.2 ms median hold, 2.01 s); `bounce_time` is stored but not applied by MockPin, so a
+  3-bounce press calls `when_pressed` 3 times (a 30 ms guard in the callback counts it once); `when_held`
+  fires 0.30 s into a press; DistanceSensor's reading lies within the last 9 echo widths x 343.26/2, and
+  the mock's threaded echo runs ~160 us long, so 0.687 m reads 0.710 m (+2.4 cm); `inverted(sensor)` drives
+  the lamp to 1 - value; `when_in_range` fires once when the echo drops to 0.172 m; AngularServo duty is
+  exactly (1 + (a+90)/180)/20 at 50 Hz and `detach()` turns PWM off. The 4-panel PNG renders the same twice
+  (it is drawn on fixed time grids). Not run on a Pi, with lgpio or pigpio, or with real sensors.
 
 Untested: the .ino sketches on real boards (uploading, real ADC noise, USB-serial timing), `serial_to_leds.ino`
 (FastLED is not packaged in apt here, so it was not compiled), FastLED output, real serial
 ports (pyserial), real DMX nodes and consoles, multicast on a real network, WebHID/Web Bluetooth, Web Serial
-and WebMIDI in a browser, the systemd unit, Raspberry Pi GPIO, the Puck.js/Phidgets/gpiod examples on real hardware, `--scan` with bleak.
+and WebMIDI in a browser, the systemd unit, Raspberry Pi GPIO on a real Pi (gpiozero only on MockFactory), the Puck.js/Phidgets/gpiod examples on real hardware, `--scan` with bleak.

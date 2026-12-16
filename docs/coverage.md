@@ -143,7 +143,7 @@ with onsets checked against the schedule (`lcl-sound.mjs`; its own samples and b
 | Entry | Skill | Status |
 |---|---|---|
 | Arduino | physical-computing | partial (framing code host-tested; sensor_to_serial.ino compiled for Uno with the apt Arduino core and run in simavr, 200 frames checked against an EMA model; serial_to_leds (FastLED) and real boards untested) |
-| Raspberry Pi | physical-computing | partial (systemd unit, serial reader self-test) |
+| Raspberry Pi | physical-computing | partial (systemd unit, serial reader self-test; gpiozero devices run on its MockFactory with pulse, button bounce/hold, HC-SR04 source chain and servo duty checked from recorded pin changes; no real Pi, lgpio or pigpio) |
 | Teensy | physical-computing | reference |
 | Puck.js, BeagleBoard, Phidgets | physical-computing | partial (Puck.js beacon run against an Espruino stand-in and decoded; Phidgets and libgpiod examples self-tested without hardware) |
 | Makey Makey, Leap Motion | physical-computing, computer-vision-input | reference |

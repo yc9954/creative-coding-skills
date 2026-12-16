@@ -38,3 +38,8 @@ names in hardware.md. Check the datasheet of the exact part.
 - npm registry metadata for xod-cli (`npm view xod-cli`): version 0.35.3, AGPL-3.0, last published 2022, `xodc` bin, dependencies.
 - Read locally in the installed packages: xod-cli `lib/commands/transpile.js` and `lib/listrTasks.js` (loadProject -> transformProject -> transpile), the bundled workspace `__lib__/xod/gpio/{analog-read,pwm-write,digital-write}` and `core/{greater,continuously}` patch.xodp/patch.cpp, `blink/main/patch.xodp` (patch format) and `blink/__fixtures__/arduino.cpp`, the generated runtime (`setup()` delay(100), `isTimedOut`).
 - ATmega328P register addresses used in sim_xod.c (PORTB 0x25, TCCR1A 0x80, OCR1A 0x88/0x89) are from the datasheet's register summary as remembered, not a page opened this run; the logged values matching the model 1856/1856 confirm them.
+
+## gpiozero on MockFactory (2026-12-16)
+- https://gpiozero.readthedocs.io/en/stable/api_pins.html — pin factories: lgpio default on a Pi, MockFactory never loaded by default, `pin_class`, MockPWMPin, MockTriggerPin, bounce defined as edge-detection bounce elimination.
+- https://gpiozero.readthedocs.io/en/rtd/_sources/source_values.rst.txt — source/values chaining, `source_delay` default 0.01 s, source tools.
+- Installed package gpiozero 2.0.1.post3 (BSD-3-Clause) read locally: `pins/mock.py` (MockPin states, `_set_bounce` stores only, MockTriggerPin echo thread, factory PWM/non-PWM check), `output_devices.py` (`_blink_device` fps=25, AngularServo pulse widths), `input_devices.py` (DistanceSensor `_read`, speed of sound 343.26, queue_len 9, sample_wait 0.06), `mixins.py` (source copying).

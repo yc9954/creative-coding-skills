@@ -50,6 +50,35 @@ Use the GPIO character device through libgpiod (the approach the BeagleBone Cook
   debounce_period=timedelta(milliseconds=10))` for a button to GND; `Direction.OUTPUT` with
   `output_value` for an LED. Not every GPIO controller supports bias or hardware debounce, so keep a
   software guard too (`examples/gpiod_button_led.py`).
+- On a Pi, gpiozero (`pip install gpiozero`, preinstalled on Raspberry Pi OS) wraps the same lines in
+  device classes and picks lgpio by default; see the next section.
 - The BeagleBone Cookbook's gpiod examples report about 300 kHz (C) and 57 kHz (Python) for toggling
   one pin: fine for buttons and relays, too slow for LED strip data or audio. Use the PRUs, a SPI
   peripheral or a microcontroller for those.
+
+## Raspberry Pi: gpiozero device classes, tested without a Pi
+gpiozero 2.0 (BSD-3-Clause) gives a Pi installation one object per part: `LED`, `PWMLED`, `Button`,
+`DistanceSensor` (HC-SR04), `AngularServo`, `MotionSensor`, `LightSensor` and more, plus `source`/`values`
+chaining. `examples/gpiozero_mock_rig.py` runs a small piece on `MockFactory`, gpiozero's fake pin
+factory, and checks it from the recorded pin changes.
+- Mock setup: `Device.pin_factory = MockFactory()`. Each mock pin keeps `states`, a list of
+  `PinState(timestamp, state)` where timestamp is the time since the previous change; drive inputs with
+  `pin.drive_low()` / `drive_high()`. PWM devices need `MockPWMPin`, and the factory refuses to hand a pin out
+  again as the other kind, so set `factory.pin_class` before building each group (HC-SR04 on plain pins with
+  `MockTriggerPin(echo_pin=..., echo_time=...)` for the trigger, then `pin_class = MockPWMPin` for LEDs and
+  servos).
+- `PWMLED.pulse(fade_in, fade_out)` steps at a fixed 25 per second and is linear in duty. For a fade that
+  looks even, drive the LED from a gamma-corrected generator through `source` instead.
+- `Button(bounce_time=...)`: MockPin keeps the value but does not filter (the lgpio factory passes it to lgpio's
+  debounce). Code that must behave the same under the mock and on a Pi should also ignore presses within a
+  few tens of ms of the last edge. `hold_time` + `when_held` gives a long-press gesture.
+- `DistanceSensor`: distance = echo high time x 343.26 / 2, median of `queue_len=9` pings taken every 60 ms,
+  so a step change shows after about half a second; `threshold_distance` drives `when_in_range` /
+  `when_out_of_range`. Timing by threads and sleep reads a few cm long (gpiozero warns with
+  `PWMSoftwareFallback` and suggests the pigpio factory for this sensor).
+- Source chaining: `lamp.source = inverted(sensor)` copies 1 - value every `source_delay` (0.01 s by
+  default; the example uses 0.02). `gpiozero.tools` has more (`scaled`, `negated`, `averaged`, `any_values`).
+- `AngularServo(min_angle=-90, max_angle=90)`: 50 Hz, 1-2 ms pulses by default; many hobby servos need
+  `min_pulse_width=0.5/1000, max_pulse_width=2.5/1000` for their full travel. `detach()` stops the pulses so
+  the servo stops holding (and buzzing).
+- Not run here: a real Pi, the lgpio and pigpio factories, real sensor noise and servo load.
