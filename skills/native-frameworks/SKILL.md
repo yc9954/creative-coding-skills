@@ -142,8 +142,17 @@ with `let draw = app.draw();`. 0.19-and-older tutorials use `view(app, model, fr
 
 ## Verification status
 Checked here (Linux container, no Processing / openFrameworks / Cinder SDK, no display):
-- Processing `.pde`: parsed (syntax only) with the JDK compiler API via `scripts/PdeParse.java`
-  after hoisting imports and wrapping in a class; no Processing jar, so names/types are NOT checked.
+- Processing `.pde`: parsed with the JDK compiler API via `scripts/PdeParse.java` (syntax only,
+  works with no Processing jar). When a `core.jar` is present the checker also translates each
+  sketch folder with `scripts/PdeBuild.java` (our small stand-in for the preprocessor: wrap in a
+  `PApplet` subclass, public methods, `0.5` -> `0.5f`, `color` -> `int`, `#RRGGBB`, leading
+  `size()`/`smooth()`/`pixelDensity()` moved into `settings()`), type-checks it with javac and
+  runs it (2026-12-16): `HeadlessSVG` writes `concentric.svg` with exactly 60 ring paths;
+  `FlowFieldExport` runs with **P2D** (JOGL natives from py5, Mesa under xvfb) and a generated
+  harness presses `s`, `p`, `v`: the PNG is identical across two runs
+  (`gallery/native-frameworks/processing_pde_flowfield.png`), the SVG has exactly 900 paths (one
+  per line) and the PDF is valid. A deliberate typo (`circel(...)`) passes the parse-only check
+  but fails javac after PdeBuild.
 - Processing plain Java `examples/processing/HeadlessJava/HeadlessChecks.java` (a `PApplet`
   subclass): compiled with javac against the real `core.jar` that py5 0.10.12a0 bundles and run
   on OpenJDK 21 under xvfb on 2026-12-16 (default JAVA2D renderer). 11 checks pass: exact
@@ -172,9 +181,9 @@ Checked here (Linux container, no Processing / openFrameworks / Cinder SDK, no d
   coordinates, blur symmetry, 8 vs 16-bit, immutability, seeded noise) on 2026-12-15; the
   checker renders `gallery/native-frameworks/graphics_chain.png` and requires it non-blank.
   AsyncGraphics and PixelKit themselves are untested (no Swift or Metal here).
-- **Untested**: the Processing PDE itself, its preprocessor (`.pde` float literals, `color`
-  type, hex colours) and P2D/P3D (OpenGL) renderers; `processing cli`; the two `.pde` sketches
-  were not run. The openFrameworks C++ (`ofApp.h/.cpp`, `main.cpp`) was not compiled (needs
-  the oF SDK); the Cinder snippet was not compiled; no sketch or app was run, so runtime
-  behaviour, visuals and export files are untested. CLI flags were copied from docs/source as
+- **Untested**: the Processing PDE itself and its real preprocessor (PdeBuild covers only the
+  rewrites listed above, not static-mode sketches); P3D; `processing cli`; live interaction
+  beyond the scripted key presses. The openFrameworks C++ (`ofApp.h/.cpp`, `main.cpp`) was not compiled (needs
+  the oF SDK) and the Cinder snippet was not compiled, so their runtime behaviour, visuals and
+  export files are untested. CLI flags were copied from docs/source as
   of 2026-12-12.

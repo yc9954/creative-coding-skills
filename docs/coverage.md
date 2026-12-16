@@ -24,7 +24,7 @@ Status words used below:
 
 | Entry | Skill | Status |
 |---|---|---|
-| Processing | native-frameworks | verified (plain-Java sketch compiled against core.jar and run under xvfb, 11 checks incl. SVG/PDF export; PDE, preprocessor and P2D/P3D untested) |
+| Processing | native-frameworks | verified (plain-Java sketch, 11 checks; both .pde sketches translated, type-checked against core.jar and run, P2D included, with exact SVG path counts; PDE, real preprocessor and P3D untested) |
 | py5 | native-frameworks | verified (flow-field sketch rendered under xvfb, same seed gives identical pixels) |
 | Cinder | native-frameworks | reference |
 | openFrameworks | native-frameworks | partial (example source, not built headless) |

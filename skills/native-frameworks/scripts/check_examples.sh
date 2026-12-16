@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Offline checks for the native-frameworks skill. None of Processing, openFrameworks,
-# Cinder or a GPU window is available here, so these are SYNTAX checks only:
+# Offline checks for the native-frameworks skill. There is no Processing PDE, openFrameworks or
+# Cinder SDK here; steps that need an extra tool (py5 jars, gradle, xvfb) SKIP without it:
 #   1. Processing .pde  -> JDK parser (scripts/PdeParse.java), parse only, no Processing jar
 #   2. oF GLSL shaders  -> glslangValidator (files carry their own #version 150)
 #   3. nannou example   -> `cargo check` (type-checks against the real crate) only if
@@ -17,6 +17,11 @@
 #                          py5 bundles, or PROCESSING_JARS=<dir with core.jar, svg/, pdf/>), runs it
 #                          under xvfb: 11 checks (colour, HSB, alpha, ADD, seeds, map/lerp,
 #                          transforms, pixels[], deterministic poster, SVG and PDF export)
+#   8. Processing .pde  -> scripts/PdeBuild.java (our small stand-in for the preprocessor) turns each
+#                          sketch folder into Java, javac type-checks it against core.jar, then both
+#                          sketches run: HeadlessSVG writes concentric.svg (60 rings); FlowFieldExport
+#                          runs with P2D (JOGL natives, xvfb) and a generated harness presses s, p, v:
+#                          PNG twice identical, SVG with 900 paths, valid PDF
 #   C++ (openFrameworks) is NOT compiled: it needs the oF headers/libs.
 set -u
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -118,6 +123,54 @@ else
     echo "OK   Processing HeadlessChecks.java: $(grep -c '^PASS' "$tmp/run.log") checks pass"
   else
     grep -vE 'JAVA_TOOL|^\s+at ' "$tmp/run.log" 2>/dev/null | tail -15; echo "FAIL Processing HeadlessChecks.java"; status=1
+  fi
+  rm -rf "$tmp"
+fi
+
+echo "== 8. Processing .pde sketches (PdeBuild -> javac against core.jar -> run)"
+if [ -z "$jars" ] || [ ! -f "$jars/core.jar" ] || ! command -v javac >/dev/null || { [ -z "${DISPLAY:-}" ] && ! command -v xvfb-run >/dev/null; }; then
+  echo "SKIPPED .pde compile/run (same requirements as step 7; step 1 still parses them)"
+else
+  tmp=$(mktemp -d)
+  natives="${PROCESSING_NATIVES:-$jars/../natives/linux-amd64}"
+  pcp="$jars/core.jar:$jars/svg/*:$jars/pdf/*:$jars/jogl-all.jar:$jars/gluegen-rt.jar"
+  ex="$here/examples/processing"
+  for sk in HeadlessSVG FlowFieldExport; do
+    if java "$here/scripts/PdeBuild.java" "$ex/$sk" "$tmp/$sk/src" --harness=3:spv >"$tmp/$sk.build" 2>&1 \
+       && javac -d "$tmp/$sk/cls" -cp "$pcp" "$tmp/$sk/src/"*.java >>"$tmp/$sk.build" 2>&1; then
+      echo "OK   $sk.pde translated and type-checked against core.jar"
+    else grep -v JAVA_TOOL "$tmp/$sk.build" | tail -10; echo "FAIL $sk.pde does not compile"; status=1; fi
+  done
+  # HeadlessSVG: size(800, 800, SVG, file) moved to settings(); exit() finishes the file
+  mkdir -p "$tmp/svgrun"
+  if [ -d "$tmp/HeadlessSVG/cls" ] && timeout 120 "${run[@]}" java -cp "$pcp:$tmp/HeadlessSVG/cls" processing.core.PApplet \
+       --sketch-path="$tmp/svgrun" HeadlessSVG >"$tmp/svg.log" 2>&1 \
+     && python3 -c "
+import sys; s = open(sys.argv[1]).read()
+n = s.count('<path'); ok = '<svg' in s and 'width=\"800\"' in s and n == 60
+print(('OK  ' if ok else 'FAIL') + ' HeadlessSVG.pde ran: concentric.svg, width 800,', n, 'paths (expect 60 rings)'); sys.exit(0 if ok else 1)" "$tmp/svgrun/concentric.svg"; then :
+  else grep -vE 'JAVA_TOOL|^\s+at ' "$tmp/svg.log" | tail -5; echo "FAIL HeadlessSVG.pde run"; status=1; fi
+  # FlowFieldExport: P2D needs the JOGL natives; the harness presses s (PNG), p (PDF), v (SVG)
+  if [ ! -d "$natives" ]; then echo "SKIPPED FlowFieldExport.pde run (no JOGL natives; set PROCESSING_NATIVES)"
+  elif [ -d "$tmp/FlowFieldExport/cls" ]; then
+    ok=1
+    for r in a b; do
+      mkdir -p "$tmp/ff$r"
+      timeout 180 "${run[@]}" java -Djava.library.path="$natives" -cp "$pcp:$tmp/FlowFieldExport/cls" Harness \
+        --sketch-path="$tmp/ff$r" >"$tmp/ff$r.log" 2>&1 && grep -q 'harness done' "$tmp/ff$r.log" \
+        || { ok=0; grep -vE 'JAVA_TOOL|^\s+at |X11Util' "$tmp/ff$r.log" | tail -5; }
+    done
+    if [ $ok = 1 ] && python3 "$here/../../scripts/check_image.py" "$tmp/ffa/export/flowfield-42.png" && python3 -c "
+import sys; from PIL import Image
+d = sys.argv[1]
+a = Image.open(d + '/ffa/export/flowfield-42.png').convert('RGB'); b = Image.open(d + '/ffb/export/flowfield-42.png').convert('RGB')
+svg = open(d + '/ffa/export/flowfield-42.svg').read(); pdf = open(d + '/ffa/export/flowfield-42.pdf', 'rb').read()
+ok = a.size == (1200, 800) and a.tobytes() == b.tobytes() and svg.count('<path') == 900 and pdf[:5] == b'%PDF-' and pdf.rstrip().endswith(b'%%EOF')
+print(('OK  ' if ok else 'FAIL') + ' FlowFieldExport.pde ran (P2D): PNG', a.size, 'identical twice:', a.tobytes() == b.tobytes(),
+      '| SVG paths', svg.count('<path'), '(expect 900 lines) | PDF', len(pdf), 'bytes')
+sys.exit(0 if ok else 1)" "$tmp"; then
+      cp "$tmp/ffa/export/flowfield-42.png" "$gal/processing_pde_flowfield.png"
+    else echo "FAIL FlowFieldExport.pde run"; status=1; fi
   fi
   rm -rf "$tmp"
 fi

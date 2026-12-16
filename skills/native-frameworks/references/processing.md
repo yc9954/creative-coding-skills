@@ -64,6 +64,27 @@ PNG / PDF / SVG through the same `renderTo(PGraphics)` function.
 `examples/processing/HeadlessJava/HeadlessChecks.java` — plain Java, no PDE: run and checked
 here (see below).
 
+## Running a .pde without the PDE (run here)
+`scripts/PdeBuild.java <sketchDir> <outDir> [--harness=<frames>:<keys>]` turns a sketch folder
+into `<Name>.java` (and optionally a `Harness` subclass that presses keys after N frames and
+exits), so it can be compiled and run with plain JDK tools:
+```
+java PdeBuild.java examples/processing/FlowFieldExport gen --harness=3:spv
+javac -d cls -cp "core.jar:svg/*:pdf/*" gen/*.java
+xvfb-run -a java -Djava.library.path=<natives/linux-amd64> \
+  -cp "core.jar:svg/*:pdf/*:jogl-all.jar:gluegen-rt.jar:cls" Harness --sketch-path=out
+```
+- It is a stand-in, not Processing's preprocessor: it wraps the tabs in a `PApplet` subclass,
+  makes column-0 methods public, adds `f` to decimal literals, maps `color` -> `int` and
+  `#RRGGBB` -> `0xFFRRGGBB`, and moves leading `size()`/`fullScreen()`/`smooth()`/`noSmooth()`/
+  `pixelDensity()` from `setup()` into `settings()` (the move the 3.0 changes page describes
+  for code outside the PDE).
+- `--sketch-path=<dir>` sets where `savePath()`/relative file renderers write; a plain
+  `processing.core.PApplet <Class>` main works for sketches that need no harness.
+- P2D/P3D need the JOGL jars plus their native libraries (`-Djava.library.path`); py5 ships
+  both (`py5/jars/`, `py5/natives/<platform>/`). Under xvfb Mesa prints DRI3 warnings; P2D still
+  rendered and gave identical pixels across runs here.
+
 ## Plain Java against core.jar (run here)
 ```
 javac -cp core.jar HeadlessChecks.java

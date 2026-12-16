@@ -14,6 +14,24 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: the .pde sketches type-checked and run, P2D included (native-frameworks)
+
+- The two `.pde` examples were only syntax-parsed: a typo such as `circel(...)` passed. Added
+  `scripts/PdeBuild.java` (written here): a small stand-in for Processing's preprocessor that wraps a sketch
+  folder in a `PApplet` subclass, makes methods public, adds `f` to decimal literals, maps `color`/`#RRGGBB`,
+  moves leading `size()` etc. into `settings()`, and can generate a harness that presses keys and exits.
+- check_examples.sh step 8: translate, javac against py5's core.jar, run. `HeadlessSVG` writes concentric.svg
+  with exactly 60 paths (its 60 rings); `FlowFieldExport` runs with P2D through py5's JOGL jars and natives on
+  Mesa under xvfb, the harness presses s/p/v, the PNG is pixel-identical across two runs, the SVG has exactly
+  900 paths (N_LINES) and the PDF is valid. Gallery: `gallery/native-frameworks/processing_pde_flowfield.png`.
+- Learned: code outside the PDE needs size()/smooth()/pixelDensity() in settings() (Changes in 3.0 page and the
+  settings() reference); `--sketch-path=` decides where savePath() and file renderers write; P2D on llvmpipe
+  was deterministic here, and the sketch's own exports worked with no code change.
+- Untested: the PDE and its real preprocessor (static-mode sketches, other rewrites), P3D, `processing cli`.
+- Coverage: Processing row extended (the .pde sketches now compile and run).
+- Next in the gap queue: real-browser rendering stays blocked; next runnable candidates are Sonic Pi (apt),
+  openFrameworks, Processing P3D through the same route.
+
 ## 2026-12-16: Processing run for real from plain Java against core.jar (native-frameworks)
 
 - Processing was a reference row ("needs Java/Processing 4"): the `.pde` files were only syntax-parsed.
