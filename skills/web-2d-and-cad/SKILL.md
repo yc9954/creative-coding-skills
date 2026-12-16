@@ -47,7 +47,8 @@ Open the PNG and look at it before telling the user it is done.
 | 3D-printable parametric solid | `examples/jscad_twist_vase.cjs` | extrudeLinear with twist: strictly manifold |
 | CSG part (holes, unions) | `examples/jscad_lantern.cjs` | subtract/union; closure check, T-junctions |
 | Form from functions (F3-style): blends, morphs, lattices, materials -> STL/OBJ | `examples/f3_sdf/vessel.f3.py` + `f3.py` | live-coded SDF scene, sphere-traced preview, marching tetrahedra mesh |
-| Sprites / particles in WebGL | `examples/browser/pixi_particles.html` | Pixi v8 `await app.init()` |
+| Sprites / particles in WebGL (headless, checked) | `examples/pixi_node_particles.mjs` | Pixi 8 via `@pixi/node` under xvfb-run: Graphics, blend modes, ParticleContainer, RenderTexture + extract |
+| Sprites / particles in WebGL (browser page) | `examples/browser/pixi_particles.html` | Pixi v8 `await app.init()` |
 | Pointer geometry study | `examples/browser/pts_pointer.html` | Pts quickStart, space/form |
 | Drag-and-drop editor (headless, checked) | `examples/fabric_poster_editor.mjs` | Fabric 7 `fabric/node`: StaticCanvas render, mouse-event drag on Canvas, Group, toJSON/loadFromJSON, toSVG, Grayscale filter |
 | Drag-and-drop editor (browser page) | `examples/browser/fabric_editor.html` | Fabric canvas, toSVG |
@@ -86,7 +87,14 @@ Open the PNG and look at it before telling the user it is done.
 - Fabric: `import * as fabric from 'fabric/node'` gives a jsdom window and node-canvas; `StaticCanvas` to
   render, `Canvas` for interaction (dispatch jsdom `MouseEvent`s on `upperCanvasEl`, moves/ups on the document).
   Fabric 7 defaults `originX/originY` to `'center'`: `left/top` are the object's centre, not its corner.
-- Pixi, Pts: browser only here.
+- Pixi in Node: `@pixi/node` (pixi.js 8 + headless-gl + node-canvas). Run under `xvfb-run -a`: without an X server
+  headless-gl returns no context and `app.init()` crashes. It is WebGL 1 (`renderer.context.webGLVersion === 1`).
+  The package has no default export: `import * as PIXI` from its `index.mjs`.
+- Pixi `extract.pixels(container)` crops to the container's bounds (a 40x60 rect gives 40x60 px). To read canvas
+  coordinates, render into a full-size `RenderTexture` and extract with `frame: new Rectangle(0, 0, W, H)`.
+- Pixi `ParticleContainer`: only `position` is dynamic by default. A change to alpha, tint, scale or rotation is not
+  drawn until `container.update()`; list it in `dynamicProperties` if it changes every frame. One blend mode per container.
+- Pts: browser only here.
 
 ## Where to look next
 - references/libraries.md: library table, headless recipes, canvas-sketch, Fragment, thi.ng/umbrella,
@@ -137,7 +145,14 @@ Open the PNG and look at it before telling the user it is done.
   loadFromJSON renders with 0 differing bytes; toSVG through cairosvg differs from Fabric's render by mean 0.016
   (0.007% of pixels off by >48), the sun moved 60 px gives 6.2%; Grayscale (Canvas2dFilterBackend) makes r = g = b.
 
+- PixiJS 8.23.0 via @pixi/node 8.0.0 under xvfb-run (2026-12-16): `pixi_node_particles.mjs` passes 6 checks. The renderer is
+  WebGL 1 through headless-gl; a Graphics fill reads back exactly (#ff3366) and the background too; 50 % green over the
+  background is src*a + dst*(1-a) within 1; two 'add' rects give bg + colour and bg + 2 colours in the overlap, 'normal'
+  gives the top colour; 19,200 tinted 4x4 particles tile the canvas and every cell centre equals its tint; alpha 0 on every
+  7th particle draws nothing new before `update()` and hides exactly those cells after it; `extract.pixels(container)`
+  returns 40x60 for a 40x60 rect; the poster (176,923 particles, one additive ParticleContainer) renders twice identically.
+
 **Not tested:** F3 itself (Mac app, off sale since 2020), its GPU renderer and material export; JOY.JS itself (a browser library); the canvas-sketch CLI/runtime; the Fragment CLI/GUI, its p5/three/fragment-shader
-renderers and its exports; Pixi.js, Pts.js and Fabric.js (browser examples are
-only syntax-checked: no browser here; Fabric's Node build is run, see above), Fabric text editing (IText/Textbox
+renderers and its exports; Pixi.js, Pts.js and Fabric.js in a browser (browser examples are
+only syntax-checked: no browser here; Pixi's and Fabric's Node builds are run, see above), Pixi's WebGPU renderer, WebGL 2 features, text and Assets loading in Node, Fabric text editing (IText/Textbox
 keyboard input), touch gestures and the WebGL filter backend; paper-jsdom-canvas; thi.ng/umbrella beyond `@thi.ng/geom` and `@thi.ng/random` (hiccup-svg, axidraw, pixel); slicer import of the STLs; real laser/CNC/printer runs.

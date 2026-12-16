@@ -14,6 +14,24 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: PixiJS 8 rendered and checked in Node (web-2d-and-cad)
+
+- Pixi.js was a partial row: a browser page that could only be syntax-checked. @pixi/node 8.0.0 (MIT) with
+  pixi.js 8.23.0, headless-gl and node-canvas was installed in the skill's scripts/; Pixi's ParticleContainer,
+  renderer and v8 migration guides and the @pixi/node README were read.
+- Added `examples/pixi_node_particles.mjs` (written here), wired into verify.sh under xvfb-run; poster
+  `gallery/web-2d-and-cad/pixi_node_particles.png` (176,923 particles, one additive ParticleContainer).
+- Checked: the renderer is WebGL 1; fills read back exactly; 50 % alpha matches src*a + dst*(1-a) within 1;
+  'add' gives bg + colour and bg + 2 colours where rects overlap ('normal' control gives the top colour);
+  19,200 tinted particles tile the canvas with every cell centre equal to its tint; the poster repeats exactly.
+- Learned: headless-gl needs an X server (xvfb-run), or init crashes; a ParticleContainer ignores a change to
+  alpha (a static property) until `update()`, measured on every 7th of 19,200 particles; `extract.pixels(container)`
+  returns only the content bounds (40x60 for a 40x60 rect), so read a full-size RenderTexture with a frame.
+- Untested: the WebGPU renderer, WebGL 2 features, text and Assets loading in Node, any real browser.
+- Coverage: Pixi.js partial -> verified.
+- Next in the gap queue: real-browser rendering stays blocked; next runnable candidates are Sonic Pi (apt), PlayCanvas
+  and Phaser partial rows, openFrameworks.
+
 ## 2026-12-16: Box2D (WASM) and Planck.js run and compared (physics-simulation)
 
 - Box2D was the last engine in the guide marked "not run here". box2d-wasm 7.0.0 (Box2D 2.4.1, Zlib) and

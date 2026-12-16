@@ -9,13 +9,15 @@
 #     vessel STL re-checked by stl_tool.py, OBJ material groups, preview determinism, --watch live reload
 #   - Fabric.js 7 via fabric/node: pixels, rotated bbox closed form, mouse-event drag on the interactive Canvas
 #     (+ empty-drag control), group scaling, toJSON/loadFromJSON pixel-identical, toSVG vs own render, Grayscale filter
+#   - PixiJS 8 via @pixi/node under xvfb-run (headless-gl, WebGL 1): fill/alpha/'add' pixels, ParticleContainer tint grid,
+#     static props only after update(), extract crop to bounds, poster twice identical (skipped without xvfb-run)
 # examples/browser/*.html (Pixi, Pts, Fabric) need a browser: only their inline JS is syntax-checked.
 # Usage: bash scripts/verify.sh [outdir]      (default: <repo>/gallery/web-2d-and-cad)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
 OUT="${1:-$ROOT/gallery/web-2d-and-cad}"; mkdir -p "$OUT"
 python3 -c 'import numpy, PIL, cairosvg' 2>/dev/null || { echo "need: pip install numpy pillow cairosvg"; exit 1; }
-[ -d "$HERE/scripts/node_modules/makerjs" ] && [ -d "$HERE/scripts/node_modules/@thi.ng/geom" ] || (cd "$HERE/scripts" && npm install --no-audit --no-fund >/dev/null)
+[ -d "$HERE/scripts/node_modules/makerjs" ] && [ -d "$HERE/scripts/node_modules/@thi.ng/geom" ] && [ -d "$HERE/scripts/node_modules/@pixi/node" ] || (cd "$HERE/scripts" && npm install --no-audit --no-fund >/dev/null)
 S="$HERE/scripts"; BG='#f6f3ec'
 cd "$HERE/examples"
 
@@ -77,6 +79,10 @@ PY
 
 echo "== fabric_poster_editor (Fabric.js 7 in Node: fabric/node = jsdom + node-canvas)"
 node fabric_poster_editor.mjs --out "$OUT/fabric_poster_editor.png"
+echo "== pixi_node_particles (PixiJS 8 via @pixi/node: headless-gl WebGL 1 + node-canvas, needs an X server)"
+if command -v xvfb-run >/dev/null; then
+  xvfb-run -a -s "-screen 0 1024x768x24" node pixi_node_particles.mjs --out "$OUT/pixi_node_particles.png"
+else echo "  SKIP: xvfb-run not installed (apt install xvfb); headless-gl gets no context without X"; fi
 echo "== browser examples: inline JS syntax (not executed - no browser)"
 for f in browser/*.html; do
   python3 -c "import re,sys; s=open(sys.argv[1]).read(); open(sys.argv[2],'w').write('\n'.join(re.findall(r'<script(?: type=\"module\")?>(.*?)</script>', s, re.S)))" "$f" /tmp/cc_web2d_chk.mjs

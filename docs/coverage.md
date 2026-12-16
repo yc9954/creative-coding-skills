@@ -89,7 +89,7 @@ Status words used below:
 | regl | web-3d-engines-and-dcc | verified |
 | stack.gl | web-3d-engines-and-dcc | verified (glslify + gl-shader + gl-fbo 3-pass render on headless-gl) |
 | Paper.js | web-2d-and-cad | verified (boolean areas checked) |
-| Pixi.js | web-2d-and-cad | partial (browser page, syntax only) |
+| Pixi.js | web-2d-and-cad | verified (Node: @pixi/node + headless-gl under xvfb; browser page syntax only) |
 | p5.js | p5js | verified |
 | Pts.js | web-2d-and-cad | verified |
 | Fabric.js | web-2d-and-cad | verified (Fabric 7 via fabric/node: render, mouse-event drag, groups, JSON round trip, SVG export and a filter checked in Node; the browser page itself untested) |
