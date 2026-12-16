@@ -1,6 +1,6 @@
 ---
 name: web-2d-and-cad
-description: 2D vector and canvas graphics on the web plus parametric CAD for fabrication, run headless in Node and checked. canvas-sketch posters in print units, Fragment (fragment-tools) sketches with props, lifecycle and seamless loops, Paper.js boolean path operations, Two.js, Zdog pseudo-3D, Rough.js hand-drawn style, Pixi.js, Pts.js, Fabric.js editors, Maker.js laser/CNC drawings exported to SVG and DXF with kerf compensation and finger joints, JSCAD parametric solids exported to STL with watertight/manifold and volume checks, thi.ng/umbrella, F3 SDF forms, Turtletoy, JOY.JS-style click-built programs and tixy.land 16x16 dot sketches. Use for vector graphics, 벡터 그래픽, SVG, canvas, laser cutting, 레이저 커팅, CNC, DXF, 3D printing, 3D 프린팅, STL, parametric design, 파라메트릭 디자인, CSG, SDF to mesh, kerf, finger joint box, generative poster, hand-drawn sketch style, turtle graphics, tixy, JOY.JS, canvas-sketch, Fragment, fragment-tools, Paper.js, Maker.js, JSCAD, OpenJSCAD, Rough.js, Zdog, Two.js, Pixi.js, Pts.js, Fabric.js.
+description: 2D vector and canvas graphics on the web plus parametric CAD for fabrication, run headless in Node and checked. canvas-sketch posters in print units, thi.ng dithering and AxiDraw pen-plotter commands, Fragment (fragment-tools) sketches with props, lifecycle and seamless loops, Paper.js boolean path operations, Two.js, Zdog pseudo-3D, Rough.js hand-drawn style, Pixi.js, Pts.js, Fabric.js editors, Maker.js laser/CNC drawings exported to SVG and DXF with kerf compensation and finger joints, JSCAD parametric solids exported to STL with watertight/manifold and volume checks, thi.ng/umbrella, F3 SDF forms, Turtletoy, JOY.JS-style click-built programs and tixy.land 16x16 dot sketches. Use for vector graphics, dithering, 디더링, pen plotter, 펜 플로터, AxiDraw, 벡터 그래픽, SVG, canvas, laser cutting, 레이저 커팅, CNC, DXF, 3D printing, 3D 프린팅, STL, parametric design, 파라메트릭 디자인, CSG, SDF to mesh, kerf, finger joint box, generative poster, hand-drawn sketch style, turtle graphics, tixy, JOY.JS, canvas-sketch, Fragment, fragment-tools, Paper.js, Maker.js, JSCAD, OpenJSCAD, Rough.js, Zdog, Two.js, Pixi.js, Pts.js, Fabric.js.
 ---
 
 # Web 2D graphics and parametric CAD
@@ -43,6 +43,7 @@ Open the PNG and look at it before telling the user it is done.
 | Turtle / L-system line art | `examples/turtle_hilbert.cjs` | Turtletoy-compatible Turtle + walk(i) |
 | Beginner tool: edit a program by clicking, share it as a link (JOY.JS) | `examples/joy_turtle.cjs` | typed fields + action lists, step previews, program data in the URL hash |
 | Seeded geometry poster with clipping and hulls (thi.ng/umbrella) | `examples/thing_geom_poster.mjs` | `@thi.ng/geom` shapes, `clipConvex`, `convexHull`, `asSvg(svgDoc(...))`, `@thi.ng/random` seeds |
+| Dithering for print and stipple for a pen plotter (thi.ng/umbrella) | `examples/thing_dither_plot.mjs` | `@thi.ng/pixel-dither` Floyd-Steinberg / Atkinson / Bayer, `@thi.ng/geom-axidraw` + `@thi.ng/axidraw` on `MOCK_SERIAL` |
 | Tiny formula animations | `examples/tixy.cjs` | f(t, i, x, y) on a 16x16 grid |
 | 3D-printable parametric solid | `examples/jscad_twist_vase.cjs` | extrudeLinear with twist: strictly manifold |
 | CSG part (holes, unions) | `examples/jscad_lantern.cjs` | subtract/union; closure check, T-junctions |
@@ -136,6 +137,14 @@ Open the PNG and look at it before telling the user it is done.
   areas match closed forms; 20 clipped poster shapes match our own shoelace area; the hull holds all 60
   cloud points; same seed gives an identical SVG, another seed differs. `offset()` on a polygon was
   found to edit its input and is printed as a gotcha.
+- thi.ng dithering and AxiDraw (2026-12-16, @thi.ng/pixel-dither 1.1.209, @thi.ng/axidraw 1.1.197, geom 8.3.41):
+  `thing_dither_plot.mjs` passes 22 checks. Floyd-Steinberg, Atkinson and 8x8 Bayer equal our own integer
+  reference on all 16384 pixels; on flat fields FS stays within 0.013 of L/255, Atkinson turns L <= 32 black and
+  L >= 224 white, 2-colour Bayer doubles contrast (coverage clamp(2L/256 - 0.5, 0, 1), exact to the matrix count)
+  and input remapped to 64 + L/2 restores the tone. On MOCK_SERIAL: 1290 pen downs = 1288 dots + 2 outlines,
+  draw distance = the two perimeters, every XM duration matches, nearest-neighbour order travels 4930 mm vs 11337
+  mm raster; grid-snapped moves return exactly home, sub-step jitter leaves the carriage 0.32 mm off after 1391
+  moves. The PNG renders twice identically. (The poster also re-runs unchanged on geom 8.3.41.)
 - F3-style SDF modeller (2026-12-15): self-test meshes a sphere (watertight, Euler 2, volume error 0.08%,
   vertices within 0.0006 of r), a torus (Euler 0, volume within 0.2%), box minus sphere (Euler -8, genus 5,
   volume within 0.6%); smooth blend adds volume over a hard union; morph endpoints equal their inputs; two
@@ -169,4 +178,4 @@ Open the PNG and look at it before telling the user it is done.
 **Not tested:** F3 itself (Mac app, off sale since 2020), its GPU renderer and material export; JOY.JS itself (a browser library); the canvas-sketch CLI/runtime; the Fragment CLI/GUI, its p5/three/fragment-shader
 renderers and its exports; Pixi.js, Pts.js, Fabric.js and sketch.js in a browser (sketch.js retina mode and its WEBGL/DOM types too) (browser examples are
 only syntax-checked: no browser here; Pixi's and Fabric's Node builds are run, see above), Pixi's WebGPU renderer, WebGL 2 features, text and Assets loading in Node, Fabric text editing (IText/Textbox
-keyboard input), touch gestures and the WebGL filter backend; paper-jsdom-canvas; thi.ng/umbrella beyond `@thi.ng/geom` and `@thi.ng/random` (hiccup-svg, axidraw, pixel); slicer import of the STLs; real laser/CNC/printer runs.
+keyboard input), touch gestures and the WebGL filter backend; paper-jsdom-canvas; thi.ng `@thi.ng/hiccup-svg` and a real AxiDraw on a serial port (the plot is checked on `MOCK_SERIAL` only); slicer import of the STLs; real laser/CNC/printer runs.

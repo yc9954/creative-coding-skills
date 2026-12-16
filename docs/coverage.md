@@ -35,7 +35,7 @@ Status words used below:
 | PlayCanvas | web-3d-engines-and-dcc | partial |
 | hg_sdf | glsl-shaders | partial (same SDF operators written from scratch, hg_sdf itself not vendored) |
 | nannou | native-frameworks | verified (nannou_render built with 0.20/Bevy, rendered headless on lavapipe Vulkan, 14 pixel checks; opt-in in verify because the first build is long) |
-| thi.ng | web-2d-and-cad | partial (@thi.ng/geom + @thi.ng/random poster run in Node, areas checked against closed forms; other umbrella packages notes only) |
+| thi.ng | web-2d-and-cad | partial (@thi.ng/geom + @thi.ng/random poster run in Node, areas checked against closed forms; pixel-dither FS/Atkinson/Bayer equal an own reference pixel for pixel with flat-field tone measured; geom-axidraw + axidraw run on MOCK_SERIAL with pen, distance, timing and step-drift checks; no real plotter, hiccup-svg notes only) |
 | PixelKit | native-frameworks | partial (archived Swift library; its PIX chain model, operators and y-up coordinates run in our NumPy engine, PixelKit itself untested) |
 | OPENRNDR | native-frameworks | verified (Kotlin/Gradle project built, rendered under xvfb, same seed gives identical pixels) |
 | Phaser | physics-simulation | verified (Phaser 4.3.0 Arcade with its CanvasRenderer on jsdom and its WebGLRenderer on headless-gl, pixel- and state-compared; Matter inside Phaser compared bit for bit with matter-js; real browsers untested) |

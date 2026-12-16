@@ -53,3 +53,11 @@ Local evidence (run here, Node 22 + Python 3, packages from scripts/package.json
 
 ## Fabric.js in Node (2026-12-15)
 - npm package fabric@7.4.0 (MIT), installed here: README (Node.js section: `fabric/node`, node-canvas and jsdom), CHANGELOG (v7: `originX`/`originY` deprecated, default `'center'`), `package.json` (exports `./node`, optional dependencies `canvas` and `jsdom`).
+
+## thi.ng dithering and AxiDraw (2026-12-16)
+Read in the installed npm packages (all Apache-2.0), not on the web:
+- @thi.ng/pixel-dither@1.1.209: `dither.js` (`ditherWith`: threshold `num * 0.5`, `(err * w) >> shift`, plain scan), `ordered.js` (`defBayer`, `orderedDither`), `floyd-steinberg.js`, `atkinson.js` kernels.
+- @thi.ng/pixel@7.7.1: `intBuffer`, `GRAY8`, `getChannel`/`setChannel` used by the ditherers.
+- @thi.ng/axidraw@1.1.197: `axidraw.js` (`DEFAULT_OPTS`: 2032 steps/inch, 25.4 units/inch, speeds, pen delays; `draw()` waits each command's duration; `sendMove` truncates XM deltas with `| 0`), `serial.js` (`MOCK_SERIAL`, `MockSerial.sent`). @thi.ng/compose `delayed.js` (one `setTimeout` per wait).
+- @thi.ng/geom-axidraw@1.0.99: `as-axidraw.js` (points get one pen down/up each and `pointsByNearestNeighbor` by default, `__axi.sort`), `api.d.ts` (`__axi` attributes).
+The coverage numbers, the Atkinson and Bayer tone results and the step drift were measured here, not taken from any doc.

@@ -14,6 +14,27 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: thi.ng dithering and AxiDraw pen-plotter commands (web-2d-and-cad)
+- Gap taken: the queue holds only blocked items; the thi.ng row was thin (geom + random only, axidraw and
+  pixel named as untested).
+- `examples/thing_dither_plot.mjs`: a shaded sphere dithered with @thi.ng/pixel-dither (Floyd-Steinberg,
+  Atkinson, 8x8 Bayer, Bayer with remapped input), then a stipple of it plus a frame and a circle turned into
+  AxiDraw EBB commands by @thi.ng/geom-axidraw on @thi.ng/axidraw's MOCK_SERIAL;
+  `gallery/web-2d-and-cad/thing_dither_plot.png` (dither panels, plot rebuilt from the recorded commands).
+- Checked (22): all three ditherers equal our own integer reference on 16384 pixels; flat-field tone per
+  method; 1290 pen downs = 1288 dots + 2 outlines; draw distance = both perimeters; every XM duration; grid
+  moves return exactly home; nearest-neighbour ordering 4930 mm vs raster 11337 mm pen-up travel; PNG twice
+  identical.
+- Found on the way: Atkinson turns flat L <= 32 black and L >= 224 white (only 6/8 of the error moves);
+  2-colour `orderedDither` doubles contrast (coverage clamp(2L/256 - 0.5, 0, 1)), fixed by feeding 64 + L/2;
+  XM truncates each move to whole steps while the library keeps float positions, so off-grid points drifted
+  the carriage 0.32 mm in 1391 moves with no sign in the metrics; `draw()` really waits each move.
+- Untested: a real AxiDraw on a serial port, @thi.ng/hiccup-svg.
+- Sources: package sources of pixel-dither, pixel, axidraw, geom-axidraw and compose read locally.
+- Coverage: thi.ng row extended; still partial (no hardware).
+- Next in the gap queue: real-browser rendering stays blocked; openFrameworks needs Alex's OK; the next run
+  takes another thin partial row that runs here (PlayCanvas asset loading is a candidate).
+
 ## 2026-12-16: Matter inside Phaser 4 compared with standalone matter-js (physics-simulation)
 - Gap taken: the queue holds only blocked items; last run named Matter inside Phaser as the next thin row.
 - `examples/phaser_matter.mjs`: a falling box in Phaser's Matter and in the matter-js npm package, the

@@ -5,6 +5,7 @@
 #   - DXF: entity counts re-parsed independently; SVG: well-formed XML + drawable element counts
 #   - every PNG through <repo>/scripts/check_image.py
 #   - thi.ng/umbrella poster: closed-form area checks of the @thi.ng/geom calls, seeded determinism
+#   - thi.ng dithering (FS/Atkinson/Bayer vs own reference, flat-field tone) and AxiDraw commands on MOCK_SERIAL
 #   - F3-style SDF modeller: self-test (sphere/torus/CSG volumes and Euler numbers, a broken mesher as control),
 #     vessel STL re-checked by stl_tool.py, OBJ material groups, preview determinism, --watch live reload
 #   - Fabric.js 7 via fabric/node: pixels, rotated bbox closed form, mouse-event drag on the interactive Canvas
@@ -19,7 +20,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
 OUT="${1:-$ROOT/gallery/web-2d-and-cad}"; mkdir -p "$OUT"
 python3 -c 'import numpy, PIL, cairosvg' 2>/dev/null || { echo "need: pip install numpy pillow cairosvg"; exit 1; }
-[ -d "$HERE/scripts/node_modules/makerjs" ] && [ -d "$HERE/scripts/node_modules/@thi.ng/geom" ] && [ -d "$HERE/scripts/node_modules/@pixi/node" ] || (cd "$HERE/scripts" && npm install --no-audit --no-fund >/dev/null)
+[ -d "$HERE/scripts/node_modules/makerjs" ] && [ -d "$HERE/scripts/node_modules/@thi.ng/geom" ] && [ -d "$HERE/scripts/node_modules/@thi.ng/geom-axidraw" ] && [ -d "$HERE/scripts/node_modules/@pixi/node" ] || (cd "$HERE/scripts" && npm install --no-audit --no-fund >/dev/null)
 S="$HERE/scripts"; BG='#f6f3ec'
 cd "$HERE/examples"
 
@@ -36,6 +37,9 @@ node thing_geom_poster.mjs --out "$OUT/thing_geom_poster.svg"
 python3 "$S/svg2png.py" "$OUT/thing_geom_poster.svg" "$OUT/thing_geom_poster.png" 900 "$BG"
 node thing_geom_poster.mjs --out /tmp/cc_web2d_tg.svg >/dev/null && cmp /tmp/cc_web2d_tg.svg "$OUT/thing_geom_poster.svg" && echo "  same seed: identical SVG"
 node thing_geom_poster.mjs --out /tmp/cc_web2d_tg.svg --seed 8 >/dev/null && ! cmp -s /tmp/cc_web2d_tg.svg "$OUT/thing_geom_poster.svg" && echo "  other seed: different SVG"
+echo "== thing_dither_plot (@thi.ng/pixel-dither vs own reference, flat-field tone; @thi.ng/axidraw on MOCK_SERIAL)"
+node thing_dither_plot.mjs --out "$OUT/thing_dither_plot.png"
+node thing_dither_plot.mjs --out /tmp/cc_web2d_tdp.png >/dev/null && cmp /tmp/cc_web2d_tdp.png "$OUT/thing_dither_plot.png" && echo "  re-run: identical PNG"
 echo "== zdog_scene";   node zdog_scene.cjs --out "$OUT/zdog_scene.png"
 echo "== two_scene";    node two_scene.cjs --out "$OUT/two_scene.png"
 echo "== tixy";         node tixy.cjs --out "$OUT/tixy.png"

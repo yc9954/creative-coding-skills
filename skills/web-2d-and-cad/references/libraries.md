@@ -138,8 +138,51 @@ Measured in 8.3.39 (all asserted or printed by the example):
   bisector, so a 10 x 10 square offset by 2 has area 164.50, not the mitred 196. Pass a copy, and
   check the result's area before you cut or plot it.
 
-Other packages worth a look, not installed or tested here: `@thi.ng/hiccup-svg` (SVG from arrays;
-`asSvg` already converts for you), `@thi.ng/axidraw` (plotter control), `@thi.ng/pixel` (pixel buffers).
+### Dithering and pen plotting: `@thi.ng/pixel-dither` and `@thi.ng/axidraw`
+Run here: `examples/thing_dither_plot.mjs` (`@thi.ng/pixel` 7.7.1, `@thi.ng/pixel-dither` 1.1.209,
+`@thi.ng/axidraw` 1.1.197, `@thi.ng/geom-axidraw` 1.0.99, `@thi.ng/geom` 8.3.41; exact pins). No plotter is
+needed: AxiDraw takes a `serial` option, and the package's own `MOCK_SERIAL` records every EBB command it
+would have sent.
+
+```js
+import { intBuffer, GRAY8 } from '@thi.ng/pixel';
+import { ditherWith, orderedDither, FLOYD_STEINBERG, ATKINSON } from '@thi.ng/pixel-dither';
+import { AxiDraw, MOCK_SERIAL } from '@thi.ng/axidraw';
+import { asAxiDraw } from '@thi.ng/geom-axidraw';
+import { NULL_LOGGER } from '@thi.ng/logger';
+const img = intBuffer(128, 128, GRAY8);              // fill img.data with 0..255
+const fs = ditherWith(FLOYD_STEINBERG, img.copy());   // dithers IN PLACE: pass a copy
+const bayer = orderedDither(img.copy(), 8, 2);       // 8x8 Bayer, 2 levels (see the contrast note below)
+const axi = new AxiDraw({ serial: MOCK_SERIAL, logger: NULL_LOGGER, sigint: false }); // units: mm
+await axi.connect('mock');
+const metrics = await axi.draw([...asAxiDraw(g.points(dots)), ...asAxiDraw(g.rect([10, 10], [100, 100]))]);
+console.log(axi.serial.sent);                        // 'SP,0,150\r', 'XM,<ms>,<dx steps>,<dy steps>\r', ...
+```
+
+Measured (2026-12-16, all asserted by the example):
+- Floyd-Steinberg, Atkinson and Bayer 8x8 match a reference written from the same integer rules pixel for
+  pixel: threshold 128, error shares `(err * w) >> shift` (an arithmetic shift, so negative shares round
+  down), left-to-right scan with no serpentine. Same input, same output.
+- Floyd-Steinberg keeps grey: on 64x64 flat fields white coverage is within 0.013 of L/255 from L = 8 to 248.
+- Atkinson spreads only 6/8 of the error, so a flat field settles near 4L: L <= 32 comes out solid black and
+  L >= 224 solid white. That is the classic Atkinson look (punchy midtones, lost shadows and highlights).
+- `orderedDither(img, 8, 2)` computes `trunc(2 v / 256 + m / 64 - 0.5)`, so white coverage is
+  clamp(2L/256 - 0.5, 0, 1): contrast doubled around mid grey, solid black for L <= 64 and solid white for
+  L >= 192. To keep tone with 2 colours, feed it `64 + L/2`; coverage then equals L/256 to the 1/64 step.
+- `asAxiDraw(points(...))` gives one pen down/up per point and sorts the points nearest-neighbour by default:
+  1288 stipple dots took 4930 mm of pen-up travel against 11337 mm in raster order (`__axi: { sort: false }`).
+  Pen-down count, `metrics.drawDist` (frame + 96-gon perimeters, stipple adds none) and every `XM` duration
+  (`1000 * max(|dx|,|dy|) / speed`, truncated) check out against the recorded commands.
+- `XM` sends whole motor steps (80 per mm at the default 2032 steps/inch) and truncates each move's delta
+  while the library keeps the exact float position. On the 1/80 mm grid the replayed moves return exactly
+  home; with sub-step jitter the carriage ended 0.32 mm away after 1391 moves, and the library's own metrics
+  don't show it. Snap plot coordinates to 1/80 mm (or to your `stepsPerInch`) before drawing.
+- For a quick run, pass `delayUp: 0, delayDown: 0` and a high `speedUp`/`speedDown`: `draw()` really waits
+  each move's duration (one `setTimeout` per command), so the default speeds make a mock run take as long as
+  a real plot. Keep the real values for the machine.
+
+Not installed or tested here: `@thi.ng/hiccup-svg` (SVG from arrays; `asSvg` already converts for you), and a
+real AxiDraw on a serial port (`serialport` 13 is installed with the package but never opened).
 
 ## sketch.js (soulwire)
 - npm `sketch-js` 1.1.3 (MIT, 2013 core, ~2 kB gzipped): `Sketch.create(options)` returns a drawing context
