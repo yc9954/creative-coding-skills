@@ -43,4 +43,25 @@ arrow function, e.g. `() => level`.
 ## Verified here (`examples/hydra_check.mjs`)
 Each sketch in `examples/hydra-sketches.js` was turned into GLSL with hydra-synth's own generator in Node (no
 WebGL) and compiled with glslangValidator as GLSL ES 1.00: audioKaleid, feedbackTunnel and the three passes of
-layered all compile; a misspelled function (`kaleidoscope`) throws `... is not a function`. Not rendered.
+layered all compile; a misspelled function (`kaleidoscope`) throws `... is not a function`.
+
+## Rendered in Node (`examples/hydra_render.mjs`, 2026-12-16)
+hydra-synth itself, not a copy: its regl pipeline drawn on headless-gl (WebGL 1) under `xvfb-run`, no browser.
+- Setup: `globalThis.window = { addEventListener() {}, removeEventListener() {} }` before importing
+  `hydra-synth/src/hydra-synth.js` (its mouse module listens on `window` at import), then
+  `new Hydra({ canvas, makeGlobal: false, autoLoop: false, detectAudio: false, enableStreamCapture: false })` where
+  `canvas.getContext('webgl')` returns `require('gl')(w, h, { preserveDrawingBuffer: true })`. Drive frames with
+  `hydra.tick(ms)` and read with `hydra.regl.read()` (bottom row first).
+- Time: `tick(dt)` adds `dt * 0.001 * speed` seconds. 25 ticks of 40 ms give time 1.000; `speed = 2` gives 2.000.
+  `osc(20, 0.3, 0.8)` then matches `sin((x -+ offset/f + time*sync)*f)*0.5+0.5` on every pixel (0/255 off).
+- Orientation: on the canvas `_st` is (0,0) at the top-left and (1,1) at the bottom-right. The output is
+  rendered y-up into its framebuffer and the last pass flips it, so on screen `_st.y` grows downward. `render()`
+  with no argument shows o0 top-left, o2 top-right, o1 bottom-left, o3 bottom-right.
+- Combine functions match their GLSL bodies within 1/255: `blend(c, a)` = c0(1-a) + c1 a; `add(c, a)` =
+  (c0+c1)a + c0(1-a); `mult(c, a)` = c0(1-a) + c0 c1 a; `diff` = |c0-c1|; a `setFunction` 'combine' works the same.
+- Feedback runs through 8-bit RGBA outputs. `src(o0).mult(solid(0.9,0.9,0.9,1))` from white is 230, 207, 186, ...
+  and stops at 4/255 after 80 frames instead of fading to 0.06: each frame rounds to 8 bits, and once
+  round(v * 0.9) = v the trail never clears. When trails must reach black, also take away a fixed amount each
+  frame (at least 1/255) instead of only multiplying (not measured here).
+- Precision: with no `precision` option hydra picks `mediump` on non-iOS and `highp` on iOS; the `precision` option
+  forces one. All checks above ran with mediump; the gallery sketch with highp.

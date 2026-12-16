@@ -14,6 +14,25 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: Hydra (hydra-synth 1.4.0) rendered and checked in Node (sound-and-livecoding)
+
+- Hydra was only a reference line in coverage: its sketches' generated GLSL was compiled, never drawn. Now
+  hydra-synth itself runs in Node: its regl pipeline on headless-gl (WebGL 1) under xvfb-run, with a stub
+  `window`, `autoLoop: false` and `tick(ms)`. Read: the setFunction docs page, the package README and the
+  renderer and output source (hydra-synth is AGPL; only installed, nothing copied).
+- Added `examples/hydra_render.mjs` (written here), step 4b of verify.sh; `gallery/sound-and-livecoding/hydra_render.png`
+  (osc.kaleid.mult(shape).modulate(noise) blended with src(o0) feedback, 90 frames).
+- Checked: solid() pixels exact; 25 ticks of 40 ms give time 1.000 s (2.000 at speed 2) and osc(20, 0.3, 0.8)
+  matches its formula on every pixel (time 0 would be 36/255 off); blend, add, mult, diff and a setFunction
+  combine within 1/255 of their formulas; render() layout; the sketch renders twice identically.
+- Learned: on screen `_st` runs from (0,0) top-left to (1,1) bottom-right, because the final pass flips the
+  output (render() puts o1 bottom-left, o2 top-right). Feedback is stored in 8-bit outputs, so a
+  `src(o0).mult(0.9)` trail from white stops at 4/255 after 80 frames instead of 0.06, as rounding each frame predicts.
+- Untested: Hydra in a browser, camera/video/image sources, mic FFT, screen capture.
+- Coverage: Hydra reference -> verified.
+- Next in the gap queue: real-browser rendering stays blocked; next runnable candidates are Sketch.js (reference),
+  Sonic Pi (apt), openFrameworks, picogl.js pixels.
+
 ## 2026-12-16: PixiJS 8 rendered and checked in Node (web-2d-and-cad)
 
 - Pixi.js was a partial row: a browser page that could only be syntax-checked. @pixi/node 8.0.0 (MIT) with

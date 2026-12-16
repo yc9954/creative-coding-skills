@@ -128,7 +128,8 @@ BBC Micro bot, Hydra, editor.textmode.art, synth.textmode.art.
 
 These are places to run code, not techniques. Shadertoy-style `mainImage` (glsl-shaders, verified),
 Turtletoy-style turtle and tixy.land formulas (web-2d-and-cad, verified), Hydra (sound-and-livecoding,
-reference), OpenProcessing / p5 editor sketches (p5js, verified) and Shader Park sculptures (glsl-shaders,
+verified: hydra-synth 1.4.0 itself rendered on headless-gl, pixels checked against its formulas, feedback and
+render() layout measured; browser, camera sources and mic untested), OpenProcessing / p5 editor sketches (p5js, verified) and Shader Park sculptures (glsl-shaders,
 verified: compiled with shader-park-core, ported to ES 1.00 and rendered) and Vertexshaderart-style
 vertexId-only shaders (glsl-shaders, verified: `vsa-render.mjs`, two examples rendered) are covered.
 LiveCodeLab-style programs (tab blocks, `>>` inlinable chains, beat-driven defaults, doOnce) and Shelly-style

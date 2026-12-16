@@ -85,6 +85,9 @@ python3 examples/midi_pianoroll.py roll.png song.mid out.mid                    
   samples load from the network; `.scale()` needs `@strudel/tonal`.
 - Hydra's `a` is microphone-only, and `a.fft[0]` without an arrow function is read once. `out()` swallows
   shader errors (blank canvas, warning in console).
+- Hydra on screen has `_st.y` growing downward (the last pass flips the output). Feedback goes through 8-bit
+  outputs, so `src(o0).mult(0.9)` trails stop at 4/255 and never reach black. In Node, hydra-synth runs on
+  headless-gl under `xvfb-run` with a stub `window`, `autoLoop: false` and `tick(ms)` (`examples/hydra_render.mjs`).
 - SuperCollider sounds `s.latency` (0.2 s) after the language event - delay OSC to visuals by the same amount.
 - SuperCollider NRT: `pattern.asScore(len, timeOffset: 0.001)` + `[0, ['/d_recv', def.asBytes]]` + `sort` +
   `recordNRT(..., duration: len)`. Call `def.add` first, or the event sends only the default instrument's
@@ -116,6 +119,12 @@ without it the render step is reported as SKIPPED. All checks passed:
 - Syntax: every `.js`/`.mjs`, the inline modules of the three HTML pages (`node --check`), `sonicpi-osc.rb` (`ruby -c`).
 - Strudel: 26/26 mini-notation and pattern-function assertions (`strudel_check.txt`).
 - Hydra: 5 generated fragment shaders (3 sketches) compile as GLSL ES 1.00; misspelled-function negative control caught.
+- Hydra rendered (2026-12-16, hydra-synth 1.4.0 on headless-gl WebGL 1 under xvfb-run, `hydra_render.txt`): 7/7 checks.
+  solid(0.2, 0.6, 1) reads 51,153,255; after 25 ticks of 40 ms time is 1.000 s (2.000 with speed 2) and osc(20, 0.3,
+  0.8) matches its formula on every pixel (0/255; time 0 would be 36 off); `_st` (0,0) top-left, (1,1)
+  bottom-right; blend/add/mult/diff and a setFunction combine within 1/255; mult(0.9) feedback stalls at 4/255 after
+  80 frames, as 8-bit rounding each frame predicts; render() layout o0 o2 / o1 o3; the gallery sketch
+  (`hydra_render.png`) renders twice identically.
 - Offline Web Audio render: ADSR peak 1.000 / sustain 0.501 / release tail 0.025; pluck 219.3 Hz (220);
   FM bell 440.03 Hz; kick 131 -> 50.4 Hz; compressor look-ahead 8.73 ms.
 - Strudel groove -> PatternScheduler -> voices: 16/8/16/32/6 events (bd/sd/hh/pluck/bell in 4 cycles), 16/16
@@ -143,7 +152,7 @@ without it the render step is reported as SKIPPED. All checks passed:
   same notes start on 64-sample block boundaries. Seed 7 twice is byte-identical; seed 8 keeps the times.
   `supercollider-nrt-pbind.png` inspected.
 Untested: real browsers and speakers (autoplay, CDN bundles `Tone.js`/`@strudel/web`/`hydra-synth`, Hydra
-WebGL rendering and mic analysis, Strudel's own `.play()` engine and samples, Web MIDI), Melrose live MIDI playback and Handel in a browser, LiveCodeLab and Shelly themselves (we ran our own languages on their models; LiveCodeLab's own samples and timing in a browser not heard), Handel `rshift`/`lshift`
+in a browser (it was rendered on headless-gl), its camera/video/image sources and mic analysis, Strudel's own `.play()` engine and samples, Web MIDI), Melrose live MIDI playback and Handel in a browser, LiveCodeLab and Shelly themselves (we ran our own languages on their models; LiveCodeLab's own samples and timing in a browser not heard), Handel `rshift`/`lshift`
 (failed in our Node run), SuperCollider with a sound card and the live `supercollider-osc.scd` (only the NRT
 example was run), scide, Sonic Pi (not installed), Max/Pd objects (pointers only), TidalCycles, and listening quality (only numbers
 and the spectrogram were checked).

@@ -27,6 +27,10 @@
 - npm package `hydra-synth@1.4.0` (`README.md`, `src/hydra-synth.js`, `src/glsl/glsl-functions.js`, `src/glsl-source.js`,
   `src/generator-factory.js`, `src/hydra-source.js`, `src/lib/audio.js`) - constructor options, non-global mode,
   function list and defaults, out() error handling, source init methods, Meyda mic analysis, Vite `global` note.
+  2026-12-16, re-read for the Node render: `src/hydra-synth.js` (tick time step, renderFbo and render-all passes),
+  `src/output.js` (two 8-bit RGBA framebuffers per output), README (autoLoop false + tick, makeGlobal false).
+- https://hydra.ojack.xyz/docs/docs/learning/extending-hydra/glsl - setFunction fields (name, type, inputs, glsl),
+  the five types and their variables (_st, _c0, _c1) (opened 2026-12-16).
 
 ## SuperCollider / Sonic Pi
 - https://docs.supercollider.online/Classes/Pbind.html - Pbind keys, play -> EventStreamPlayer, SynthDef .add.

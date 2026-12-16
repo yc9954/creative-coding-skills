@@ -1,0 +1,9 @@
+OK   solid(0.2, 0.6, 1) on headless-gl (WebGL WebGL 1.0, precision mediump): pixel 51,153,255,255
+OK   osc(20, 0.3, 0.8): 25 ticks of 40 ms -> time 1.000 s, every pixel within 0/255 of sin((x -+ offset/f + time*sync)*f)*0.5+0.5 (time 0 instead: off by 36); speed 2 -> time 2.000, within 0
+OK   setFunction src: _st is (0,0) at the top-left pixel of the canvas (1,1) and (1,1) at the bottom-right (254,254): the final pass flips the output, so on screen _st.y grows downward
+OK   combine on (0.8,0.4,0.2) and (0.2,0.6,0.4), each within 1/255 of its formula: blend 0.25 166,115,64; add 0.5 230,178,102; mult 1 41,61,20; diff 153,51,51; setFunction screen 214,194,133
+OK   src(o0).mult(0.9) feedback from white: after 80 frames the pixel is 4/255, not 0.056; rounding to 8 bits each frame predicts every frame within 1 (stalls at 5), frames 1-6 230,207,186,167,150,135
+OK   render() shows all four outputs: top-left o0, top-right o2, bottom-left o1, bottom-right o3
+OK   sketch (osc.kaleid.mult(shape).modulate(noise) blended with src(o0) feedback, 90 frames at 30 fps): 60.5 % lit, 52 brightness levels; second run identical
+wrote /home/user/creative-coding-skills/gallery/sound-and-livecoding/hydra_render.png
+ALL HYDRA RENDER CHECKS PASSED

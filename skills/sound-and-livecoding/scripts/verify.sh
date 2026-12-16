@@ -3,7 +3,7 @@
 # Needs: node >= 18 + npm (network for the first install), python3 + numpy + Pillow.
 # Step 9 (live-coding playgrounds) needs only node. Step 10 needs sclang + scsynth (apt-get install
 # supercollider-language supercollider-server); without them it is SKIPPED.
-# Optional: glslangValidator (compiles Hydra shaders), ruby (syntax of the Sonic Pi file), ffmpeg (m4a previews),
+# Optional: xvfb-run (step 4b renders hydra-synth on headless-gl; without it SKIPPED), glslangValidator (compiles Hydra shaders), ruby (syntax of the Sonic Pi file), ffmpeg (m4a previews),
 #           go >= 1.24 + ALSA headers (libasound2-dev, for Melrose's cgo MIDI driver) to build scripts/melrose-export.
 # Env: SL_DEPS=<dir>    reuse an install of scripts/package.json (default: fresh temp dir)
 #      WEBAUDIO_LIBDIR  extra LD_LIBRARY_PATH for node-web-audio-api (it links libpipewire-0.3.so.0)
@@ -31,7 +31,7 @@ if command -v ruby >/dev/null; then ruby -c "$EX/sonicpi-osc.rb"; else echo "rub
 
 echo "== 2. pinned npm packages (tone, @strudel/core+mini, hydra-synth, node-web-audio-api, handel-pl)"
 DEPS=${SL_DEPS:-$WORK/deps}
-if [ ! -d "$DEPS/node_modules/tone" ] || [ ! -d "$DEPS/node_modules/handel-pl" ]; then
+if [ ! -d "$DEPS/node_modules/tone" ] || [ ! -d "$DEPS/node_modules/handel-pl" ] || [ ! -d "$DEPS/node_modules/gl" ]; then
   mkdir -p "$DEPS" && cp "$HERE/scripts/package.json" "$DEPS/"
   (cd "$DEPS" && npm install --silent --no-audit --no-fund >/dev/null)
 fi
@@ -45,6 +45,13 @@ echo "== 4. Hydra sketches -> generated GLSL -> glslangValidator"
 mkdir -p "$OUT/hydra_glsl"
 (cd "$EX" && node hydra_check.mjs "$DEPS" "$OUT/hydra_glsl") | tee "$OUT/hydra_check.txt"
 command -v glslangValidator >/dev/null || { echo "glslangValidator not found: shaders generated, not compiled"; skips=$((skips+1)); }
+
+echo "== 4b. hydra-synth itself rendered on headless-gl (WebGL 1) under xvfb-run: pixels vs formulas, feedback, render()"
+if command -v xvfb-run >/dev/null; then
+  (cd "$EX" && xvfb-run -a -s "-screen 0 1024x768x24" node hydra_render.mjs "$DEPS" "$OUT") | tee "$OUT/hydra_render.txt"
+  grep -q 'ALL HYDRA RENDER CHECKS PASSED' "$OUT/hydra_render.txt"
+  python3 "$HERE/../../scripts/check_image.py" "$OUT/hydra_render.png"
+else echo "SKIPPED: xvfb-run not found (headless-gl gets no context without an X server)"; skips=$((skips+1)); fi
 
 echo "== 5. offline audio render in Node (Web Audio voices, Strudel->scheduler, Tone.js song)"
 set +e
