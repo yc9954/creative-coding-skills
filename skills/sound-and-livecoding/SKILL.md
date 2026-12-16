@@ -1,6 +1,6 @@
 ---
 name: sound-and-livecoding
-description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서".
+description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프".
 ---
 
 # Sound and live coding
@@ -77,6 +77,14 @@ node scripts/handel-to-midi.mjs <deps> examples/handel/arpeggio.handel out.mid  
 python3 examples/midi_pianoroll.py roll.png song.mid out.mid                     # check notes / draw a piano roll
 ```
 
+Oscilloscope music (`examples/oscilloscope_music.py`, notes in `references/oscilloscope-music.md`): the left
+channel drives X and the right drives Y, so a stereo WAV draws on a scope in XY mode. Resample each path
+by length for even brightness, order strokes to shorten travel and give travel 1-2 samples, keep each
+frame at zero mean, and remember the pitch you hear is the redraw rate (SR / samples per frame).
+```bash
+python3 examples/oscilloscope_music.py --out osc.png --wav xy.wav   # 10 checks, 4 s demo WAV, phosphor PNG
+```
+
 ## Gotchas
 - No sound before a user gesture; a page that "works on reload" may just have had a click earlier.
 - Inside Tone callbacks use the `time` argument; `Tone.now()`/`Date.now()` there makes sloppy timing.
@@ -111,6 +119,7 @@ python3 examples/midi_pianoroll.py roll.png song.mid out.mid                    
 - `references/supercollider-sonicpi-max-pd.md` - SC patterns/OSC/latency, Sonic Pi OSC, Max/Pd objects, choosing.
 - `references/text-to-midi-languages.md` - Melrose and Handel syntax, the two headless MIDI exporters and their shims.
 - `references/livecode-playgrounds.md` - LiveCodeLab's language model (inlinable calls, `>>`, beat defaults, doOnce), its `play`/`bpm` sound path (16th-note patterns, queue cleared every tick), and Shelly's trampolined runner, with our runnable languages.
+- `references/oscilloscope-music.md` - XY audio drawing: channel mapping, redraw rate = pitch, constant beam speed, stroke order, AC coupling, phosphor simulation.
 - `references/osc-midi-sync.md` - sync strategies, OSC ports, osc-js bridge, Web MIDI + MIDI clock, latency budget.
 - `references/sources.md` - URLs and packages read.
 
@@ -168,8 +177,18 @@ without it the render step is reported as SKIPPED. All checks passed:
   rotation table, alternation, polymeter, every/iter, `?` = degradeBy 0.5, time-pure randomness, scales).
   The same 18 patterns in Strudel 1.3.0: 14 identical (Strudel (5,8,6) = Tidal (5,8,2)); Euclid rotation runs the other way in Strudel and the
   random streams differ (recorded in `compare_tidal_strudel.py`). `tidal-vs-strudel.png` inspected.
+- Oscilloscope music (step 13, added 2026-12-16), 10 checks: Lissajous 200/300 Hz puts each frequency in its
+  own channel and the figure repeats after 480 samples (1/gcd) and at no shorter shift; a 400-sample frame
+  repeated at 48 kHz has every spectral line above -60 dB at a multiple of 120 Hz; step-length spread
+  (std/mean) is 0.44 with equal samples per segment and 0.023 after resampling by length, and the simulated
+  phosphor at the segment middles varies 20x vs 1.10x; greedy stroke order cuts travel for CSOXY from 4.47
+  to 2.73 half-widths; 2-sample travel moves glow at 10% of the strokes; the cube route walks all 12 edges in
+  15 moves without leaving them (3 redrawn); a 5 Hz first-order high-pass (our model of an AC-coupled
+  output) pulls a figure 0.4 off centre all the way back within 2 s and leaves a zero-mean one alone; the
+  4 s demo survives a 16-bit WAV round trip within 0.5 LSB. `oscilloscope_music.png` renders the same twice.
 Untested: real browsers and speakers (autoplay, CDN bundles `Tone.js`/`@strudel/web`/`hydra-synth`, Hydra
 in a browser (it was rendered on headless-gl), its camera/video/image sources and mic analysis, Strudel's own `.play()` engine and samples, Web MIDI), Melrose live MIDI playback and Handel in a browser, LiveCodeLab and Shelly themselves (we ran our own languages on their models; LiveCodeLab's own samples and timing in a browser not heard), Handel `rshift`/`lshift`
 (failed in our Node run), SuperCollider with a sound card and the live `supercollider-osc.scd` (only the NRT
 example was run), scide, Sonic Pi's Qt GUI, live_loop hot-swapping while running, OSC in/out and MIDI from Sonic Pi (`sonicpi-osc.rb` is syntax-checked only), Sonic Pi 4.x, Max/Pd objects (pointers only), TidalCycles in GHCi with SuperDirt (only its pattern engine was run), and listening quality (only numbers
-and the spectrogram were checked).
+and the spectrogram were checked); oscilloscope music on a real scope or sound card (the phosphor is our
+simulation, the high-pass corner is an assumed value, and a DAC's reconstruction filter is not modelled).

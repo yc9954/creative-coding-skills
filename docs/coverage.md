@@ -80,6 +80,7 @@ Status words used below:
 | Melrose | sound-and-livecoding | verified (example exported headlessly to .mid with melrose as a Go library, 21 notes checked) |
 | Glicol | visual-programming-and-av-tools | verified (glicol crate 0.13.5 rendered offline in Rust, 23 checks: pitch, lpf, bar-line edit with no click, parse-error fallback, seq timing, choose model, the snippet; browser playback untested) |
 | Tone.js / Web Audio | sound-and-livecoding | verified (offline render) |
+| Oscilloscope music (XY audio drawing) | sound-and-livecoding | verified for the signals (Lissajous, text and rotating cube as stereo WAV; redraw rate = pitch, constant beam speed, stroke order, edge routing, AC-coupling drift checked in a phosphor simulation); no real scope or sound card |
 
 ### Web programming libraries
 

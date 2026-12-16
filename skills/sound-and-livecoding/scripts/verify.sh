@@ -171,4 +171,7 @@ if command -v ghc >/dev/null && ghc-pkg list colour 2>/dev/null | grep -q colour
   [ "${PIPESTATUS[0]}" -eq 0 ]
   python3 "$HERE/../../scripts/check_image.py" "$OUT/tidal-vs-strudel.png"
 else echo "SKIPPED: ghc or the colour library not installed (apt-get install ghc libghc-colour-dev)"; skips=$((skips+1)); fi
+echo "== 13. oscilloscope music: stereo XY signals (Lissajous, text, cube), pitch = redraw rate, constant beam speed, phosphor simulated from the WAV"
+python3 "$EX/oscilloscope_music.py" --out "$OUT/oscilloscope_music.png"
+python3 "$HERE/../../scripts/check_image.py" "$OUT/oscilloscope_music.png"
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi

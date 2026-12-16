@@ -90,3 +90,8 @@ Read only; no code copied. Our examples use their models with our own parser, sy
 - https://tidalcycles.org/docs/reference/mini_notation/ - Euclid third parameter "moving the pattern left by the number of steps" with the (3,8,1..3) table; `?`, `|`, `{}%`, `@`, `!`.
 - https://strudel.cc/learn/mini-notation - Strudel's offset text ("controls the starting position"), `?` 50% removal, `|` random choice.
 - https://hackage.haskell.org/package/tidal-core - versions (1.10.2 latest) and the package page; tarball tidal-core-1.10.2 (GPL-3) read locally: tidal-core.cabal dependencies, Sound/Tidal/*.hs (scale signature, iter/rotL).
+
+## Oscilloscope music (2026-12-16)
+- https://www.mathe-museum.uni-passau.de/fileadmin/dokumente/fakultaeten/fim/lehrstuhl/forster-heinlein/oscilloscope-music/index.html - Mathe-Museum Passau: XY mode with left channel on X and right on Y, Lissajous example (x = cos 220 Hz, y = sin 440 Hz), shapes from frequency, volume and phase.
+- https://www.eeworldonline.com/making-pictures-from-sound-on-an-oscilloscope-faq/ - EE World FAQ (reached from testandmeasurementtips.com): left channel horizontal, right vertical, same signal on both gives a line, sine + cosine a circle; tools OsciStudio, Blender, Audacity and Raber's simulator.
+- Beam speed, stroke order, edge routing, AC coupling and the phosphor model are our own measurements in `examples/oscilloscope_music.py`; no oscilloscope-music code was read or copied.

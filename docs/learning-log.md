@@ -14,6 +14,27 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: Oscilloscope music, drawing with stereo audio (sound-and-livecoding)
+- Gap taken: the queue holds only blocked items; oscilloscope music (left channel on X, right on Y) was not
+  in the repo at all.
+- `examples/oscilloscope_music.py`: Lissajous figures, text from a small stroke font of our own, and a rotating
+  wireframe cube turned into a 4 s stereo WAV, plus a phosphor simulator that renders the WAV back.
+  `references/oscilloscope-music.md`; `gallery/sound-and-livecoding/oscilloscope_music.png` (5 scope screens).
+- Checked (10): channel frequencies and the 1/gcd repeat; a 400-sample frame sounds at 120 Hz (every line a
+  multiple); beam-speed spread 0.44 -> 0.023 after resampling by length and phosphor variation 20x -> 1.1x;
+  greedy stroke order 4.47 -> 2.73; 2-sample travel glows at 10%; the cube route stays on its edges (15 moves
+  for 12 edges); a modelled AC-coupled output pulls an off-centre figure back to the middle; WAV round trip.
+- Found on the way: the first frame had a DC line in its spectrum because the text was not centred, which is
+  also what an AC-coupled output would erase, so frames are now shifted to zero mean; rounding samples per
+  stroke gave 399 samples and smeared the 120 Hz harmonics until the leftover samples were handed out by
+  largest remainder; a phase of pi/4 on X draws the full 2:3 figure where pi/2 folds it back onto itself.
+- Untested: a real scope or sound card, the DAC's reconstruction filter (overshoot at corners), the real
+  coupling corner of any interface (5 Hz is our assumption).
+- Sources: Mathe-Museum Passau oscilloscope-music page; EE World FAQ on pictures from sound.
+- Coverage: new oscilloscope music row.
+- Next in the gap queue: real-browser rendering stays blocked; openFrameworks needs Alex's OK; next missing
+  techniques that run here: Lenia, slit-scan, hydraulic erosion.
+
 ## 2026-12-16: Physarum slime-mould transport networks (generative-algorithms)
 - Gap taken: the queue holds only blocked items; Physarum, a staple of generative art, was not in the repo
   at all.
