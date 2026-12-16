@@ -22,6 +22,8 @@ Offline render + measurement in Node (what `verify.sh` runs):
 mkdir deps && cp scripts/package.json deps/ && (cd deps && npm install)
 cd examples && node test_render_node.mjs ../deps /tmp/out && python3 spectrogram.py /tmp/out/s.png /tmp/out/tone_song.wav
 ```
+Sonic Pi without its GUI or a sound card: `python3 -I examples/sonicpi/run_sonicpi.py --png out.png` (needs
+`apt-get install sonic-pi-server jackd2`) runs `checks.rb` and `piece.rb` on the headless server and measures them.
 SuperCollider without an audio device: `sclang examples/supercollider/nrt_pbind.scd out.wav 7` turns a Pbind
 into a Score and renders it with `scsynth -N` (non-realtime). Live OSC sketch: `examples/supercollider-osc.scd`;
 Sonic Pi: `examples/sonicpi-osc.rb` (open them in their editors).
@@ -116,7 +118,7 @@ Command run: `WEBAUDIO_LIBDIR=<dir with libpipewire-0.3.so.0> bash skills/sound-
 1.4.0, node-web-audio-api 2.3.0, handel-pl 0.8.24; Go module emicklei/melrose v1.0.0; Python 3 + numpy + Pillow; glslangValidator 15.1; ruby; ffmpeg; Linux, no
 browser, no audio device). libpipewire was extracted from the Ubuntu package into a temp dir (not installed);
 without it the render step is reported as SKIPPED. All checks passed:
-- Syntax: every `.js`/`.mjs`, the inline modules of the three HTML pages (`node --check`), `sonicpi-osc.rb` (`ruby -c`).
+- Syntax: every `.js`/`.mjs`, the inline modules of the three HTML pages (`node --check`), `sonicpi-osc.rb` and `examples/sonicpi/*.rb` (`ruby -c`).
 - Strudel: 26/26 mini-notation and pattern-function assertions (`strudel_check.txt`).
 - Hydra: 5 generated fragment shaders (3 sketches) compile as GLSL ES 1.00; misspelled-function negative control caught.
 - Hydra rendered (2026-12-16, hydra-synth 1.4.0 on headless-gl WebGL 1 under xvfb-run, `hydra_render.txt`): 7/7 checks.
@@ -151,8 +153,16 @@ without it the render step is reported as SKIPPED. All checks passed:
   floor(start*44100)+1 and it lasts sustain + 50 ms within 1.51 ms; 16/16 pitch peaks; with `Out.ar` the
   same notes start on 64-sample block boundaries. Seed 7 twice is byte-identical; seed 8 keeps the times.
   `supercollider-nrt-pbind.png` inspected.
+- Sonic Pi 3.2.2 (Ubuntu packages `sonic-pi-server` + `jackd2`, step 11, added 2026-12-16): `examples/sonicpi/run_sonicpi.py`
+  boots JACK's dummy driver and Sonic Pi's Ruby server with no GUI, sends `/run-code` and the recorder commands
+  over OSC (`spi_osc.py`) and measures Sonic Pi's own 16-bit WAV. At use_bpm 120 ring notes are 0.5 s apart
+  within 2 ms and all 8 notes sit on their beats; C4 E4 G4 C5 measured 261.7 330.0 391.7 523.3 Hz; amp 0.5
+  gives 0.500 of amp 1's peak; with_fx :reverb leaves a tail the dry note does not have. A fresh run's first
+  `rand` is 0.75006103515625 every time (the value Sam Aaron's article gives); use_random_seed repeats a
+  stream, another seed changes it, choose() follows it. The seeded live_loop piece (`piece.rb`) correlates 0.96
+  with itself across two takes and 0.79 with seed 7. `sonicpi-live-loops.png` inspected.
 Untested: real browsers and speakers (autoplay, CDN bundles `Tone.js`/`@strudel/web`/`hydra-synth`, Hydra
 in a browser (it was rendered on headless-gl), its camera/video/image sources and mic analysis, Strudel's own `.play()` engine and samples, Web MIDI), Melrose live MIDI playback and Handel in a browser, LiveCodeLab and Shelly themselves (we ran our own languages on their models; LiveCodeLab's own samples and timing in a browser not heard), Handel `rshift`/`lshift`
 (failed in our Node run), SuperCollider with a sound card and the live `supercollider-osc.scd` (only the NRT
-example was run), scide, Sonic Pi (not installed), Max/Pd objects (pointers only), TidalCycles, and listening quality (only numbers
+example was run), scide, Sonic Pi's Qt GUI, live_loop hot-swapping while running, OSC in/out and MIDI from Sonic Pi (`sonicpi-osc.rb` is syntax-checked only), Sonic Pi 4.x, Max/Pd objects (pointers only), TidalCycles, and listening quality (only numbers
 and the spectrogram were checked).

@@ -14,6 +14,23 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: Sonic Pi run headless and measured (sound-and-livecoding)
+- Gap taken: Sonic Pi was a syntax-checked snippet only. Installed Ubuntu's `sonic-pi-server` 3.2.2 (no Qt GUI)
+  and ran its Ruby server on JACK's dummy driver, sending `/run-code` and the recorder commands over OSC.
+- Added `examples/sonicpi/` (spi_osc.py, checks.rb, piece.rb, run_sonicpi.py) and verify step 11.
+- Measured in Sonic Pi's own recording: bpm 120 notes 0.5 s apart within 2 ms; ring/tick C4 E4 G4 C5 within
+  0.2%; amp 0.5 = 0.500 of amp 1; reverb tail present; first rand of a fresh run 0.75006103515625 every run,
+  matching Sam Aaron's article (rand reads a fixed 441,000-value table); seeded live_loop piece correlates
+  0.96 across takes, 0.79 with another seed.
+- Gotchas: the server starts JACK on ALSA unless a jackd already runs; its helpers call `ruby` from PATH and
+  break under rbenv; `/exit` over OSC did not stop the server here, so the runner kills its own process group.
+- Untested: Qt GUI, hot-swapping a live_loop while it plays, OSC/MIDI in and out, Sonic Pi 4.x.
+- Sources: magazine.raspberrypi.com surfing-random-streams, sonic-pi.net tutorial, the installed server source.
+  The Debian sources page for the tutorial showed a bot check, so it was not read.
+- Coverage: Sonic Pi row -> verified for the headless server.
+- Next in the gap queue: real-browser rendering stays blocked; next runnable candidates are openFrameworks,
+  Processing Video/Sound libraries, Csound or ChucK (apt).
+
 ## 2026-12-16: Processing PShader run and measured (native-frameworks)
 
 - Read the "Shaders in Processing" tutorial (shader types, PROCESSING_*_SHADER defines, the uniform and varying

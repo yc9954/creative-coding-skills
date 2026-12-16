@@ -80,3 +80,8 @@ Read only; no code copied. Our examples use their models with our own parser, sy
 - https://docs.supercollider.online/Guides/Non-Realtime-Synthesis.html — Score as [time, message], `/d_recv` + `asBytes`, `recordNRT` arguments, the dummy end command, `Server(\nrt, options:)`, `Pattern.asScore` with `timeOffset`.
 - https://docs.supercollider.online/Classes/Score.html — `recordNRT` signature, final dummy event, `add`, `sort`.
 - Not from a page: OffsetOut vs Out.ar onsets, the 9/15 command numbers in `asScore` output, `def.add` controlling which args are sent, and sclang aborting as root were seen directly with the Ubuntu supercollider-language/-server 3.13.0 packages (installed with apt-get).
+
+## Sonic Pi (run here 2026-12-16)
+- https://magazine.raspberrypi.com/articles/surfing-random-streams - Sam Aaron: 441,000 pre-generated values, the stream resets each Run, first rand is 0.75006103515625, use_random_seed picks the start.
+- https://sonic-pi.net/tutorial.html - Record button writes a WAV of what is playing; with_fx :reverb and mix: values.
+- Installed package `sonic-pi-server` 3.2.2 (Ubuntu), read locally: `app/server/ruby/bin/sonic-pi-server.rb` (OSC commands /run-code, /start-recording, /save-recording), `lib/sonicpi/scsynthexternal.rb` (starts JACK only if none runs), `core.rb` (rand-stream.wav table).

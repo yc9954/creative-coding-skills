@@ -2,7 +2,8 @@
 # Verify the sound-and-livecoding skill headlessly. Usage: scripts/verify.sh <outdir>
 # Needs: node >= 18 + npm (network for the first install), python3 + numpy + Pillow.
 # Step 9 (live-coding playgrounds) needs only node. Step 10 needs sclang + scsynth (apt-get install
-# supercollider-language supercollider-server); without them it is SKIPPED.
+# supercollider-language supercollider-server); without them it is SKIPPED. Step 11 needs the Sonic Pi
+# server and JACK (apt-get install sonic-pi-server jackd2; no GUI, no sound card); without them it is SKIPPED.
 # Optional: xvfb-run (step 4b renders hydra-synth on headless-gl; without it SKIPPED), glslangValidator (compiles Hydra shaders), ruby (syntax of the Sonic Pi file), ffmpeg (m4a previews),
 #           go >= 1.24 + ALSA headers (libasound2-dev, for Melrose's cgo MIDI driver) to build scripts/melrose-export.
 # Env: SL_DEPS=<dir>    reuse an install of scripts/package.json (default: fresh temp dir)
@@ -27,7 +28,7 @@ open(sys.argv[2], "w").write(mods[0])
 EOF
   node --check "$WORK/$h.mjs" && echo "$h.html inline module: syntax OK"
 done
-if command -v ruby >/dev/null; then ruby -c "$EX/sonicpi-osc.rb"; else echo "ruby not found: Sonic Pi file not checked"; fi
+if command -v ruby >/dev/null; then for f in "$EX/sonicpi-osc.rb" "$EX"/sonicpi/*.rb; do ruby -c "$f"; done; else echo "ruby not found: Sonic Pi file not checked"; fi
 
 echo "== 2. pinned npm packages (tone, @strudel/core+mini, hydra-synth, node-web-audio-api, handel-pl)"
 DEPS=${SL_DEPS:-$WORK/deps}
@@ -156,4 +157,10 @@ if command -v sclang >/dev/null && command -v scsynth >/dev/null; then
   [ "${PIPESTATUS[0]}" -eq 0 ]
   python3 "$HERE/../../scripts/check_image.py" "$OUT/supercollider-nrt-pbind.png"
 else echo "SKIPPED: sclang/scsynth not installed (apt-get install supercollider-language supercollider-server)"; skips=$((skips+1)); fi
+echo "== 11. Sonic Pi 3.x: headless server on JACK's dummy driver, code and recording sent over OSC, audio measured"
+if [ -f /usr/lib/sonic-pi/app/server/ruby/bin/sonic-pi-server.rb ] && command -v jackd >/dev/null; then
+  python3 -I "$EX/sonicpi/run_sonicpi.py" --png "$OUT/sonicpi-live-loops.png" 2>&1 | grep -v -e RuntimeWarning -e "Z = 10"
+  [ "${PIPESTATUS[0]}" -eq 0 ]
+  python3 "$HERE/../../scripts/check_image.py" "$OUT/sonicpi-live-loops.png"
+else echo "SKIPPED: Sonic Pi server not installed (apt-get install sonic-pi-server jackd2)"; skips=$((skips+1)); fi
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi

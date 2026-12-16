@@ -1,4 +1,4 @@
-# SuperCollider, Sonic Pi, Max/MSP, Pure Data (SuperCollider NRT rendering is run and checked here; the rest is reference only)
+# SuperCollider, Sonic Pi, Max/MSP, Pure Data (SuperCollider NRT rendering and a headless Sonic Pi 3.2 server are run and checked here; the rest is reference only)
 
 ## SuperCollider (sclang language + scsynth server)
 - Boot: `s.boot;`. Stop everything: Cmd/Ctrl + `.`.
@@ -48,6 +48,24 @@
   scheduling latency so the reaction is immediate). Incoming network OSC from other machines must be enabled
   in Preferences.
 - Example: `examples/sonicpi-osc.rb` (Ruby syntax checked with `ruby -c` only).
+
+### Running Sonic Pi with no GUI and no sound card (run here, Sonic Pi 3.2.2)
+- `apt-get install sonic-pi-server jackd2` gives the Ruby server and scsynth without the Qt GUI.
+  Start `jackd -r -d dummy -r 44100 -p 1024` first; the server only starts JACK on ALSA when no `jackd` runs.
+  Then `/usr/bin/ruby /usr/lib/sonic-pi/app/server/ruby/bin/sonic-pi-server.rb -u` and wait for
+  "Sonic Pi Server successfully booted." Put `/usr/bin` first on PATH: its helper scripts call `ruby` and need
+  the distro gems (with an rbenv ruby first they fail to load `wavefile`).
+- The GUI talks to the server with plain OSC on UDP 127.0.0.1:4557, first argument a GUI id:
+  `/run-code id code`, `/stop-all-jobs id`, `/start-recording id`, `/stop-recording id`,
+  `/save-recording id path`. `examples/sonicpi/spi_osc.py` sends these with the standard library only.
+- The recorder writes 16-bit stereo WAV after Sonic Pi's mixer, in real time: measured timing jitter
+  was within 2 ms at bpm 120 on JACK's dummy driver.
+- `rand` is not a live generator: the server reads a fixed table of 441,000 values (`rand-stream.wav`,
+  seen in `core.rb`), and each Run starts at the same place, so a fresh run's first `rand` is always
+  0.75006103515625. `use_random_seed n` jumps to another start; `choose`, `shuffle`, `rrand` use the same stream.
+- Ruby inside the buffer works, so a script can `File.write` values out for checking.
+- Measured: amp is linear (amp 0.5 -> 0.500 of the peak); `:sine` notes land within 0.2% of equal temperament.
+- Example: `examples/sonicpi/run_sonicpi.py` with `checks.rb` and `piece.rb` (verify step 11).
 
 ## Max/MSP and Pure Data (pointers)
 - Max: `[udpreceive 9000]` -> `[route /note]`; send with `[udpsend 127.0.0.1 9000]`. `[mc.*]` for multichannel,

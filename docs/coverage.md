@@ -72,7 +72,7 @@ Status words used below:
 | SuperCollider | sound-and-livecoding | verified for non-realtime rendering (sclang + scsynth 3.13 from apt: a Pbind turned into a Score and rendered with `scsynth -N`; note times, sustains, pitches, sample-exact OffsetOut onsets and seeded determinism measured in the audio; realtime server, scide and the live OSC sketch untested) |
 | ChucK | visual-programming-and-av-tools | verified (chuck 1.5.2.1 from apt runs with --silent and records with WvOut; sample-exact clicks from two shreds, per-voice onsets of a 3-against-4 polyrhythm, pitch and seeded determinism measured in the audio; sound card, miniAudicle, chugins untested) |
 | TidalCycles / Strudel | sound-and-livecoding, visual-programming-and-av-tools | partial (Strudel mini-notation examples; Tidal snippet only) |
-| Sonic Pi | visual-programming-and-av-tools | reference (snippet) |
+| Sonic Pi | sound-and-livecoding, visual-programming-and-av-tools | verified for the headless server (Sonic Pi 3.2.2 from apt on JACK's dummy driver, code and recording sent over OSC: tempo, pitch, amp, reverb tail, seeded rand/choose and a live_loop piece measured in its own recording; Qt GUI, hot-swapping live loops, OSC/MIDI I/O and 4.x untested) |
 | Csound | visual-programming-and-av-tools | verified (csound 6.18 from apt renders offline; pitch, FM sidebands vs Bessel, Euclidean onsets and seeded determinism measured in the audio; realtime I/O and front ends untested) |
 | Orca | visual-programming-and-av-tools | partial: own headless interpreter for most operators, patch notes checked, MIDI/WAV out; the app untested |
 | handel | sound-and-livecoding | verified (example run through handel-pl in Node to .mid, notes checked; browser playback untested) |
