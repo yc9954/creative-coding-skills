@@ -31,7 +31,7 @@ Blender(bpy) 예제는 Python 3.13 가상환경에 `pip install bpy`가 있을 �
 
 ## 스킬 / Skills
 
-마지막 전체 검증(2026-12-16): 검사가 있는 스킬 23개 모두 PASS(허브 스킬 creative-coding은 문서만 있음), 갤러리 PNG 224장. 앱·브라우저·장치가 필요한 부분은 SKIPPED로 따로 표시됩니다.
+마지막 전체 검증(2026-12-16): 검사가 있는 스킬 23개 모두 PASS(허브 스킬 creative-coding은 문서만 있음), 갤러리 PNG 225장. 앱·브라우저·장치가 필요한 부분은 SKIPPED로 따로 표시됩니다.
 
 
 | 스킬 | 내용 | 검증 방법 (이 레포에서 실제로 돌린 것) |
@@ -56,7 +56,7 @@ Blender(bpy) 예제는 Python 3.13 가상환경에 `pip install bpy`가 있을 �
 | `data-art` | D3, Observable Plot, Vega-Lite, 지도·지구본, 트리맵·생키·코드 다이어그램, 스티플링 | 레이아웃을 숫자로 검사 (원 912개 겹침 0, 생키 유량 보존 등) |
 | `typography-and-textmode` | opentype.js 글꼴 윤곽, 가변 폰트, 키네틱 타입, ASCII, 디더링, 하프톤, 픽셀 아트 | 디더 평균 밝기 보존, ASCII 상관 0.891, TIC-80 팔레트 제약 |
 | `physics-simulation` | Verlet 로프·천, 소프트바디, 스프링, 유체, n체, matter-js | 에너지 드리프트(Euler/Verlet/RK4 비교), 천 변형률, 유체 발산 ~2e-14 |
-| `creative-ml` | CPPN, 신경 세포 자동자(NCA), 잠재공간 slerp, 오토인코더, TF.js | NCA 학습·재생 확인, TF.js와 numpy 결과 3e-6 이내 |
+| `creative-ml` | CPPN, 신경 세포 자동자(NCA), 잠재공간 slerp, 오토인코더, TF.js, 오프라인 OCR | NCA 학습·재생 확인, TF.js와 numpy 결과 3e-6 이내, Tesseract.js OCR 정답 대조 |
 | `xr-and-spatial` | WebXR VR/AR, A-Frame, MindAR, 360·돔 영상 변환, VR180, 공간 음향 | 등장방형↔큐브맵 왕복 오차 0.42/255, 돔마스터, 스테레오 깊이 |
 | `physical-computing` | 아두이노·ESP32·라즈베리파이, XOD 비주얼 패치, 시리얼 프레이밍(COBS/SLIP/CRC), OSC, MIDI 파일, Art-Net·sACN DMX, LED 매핑과 전력 계산, 센서 스무딩 | python-osc·mido와 바이트 비교, COBS 공식 테스트 벡터, g++로 아두이노 코드 호스트 테스트, 우노용 컴파일 후 simavr 시뮬레이션에서 시리얼 프레임 검사, XOD 패치를 C++로 변환해 같은 방식으로 PWM·LED 검사 |
 | `visual-programming-and-av-tools` | VJ용 ISF 셰이더(Resolume, VDMX), Pure Data 패치 생성, Max·vvvv·TiXL 등 안내, 라이브코딩 언어, Syphon/Spout/NDI | ISF를 GLSL로 변환해 렌더, Pd 패치 연결 검사, Csound·ChucK·Glicol 오프라인 렌더 측정 |

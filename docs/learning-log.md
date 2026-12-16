@@ -14,6 +14,25 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: Offline Tesseract.js OCR checked against a poster with known words (creative-ml)
+- Gap taken: only blocked items are left in the queue, so this run picked a thin partial row that runs here:
+  Tesseract.js was listed in creative-ml but untested.
+- `skills/creative-ml/examples/ocr/`: `make_poster.py` draws 27 words with measured boxes (20 clean, a
+  6-step contrast ladder from ink 80 to 215, one word at 90 degrees); `ocr_poster.mjs` reads it in Node with
+  tesseract.js 7.0.0 and the model from @tesseract.js-data/eng 1.0.0, no CDN; `flatten.py` divides by a
+  blurred copy and thresholds; `check_ocr.py` scores each pass and draws `gallery/creative-ml/ocr_poster.png`.
+- Checked: raw pass 20/20 clean words, box IoU >= 0.98, identical output twice; raw reads ink 80 and 130 only;
+  the flat-field pass reads all 6 (19/20 clean, `field` -> `fleld`); the rotated word is read only from the
+  270-degree pass (conf 95, box covers 99% of the word). ~300 ms per pass. Wired into creative-ml verify.sh.
+- Found on the way: Node writes eng.traineddata to the working directory unless `cacheMethod: 'none'`; word
+  boxes need `{blocks: true}` since v6; adaptive Otsu (`thresholding_method: 1`) reads faint ink but
+  turns paper texture into ~140 junk words.
+- Untested: Tesseract.js in a browser worker, handwriting, languages other than English.
+- Sources: tesseract.js README on unpkg (6.0.1), tesseract.js 7.0.0 and @tesseract.js-data/eng package files read locally.
+- Coverage: Machine Learning row now lists Tesseract.js OCR in Node as verified.
+- Next in the gap queue: real-browser rendering stays blocked; openFrameworks needs Alex's OK; the next run
+  takes another thin partial row that runs here.
+
 ## 2026-12-16: XOD patch transpiled, compiled for Uno and run in simavr (physical-computing)
 - Gap taken: XOD (visual dataflow language for Arduino) was a reference row. FastLED via PlatformIO would need
   PlatformIO's own package servers, which this run didn't try; xod-cli is on npm.

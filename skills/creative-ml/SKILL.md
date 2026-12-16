@@ -91,7 +91,11 @@ OpenBLAS 4 threads, Node 22, @tensorflow/tfjs 4.22.0; no GPU, no browser) -> `ve
 - TF.js CPPN (Node, cpu backend) vs numpy with the same weights: max abs diff 3.0e-6; 0 tensors leaked.
 - Syntax: `node --check` of the ml5 sketch, `cppn_tf.js`, the inline module of `cppn-tfjs.html`; Python parse
   of the diffusers / ComfyUI scripts; no hard-coded keys. ml5@1.5.1 API names found in the published bundle.
-- All 6 PNGs non-blank and visually inspected.
-Untested: anything in a real browser (TF.js WebGL, ml5 training UI, Teachable Machine models, Tesseract.js OCR),
+- Tesseract.js 7.0.0 in Node, offline model from @tesseract.js-data/eng: clean words 20/20 (box IoU >= 0.98),
+  identical output twice; faint ink 160-215 missed raw, all read after flat-field + threshold; a 90-degree
+  word read only from the 270-degree pass (conf 95). `examples/ocr/run_ocr.sh`.
+- All 7 PNGs non-blank and visually inspected.
+Untested: anything in a real browser (TF.js WebGL, ml5 training UI, Teachable Machine models, Tesseract.js in a
+browser worker), handwriting OCR,
 diffusers / ComfyUI / Runway runs (no GPU, weights, server or keys), PyTorch (not installed), OSC sending to a
 real Wekinator, and NCA training at paper scale.

@@ -76,6 +76,13 @@ else
   echo "  SKIPPED: ml5 API-name check (set API_CHECK=1; downloads ml5@1.5.1 with npm pack)"
 fi
 
-echo "== 8. blank-image check"
+echo "== 8. Tesseract.js OCR in Node (offline model from npm): truth poster, flat-field, rotation retry"
+if command -v node >/dev/null && command -v npm >/dev/null; then
+  bash "$EX/ocr/run_ocr.sh" "$OUT"
+else
+  echo "  SKIPPED: node/npm unavailable"
+fi
+
+echo "== 9. blank-image check"
 python3 "$ROOT/scripts/check_image.py" "$OUT"/*.png
 echo "verify: ALL PASSED -> $OUT"

@@ -1,0 +1,20 @@
+{
+ "ms": {
+  "raw": 345,
+  "raw_again": 285,
+  "flat": 254,
+  "rot270": 491
+ },
+ "raw_clean_words": "20/20 read with box IoU >= 0.8 (min IoU 0.98)",
+ "raw_misses_faint_ink": "raw pass read ink80, ink130 only",
+ "flattened_reads_all_ink": "flat-field pass read 6/6 ladder words",
+ "flattened_keeps_clean_words": "19/20 clean words still read",
+ "deterministic": "26 words, same text, confidence and boxes twice",
+ "rotated_word_needs_rotation": "upright pass: not read; 270-degree pass: 'vertical' conf 95, mapped box covers 99% of the drawn word (IoU 0.68)",
+ "raw_unmatched_tokens": [
+  "\u00a9",
+  "B",
+  "Q",
+  ">"
+ ]
+}

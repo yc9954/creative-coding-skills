@@ -175,7 +175,7 @@ with onsets checked against the schedule (`lcl-sound.mjs`; its own samples and b
 | Interactive explainers | generative-algorithms, glsl-shaders | verified (techniques reimplemented) |
 | Cheat sheets | each skill's `references/` | reference |
 | Math (easing, lerp, vectors, matrices, Perlin noise, image kernels, L-systems, random shepherding) | generative-algorithms, web-motion-ui (`motion-math.js`), glsl-shaders | verified |
-| Machine Learning, Computer Vision, AI (ml4a, ml5.js, TensorFlow.js, Teachable Machine, Wekinator, Tesseract.js, Runway) | creative-ml, computer-vision-input | partial (CPPN, NCA, latent walks, kNN and TF.js parity verified; hosted tools reference only) |
+| Machine Learning, Computer Vision, AI (ml4a, ml5.js, TensorFlow.js, Teachable Machine, Wekinator, Tesseract.js, Runway) | creative-ml, computer-vision-input | partial (CPPN, NCA, latent walks, kNN, TF.js parity and Tesseract.js OCR in Node verified; hosted tools reference only) |
 | Inspiration, Events, Museums, Schools, Blogs, Communities, Related | not implementable | out of scope |
 
 ## React Bits

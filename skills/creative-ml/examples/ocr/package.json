@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Offline OCR in Node for the creative-ml skill: tesseract.js with the English model from npm, no CDN.",
+  "dependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "tesseract.js": "7.0.0"
+  }
+}

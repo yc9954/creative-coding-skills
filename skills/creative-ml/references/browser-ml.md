@@ -31,9 +31,23 @@ For webcam pose / hand / face tracking (MediaPipe, ml5 bodyPose / handPose, opti
 
 ## Tesseract.js (OCR)
 - `const worker = await createWorker('eng'); const {data} = await worker.recognize(img); data.text;
-  await worker.terminate();` Downloads language data on first use (cache it for installations; offline shows
-  need the files served locally). Apache-2.0. Creative uses: read handwritten cards from visitors, turn found
-  text into generative typography, poetry from street signs. Not tested here (needs language-data download).
+  await worker.terminate();` Apache-2.0. Creative uses: read handwritten cards from visitors, turn found text
+  into generative typography, poetry from street signs.
+- Offline (installations, no CDN): `npm i tesseract.js@7.0.0 @tesseract.js-data/eng@1.0.0` (MIT model package),
+  then `createWorker('eng', 1, {langPath: eng.langPath, gzip: eng.gzip, cacheMethod: 'none'})` with
+  `import eng from '@tesseract.js-data/eng'`. Without `cacheMethod: 'none'` Node writes `eng.traineddata`
+  into the current directory. In a browser, serve the worker, core and `.traineddata.gz` files yourself
+  (`workerPath`, `corePath`, `langPath`).
+- Word boxes: since v6, pass `{blocks: true}` as the third argument of `recognize` and walk
+  `data.blocks[].paragraphs[].lines[].words[]` (`text`, `confidence` 0-100, `bbox {x0,y0,x1,y1}`).
+  A word's box spans the whole line height, not just its ink.
+- Measured in Node (`examples/ocr/run_ocr.sh`, 1200x820 poster, ~300 ms per pass on CPU): dark text in 24-64 px
+  reads 20/20 with box IoU >= 0.98, and the same image twice gives identical output. Light ink on light
+  paper fails: ink 160+ on paper ~235 is dropped. Dividing by a blurred copy of the image and thresholding
+  at 0.96 (`examples/ocr/flatten.py`) recovers every word up to ink 215, at the cost of one misread
+  (`field` -> `fleld`). Tesseract's own `thresholding_method: 1` (adaptive Otsu) also reads them but turns
+  the paper texture into ~140 junk words. A word set at 90 degrees comes out as symbols; OCR the image
+  rotated 270 degrees and map boxes back with x = v, y = H - u.
 
 ## Performance notes
 - First inference compiles shaders (1-3 s stall): warm up with a dummy input before the show.

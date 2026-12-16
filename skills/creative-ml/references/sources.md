@@ -19,6 +19,9 @@
 - npm package `ml5@1.5.1` (`dist/ml5.js`, fetched with `npm pack`) - neuralNetwork signature, addData, normalizeData, train, predict, `callback(result)`, `{value, label}` results.
 - https://npmjs.com/package/@teachablemachine/image - tmImage.load, model.predict, getTotalClasses, tfjs script tag.
 - https://unpkg.com/tesseract.js@6.0.1/README.md - createWorker('eng'), recognize, terminate, Apache-2.0.
+- tesseract.js@7.0.0 npm package, read locally: docs/api.md (langPath, gzip, cacheMethod, recognize output
+  options), docs/local-installation.md, src/ (blocks output); @tesseract.js-data/eng@1.0.0 index.js and
+  README (langPath into the package, MIT).
 
 ## Generative pipelines
 - https://huggingface.co/docs/diffusers/v0.30.3/quicktour - DiffusionPipeline.from_pretrained, use_safetensors, GPU, licence note, manual_seed.
