@@ -3,8 +3,10 @@
 # Cinder SDK here; steps that need an extra tool (py5 jars, gradle, xvfb) SKIP without it:
 #   1. Processing .pde  -> JDK parser (scripts/PdeParse.java), parse only, no Processing jar
 #   2. oF GLSL shaders  -> glslangValidator (files carry their own #version 150)
-#   3. nannou example   -> `cargo check` (type-checks against the real crate) only if
-#                          CHECK_NANNOU=1, because it downloads and builds Bevy (slow)
+#   3. nannou examples  -> nannou_render: builds with nannou 0.20 (Bevy), renders under Xvfb on
+#                          Mesa lavapipe Vulkan, 14 pixel checks (examples/nannou/nannou_render).
+#                          Runs when CHECK_NANNOU=1 or a build is already cached (the first build
+#                          compiles ~450 crates); CHECK_NANNOU=1 also runs `cargo check` on nannou_sketch
 #   4. py5 example      -> renders examples/py5/flow_field.py to PNG (needs py5 + Java 17+
 #                          + a display; xvfb-run is used when there is no DISPLAY), checks
 #                          it is not blank and that the same seed gives identical pixels
@@ -45,13 +47,22 @@ for f in $(find "$here/examples/openframeworks" -name '*.vert' -o -name '*.frag'
   if out=$(glslangValidator "$f" 2>&1); then echo "OK   ${f#$here/}"; else echo "FAIL ${f#$here/}"; echo "$out"; status=1; fi
 done
 
-echo "== 3. nannou (cargo check)"
-if [ "${CHECK_NANNOU:-0}" = 1 ]; then
-  tmp=$(mktemp -d); cp -r "$here/examples/nannou/nannou_sketch" "$tmp/"
-  (cd "$tmp/nannou_sketch" && cargo check --quiet) && echo "OK   nannou_sketch (cargo check)" || { echo "FAIL nannou_sketch"; status=1; }
-  rm -rf "$tmp"
+echo "== 3. nannou (render + pixel checks; cargo check of the sketch)"
+nr="$here/examples/nannou/nannou_render"
+ncache="${NANNOU_TARGET:-$HOME/.cache/creative-coding-skills/nannou-target}"
+if ! command -v cargo >/dev/null; then
+  echo "SKIP nannou (no cargo)"
+elif [ "${CHECK_NANNOU:-0}" = 1 ] || [ -x "$ncache/debug/nannou_render" ]; then
+  gal="${GALLERY:-$here/../../gallery/native-frameworks}"; mkdir -p "$gal"
+  if "$nr/run_nannou.sh" "$gal/nannou_phyllotaxis.png"; then echo "OK   nannou_render (render + 14 checks)"
+  else echo "FAIL nannou_render"; status=1; fi
+  if [ "${CHECK_NANNOU:-0}" = 1 ]; then
+    tmp=$(mktemp -d); cp -r "$here/examples/nannou/nannou_sketch" "$tmp/"
+    (cd "$tmp/nannou_sketch" && CARGO_TARGET_DIR="$ncache" cargo check --quiet) && echo "OK   nannou_sketch (cargo check)" || { echo "FAIL nannou_sketch"; status=1; }
+    rm -rf "$tmp"
+  fi
 else
-  echo "SKIP (set CHECK_NANNOU=1; downloads/builds nannou 0.20 + Bevy)"
+  echo "SKIP (set CHECK_NANNOU=1; first build compiles nannou 0.20 + Bevy, ~25 min on 4 cores)"
 fi
 
 echo "== 4. py5 (render + determinism)"

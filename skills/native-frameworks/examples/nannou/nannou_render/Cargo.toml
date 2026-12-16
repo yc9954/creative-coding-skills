@@ -1,0 +1,15 @@
+[package]
+name = "nannou_render"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Renders a nannou 0.20 sketch to PNG through its window screenshot, for headless checks"
+
+[dependencies]
+nannou = "=0.20.0"
+
+# Bevy is slow unoptimised; optimise dependencies but keep our crate quick to rebuild.
+[profile.dev]
+opt-level = 1
+[profile.dev.package."*"]
+opt-level = 2

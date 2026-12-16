@@ -21,6 +21,8 @@ technique itself (glsl-shaders skill).
   `projectGenerator -o"<ofRoot>" -a"ofxGui,ofxOsc" <path/to/feedbackShader>` and build
   (Linux: `make && make RunRelease`).
 - **nannou**: copy `examples/nannou/nannou_sketch/`, `cargo run --release` (first build is long).
+  To get a PNG with no screen: `examples/nannou/nannou_render/run_nannou.sh out.png` (Xvfb + Mesa
+  lavapipe Vulkan, `save_screenshot` at frame 5, then `app.quit()`).
 - **py5** (Processing from Python): `pip install py5 numpy` (Java 17+, 21 preferred), then
   `python examples/py5/flow_field.py out.png --seed 7` (`xvfb-run -a` in front on a server).
 - **OPENRNDR 0.5** (Kotlin, JDK 17+, Gradle): copy `examples/openrndr/`, then
@@ -104,6 +106,11 @@ Gradle: depend on `openrndr-application` + `openrndr-application-glfw` (+ `-draw
 **nannou 0.20 (Bevy-based)**: `nannou::app(model).update(update).run();`, window via
 `app.new_window().view(view).build()` returning an `Entity`; `fn view(app: &App, model: &Model)`
 with `let draw = app.draw();`. 0.19-and-older tutorials use `view(app, model, frame: Frame)`.
+Colours in 0.20 are Bevy's: `Color::srgb(r, g, b)` and `Color::hsl(hue_degrees, s, l)` (hue 0..360,
+not 0..1; there is no `rgb()`/`hsl()` free function any more), named ones like `STEEL_BLUE`. Drawing
+coordinates put (0, 0) at the window centre with +y up. Headless PNG:
+`app.main_window().save_screenshot(path)` in `update` a few frames in, then `app.quit()` later
+(the file is written asynchronously, so do not quit on the same frame).
 
 ## Gotchas
 - Processing: P2D/P3D `createGraphics` only if `size()` uses P2D/P3D; PDF/SVG ignore pixel
@@ -113,7 +120,9 @@ with `let draw = app.draw();`. 0.19-and-older tutorials use `view(app, model, fr
 - oF textures default to ARB rectangle (pixel coords) — `ofDisableArbTex()` or use
   `sampler2DRect`. Use float FBOs (`GL_RGBA16F`) for feedback. `getTextureReference()` is old API.
 - oF projects: regenerate with projectGenerator per platform; list addons in `addons.make`.
-- nannou 0.20 is a Bevy rewrite; expect API churn, long first builds, system deps (audio/GPU).
+- nannou 0.20 is a Bevy rewrite; expect API churn, long first builds (about 450 crates, ~25 min on
+  4 cores for a debug build), system deps (audio/GPU). With no GPU, Bevy picks Mesa llvmpipe
+  (lavapipe) through Vulkan and warns that it is software rendering; that is fine for stills.
 - Cinder's last tagged release (0.9.3) is old; check GitHub master before relying on docs.
 - py5: `import py5` itself fails without a display (it starts a non-headless JVM and raises
   `Unable to instantiate Java class py5.util.CheckHeadless`); on servers run under `xvfb-run -a`.
@@ -135,7 +144,7 @@ with `let draw = app.draw();`. 0.19-and-older tutorials use `view(app, model, fr
   blend operators, and the runnable NumPy model `examples/graphics_chain/graphic.py`.
 - `references/choosing.md` — browser vs native vs TouchDesigner vs engines.
 - `references/sources.md` — every URL used.
-- `examples/` — Processing (2 sketches + HeadlessJava/HeadlessChecks.java), openFrameworks (feedbackShader), nannou (sketch),
+- `examples/` — Processing (2 sketches + HeadlessJava/HeadlessChecks.java), openFrameworks (feedbackShader), nannou (sketch + `nannou_render` headless renderer),
   py5 (`py5/flow_field.py`, see `py5/README.md`), OPENRNDR (`openrndr/`, Gradle project),
   graphics_chain (`graphics_chain/graphic.py`, AsyncGraphics/PixelKit-style chain in NumPy);
   `scripts/check_examples.sh` runs the offline checks.
@@ -185,6 +194,16 @@ Checked here (Linux container, no Processing / openFrameworks / Cinder SDK, no d
 - nannou: `cargo check` of `examples/nannou/nannou_sketch` against the real crates
   (nannou 0.20.0, bevy 0.19.1, rustc 1.97) passed on 2026-12-12 (run with
   `CHECK_NANNOU=1 scripts/check_examples.sh`; skipped by default because it downloads Bevy).
+- nannou **render** `examples/nannou/nannou_render` (2026-12-16): built with nannou 0.20.0 / Bevy
+  0.19 / rustc 1.97 and run under Xvfb on Mesa 25.2 lavapipe (Vulkan, llvmpipe). 14 checks in
+  `check_nannou.py` pass: 640x480 screenshot; background `Color::srgb(0.04,0.04,0.06)` comes back as
+  exactly (10,10,15), so no tonemapping touches 2D draws; the four calibration squares land where
+  origin-at-centre, +y-up predicts (red at nannou (200,150) is pixel (520,90)); the spiral's outer
+  radius is 225 px against 220.3 + dot radius predicted; four dot centres match a
+  `colorsys` HSL model within 1/255; 599 separate dots out of 600; seed 7 twice gives identical
+  pixels and seed 8 differs (`gallery/native-frameworks/nannou_phyllotaxis.png`). The checker runs
+  it when `CHECK_NANNOU=1` or a build is cached. Animation timing, audio, egui and macOS/Windows are
+  untested.
 - py5 `examples/py5/flow_field.py`: rendered with py5 0.10.12a0, OpenJDK 21 under xvfb on
   2026-12-13; the checker renders it twice with seed 7 and requires identical pixels and a
   non-blank image (`gallery/native-frameworks/py5_flow_field.png`). SVG/PDF export from py5,

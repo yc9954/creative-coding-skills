@@ -34,7 +34,7 @@ Status words used below:
 | Godot | web-3d-engines-and-dcc | partial (Godot 3.5 MultiMesh + shader port run under xvfb with GLES3 and measured; the Godot 4 example and export not run) |
 | PlayCanvas | web-3d-engines-and-dcc | partial |
 | hg_sdf | glsl-shaders | partial (same SDF operators written from scratch, hg_sdf itself not vendored) |
-| nannou | native-frameworks | reference (Rust source, not built) |
+| nannou | native-frameworks | verified (nannou_render built with 0.20/Bevy, rendered headless on lavapipe Vulkan, 14 pixel checks; opt-in in verify because the first build is long) |
 | thi.ng | web-2d-and-cad | partial (@thi.ng/geom + @thi.ng/random poster run in Node, areas checked against closed forms; other umbrella packages notes only) |
 | PixelKit | native-frameworks | partial (archived Swift library; its PIX chain model, operators and y-up coordinates run in our NumPy engine, PixelKit itself untested) |
 | OPENRNDR | native-frameworks | verified (Kotlin/Gradle project built, rendered under xvfb, same seed gives identical pixels) |

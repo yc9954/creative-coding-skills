@@ -14,6 +14,24 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: nannou 0.20 built and rendered headless on software Vulkan (native-frameworks)
+- Gap taken: nannou, the next runnable candidate from the Arduino entry; the row was "reference, not built".
+- `examples/nannou/nannou_render/` is a new sketch (phyllotaxis of 600 dots plus four calibration squares).
+  Built with nannou 0.20.0 / Bevy 0.19 / rustc 1.97 (about 450 crates, ~25 min on 4 cores), run under Xvfb;
+  Bevy picked Mesa lavapipe (llvmpipe) through Vulkan. `save_screenshot` at frame 5, `app.quit()` at 30.
+- `check_nannou.py` (14 checks): background srgb(0.04,0.04,0.06) is exactly (10,10,15), so no tonemapping
+  on 2D draws; squares confirm origin at centre and +y up; outer radius 225 px (220.3 + dot predicted);
+  four dot colours match an HSL model within 1/255; 599 dots; seed 7 twice identical, seed 8 differs.
+- Found on the way: 0.20 has no `rgb()`/`hsl()` free functions; colours are Bevy's `Color::srgb` and
+  `Color::hsl` with hue in degrees. Noted in SKILL.md.
+- Untested: animation timing, audio, egui, macOS/Windows. The verify step runs only with CHECK_NANNOU=1
+  or a cached build, because a fresh build is longer than the whole suite.
+- Sources: nannou 0.20.0 and bevy_color 0.19 crate sources read locally (plus the nannou guide pages already listed).
+- Coverage: nannou row reference -> verified.
+- Next in the gap queue: real-browser rendering stays blocked; openFrameworks needs Alex's OK for its
+  release tarball; Overtone needs Clojars; next runnable candidates are FastLED via PlatformIO if its
+  registry is reachable, then refreshing thin rows (Phaser, PlayCanvas) whose examples already go further.
+
 ## 2026-12-16: An Arduino sketch compiled for Uno and run in simavr (physical-computing)
 - Gap taken: Overtone was next, but its library comes from Clojars, which this environment's network
   doesn't reach (Maven got a 403 from the proxy); it stays a snippet. Processing Sound is only on GitHub

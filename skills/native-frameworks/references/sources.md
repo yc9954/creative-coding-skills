@@ -44,6 +44,10 @@
 - https://raw.githubusercontent.com/nannou-org/nannou/master/guide/src/getting_started/create_a_project.md — guide template code (simple_window, view with Entity).
 - https://raw.githubusercontent.com/nannou-org/nannou/master/examples/templates/template_app.rs — app template used for examples/nannou.
 - https://index.crates.io/na/nn/nannou — published versions (0.18.1, 0.19.0, 0.20.0) and 0.20's Bevy dependency.
+- nannou 0.20.0 crate source in the local cargo registry (`src/context.rs`: `Window::save_screenshot`,
+  `App::quit`, `App::elapsed_frames`; `src/prelude.rs`: colour re-exports) — read 2026-12-16 for nannou_render.
+- bevy_color 0.19 crate source in the local cargo registry (`src/color.rs`: `Color::srgb`, `Color::hsl` with hue in
+  degrees 0..360) — read 2026-12-16.
 
 ## Engines
 - https://docs.unity.com/en-us/engine/6000.6/manual/visual-effects/vfxgraph.md — VFX Graph: GPU particles, package, property binders.
