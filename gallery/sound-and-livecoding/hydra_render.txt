@@ -5,5 +5,5 @@ OK   combine on (0.8,0.4,0.2) and (0.2,0.6,0.4), each within 1/255 of its formul
 OK   src(o0).mult(0.9) feedback from white: after 80 frames the pixel is 4/255, not 0.056; rounding to 8 bits each frame predicts every frame within 1 (stalls at 5), frames 1-6 230,207,186,167,150,135
 OK   render() shows all four outputs: top-left o0, top-right o2, bottom-left o1, bottom-right o3
 OK   sketch (osc.kaleid.mult(shape).modulate(noise) blended with src(o0) feedback, 90 frames at 30 fps): 60.5 % lit, 52 brightness levels; second run identical
-wrote /home/user/creative-coding-skills/gallery/sound-and-livecoding/hydra_render.png
+wrote hydra_render.png
 ALL HYDRA RENDER CHECKS PASSED

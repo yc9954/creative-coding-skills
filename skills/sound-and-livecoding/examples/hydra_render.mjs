@@ -150,6 +150,6 @@ const { createCanvas } = require('canvas');
 const cv = createCanvas(g1.GW, g1.GH), cx = cv.getContext('2d'), img = cx.createImageData(g1.GW, g1.GH);
 img.data.set(g1.px); for (let i = 3; i < img.data.length; i += 4) img.data[i] = 255; cx.putImageData(img, 0, 0);
 fs.writeFileSync(path.join(OUT, 'hydra_render.png'), cv.toBuffer('image/png'));
-console.log('wrote', path.join(OUT, 'hydra_render.png'));
+console.log('wrote hydra_render.png');
 console.log(fails ? `${fails} HYDRA RENDER CHECKS FAILED` : 'ALL HYDRA RENDER CHECKS PASSED');
 process.exit(fails ? 1 : 0);
