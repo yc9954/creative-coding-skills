@@ -1,0 +1,12 @@
+[package]
+name = "glicol-render"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Renders Glicol code offline with the glicol crate and writes raw float samples for measurement"
+
+[dependencies]
+glicol = "=0.13.5"
+
+[profile.release]
+opt-level = 3

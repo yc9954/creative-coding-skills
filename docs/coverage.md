@@ -78,7 +78,7 @@ Status words used below:
 | handel | sound-and-livecoding | verified (example run through handel-pl in Node to .mid, notes checked; browser playback untested) |
 | Overtone | visual-programming-and-av-tools | reference (snippet) |
 | Melrose | sound-and-livecoding | verified (example exported headlessly to .mid with melrose as a Go library, 21 notes checked) |
-| Glicol | visual-programming-and-av-tools | reference (snippet) |
+| Glicol | visual-programming-and-av-tools | verified (glicol crate 0.13.5 rendered offline in Rust, 23 checks: pitch, lpf, bar-line edit with no click, parse-error fallback, seq timing, choose model, the snippet; browser playback untested) |
 | Tone.js / Web Audio | sound-and-livecoding | verified (offline render) |
 
 ### Web programming libraries

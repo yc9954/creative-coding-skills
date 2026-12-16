@@ -55,3 +55,15 @@ The interpreter was written for this repo from these rules; no Orca code is copi
 - https://msp.ucsd.edu/Pd_documentation/x3.htm — the Pd manual's chapter on running Pd: command-line flags (-nogui, -batch, -nosound, -noprefs, -stderr) and how messages are scheduled against DSP blocks.
 - https://github.com/zepadovani/pd-python_NRT — an example of driving Pd in batch (non-realtime) mode from Python and recording to a file; read for the approach only, no code copied.
 - Not from a page: inlet/outlet counts (loadbang, route with 1 and 2 selectors and the rest of pdpatch.py's table), the "connection failed" log line, comment numbering and block-start timing of delayed messages were seen directly with the Ubuntu puredata-core 0.54.1 package (installed with apt-get).
+
+## Glicol (2026-12-16)
+- https://github.com/chaosprint/glicol -- README: edits update the graph with an LCS diff, "previous music
+  will continue" after an error, seq divides a bar by spaces with `_` rests, choose weights by repetition,
+  glicol_synth runs on web/desktop/VST/Bela, MIT.
+- glicol 0.13.5 crate source (cargo registry, local): Engine API (set_sr, set_bpm, set_seed,
+  update_with_code, next_block returning an error code), the bar-line check before applying an update.
+- glicol_synth 0.13.5 crate source (local): seq.rs (ratio on the step sample, speed input), choose.rs (one
+  pick per block from dasp noise), sawsynth (pitch times 261.63, EnvPerc). LICENSE: MIT, Qichao Lan.
+- dasp_signal 0.11.0 crate source (local): Noise, the 1-D integer hash (primes 15731, 789221, 1376312589),
+  seed incremented per call. MIT OR Apache-2.0.
+

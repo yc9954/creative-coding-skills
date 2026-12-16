@@ -1,0 +1,7 @@
+// gallery piece: a seeded melody from choose, a kick, and a saw pad under a slowly swept low-pass
+~mel: seq ~n _ ~n ~n _ ~n _ ~n >> sawsynth 0.004 0.18
+~n: choose 72 74 76 79 81 84
+~kick: seq 36 _ _ _ 36 _ _ _ >> sawsynth 0.001 0.12
+~pad: saw 110 >> lpf ~cut 3.0 >> mul 0.25
+~cut: sin 0.125 >> mul 500 >> add 800
+o: mix ~mel ~kick ~pad >> mul 0.22 >> plate 0.1

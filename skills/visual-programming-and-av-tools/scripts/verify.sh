@@ -8,6 +8,9 @@
 # clicks from two shreds, note onsets per voice, pitch and seeded determinism, and, when `pd` is installed
 # (apt-get install --no-install-recommends puredata-core), checks pdpatch.py's inlet/outlet table against Pd
 # itself and runs the generated OSC synth patch in Pd (batch mode recorded with tabwrite~, plus a real UDP run).
+# When `cargo` is installed (https://rustup.rs), builds the glicol crate's engine into a small offline renderer and checks
+# pitch, low-pass, an edit landing on the bar line without a click, the parse-error fallback, seq timing and pitch,
+# and choose against a model of its block-hash noise.
 # Usage: bash scripts/verify.sh [outdir]   (default <repo>/gallery/visual-programming-and-av-tools)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
@@ -66,6 +69,12 @@ if command -v chuck >/dev/null; then
   [ "${PIPESTATUS[0]}" -eq 0 ]
   python3 "$ROOT/scripts/check_image.py" "$OUT/chuck_polyrhythm.png"
 else echo "SKIPPED ChucK (chuck not installed; apt-get install chuck)"; fi
+echo "== Glicol (examples/livecoding/glicol: the glicol crate rendered offline, audio measured)"
+if command -v cargo >/dev/null || [ -x "$HOME/.cargo/bin/cargo" ]; then
+  examples/livecoding/glicol/run_glicol.sh "$OUT/glicol_piece.png" 2>&1 | grep -v -e RuntimeWarning -e "Z = 10"
+  [ "${PIPESTATUS[0]}" -eq 0 ]
+  python3 "$ROOT/scripts/check_image.py" "$OUT/glicol_piece.png"
+else echo "SKIPPED Glicol (cargo not installed; https://rustup.rs)"; fi
 echo "== Pd in Pd itself (IO table vs Pd, generated patch run in batch mode and over UDP)"
 if command -v pd >/dev/null; then
   python3 -I scripts/check_pd.py --png "$OUT/pd_osc_synth_run.png" 2>&1 | grep -v -e RuntimeWarning
@@ -73,5 +82,5 @@ if command -v pd >/dev/null; then
   python3 "$ROOT/scripts/check_image.py" "$OUT/pd_osc_synth_run.png"
 else echo "SKIPPED Pd run (pd not installed; apt-get install --no-install-recommends puredata-core)"; fi
 rm -rf "$TMP"
-echo "SKIPPED the Pd patch with real audio output and a GUI, the eternal web app, ISF in a VJ host, the Orca app itself, and the other examples/livecoding snippets except Csound and ChucK (not installed here), and ChucK with real-time audio"
+echo "SKIPPED the Pd patch with real audio output and a GUI, the eternal web app, ISF in a VJ host, the Orca app itself, and the other examples/livecoding snippets except Csound, ChucK and Glicol (not installed here), Glicol in the browser (glicol.org) with real-time audio, and ChucK with real-time audio"
 echo "verify: ALL PASSED"

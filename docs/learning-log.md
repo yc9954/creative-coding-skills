@@ -14,6 +14,24 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: Glicol engine rendered offline in Rust and measured (visual-programming-and-av-tools)
+- Gap taken: Glicol was a snippet only. The `glicol` crate 0.13.5 (crates.io, MIT) is the engine behind
+  glicol.org; `examples/livecoding/glicol/` wraps it in a small renderer (Engine::<128>, raw f32 out, an
+  optional second file handed over mid-run like Ctrl-Enter) and `check_glicol.py` measures 23 things.
+- Read in the crate source and confirmed in audio: an edit is applied only when the next 128-sample block
+  crosses a bar line (handed over at 0.70 s, heard at 1.9999 s at 120 bpm), phase-continuous with no click;
+  a parse error returns code 1 and the old sound plays on (the README says "previous music will continue").
+- `seq` sends 2^((midi-60)/12) on the step's sample and sawsynth multiplies by 261.63 Hz: onsets within 4 ms,
+  pitches exact. `choose` picks per block from dasp's integer hash noise (seed + block index); a model of it
+  predicts 16/16 notes for seeds 2026 and 7, and explains a run of ten C4s with seed 2026. The skill's
+  `glicol.glicol` snippet now runs too (440 Hz, envelope 0.2..0.8 at 1 Hz).
+- Untested: glicol.org in a browser with real-time audio, the npm/wasm build, VST and Bela builds.
+- Sources: github.com/chaosprint/glicol README; glicol 0.13.5, glicol_synth 0.13.5 and dasp_signal 0.11.0
+  crate sources and LICENSE files read locally from cargo's registry.
+- Coverage: Glicol row -> verified.
+- Next in the gap queue: real-browser rendering stays blocked; openFrameworks needs Alex's OK to build from
+  its release tarball; next runnable candidates are Overtone (Clojars) and Processing Sound.
+
 ## 2026-12-16: TidalCycles pattern engine run and compared with Strudel (sound-and-livecoding)
 - Gap taken: openFrameworks was next, but building it means running a release tarball from outside an
   official package registry, which the routine doesn't allow; it stays at "example source, not built".

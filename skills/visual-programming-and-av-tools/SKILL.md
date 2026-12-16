@@ -41,6 +41,9 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
    over steps and calls `schedule`), so the score is one line. ChucK also runs without a sound card:
    `chuck --silent --srate:44100 polyrhythm.ck:out.wav:7` (`file.ck:arg:arg` passes arguments, read with
    `me.arg(i)`); `examples/livecoding/chuck/polyrhythm.ck` records `dac => WvOut w => blackhole`.
+   Glicol code runs outside the browser through the `glicol` Rust crate:
+   `examples/livecoding/glicol/run_glicol.sh out.png` builds `glicol-render` (needs cargo) and checks the scenes;
+   `glicol-render out.f32 8 120 2026 scenes/piece.glicol` renders any .glicol file to raw stereo floats.
 
 ## Core patterns
 - ISF generator skeleton: JSON header → `void main(){ vec2 uv = isf_FragNormCoord; ... gl_FragColor = ...; }`.
@@ -65,6 +68,12 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
   amplitude amp*|J_k(ndx)|; `seed N` (N != 0) fixes `random`; `--omacro:NAME=VAL` / `--smacro:NAME=VAL`
   set orchestra / score macros from the command line, and `#ifdef` in the score picks a test section.
   `prints` lines in the log are an easy way to check generated events against the audio.
+- Glicol: `name: node args >> node args` chains, `~name` chains are references used as inputs, `o:` is heard.
+  An edit (or `update_with_code` in Rust) is diffed into the running graph but only applied at the next bar
+  line (240/bpm s), so live edits stay in time and switch without a click; code that fails to parse is
+  refused and the old graph keeps playing. `seq` splits a bar by spaces (`_` rests) and sends a pitch ratio
+  2^((midi-60)/12) on the step's sample, which `sawsynth`/`squsynth` multiply by 261.63 Hz. `choose`
+  picks a new item every 128-sample block (repeat an item to weight it); `set_seed` makes it repeatable.
 - ChucK: each `spork ~ f()` is a shred with its own clock; `step => now` suspends it until then, and the
   VM interleaves shreds sample-exactly, so two loops of 0.4 s and 0.3 s stay a 3-against-4 polyrhythm with
   no shared clock. `Math.srandom(seed)` fixes `Math.random2`; `<<< "NOTE", (now/samp)$int >>>` prints the
@@ -91,7 +100,7 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
 
 ## Where to look next
 - references/isf.md, references/tools.md, references/frame-sharing.md, references/sources.md
-- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/livecoding/ (orca_grid.py, melody.orca, csound/euclid_fm.csd + check_csound.py, chuck/polyrhythm.ck + check_chuck.py),
+- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/livecoding/ (orca_grid.py, melody.orca, csound/euclid_fm.csd + check_csound.py, chuck/polyrhythm.ck + check_chuck.py, glicol/ renderer + scenes + check_glicol.py),
   examples/dataflow/ (graph.py engine, nodes.py, av_patch.json, run_patch.py)
 
 ## Verification status
@@ -131,9 +140,19 @@ Verified headlessly by `scripts/verify.sh`:
   band has one onset per note 27 to 50 samples after it (2 ms attack), the half-step-shifted grid matches 0;
   21/21 pitch peaks; seed 7 twice is byte-identical, seed 8 keeps the rhythm. `gallery/.../chuck_polyrhythm.png`.
 
+- Glicol 0.13.5 (the `glicol` crate from crates.io, MIT, added 2026-12-16): `examples/livecoding/glicol/` builds a
+  small renderer on the engine (no audio device) and `check_glicol.py` measures it: `sin 440 >> mul 0.5` is
+  440.00 Hz at 0.5000; `lpf 400.0 1.0` cuts a 220 Hz saw's 10th harmonic by 32 dB and the fundamental by 1.5 dB.
+  An edit handed over at 0.70 s keeps 440 Hz until the 2.0 s bar line and switches at 1.9999 s with no bigger
+  sample step than anywhere else (no click); a typo (`mull`) returns error 1 and the old sound plays on, as the
+  README says. `seq 60 _ 67 _ 72 _ _ 64` onsets within 4 ms of 0, 1/4, 1/2, 7/8 of the bar at 261.6/392.0/523.3/
+  329.6 Hz. `choose` draws once per 128-sample block from a hashed counter; a 10-line model of that predicts
+  16/16 notes for two seeds (and why seed 2026 plays ten C4s in a row). The skill's `glicol.glicol` snippet:
+  440 Hz, envelope 0.200..0.800 at 1 Hz. Spectrogram: `gallery/visual-programming-and-av-tools/glicol_piece.png`.
+
 Untested: the Orca app (desktop or web) and real MIDI output from it, and operators R `%` `!` `?` `;` `=` `$`
 (refused by the interpreter); the eternal web app itself (its graphs, Tone.js and three.js nodes); the ISF files inside VDMX/Resolume or any ISF host, the .pd patch with a sound card and in the Pd GUI,
 objects outside the 12 checked in pdpatch.py's table, Max .maxpat generation (described only), every
-snippet in examples/livecoding except Csound and chuck/ (TidalCycles, Sonic Pi, Glicol, Overtone, the ChucK
+snippet in examples/livecoding except Csound, chuck/ and glicol/ (TidalCycles, Sonic Pi, Overtone, the ChucK
 `beeps.ck` loop; none are installed or it never ends), Csound's realtime audio/MIDI and its CsoundQt/Cabbage
-front ends, ChucK with a sound card, miniAudicle, chugins, Chunity and WebChucK, Syphon/Spout/NDI, and every commercial app named in references/tools.md.
+front ends, ChucK with a sound card, Glicol in the browser (glicol.org) with real-time audio and its VST/Bela builds, miniAudicle, chugins, Chunity and WebChucK, Syphon/Spout/NDI, and every commercial app named in references/tools.md.

@@ -1,0 +1,2 @@
+o: seq ~a ~a ~a ~a ~a ~a ~a ~a >> sawsynth 0.005 0.08 >> mul 0.5
+~a: choose 60 62 64 67 69 72
