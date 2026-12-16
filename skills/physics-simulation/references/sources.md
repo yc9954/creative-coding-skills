@@ -18,6 +18,11 @@
 - https://github.com/terkelg/awesome-creative-coding — list that names Oimo.js and Ammo.js among creative-coding physics libraries.
 - Local: npm package matter-js@0.20.0 run headless in Node 22 (examples/matter_stack.mjs).
 - Local: npm package phaser@4.3.0 (MIT): README.md, LICENSE.md, src/core/CreateRenderer.js (HEADLESS returns before any renderer), src/core/Game.js (`step`, `headlessStep`), src/physics/arcade/World.js (`update`, fixed `fps` accumulator), src/device/Features.js (`Features.canvas` test), and its bundled skills/physics-arcade/SKILL.md (Phaser 4 Arcade API: groups, colliders, `setCircle`, static bodies).
+- Local: phaser@4.3.0 src/device/Features.js (`testWebGL` needs `window.WebGLRenderingContext` and a context),
+  src/renderer/webgl/WebGLRenderer.js (`getContext('webgl', contextCreation)`, `setExtensions`: VAO and
+  instancing extensions mapped only when `gl instanceof WebGLRenderingContext`), src/gameobjects/components/FilterList.js
+  and src/filters/Pixelate.js (`addPixelate(amount)`, cell size 2 + amount); npm package gl@8.1.6 (headless-gl,
+  supported extensions listed from a live context).
 - Local: npm package jsdom@31.3.0 README, "Canvas support" (uses `@napi-rs/canvas` 1.x as its canvas and image backend).
 
 ## Oimo.js and Ammo.js run (2026-12-15)

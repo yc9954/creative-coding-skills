@@ -14,6 +14,23 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: Phaser 4's WebGL renderer run headless and compared with its Canvas renderer (physics-simulation)
+- Gap taken: the queue holds only blocked items, so this run took a thin row that runs here: Phaser's
+  WebGLRenderer was listed as untested.
+- `scripts/phaser-node.mjs` takes `setupPhaser({ createGL })`: jsdom canvases hand Phaser a headless-gl
+  (WebGL 1) context. `examples/phaser_webgl.mjs` renders one Arcade scene (60 balls, bars, a tinted
+  sprite) with both renderers and a Pixelate camera filter; `gallery/physics-simulation/phaser_webgl.png`.
+- Checked: physics state bit-identical under both renderers; 98.48 % of pixels within 8 levels, background
+  and ball centres equal; WebGL tint exact, Canvas draws the tinted sprite white; second WebGL run
+  byte-identical; Pixelate makes 555/555 edge cells single-coloured with the mean colour kept.
+- Found on the way: `window.WebGLRenderingContext` must be headless-gl's real class, or Phaser skips its
+  VAO mapping and crashes on `gl.bindVertexArray`; headless-gl needs an X display (xvfb-run).
+- Untested: Phaser in a real browser, WebGL 2 contexts, Matter physics inside Phaser.
+- Sources: phaser 4.3.0 and gl 8.1.6 package sources read locally.
+- Coverage: Phaser row moved from partial to verified.
+- Next in the gap queue: real-browser rendering stays blocked; openFrameworks needs Alex's OK; the next run
+  takes another thin partial row that runs here (Matter inside Phaser is a candidate).
+
 ## 2026-12-16: Offline Tesseract.js OCR checked against a poster with known words (creative-ml)
 - Gap taken: only blocked items are left in the queue, so this run picked a thin partial row that runs here:
   Tesseract.js was listed in creative-ml but untested.

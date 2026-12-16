@@ -63,3 +63,19 @@ console.log(body.translation());
 - Read pixels with `game.canvas.getContext('2d').getImageData(...)`; save with `game.canvas.toDataURL()`.
 - `seed: ['...']` in the game config seeds `Phaser.Math.RND`; with a fixed step the physics is repeatable,
   and the CANVAS and HEADLESS runs give the same positions.
+
+## Phaser 4 WebGLRenderer in Node (examples/phaser_webgl.mjs)
+- `setupPhaser({ createGL })` with headless-gl (`gl` 8.1.6, WebGL 1) patches jsdom's
+  `HTMLCanvasElement.prototype.getContext('webgl')` to return a headless-gl context of the canvas's size,
+  before Phaser is imported: `Features.webGL` is tested once at import time.
+- `window.WebGLRenderingContext` must be headless-gl's own class (take `createGL(1,1).constructor`). With a
+  dummy function `Features.webGL` passes, but `setExtensions` skips its `gl instanceof WebGLRenderingContext`
+  branch that copies `OES_vertex_array_object` and `ANGLE_instanced_arrays` onto the context, and the first
+  frame dies with `gl.bindVertexArray is not a function`.
+- headless-gl needs an X display: run under `xvfb-run -a` (the example re-runs itself). Pass
+  `preserveDrawingBuffer: true`, step, then `game.renderer.gl.readPixels` (rows bottom-up). Give the game its
+  final size: headless-gl's buffer does not follow later `canvas.width` changes.
+- Measured: same Arcade scene under both renderers, bit-identical physics state; 98.5 % of pixels within 8
+  levels (edges antialias differently), mean diff 1.7 levels; ball centres and background identical.
+  `setTint` works in WebGL (white x 0xff4060 = 255,64,96) but the CanvasRenderer draws images untinted.
+  Filters are WebGL-only: `camera.filters.internal.addPixelate(6)` gives 8 px cells aligned to the top-left.
