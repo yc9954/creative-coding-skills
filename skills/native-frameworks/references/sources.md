@@ -7,6 +7,8 @@
 - https://discourse.processing.org/t/processing-4-processing-java-binary/47498/9 — plain javac/java route against core-4.4.10.jar and natives.
 - https://processing.org/reference/libraries/pdf/index.html — PDF renderer, beginRecord, nextPage, beginRaw, createGraphics+dispose, textMode(SHAPE).
 - https://processing.org/reference/libraries/svg/index.html — SVG renderer, exit() requirement, last-frame-only, no pixel ops.
+- https://processing.org/reference/camera_ — default camera(width/2.0, height/2.0, (height/2.0) / tan(PI*30.0 / 180.0), width/2.0, height/2.0, 0, 0, 1, 0) (opened 2026-12-16).
+- https://processing.org/reference/perspective_ — default perspective(PI/3.0, width/height, cameraZ/10.0, cameraZ*10.0) with cameraZ = (height/2.0) / tan(PI*60.0/360.0) (opened 2026-12-16).
 - https://processing.org/reference/settings_ — settings() is for code outside the PDE (e.g. Eclipse) to hold size() and smooth() (opened 2026-12-16).
 - https://GitHub.com/processing/processing/wiki/Changes-in-3.0 — without the preprocessor move size(), fullScreen(), smooth(), noSmooth(), pixelDensity() into settings(); PApplet no longer extends Applet (opened 2026-12-16).
 - https://processing.org/reference/blendmode_ — blend mode formulas, e.g. ADD = min(A*factor + B, 255), BLEND is the default (opened 2026-12-16).

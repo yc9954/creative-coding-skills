@@ -22,6 +22,9 @@
 #                          sketches run: HeadlessSVG writes concentric.svg (60 rings); FlowFieldExport
 #                          runs with P2D (JOGL natives, xvfb) and a generated harness presses s, p, v:
 #                          PNG twice identical, SVG with 900 paths, valid PDF
+#   9. Processing P3D   -> javac P3DChecks.java, run with JOGL natives under xvfb: 7 checks (flat fill,
+#                          documented default camera/perspective via screenX/Y, ortho, depth test and
+#                          DISABLE_DEPTH_TEST, lights shading, PShape group, deterministic poster)
 #   C++ (openFrameworks) is NOT compiled: it needs the oF headers/libs.
 set -u
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -171,6 +174,27 @@ print(('OK  ' if ok else 'FAIL') + ' FlowFieldExport.pde ran (P2D): PNG', a.size
 sys.exit(0 if ok else 1)" "$tmp"; then
       cp "$tmp/ffa/export/flowfield-42.png" "$gal/processing_pde_flowfield.png"
     else echo "FAIL FlowFieldExport.pde run"; status=1; fi
+  fi
+  rm -rf "$tmp"
+fi
+
+echo "== 9. Processing P3D (javac P3DChecks.java + run with JOGL under xvfb)"
+natives="${PROCESSING_NATIVES:-${jars:+$jars/../natives/linux-amd64}}"
+if [ -z "$jars" ] || [ ! -f "$jars/core.jar" ] || [ -z "$natives" ] || [ ! -d "$natives" ] || ! command -v javac >/dev/null \
+   || { [ -z "${DISPLAY:-}" ] && ! command -v xvfb-run >/dev/null; }; then
+  echo "SKIPPED Processing P3D (needs core.jar + JOGL jars and natives, javac, and a display or xvfb-run)"
+else
+  tmp=$(mktemp -d)
+  if javac -d "$tmp/cls" -cp "$jars/core.jar" "$here/examples/processing/HeadlessJava/P3DChecks.java" >"$tmp/build.log" 2>&1 \
+     && timeout 180 "${run[@]}" java -Djava.library.path="$natives" -cp "$jars/core.jar:$jars/jogl-all.jar:$jars/gluegen-rt.jar:$tmp/cls" \
+          P3DChecks "$tmp/out" >"$tmp/run.log" 2>&1 \
+     && grep -q '^ALL OK' "$tmp/run.log" \
+     && python3 "$here/../../scripts/check_image.py" "$tmp/out/processing-p3d-lattice.png"; then
+    grep -E '^PASS' "$tmp/run.log" | sed 's/^/     /'
+    cp "$tmp/out/processing-p3d-lattice.png" "$gal/processing_p3d_lattice.png"
+    echo "OK   Processing P3DChecks.java: $(grep -c '^PASS' "$tmp/run.log") checks pass"
+  else
+    grep -vE 'JAVA_TOOL|^\s+at |X11Util|libEGL' "$tmp/build.log" "$tmp/run.log" 2>/dev/null | tail -12; echo "FAIL Processing P3DChecks.java"; status=1
   fi
   rm -rf "$tmp"
 fi

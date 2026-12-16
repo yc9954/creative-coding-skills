@@ -85,6 +85,19 @@ xvfb-run -a java -Djava.library.path=<natives/linux-amd64> \
   both (`py5/jars/`, `py5/natives/<platform>/`). Under xvfb Mesa prints DRI3 warnings; P2D still
   rendered and gave identical pixels across runs here.
 
+## P3D (run here)
+- Default camera (camera() reference): `camera(width/2, height/2, (height/2)/tan(PI*30/180),
+  width/2, height/2, 0, 0, 1, 0)`; default `perspective(PI/3, width/height, cameraZ/10,
+  cameraZ*10)`. Consequence, measured: at z = 0 one unit is one pixel (screenX(x, y, 0) = x),
+  and a point at z = cameraZ/2 (halfway to the eye) sits twice as far from the centre.
+- `ortho()` drops the z dependence; `hint(DISABLE_DEPTH_TEST)` makes draw order decide
+  (useful for HUD overlays), `hint(ENABLE_DEPTH_TEST)` restores it.
+- `lights()` (ambient + a frontal directional) can saturate at the full fill colour in the
+  middle of a sphere; shading shows towards the rim. `noLights()` gives flat colour, exact for
+  faces at z = 0.
+- `createShape(GROUP)` + `addChild(createShape(BOX, s))` keeps one retained shape you draw
+  with a single `shape()` call. Example: `examples/processing/HeadlessJava/P3DChecks.java`.
+
 ## Plain Java against core.jar (run here)
 ```
 javac -cp core.jar HeadlessChecks.java

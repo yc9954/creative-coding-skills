@@ -14,6 +14,25 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: Processing P3D checked against its documented camera (native-frameworks)
+
+- P3D was untested. Read the camera() and perspective() reference pages, then wrote
+  `examples/processing/HeadlessJava/P3DChecks.java` (written here) and check_examples.sh step 9; it runs with
+  py5's JOGL jars and natives on Mesa under xvfb. Poster: `gallery/native-frameworks/processing_p3d_lattice.png`
+  (a seeded, lit 13x13 lattice of boxes).
+- Checked (7/7): flat rect keeps its exact fill; default camera maps z=0 one unit to one pixel and doubles the
+  offset at z = cameraZ/2 (259.8 for height 600), as the documented eye distance (h/2)/tan(PI/6) predicts;
+  ortho() removes the z dependence; depth test independent of draw order, DISABLE_DEPTH_TEST makes the last
+  draw win; lights() shades a sphere (centre 220, near the rim 199) vs flat 220 without; a 12-box PShape group;
+  identical poster across two renders.
+- Learned: my first guess for the lights check (a large spread inside the disc) was wrong: lights() saturates
+  at the fill colour over the middle of the sphere and only darkens close to the rim, so the check compares
+  the centre with a rim pixel.
+- Untested: P3D shaders (PShader), textures, OBJ loading, retina pixelDensity(2).
+- Coverage: Processing row extended with P3D.
+- Next in the gap queue: real-browser rendering stays blocked; next runnable candidates are Sonic Pi (apt),
+  openFrameworks, Processing PShader through the same route.
+
 ## 2026-12-16: the .pde sketches type-checked and run, P2D included (native-frameworks)
 
 - The two `.pde` examples were only syntax-parsed: a typo such as `circel(...)` passed. Added

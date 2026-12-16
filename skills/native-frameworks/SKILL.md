@@ -153,6 +153,14 @@ Checked here (Linux container, no Processing / openFrameworks / Cinder SDK, no d
   (`gallery/native-frameworks/processing_pde_flowfield.png`), the SVG has exactly 900 paths (one
   per line) and the PDF is valid. A deliberate typo (`circel(...)`) passes the parse-only check
   but fails javac after PdeBuild.
+- Processing **P3D** `examples/processing/HeadlessJava/P3DChecks.java`: run with py5's JOGL
+  jars and natives on Mesa under xvfb (2026-12-16). 7 checks pass: a flat rect keeps its exact
+  fill; the documented default camera (eye z = (height/2)/tan(PI/6)) maps z=0 1:1 and doubles
+  offsets at z = cameraZ/2 (screenX/Y); `ortho()` removes the z dependence; the nearer square
+  wins in either draw order and `hint(DISABLE_DEPTH_TEST)` lets the last one win; `lights()`
+  shades a sphere (centre 220, near the rim 199) while `noLights()` stays flat 220; a
+  `createShape(GROUP)` of 12 boxes draws all 12; the lit lattice poster renders identically
+  twice (`gallery/native-frameworks/processing_p3d_lattice.png`).
 - Processing plain Java `examples/processing/HeadlessJava/HeadlessChecks.java` (a `PApplet`
   subclass): compiled with javac against the real `core.jar` that py5 0.10.12a0 bundles and run
   on OpenJDK 21 under xvfb on 2026-12-16 (default JAVA2D renderer). 11 checks pass: exact
@@ -182,7 +190,8 @@ Checked here (Linux container, no Processing / openFrameworks / Cinder SDK, no d
   checker renders `gallery/native-frameworks/graphics_chain.png` and requires it non-blank.
   AsyncGraphics and PixelKit themselves are untested (no Swift or Metal here).
 - **Untested**: the Processing PDE itself and its real preprocessor (PdeBuild covers only the
-  rewrites listed above, not static-mode sketches); P3D; `processing cli`; live interaction
+  rewrites listed above, not static-mode sketches); P3D shaders, textures and
+  `PShape` OBJ loading; `processing cli`; live interaction
   beyond the scripted key presses. The openFrameworks C++ (`ofApp.h/.cpp`, `main.cpp`) was not compiled (needs
   the oF SDK) and the Cinder snippet was not compiled, so their runtime behaviour, visuals and
   export files are untested. CLI flags were copied from docs/source as
