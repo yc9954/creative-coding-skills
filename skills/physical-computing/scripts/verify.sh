@@ -2,7 +2,8 @@
 # Runs every physical-computing example without hardware: protocol round trips over UDP loopback,
 # byte-layout checks, host-compiled Arduino framing, browser decoder parity, PNG renders, the Puck.js
 # beacon under an Espruino stand-in, Phidgets/libgpiod self-tests, and (when gcc-avr, arduino-mk and libsimavr-dev
-# are installed) sensor_to_serial.ino compiled for an Uno and run in simavr with its serial frames checked.
+# are installed) sensor_to_serial.ino compiled for an Uno and run in simavr with its serial frames checked, and an
+# XOD patch transpiled with xod-cli's libraries, compiled and run the same way (D9 PWM and D13 checked).
 # Usage: bash scripts/verify.sh [outdir]   (default <repo>/gallery/physical-computing)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
@@ -41,5 +42,10 @@ if command -v avr-gcc >/dev/null && [ -f /usr/share/arduino/Arduino.mk ] && [ -f
   [ "${PIPESTATUS[0]}" -eq 0 ]
   python3 "$ROOT/scripts/check_image.py" "$OUT/avr_sim_sensor.png"
 else echo "SKIPPED simulated Uno run (apt-get install gcc-avr avr-libc arduino-core-avr arduino-mk libsimavr-dev)"; fi
+echo "== XOD patch -> C++ (xod-cli libraries) -> Uno firmware -> simavr (D9 PWM and D13 checked)"
+if command -v avr-gcc >/dev/null && command -v node >/dev/null && command -v npm >/dev/null && [ -f /usr/share/arduino/Arduino.mk ] && [ -f /usr/include/simavr/sim_avr.h ]; then
+  xod/sim/run_xod_sim.sh "$OUT/xod_threshold_dimmer.png"
+  python3 "$ROOT/scripts/check_image.py" "$OUT/xod_threshold_dimmer.png"
+else echo "SKIPPED XOD run (needs node/npm plus the simulated-Uno packages above)"; fi
 echo "SKIPPED uploading to a real board, serial_to_leds.ino (FastLED is not packaged in apt here) and real serial ports"
 echo "verify: ALL PASSED"

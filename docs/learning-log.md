@@ -14,6 +14,25 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: XOD patch transpiled, compiled for Uno and run in simavr (physical-computing)
+- Gap taken: XOD (visual dataflow language for Arduino) was a reference row. FastLED via PlatformIO would need
+  PlatformIO's own package servers, which this run didn't try; xod-cli is on npm.
+- `xod/threshold-dimmer/` is a patch written here (A0 -> PWM on D9, A0 > 0.5 -> D13). `xod/tool/transpile.js`
+  uses xod-cli 0.35.3's libraries to make Arduino C++, arduino-mk compiles it for an Uno (2706 bytes) and
+  `xod/sim/sim_xod.c` runs it in simavr with a 0-5-0 V triangle on A0, logging Timer1 and PORTB at each read.
+- `check_xod_sim.py`: D9 matches a float32 model of the generated code for 1856/1856 readings (254 duties);
+  D13 = VAL > 0.5 every time, switching at 2504 mV up and 2499 mV down; truncating, not rounding, the duty
+  is confirmed (the rounding control disagrees 927 times). The pipeline transpiles XOD's own blink example to
+  exactly its fixture C++.
+- Found on the way: `Continuously` runs once per millis() tick (1.024 ms apart), not per loop(); setup()
+  waits 100 ms; `xodc transpile` fails on Node 22 with no detail, and bs-platform must be pinned to 7.1.1.
+- Untested: the XOD IDE, uploading, other boards, `xodc compile` (it downloads arduino-cli).
+- Sources: xod-cli README on Skypack, npm registry metadata, xod-cli and library patch sources read locally.
+- Coverage: XOD row reference -> verified.
+- Next in the gap queue: real-browser rendering stays blocked; openFrameworks needs Alex's OK; Overtone needs
+  Clojars; next runnable candidates are Teensy (arm-none-eabi in apt, core not in a registry, so likely
+  reference) and refreshing thin rows (Phaser, PlayCanvas) whose examples already go further.
+
 ## 2026-12-16: nannou 0.20 built and rendered headless on software Vulkan (native-frameworks)
 - Gap taken: nannou, the next runnable candidate from the Arduino entry; the row was "reference, not built".
 - `examples/nannou/nannou_render/` is a new sketch (phyllotaxis of 600 dots plus four calibration squares).

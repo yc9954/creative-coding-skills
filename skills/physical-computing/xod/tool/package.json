@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "xod-cli (AGPL-3.0, used as a tool, not vendored) for transpiling XOD patches to C++. bs-platform 7.1.1 is pinned because xod-project's compiled code needs bs-platform/lib/js/block.js, which npm otherwise hoists away to 8.x.",
+  "dependencies": {
+    "bs-platform": "7.1.1",
+    "xod-cli": "0.35.3"
+  }
+}

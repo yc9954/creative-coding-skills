@@ -1,0 +1,18 @@
+{
+  "description": "A0 sets the brightness of D9 (PWM) and turns D13 on above half scale. Written for creative-coding-skills.",
+  "links": [
+    { "id": "lnkReadPwm", "output": { "nodeId": "nRead", "pinKey": "SyBtREhlW" }, "input": { "nodeId": "nPwm", "pinKey": "ByXnYHPyb" } },
+    { "id": "lnkReadCmp", "output": { "nodeId": "nRead", "pinKey": "SyBtREhlW" }, "input": { "nodeId": "nGreater", "pinKey": "rJg00Nhe-" } },
+    { "id": "lnkCmpLed", "output": { "nodeId": "nGreater", "pinKey": "B19RYS3lW" }, "input": { "nodeId": "nLed", "pinKey": "HJ6HsEngZ" } }
+  ],
+  "nodes": [
+    { "id": "nRead", "type": "xod/gpio/analog-read", "position": { "units": "slots", "x": 0, "y": 0 },
+      "boundLiterals": { "SkuhqCqym": "A0", "SyKd0E2x-": "Continuously" } },
+    { "id": "nPwm", "type": "xod/gpio/pwm-write", "position": { "units": "slots", "x": 0, "y": 2 },
+      "boundLiterals": { "Syro9C9yQ": "D9", "B14R6TcyQ": "Continuously" } },
+    { "id": "nGreater", "type": "xod/core/greater", "position": { "units": "slots", "x": 2, "y": 1 },
+      "boundLiterals": { "HJbACN3gb": "0.5" } },
+    { "id": "nLed", "type": "xod/gpio/digital-write", "position": { "units": "slots", "x": 2, "y": 2 },
+      "boundLiterals": { "rJjXFA9JQ": "D13", "BygApTqym": "Continuously" } }
+  ]
+}

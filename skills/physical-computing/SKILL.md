@@ -1,6 +1,6 @@
 ---
 name: physical-computing
-description: Connects creative code to the physical world for installations and shows. Arduino, Teensy, ESP32 and Raspberry Pi sensors and outputs, serial framing (COBS, SLIP, CRC), OSC, MIDI and MIDI files, DMX lighting over Art-Net and sACN (E1.31), addressable LED strips and matrices with FastLED, LED pixel mapping and power budgets, sensor smoothing (EMA, 1-euro filter, hysteresis), Web Serial and WebMIDI in the browser, and running an installation for weeks (systemd autostart, watchdog, kiosk). Use when the user mentions Arduino, sensor, LED strip, NeoPixel, WS2812, DMX, lighting console, Art-Net, sACN, OSC, MIDI controller, serial port, Raspberry Pi installation, show control, or Korean terms like 피지컬 컴퓨팅, 아두이노, 라즈베리파이, 센서, LED, 조명, DMX, 인터랙티브 설치, OSC, 미디.
+description: Connects creative code to the physical world for installations and shows. Arduino, Teensy, ESP32 and Raspberry Pi sensors and outputs, serial framing (COBS, SLIP, CRC), OSC, MIDI and MIDI files, DMX lighting over Art-Net and sACN (E1.31), addressable LED strips and matrices with FastLED, LED pixel mapping and power budgets, sensor smoothing (EMA, 1-euro filter, hysteresis), Web Serial and WebMIDI in the browser, and running an installation for weeks (systemd autostart, watchdog, kiosk); testing Arduino firmware and XOD visual patches with no board (simavr). Use when the user mentions Arduino, XOD, sensor, LED strip, NeoPixel, WS2812, DMX, lighting console, Art-Net, sACN, OSC, MIDI controller, serial port, Raspberry Pi installation, show control, or Korean terms like 피지컬 컴퓨팅, 아두이노, 라즈베리파이, 센서, LED, 조명, DMX, 인터랙티브 설치, OSC, 미디.
 ---
 
 # Physical computing
@@ -53,6 +53,13 @@ gamma table, power budget. Copy it into a project as is.
   `ADC_IRQ_OUT_TRIGGER` with millivolts on `ADC_IRQ_ADC0`, and log `UART_IRQ_OUTPUT` bytes with `avr->cycle`
   for exact timing (clear `AVR_UART_FLAG_STDIO` or simavr echoes them). Set `avr->avcc`/`aref` to 5000.
   simavr scales readings by 1023/Vref, one count under a real chip's 1024/Vref near the top of the range.
+- **XOD** (visual dataflow for Arduino): a project is a folder with `project.xod` and `main/patch.xodp`
+  (JSON: nodes with a `type` like `xod/gpio/analog-read`, pin values in `boundLiterals` keyed by the library
+  patch's terminal ids, and `links` from an output pin to an input pin). `xod/threshold-dimmer/` is a small one.
+  `xod/tool/transpile.js` runs xod-cli's own libraries (`npm ci --ignore-scripts` in `xod/tool`) to get a
+  plain Arduino .cpp, which arduino-mk compiles; `xod/sim/run_xod_sim.sh out.png` does all of it and runs the
+  firmware in simavr. Look up terminal ids in `node_modules/xod-cli/bundle/workspace/__lib__/xod/<lib>/<patch>/patch.xodp`
+  (for `greater`, IN1 is the left terminal `rJg00Nhe-`).
 - **MIDI files** for cue tracks: `smf_format0(events)`; read/write real ports with mido + python-rtmidi.
 - **Browser**: `web/webserial.html` reads the same COBS frames with Web Serial and maps a MIDI CC with
   WebMIDI (secure context and a click required; limited browser support).
@@ -65,6 +72,14 @@ gamma table, power budget. Copy it into a project as is.
   (kernel timestamps, debounce) for a button, drives an LED and sends OSC. Find lines with `gpioinfo`.
 
 ## Gotchas
+- XOD's `Continuously` is `setTimeout(ctx, 0)`, and a timeout fires only once `millis()` has moved on, so
+  continuous nodes run once per millis() tick (about 976 times a second on a 16 MHz Uno, measured 1.024 ms
+  apart), not on every `loop()`. The runtime's `setup()` also waits `delay(100)` before the first transaction.
+- XOD's `pwm-write` sends `int(duty * 255)` (truncates; rounding would disagree on half the ramp), and
+  `analogRead` comes out as `count / 1023.`; `analogWrite` of 0 or 255 turns the PWM off and sets the pin.
+- `xodc transpile` from xod-cli 0.35.3 on Node 22 fails with "The error has no formatter" and no detail;
+  calling `xod-fs` `loadProject` and `xod-arduino` `transformProject`/`transpile` directly (what the command
+  does) works and shows real errors. npm hoists bs-platform 8 and breaks xod-project, so pin bs-platform 7.1.1.
 - Never trust a bare threshold on a noisy sensor: it toggles hundreds of times when someone hovers near it
   (313 times vs 28 with hysteresis in `examples/sensor_smoothing.py`).
 - A heavy EMA kills jitter but lags fast moves by seconds; the 1-euro filter keeps both low.
@@ -88,6 +103,8 @@ gamma table, power budget. Copy it into a project as is.
 - puck/: `sensor_beacon.js` (Espruino script for Puck.js).
 - arduino/: `sensor_to_serial/`, `serial_to_leds/` sketches and `host_test.cpp`; `sim/` runs a sketch on a
   simulated Uno (`sim/run_avr_sim.sh out.png`: arduino-mk build, simavr harness `sim_sensor.c`, `check_avr_sim.py`).
+- xod/: `threshold-dimmer/` (XOD project), `tool/` (pinned xod-cli + `transpile.js`), `sim/` (`run_xod_sim.sh`,
+  simavr harness `sim_xod.c`, `check_xod_sim.py`).
 
 ## Verification status
 Verified headlessly by `scripts/verify.sh` (no hardware attached):
@@ -108,6 +125,14 @@ Verified headlessly by `scripts/verify.sh` (no hardware attached):
   every value equal (200/200) to a float32 EMA model of the sketch; the step reaches 90% after 11 frames as
   1 - 0.8^n predicts, the sine lags 4 frames (3.7 predicted). Controls: raw counts or datasheet x1024 scaling
   don't match. Plot `gallery/physical-computing/avr_sim_sensor.png`.
+- XOD (2026-12-16): xod-cli 0.35.3's libraries transpile XOD's bundled `blink` example to C++ identical to
+  XOD's own fixture (1689 lines). Our `threshold-dimmer` patch (analog-read A0 -> pwm-write D9; greater 0.5 ->
+  digital-write D13) transpiles, compiles for an Uno (2706 bytes) and runs 2 s in simavr with a 0-5 V-0
+  triangle on A0: 1857 reads, 1.024 ms apart, first at 100 ms; D9's Timer1 state (COM1A1, OCR1A, or the pin
+  at 0/255) matches a float32 model of the generated code for 1856/1856 readings with 254 distinct duties;
+  D13 equals VAL > 0.5 every time and switches at 2504 mV up and 2499 mV down. Control: rounding the duty
+  instead of truncating disagrees 927 times. Plot `gallery/physical-computing/xod_threshold_dimmer.png`.
+  Untested: the XOD IDE, uploading, other boards, XOD's own `xodc compile` (it fetches arduino-cli).
 - Puck.js (2026-12-14): `sensor_beacon.js` run in Node against a small Espruino stand-in for 120 simulated
   seconds; 67 setAdvertising calls turned into advertising bytes (14 bytes, under 31), decoded back with
   every field within rounding, 6 presses forwarded once each, counter wrap handled; plot
