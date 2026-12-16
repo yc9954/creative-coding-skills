@@ -61,6 +61,27 @@ default renderer you can make default, PDF or SVG buffers.
 `examples/processing/FlowFieldExport/` — seeded flow field into a P2D PGraphics; keys export
 PNG / PDF / SVG through the same `renderTo(PGraphics)` function.
 `examples/processing/HeadlessSVG/` — `size(..., SVG, file)` + `exit()` batch export.
+`examples/processing/HeadlessJava/HeadlessChecks.java` — plain Java, no PDE: run and checked
+here (see below).
+
+## Plain Java against core.jar (run here)
+```
+javac -cp core.jar HeadlessChecks.java
+xvfb-run -a java -cp "core.jar:svg/*:pdf/*:." HeadlessChecks out/
+```
+- Extend `PApplet`, put `size()`/`pixelDensity(1)` in `settings()`, start with
+  `PApplet.main(MyClass.class.getName())`. Any Processing 4 `core.jar` works; py5 ships one in
+  `site-packages/py5/jars/` together with `svg/` and `pdf/` library jars.
+- No preprocessor: write `0.5f` not `0.5`, `int` not `color`, `color(255, 136, 0)` not `#FF8800`,
+  and mark the methods `public`.
+- The JAVA2D (default) window needs a display, so use `xvfb-run` on a server; draw into
+  `createGraphics(w, h)` buffers and `save()` them, then end the JVM.
+- `createGraphics(w, h, SVG, path)` / `(..., PDF, path)` only need the library jars on the
+  classpath (the renderer is loaded by class name); call `dispose()` to finish the file.
+- Measured (JAVA2D): `colorMode(HSB, 1)` with hue 0 and 1/3 gives exact 255,0,0 and 0,255,0;
+  `fill(255, 128)` over black gives 128; `blendMode(ADD)` gives min(A + B, 255) (100+100 = 200),
+  matching the reference formula; `noise()` stays inside [0, 1) and is reproducible after
+  `noiseSeed()`.
 
 ## Gotchas
 - `size()` with variables must be in `settings()`.

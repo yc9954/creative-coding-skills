@@ -13,6 +13,10 @@
 #                          pixels for the same seed (SKIP_OPENRNDR=1 to skip; no gradle -> SKIPPED)
 #   6. graphics_chain -> our NumPy model of AsyncGraphics/PixelKit chains: --selftest, then
 #                        renders the gallery sheet and checks it is not blank
+#   7. Processing Java  -> javac HeadlessChecks.java against a real Processing core.jar (the one
+#                          py5 bundles, or PROCESSING_JARS=<dir with core.jar, svg/, pdf/>), runs it
+#                          under xvfb: 11 checks (colour, HSB, alpha, ADD, seeds, map/lerp,
+#                          transforms, pixels[], deterministic poster, SVG and PDF export)
 #   C++ (openFrameworks) is NOT compiled: it needs the oF headers/libs.
 set -u
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -93,6 +97,30 @@ a = np.asarray(Image.open(sys.argv[1]).convert('RGB'), float)
 sys.exit(0 if a.std() > 20 else 1)" "$gal/graphics_chain.png"; then
   echo "OK   graphics_chain render (gallery/native-frameworks/graphics_chain.png, not blank)"
 else echo "FAIL graphics_chain render"; status=1; fi
+
+echo "== 7. Processing Java sketch (javac against core.jar + run under xvfb)"
+jars="${PROCESSING_JARS:-}"
+if [ -z "$jars" ]; then
+  for d in "$HOME"/.cache/cc-py5-venv/lib/python3*/site-packages/py5/jars; do [ -f "$d/core.jar" ] && jars="$d"; done
+fi
+if [ -z "$jars" ] || [ ! -f "$jars/core.jar" ] || ! command -v javac >/dev/null || { [ -z "${DISPLAY:-}" ] && ! command -v xvfb-run >/dev/null; }; then
+  echo "SKIPPED Processing Java (needs javac, a Processing core.jar via PROCESSING_JARS or py5, and a display or xvfb-run)"
+else
+  tmp=$(mktemp -d)
+  cp=("$jars/core.jar:$jars/svg/*:$jars/pdf/*:$tmp/classes")
+  if javac -d "$tmp/classes" -cp "$jars/core.jar" "$here/examples/processing/HeadlessJava/HeadlessChecks.java" 2>&1 | grep -v JAVA_TOOL_OPTIONS \
+     ; [ "${PIPESTATUS[0]}" -eq 0 ] \
+     && timeout 180 "${run[@]}" java -cp "${cp[0]}" HeadlessChecks "$tmp/out" >"$tmp/run.log" 2>&1 \
+     && grep -q '^ALL OK' "$tmp/run.log" \
+     && python3 "$here/../../scripts/check_image.py" "$tmp/out/processing-java-orbits.png"; then
+    grep -E '^(PASS|SKIP)' "$tmp/run.log" | sed 's/^/     /'
+    cp "$tmp/out/processing-java-orbits.png" "$gal/processing_java_orbits.png"
+    echo "OK   Processing HeadlessChecks.java: $(grep -c '^PASS' "$tmp/run.log") checks pass"
+  else
+    grep -vE 'JAVA_TOOL|^\s+at ' "$tmp/run.log" 2>/dev/null | tail -15; echo "FAIL Processing HeadlessChecks.java"; status=1
+  fi
+  rm -rf "$tmp"
+fi
 
 echo "== openFrameworks C++ / Cinder: not compiled (no SDK here) -> untested"
 exit $status

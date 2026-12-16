@@ -7,6 +7,8 @@
 - https://discourse.processing.org/t/processing-4-processing-java-binary/47498/9 — plain javac/java route against core-4.4.10.jar and natives.
 - https://processing.org/reference/libraries/pdf/index.html — PDF renderer, beginRecord, nextPage, beginRaw, createGraphics+dispose, textMode(SHAPE).
 - https://processing.org/reference/libraries/svg/index.html — SVG renderer, exit() requirement, last-frame-only, no pixel ops.
+- https://processing.org/reference/blendmode_ — blend mode formulas, e.g. ADD = min(A*factor + B, 255), BLEND is the default (opened 2026-12-16).
+- https://processing.org/reference/colormode_ — colorMode(mode, max) / (mode, max1, max2, max3[, maxA]) ranges; default RGB 0..255 (opened 2026-12-16).
 - https://processing.org/reference/createGraphics_.html — createGraphics signatures, renderer restriction (P2D/P3D only when size() uses them), beginDraw/endDraw.
 
 ## openFrameworks

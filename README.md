@@ -31,7 +31,7 @@ Blender(bpy) 예제는 Python 3.13 가상환경에 `pip install bpy`가 있을 �
 
 ## 스킬 / Skills
 
-마지막 전체 검증(2026-12-16): 검사가 있는 스킬 23개 모두 PASS(허브 스킬 creative-coding은 문서만 있음), 갤러리 PNG 214장. 앱·브라우저·장치가 필요한 부분은 SKIPPED로 따로 표시됩니다.
+마지막 전체 검증(2026-12-16): 검사가 있는 스킬 23개 모두 PASS(허브 스킬 creative-coding은 문서만 있음), 갤러리 PNG 215장. 앱·브라우저·장치가 필요한 부분은 SKIPPED로 따로 표시됩니다.
 
 
 | 스킬 | 내용 | 검증 방법 (이 레포에서 실제로 돌린 것) |
@@ -44,7 +44,7 @@ Blender(bpy) 예제는 Python 3.13 가상환경에 `pip install bpy`가 있을 �
 | `plotter-svg` | 플로터용 SVG 라이브러리, 펜 이동 최적화, 예제 6종 | 셀프테스트 18/18, 펜업 거리 53.6–95.5% 절감 |
 | `projection-mapping` | 코너핀(호모그래피, CSS matrix3d), 테이블 cm 좌표 작업, 엣지 블렌딩, 그레이코드 캘리브레이션, 투사거리 계산 | 재투영 오차, 블렌드 합=1, 시뮬레이션 캘리브레이션 평균 0.66px, JS/Python 일치 |
 | `touchdesigner` | TD 네트워크를 만드는 Python 빌더 스크립트 4종, GLSL TOP | 문법 + 엄격한 목(mock) API 검사만 (TD 실행 안 함) |
-| `native-frameworks` | Processing, openFrameworks, nannou | Processing은 파서 검사, oF 컴파일 안 함, nannou는 선택 |
+| `native-frameworks` | Processing, openFrameworks, nannou | Processing Java 스케치 실행 11/11, .pde는 파서 검사, oF 컴파일 안 함, nannou는 선택 |
 | `audio-reactive` | FFT 밴드, 온셋, 비트 동기 렌더, 뮤직비디오 | 120BPM 합성음에서 온셋 정밀도 1.000 / 재현율 0.972, MP4 생성 |
 | `computer-vision-input` | 웹캠, MediaPipe/ml5 추적, 배경차분, 옵티컬플로, 호모그래피 | 합성 영상 기준 추적 평균 오차 0.18px, 플로 0.003px, 호모그래피 1.59px |
 | `sound-and-livecoding` | Tone.js, Web Audio, Strudel, Hydra, SuperCollider | Strudel 26/26, Hydra 헤드리스 렌더 7/7, Tone.js 타이밍 3.06ms 이내 |

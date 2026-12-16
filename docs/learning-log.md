@@ -14,6 +14,27 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: Processing run for real from plain Java against core.jar (native-frameworks)
+
+- Processing was a reference row ("needs Java/Processing 4"): the `.pde` files were only syntax-parsed.
+  The container has OpenJDK 21 and py5 0.10.12a0, which bundles a Processing 4 `core.jar` with the
+  `svg/` and `pdf/` library jars, so a plain-Java `PApplet` subclass can be compiled and run without the PDE.
+- Added `examples/processing/HeadlessJava/HeadlessChecks.java` (written here) and step 7 of
+  `scripts/check_examples.sh` (javac, then run under xvfb; skips without core.jar, javac or xvfb).
+  Poster: `gallery/native-frameworks/processing_java_orbits.png` (seeded noise orbits, 26 rings).
+- Checked (11/11 pass, JAVA2D): exact background; `colorMode(HSB, 1)` hue 0 and 1/3 give pure red and green;
+  50% alpha over black = 128; `blendMode(ADD)` 100+100 = 200, as the reference formula min(A*factor + B, 255)
+  says; seeds repeat and noise stays in [0, 1); map/lerp/constrain/lerpColor closed forms;
+  translate+rotate(HALF_PI) via screenX/Y and a drawn dot; pixels[] round trip; the poster renders identically
+  twice; `createGraphics(..., SVG|PDF, file)` + `dispose()` write a valid SVG (2262 shapes) and PDF.
+- Learned: the SVG and PDF renderers are loaded by class name, so the library jars on the classpath are
+  all they need; without the preprocessor every literal needs `f` and the `color` type is `int`;
+  the JAVA2D window still wants a display, so the sketch draws into offscreen buffers under xvfb.
+- Untested: the PDE, its preprocessor, P2D/P3D (OpenGL), `processing cli`; the two `.pde` sketches were not run.
+- Coverage: Processing reference -> verified.
+- Next in the gap queue: real-browser rendering stays blocked; next runnable candidates are type-checking the
+  `.pde` sketches through a small preprocessor pass, Sonic Pi (apt), openFrameworks.
+
 ## 2026-12-16: sketch.js (soulwire) run and checked in jsdom (web-2d-and-cad)
 
 - Sketch.js was a reference row. sketch-js 1.1.3 (MIT) was installed in the skill's scripts/ and its API wiki,

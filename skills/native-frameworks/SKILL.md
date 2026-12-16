@@ -135,7 +135,7 @@ with `let draw = app.draw();`. 0.19-and-older tutorials use `view(app, model, fr
   blend operators, and the runnable NumPy model `examples/graphics_chain/graphic.py`.
 - `references/choosing.md` — browser vs native vs TouchDesigner vs engines.
 - `references/sources.md` — every URL used.
-- `examples/` — Processing (2 sketches), openFrameworks (feedbackShader), nannou (sketch),
+- `examples/` — Processing (2 sketches + HeadlessJava/HeadlessChecks.java), openFrameworks (feedbackShader), nannou (sketch),
   py5 (`py5/flow_field.py`, see `py5/README.md`), OPENRNDR (`openrndr/`, Gradle project),
   graphics_chain (`graphics_chain/graphic.py`, AsyncGraphics/PixelKit-style chain in NumPy);
   `scripts/check_examples.sh` runs the offline checks.
@@ -144,6 +144,16 @@ with `let draw = app.draw();`. 0.19-and-older tutorials use `view(app, model, fr
 Checked here (Linux container, no Processing / openFrameworks / Cinder SDK, no display):
 - Processing `.pde`: parsed (syntax only) with the JDK compiler API via `scripts/PdeParse.java`
   after hoisting imports and wrapping in a class; no Processing jar, so names/types are NOT checked.
+- Processing plain Java `examples/processing/HeadlessJava/HeadlessChecks.java` (a `PApplet`
+  subclass): compiled with javac against the real `core.jar` that py5 0.10.12a0 bundles and run
+  on OpenJDK 21 under xvfb on 2026-12-16 (default JAVA2D renderer). 11 checks pass: exact
+  `background()`, `colorMode(HSB,1)` hue 0 / 1/3 = pure red / green, 50% alpha over black = 128,
+  `blendMode(ADD)` 100+100 = 200, `randomSeed`/`noiseSeed` repeat (noise stays in [0,1)),
+  `map`/`lerp`/`constrain`/`lerpColor` closed forms, `translate`+`rotate(HALF_PI)` checked with
+  `screenX/Y` and a drawn dot, `pixels[]` round trip, the poster renders identically twice
+  (`gallery/native-frameworks/processing_java_orbits.png`), and `createGraphics(..., SVG|PDF, file)`
+  + `dispose()` write a valid SVG and PDF from the bundled svg/pdf library jars. The checker
+  skips this step when there is no core.jar (set `PROCESSING_JARS`), javac or xvfb-run.
 - openFrameworks shaders: `glslangValidator` on `feedback.vert/.frag` (GLSL 150) passes.
 - nannou: `cargo check` of `examples/nannou/nannou_sketch` against the real crates
   (nannou 0.20.0, bevy 0.19.1, rustc 1.97) passed on 2026-12-12 (run with
@@ -162,7 +172,9 @@ Checked here (Linux container, no Processing / openFrameworks / Cinder SDK, no d
   coordinates, blur symmetry, 8 vs 16-bit, immutability, seeded noise) on 2026-12-15; the
   checker renders `gallery/native-frameworks/graphics_chain.png` and requires it non-blank.
   AsyncGraphics and PixelKit themselves are untested (no Swift or Metal here).
-- **Untested**: the openFrameworks C++ (`ofApp.h/.cpp`, `main.cpp`) was not compiled (needs
+- **Untested**: the Processing PDE itself, its preprocessor (`.pde` float literals, `color`
+  type, hex colours) and P2D/P3D (OpenGL) renderers; `processing cli`; the two `.pde` sketches
+  were not run. The openFrameworks C++ (`ofApp.h/.cpp`, `main.cpp`) was not compiled (needs
   the oF SDK); the Cinder snippet was not compiled; no sketch or app was run, so runtime
   behaviour, visuals and export files are untested. CLI flags were copied from docs/source as
   of 2026-12-12.
