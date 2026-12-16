@@ -1,6 +1,6 @@
 ---
 name: physical-computing
-description: Connects creative code to the physical world for installations and shows. Arduino, Teensy, ESP32 and Raspberry Pi sensors and outputs, serial framing (COBS, SLIP, CRC), OSC, MIDI and MIDI files, DMX lighting over Art-Net and sACN (E1.31), addressable LED strips and matrices with FastLED, LED pixel mapping and power budgets, sensor smoothing (EMA, 1-euro filter, hysteresis), Web Serial and WebMIDI in the browser, and running an installation for weeks (systemd autostart, watchdog, kiosk); testing Arduino firmware and XOD visual patches with no board (simavr). Use when the user mentions Arduino, XOD, sensor, LED strip, NeoPixel, WS2812, DMX, lighting console, Art-Net, sACN, OSC, MIDI controller, serial port, Raspberry Pi installation, show control, or Korean terms like 피지컬 컴퓨팅, 아두이노, 라즈베리파이, 센서, LED, 조명, DMX, 인터랙티브 설치, OSC, 미디.
+description: Connects creative code to the physical world for installations and shows. Arduino, Teensy, ESP32 and Raspberry Pi sensors and outputs, serial framing (COBS, SLIP, CRC), OSC, MIDI and MIDI files, SMPTE LTC and MIDI timecode for show sync, DMX lighting over Art-Net and sACN (E1.31), addressable LED strips and matrices with FastLED, LED pixel mapping and power budgets, sensor smoothing (EMA, 1-euro filter, hysteresis), Web Serial and WebMIDI in the browser, and running an installation for weeks (systemd autostart, watchdog, kiosk); testing Arduino firmware and XOD visual patches with no board (simavr). Use when the user mentions Arduino, XOD, sensor, LED strip, NeoPixel, WS2812, DMX, lighting console, Art-Net, sACN, OSC, MIDI controller, serial port, Raspberry Pi installation, show control, timecode, SMPTE LTC, MIDI timecode (MTC), or Korean terms like 피지컬 컴퓨팅, 아두이노, 라즈베리파이, 센서, LED, 조명, DMX, 인터랙티브 설치, OSC, 미디, 타임코드.
 ---
 
 # Physical computing
@@ -75,6 +75,12 @@ gamma table, power budget. Copy it into a project as is.
   `lamp.source = inverted(sensor)` plus `when_in_range`, `AngularServo`) and runs it on gpiozero's
   `MockFactory`, which records every pin change, so the timing is checked with no Pi. The same device code
   runs on a Pi with the default lgpio factory.
+- **Show timecode (SMPTE LTC and MTC)**: `examples/timecode_sync.py` encodes and decodes LTC audio (80-bit
+  biphase-mark frames, sync word, parity bit, drop-frame counting, reverse and varispeed reading) and builds
+  MTC quarter frames and full-frame SysEx, then bridges LTC to MTC. To follow a console or a DAW, decode its
+  LTC from an audio input and schedule cues on frame starts; to drive one, send MTC to its MIDI port. A
+  receiver only has the full time after 8 quarter frames (2 frames), so it shows MTC time + 2 frames.
+  `examples/timecode/ltc_ref.c` wraps libltc so the numbers are checked against the reference library.
 
 ## Gotchas
 - XOD's `Continuously` is `setTimeout(ctx, 0)`, and a timeout fires only once `millis()` has moved on, so
@@ -98,13 +104,14 @@ gamma table, power budget. Copy it into a project as is.
 - UDP to `255.255.255.255` or multicast may be blocked by venue networks; test on the real network early.
 
 ## Where to look next
-- references/protocols.md: OSC, Art-Net, sACN, MIDI, serial framing, browser hardware APIs.
+- references/protocols.md: OSC, Art-Net, sACN, MIDI, timecode (LTC, MTC), serial framing, browser hardware APIs.
 - references/hardware.md: boards, sensors, addressable LEDs, power, servos and steppers.
 - references/boards-ble-phidgets-gpio.md: Puck.js (Espruino BLE), Phidgets (VINT), libgpiod on BeagleBone/Pi.
 - references/installation-ops.md: autostart, watchdog, kiosk, fail-safe, logging.
 - examples/: `osc_loopback.py`, `dmx_packets.py`, `serial_framing.py`, `midi_file.py`, `led_mapping.py`,
   `sensor_smoothing.py`, `serial_reader.py`, `arduino_framing_check.py`, `puck_adverts.py`,
-  `phidgets_to_osc.py`, `gpiod_button_led.py`, `gpiozero_mock_rig.py`.
+  `phidgets_to_osc.py`, `gpiod_button_led.py`, `gpiozero_mock_rig.py`, `timecode_sync.py`
+  (with `timecode/ltc_ref.c`, a small libltc wrapper compiled on the fly).
 - puck/: `sensor_beacon.js` (Espruino script for Puck.js).
 - arduino/: `sensor_to_serial/`, `serial_to_leds/` sketches and `host_test.cpp`; `sim/` runs a sketch on a
   simulated Uno (`sim/run_avr_sim.sh out.png`: arduino-mk build, simavr harness `sim_sensor.c`, `check_avr_sim.py`).
@@ -155,8 +162,24 @@ Verified headlessly by `scripts/verify.sh` (no hardware attached):
   the lamp to 1 - value; `when_in_range` fires once when the echo drops to 0.172 m; AngularServo duty is
   exactly (1 + (a+90)/180)/20 at 50 Hz and `detach()` turns PWM off. The 4-panel PNG renders the same twice
   (it is drawn on fixed time grids). Not run on a Pi, with lgpio or pigpio, or with real sensors.
+- Timecode (2026-12-16), 24 checks, cross-checked with libltc 1.3.2 (Ubuntu `libltc-dev`): drop-frame
+  frame numbers round-trip over 2 h; 1 h of 29.97 DF is 107892 frames, 3.6 ms off the wall clock, while 30 fps
+  non-drop played at 29.97 drifts +3.60 s (108 frames); 00:00:59;29 steps to 00:01:00;02 and 00:09:59;29 to
+  00:10:00;00, and our counter equals `ltc_frame_increment` over 18000 frames. At 25 fps and 29.97 DF our
+  80-bit frames are bit-identical to libltc's encoder (30 frames each) and every frame has an even number of
+  zeros, so each frame starts on a rising edge. Our decoder reads libltc's audio and libltc reads ours (90
+  frames, bits identical, `off_start` within 1.5 samples). Played backwards both decoders flag reverse; at
+  0.9x and 1.12x speed both read all 90 inner frames. A finite clip loses its first or last frame to the
+  decoders, so the clips carry one guard frame at each end. MTC: 360 quarter frames assemble 45 times,
+  mido parses the F1 bytes, backward pieces assemble too, the full-frame message for 01:00:00:00 at 25 fps
+  is `F0 7F 7F 01 01 21 00 00 00 F7`, and the LTC-to-MTC bridge lands every displayed time on its frame
+  start in the audio (worst 0.1% of a frame). The 3-panel PNG renders the same twice. Without gcc or
+  libltc-dev the libltc checks are skipped and the rest still run.
 
 Untested: the .ino sketches on real boards (uploading, real ADC noise, USB-serial timing), `serial_to_leds.ino`
 (FastLED is not packaged in apt here, so it was not compiled), FastLED output, real serial
 ports (pyserial), real DMX nodes and consoles, multicast on a real network, WebHID/Web Bluetooth, Web Serial
-and WebMIDI in a browser, the systemd unit, Raspberry Pi GPIO on a real Pi (gpiozero only on MockFactory), the Puck.js/Phidgets/gpiod examples on real hardware, `--scan` with bleak.
+and WebMIDI in a browser, the systemd unit, Raspberry Pi GPIO on a real Pi (gpiozero only on MockFactory), the Puck.js/Phidgets/gpiod examples on real hardware, `--scan` with bleak, LTC from a real
+sound card or console (analog level, cable, sample clock drift), MTC jitter on a real MIDI port, 24 and 30 fps
+non-drop LTC against libltc (only 25 and 29.97 DF were cross-checked), user bits and dates, MIDI Show Control
+and MMC.

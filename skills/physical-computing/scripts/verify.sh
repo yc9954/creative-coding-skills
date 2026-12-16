@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Runs every physical-computing example without hardware: protocol round trips over UDP loopback,
 # byte-layout checks, host-compiled Arduino framing, browser decoder parity, PNG renders, the Puck.js
-# beacon under an Espruino stand-in, Phidgets/libgpiod self-tests, gpiozero devices on its MockFactory, and (when gcc-avr, arduino-mk and libsimavr-dev
+# beacon under an Espruino stand-in, Phidgets/libgpiod self-tests, gpiozero devices on its MockFactory, SMPTE LTC/MTC timecode
+# (cross-checked against libltc when libltc-dev is installed), and (when gcc-avr, arduino-mk and libsimavr-dev
 # are installed) sensor_to_serial.ino compiled for an Uno and run in simavr with its serial frames checked, and an
 # XOD patch transpiled with xod-cli's libraries, compiled and run the same way (D9 PWM and D13 checked).
 # Usage: bash scripts/verify.sh [outdir]   (default <repo>/gallery/physical-computing)
@@ -39,6 +40,8 @@ echo "== gpiozero_mock_rig (gpiozero devices on its MockFactory: pulse, button, 
 if python3 -c 'import gpiozero' 2>/dev/null; then
   python3 examples/gpiozero_mock_rig.py --out "$OUT/gpiozero_mock_rig.png"; python3 "$ROOT/scripts/check_image.py" "$OUT/gpiozero_mock_rig.png"
 else echo "SKIPPED gpiozero_mock_rig (pip install gpiozero)"; fi
+echo "== timecode_sync (SMPTE LTC encode/decode, drop-frame, MTC quarter frames; libltc cross-checks when libltc-dev + gcc are present)"
+python3 examples/timecode_sync.py --out "$OUT/timecode_sync.png"; python3 "$ROOT/scripts/check_image.py" "$OUT/timecode_sync.png"
 echo "SKIPPED Puck.js, Phidgets and BeagleBone hardware runs (no BLE adapter, Phidget or GPIO chip here)"
 echo "== sensor_to_serial.ino on a simulated Uno (avr-gcc + Arduino core + simavr; frames checked)"
 if command -v avr-gcc >/dev/null && [ -f /usr/share/arduino/Arduino.mk ] && [ -f /usr/include/simavr/sim_avr.h ]; then

@@ -43,3 +43,9 @@ names in hardware.md. Check the datasheet of the exact part.
 - https://gpiozero.readthedocs.io/en/stable/api_pins.html — pin factories: lgpio default on a Pi, MockFactory never loaded by default, `pin_class`, MockPWMPin, MockTriggerPin, bounce defined as edge-detection bounce elimination.
 - https://gpiozero.readthedocs.io/en/rtd/_sources/source_values.rst.txt — source/values chaining, `source_delay` default 0.01 s, source tools.
 - Installed package gpiozero 2.0.1.post3 (BSD-3-Clause) read locally: `pins/mock.py` (MockPin states, `_set_bounce` stores only, MockTriggerPin echo thread, factory PWM/non-PWM check), `output_devices.py` (`_blink_device` fps=25, AngularServo pulse widths), `input_devices.py` (DistanceSensor `_read`, speed of sound 343.26, queue_len 9, sample_wait 0.06), `mixins.py` (source copying).
+
+## Show timecode, SMPTE LTC and MTC (2026-12-16)
+- https://en.wikipedia.org/wiki/Linear_timecode — LTC bit layout table, biphase mark coding, sync word and reverse detection, drop-frame rule, the polarity bit that keeps the count of zeros even.
+- https://en.wikipedia.org/wiki/MIDI_timecode — quarter-frame message layout, rate codes, full-frame SysEx, reverse piece order, the 2-frame delay before a receiver has the full time.
+- https://manpages.ubuntu.com/manpages/noble/man3/ltc.h.3.html — libltc API: `ltc_decoder_*`, `ltc_encoder_*`, `ltc_frame_increment`, LTCFrameExt `off_start`/`off_end`/`reverse`, 40 us rise time, -3 dBFS default level.
+- Read locally: `/usr/include/ltc.h` from Ubuntu's libltc-dev 1.3.2 (LTCFrame bitfields, SMPTETimecode, `LTC_TV_*` standards, `LTC_USE_DATE` and other flags).

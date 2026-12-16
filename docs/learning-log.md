@@ -14,6 +14,30 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: Show timecode, SMPTE LTC and MIDI timecode (physical-computing)
+- Gap taken: the queue holds only blocked items; "Physical computing and show control" was partial and had no
+  timecode at all (only a "SMPTE time division not supported" note in a MIDI file reader).
+- `examples/timecode_sync.py`: an LTC encoder and decoder in numpy (80-bit biphase-mark frames, sync word,
+  polarity bit, drop-frame counting, reverse and varispeed reading), MTC quarter frames and full-frame SysEx
+  with a small receiver, and an LTC-to-MTC bridge. `examples/timecode/ltc_ref.c` wraps libltc 1.3.2
+  (Ubuntu `libltc-dev`, LGPL-3, linked dynamically by our own helper) for the cross-checks.
+  `gallery/physical-computing/timecode_sync.png` (one frame's waveform with its bits, forward and reverse
+  decode positions, MTC pieces).
+- Checked (24): drop-frame round trip over 2 h and its edge cases, 1 h DF = 107892 frames (3.6 ms off) vs
+  +3.60 s for 30 fps non-drop at 29.97, counter equal to `ltc_frame_increment`; our bits equal libltc's
+  encoder at 25 fps and 29.97 DF; each decoder reads the other's audio; reverse and 0.9x/1.12x; MTC assembly,
+  mido parse, full-frame bytes, backward pieces; bridge timing within 0.1% of a frame.
+- Found on the way: both decoders drop the first or last frame of a finite clip (they need the next sync
+  word or a settled bit period), so clips get a guard frame at each end; the polarity bit really does make
+  every frame start on a rising edge; an MTC display time is the piece-7 send time plus a quarter frame,
+  which is 2 frames after piece 0.
+- Untested: LTC through a real sound card or console, MTC on a real MIDI port, 24 and 30 fps non-drop
+  against libltc, user bits and dates, MIDI Show Control and MMC.
+- Sources: Wikipedia Linear timecode and MIDI timecode; Ubuntu manpage for ltc.h; `/usr/include/ltc.h` read locally.
+- Coverage: new "Show timecode" row (verified for the math and bits); the show-control row stays partial.
+- Next in the gap queue: real-browser rendering stays blocked; openFrameworks needs Alex's OK; the next run
+  takes another thin partial row that runs here.
+
 ## 2026-12-16: Raspberry Pi with gpiozero on its MockFactory (physical-computing)
 - Gap taken: the queue holds only blocked items; the Raspberry Pi row was thin (systemd unit and a serial
   reader only) and gpiozero, the usual Pi library, was not covered.

@@ -38,6 +38,27 @@ All byte layouts below are implemented in `scripts/pclib.py` and checked by `scr
   with python-rtmidi it opens real ports.
 - MIDI controllers are the cheapest physical UI for a show: 8 faders map well to 8 parameters.
 
+## Timecode: SMPTE LTC and MIDI timecode (MTC)
+- Rates: 24, 25, 29.97 drop-frame and 30 fps. Drop-frame keeps frame counting at 30 per second but skips
+  labels 00 and 01 at the start of every minute except each tenth minute, so 10 minutes hold 17982 frames
+  and one hour of 29.97 DF is 107892 frames, 3.6 ms off the wall clock. Counting 30 fps non-drop at 29.97
+  drifts 3.6 s per hour. Write drop-frame times with a `;` before the frames (`01:00:59;29`).
+- LTC is audio: 80 bits per frame, biphase mark (a transition at every bit edge, and a 1 has another one
+  in the middle). Bits 0-63 carry BCD frames, seconds, minutes, hours, user bits and flags (bit 10 is the
+  drop-frame flag); bits 64-79 are the sync word `0011111111111101`. Read backwards it arrives as
+  `1011111111111100`, which is how a decoder knows the tape runs in reverse. A polarity bit (27, or 59 at
+  25 fps) makes the number of zeros even, so every frame starts on the same edge.
+- Decoding LTC means finding transitions, not levels, so it survives inverted wiring, a gain change and
+  speed changes: track the bit period from the long intervals and treat two short intervals as a 1.
+- MTC sends time over MIDI as 8 quarter-frame messages (`F1 0n`, n = piece << 4 | nibble), 4 per frame:
+  frames low/high, seconds, minutes, hours low, and hours high with the rate code (0=24, 1=25, 2=29.97 DF,
+  3=30) in bits 5-6 of the hour. The full time is known only after all 8 pieces, 2 frames later, so a
+  receiver adds 2 frames. A full-frame SysEx `F0 7F 7F 01 01 hh mm ss ff F7` jumps to a time at once
+  (after a locate or a stop). Pieces arrive 7..0 when running backwards.
+- libltc (LGPL-3, `apt install libltc-dev`) is the usual C library for LTC encode and decode.
+  `examples/timecode_sync.py` does it in numpy and checks itself against libltc through
+  `examples/timecode/ltc_ref.c`.
+
 ## Serial between a microcontroller and a computer
 - Raw `Serial.print` lines are fine for debugging but have no framing or checksum. For data use binary
   frames: payload + CRC-8, COBS-encoded, `0x00` delimiter. COBS adds at most 1 byte per 254, and the

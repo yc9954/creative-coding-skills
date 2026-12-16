@@ -150,6 +150,7 @@ with onsets checked against the schedule (`lcl-sound.mjs`; its own samples and b
 | AxiDraw | plotter-svg | verified (plot-ready SVG checks) |
 | Lightform | projection-mapping | partial (own scan -> projector image -> magic wand -> Canny edge pipeline verified on a simulated rig; Lightform hardware and Creator untested, company closed 2022) |
 | OSC, MIDI files, Art-Net, sACN, COBS, SLIP | physical-computing | verified (loopback and cross-checks) |
+| Show timecode: SMPTE LTC and MIDI timecode (MTC) | physical-computing | verified for encode/decode and timing math (own LTC encoder/decoder bit-identical to libltc 1.3.2 at 25 fps and 29.97 DF, both decode each other, reverse and 0.9x/1.12x varispeed read; drop-frame counting matches libltc; MTC quarter frames parsed by mido; LTC to MTC bridge timed); no real sound card, console or MIDI port |
 
 ### Other tools
 
@@ -210,7 +211,7 @@ categories and points to React Bits' own CLI for the real components.
 | Blender / DCC scripting | web-3d-engines-and-dcc | verified when a bpy venv is present |
 | Creative ML | creative-ml | partial |
 | XR, 360 and dome content, spatial audio | xr-and-spatial | partial (image math verified, WebXR pages syntax only) |
-| Physical computing and show control | physical-computing | partial |
+| Physical computing and show control | physical-computing | partial (show timecode LTC/MTC verified against libltc; real hardware untested) |
 
 ## Gap queue
 
