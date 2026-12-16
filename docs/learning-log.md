@@ -14,6 +14,23 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: Matter inside Phaser 4 compared with standalone matter-js (physics-simulation)
+- Gap taken: the queue holds only blocked items; last run named Matter inside Phaser as the next thin row.
+- `examples/phaser_matter.mjs`: a falling box in Phaser's Matter and in the matter-js npm package, the
+  same box stepped at 30, 60 and 144 Hz game frames, manual stepping, and a wrecking ball on a world
+  constraint knocking over a 15-box pyramid; `gallery/physics-simulation/phaser_matter.png`.
+- Checked: Phaser's bundled Matter equals matter-js 0.20.0 bit for bit; steps per frame measured (first
+  frame 0; 60 Hz 1 each; 144 Hz 120 in 2 s; 30 Hz 115 in 2 s, start-up loses 5); `autoUpdate: false` +
+  `world.step` is one step per call; 13/15 boxes knocked, game objects track bodies exactly; CANVAS and
+  HEADLESS runs identical.
+- Found on the way: Phaser's World.update uses Matter's Runner, which also gives up steps when a frame
+  takes longer than 33 ms of wall clock, so replays should step the world by hand.
+- Untested: real browser frame timing, Matter sensors, PhysicsEditor shapes and the pointer constraint.
+- Sources: phaser 4.3.0 and matter-js 0.20.0 package sources read locally.
+- Coverage: Phaser row notes Matter inside Phaser as verified.
+- Next in the gap queue: real-browser rendering stays blocked; openFrameworks needs Alex's OK; the next run
+  takes another thin partial row that runs here.
+
 ## 2026-12-16: Phaser 4's WebGL renderer run headless and compared with its Canvas renderer (physics-simulation)
 - Gap taken: the queue holds only blocked items, so this run took a thin row that runs here: Phaser's
   WebGLRenderer was listed as untested.

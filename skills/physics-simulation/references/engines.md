@@ -79,3 +79,17 @@ console.log(body.translation());
   levels (edges antialias differently), mean diff 1.7 levels; ball centres and background identical.
   `setTint` works in WebGL (white x 0xff4060 = 255,64,96) but the CanvasRenderer draws images untinted.
   Filters are WebGL-only: `camera.filters.internal.addPixelate(6)` gives 8 px cells aligned to the top-left.
+
+## Matter inside Phaser 4 (examples/phaser_matter.mjs)
+- Phaser 4.3.0 bundles matter-js 0.20.0 unchanged in effect: a box stepped 120 times in Phaser and in the
+  standalone `matter-js` 0.20.0 package ends bit-identical (position and velocity).
+- `World.update` runs on every scene update but steps Matter through its Runner: fixed 1000/60 ms steps,
+  a 1.5-step buffer margin and frame-delta smoothing. Measured: the first frame runs 0 steps; 60 Hz frames
+  then run 1 each; 144 Hz frames run 0 or 1 (120 steps in 2 s); 30 Hz frames run 2 once the smoothing
+  settles, but the start-up frames lose time (115 steps in 2 s, not 120).
+- The Runner also stops early when a frame's steps take longer than `maxFrameTime` (1000/30 ms) of wall
+  clock (read in World.update, not measured here), so under load the step count depends on the machine. For exact replays set
+  `matter: { autoUpdate: false }` and call `this.matter.world.step(1000 / 60)` yourself: one step per call.
+- `this.matter.add.gameObject(rect, options)` keeps the object's x, y and rotation equal to the body's
+  position and angle (checked for 16 bodies). A `worldConstraint` with stiffness 1 held a 330 px rope to
+  1.7e-14 relative error. CANVAS and HEADLESS runs give identical bodies.

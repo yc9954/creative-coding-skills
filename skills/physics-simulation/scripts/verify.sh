@@ -15,6 +15,7 @@ done
 echo "== matter_stack"; node matter_stack.mjs --out "$OUT/matter_stack.png"
 echo "== phaser_galton (Phaser 4 Arcade Physics, Phaser CanvasRenderer on jsdom)"; node phaser_galton.mjs --out "$OUT/phaser_galton.png"
 echo "== phaser_webgl (Phaser 4 WebGLRenderer on headless-gl vs CanvasRenderer, Pixelate filter)"; node phaser_webgl.mjs --out "$OUT/phaser_webgl.png"
+echo "== phaser_matter (Matter inside Phaser 4 vs standalone matter-js, step counts per frame rate, wrecking ball)"; node phaser_matter.mjs --out "$OUT/phaser_matter.png"
 echo "== rigid3d_oimo_ammo (Oimo.js and Ammo.js 3D rigid bodies, same scenes, measured)"; node rigid3d_oimo_ammo.mjs --out "$OUT/rigid3d_oimo_ammo.png"
 echo "== rigid3d_rapier_cannon (Rapier and cannon-es 3D rigid bodies, same scenes, measured)"; node rigid3d_rapier_cannon.mjs --out "$OUT/rigid3d_rapier_cannon.png"
 echo "== rigid2d_box2d_planck (Box2D 2.4.1 WASM and Planck.js 2D rigid bodies, same scenes, measured)"; node rigid2d_box2d_planck.mjs --out "$OUT/rigid2d_box2d_planck.png"

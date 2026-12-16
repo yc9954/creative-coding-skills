@@ -22,6 +22,7 @@ python3 examples/verlet_cloth.py --out cloth.png        # any example: --out <pn
 node examples/matter_stack.mjs --out stack.png
 node examples/phaser_galton.mjs --out galton.png         # Phaser 4 Arcade Physics, Phaser's Canvas renderer on jsdom
 node examples/phaser_webgl.mjs --out phaser_webgl.png     # Phaser's WebGLRenderer on headless-gl (xvfb) vs Canvas, Pixelate filter
+node examples/phaser_matter.mjs --out phaser_matter.png   # Matter inside Phaser vs standalone matter-js, steps per frame rate
 bash scripts/verify.sh                                   # everything -> <repo>/gallery/physics-simulation
 ```
 Open the PNG and look at it before telling the user it is done.
@@ -122,6 +123,10 @@ draw(lerp(prev, cur, acc / DT))
   `window.WebGLRenderingContext` to headless-gl's class, not a stub, or Phaser never maps the VAO extension
   and crashes on `gl.bindVertexArray`. `setTint` and Filters are WebGL-only: the Canvas renderer draws tinted
   images white. Details in references/engines.md.
+- **Matter inside Phaser** is matter-js 0.20.0 (bit-identical to the npm package), but Phaser steps it
+  through Matter's Runner: 0 steps on the first frame, steps lost while the 30 Hz smoothing settles, and
+  (per its source) fewer steps when a frame runs past 33 ms of wall clock. For replays use `matter: { autoUpdate: false }`
+  and `this.matter.world.step(1000 / 60)`.
 
 ## Where to look next
 - references/integrators-and-constraints.md: integrators, PBD, springs, fixed step, determinism.
@@ -156,6 +161,11 @@ draw(lerp(prev, cur, acc / DT))
   1.68), background and all 60 ball centres equal; tint 0xff4060 reads 255,64,96 in WebGL and white in Canvas;
   second WebGL run byte-identical; Pixelate(6) camera filter turns 555/555 edge cells into single colours with
   the mean colour within 0.3 levels. Frame inspected visually.
+- Matter inside Phaser 4.3.0 (2026-12-16, `phaser_matter.mjs`): 120 steps bit-identical to matter-js
+  0.20.0; steps per frame 0 then 1 at 60 Hz, 120 in 2 s at 144 Hz (never 2 per frame), 115 in 2 s at 30 Hz
+  (2 per frame from frame 8); `autoUpdate: false` + `world.step` gives exactly one step per call; wrecking
+  ball knocks 13/15 boxes > 20 px, 12 rotate > 0.3 rad, rope error 1.7e-14; game objects track bodies
+  exactly; CANVAS and HEADLESS bodies identical. Frame inspected visually.
 - Oimo.js 1.0.9 and Ammo.js (ammojs-typed 1.1.0), added 2026-12-15 (`rigid3d_oimo_ammo.mjs`): free fall
   in both is semi-implicit Euler (y = y0 - g·dt²·n(n+1)/2 to 1e-14 in Oimo, 7e-6 in Ammo's floats; explicit
   Euler off by 0.08 m); bounce peaks fit sqrt(product) restitution (Oimo) and product (Ammo); 5-box stacks
@@ -176,4 +186,4 @@ draw(lerp(prev, cur, acc / DT))
 
 **Not tested:** Box2D v3 (only 2.4.1 runs here), joints in any engine, Rapier and cannon-es character controllers and the Rapier deterministic build, Ammo.js soft bodies, vehicles and the WASM build (reference notes and snippets only;
 not installed here); real-time browser playback of any example; performance beyond the sizes shown;
-Phaser's WebGL renderer in a real browser (only headless-gl WebGL 1 here), Matter physics inside Phaser, input, audio and asset loading from files.
+Phaser's WebGL renderer in a real browser (only headless-gl WebGL 1 here), Matter inside Phaser under real browser frame timing, input, audio and asset loading from files.

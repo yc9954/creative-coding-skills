@@ -23,6 +23,9 @@
   instancing extensions mapped only when `gl instanceof WebGLRenderingContext`), src/gameobjects/components/FilterList.js
   and src/filters/Pixelate.js (`addPixelate(amount)`, cell size 2 + amount); npm package gl@8.1.6 (headless-gl,
   supported extensions listed from a live context).
+- Local: phaser@4.3.0 src/physics/matter-js/World.js (`update` runs the Runner loop, `step(delta)`,
+  `autoUpdate`, `runner.fps`), lib/core/Runner.js (buffer margin 1.5, smoothing bounds 0.1-0.9, snapping,
+  `maxFrameTime` 1000/30), lib/core/Matter.js (version 0.20.0); matter-js@0.20.0 package for the reference runs.
 - Local: npm package jsdom@31.3.0 README, "Canvas support" (uses `@napi-rs/canvas` 1.x as its canvas and image backend).
 
 ## Oimo.js and Ammo.js run (2026-12-15)

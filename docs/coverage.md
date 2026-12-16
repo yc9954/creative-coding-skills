@@ -38,7 +38,7 @@ Status words used below:
 | thi.ng | web-2d-and-cad | partial (@thi.ng/geom + @thi.ng/random poster run in Node, areas checked against closed forms; other umbrella packages notes only) |
 | PixelKit | native-frameworks | partial (archived Swift library; its PIX chain model, operators and y-up coordinates run in our NumPy engine, PixelKit itself untested) |
 | OPENRNDR | native-frameworks | verified (Kotlin/Gradle project built, rendered under xvfb, same seed gives identical pixels) |
-| Phaser | physics-simulation | verified (Phaser 4.3.0 Arcade with its CanvasRenderer on jsdom and its WebGLRenderer on headless-gl, pixel- and state-compared; Matter inside Phaser and browsers untested) |
+| Phaser | physics-simulation | verified (Phaser 4.3.0 Arcade with its CanvasRenderer on jsdom and its WebGLRenderer on headless-gl, pixel- and state-compared; Matter inside Phaser compared bit for bit with matter-js; real browsers untested) |
 | canvas-sketch | web-2d-and-cad | verified (shim run in Node) |
 | AsyncGraphics | native-frameworks | partial (Swift/Metal, not run here; same Graphic chain model runs in our NumPy engine with a 26-check self-test) |
 | Lygia | glsl-shaders, webgpu-wgsl | partial (conventions applied to our own #include module library, resolved and compile/render-checked; Lygia itself not vendored for licence reasons) |
