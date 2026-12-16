@@ -14,6 +14,24 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: sketch.js (soulwire) run and checked in jsdom (web-2d-and-cad)
+
+- Sketch.js was a reference row. sketch-js 1.1.3 (MIT) was installed in the skill's scripts/ and its API wiki,
+  README and source read; the library runs unchanged in jsdom 31 with node-canvas, a manual animation-frame
+  queue, a fake clock and a seeded Math.random.
+- Added `examples/sketchjs_jsdom.mjs` (written here), wired into verify.sh; poster
+  `gallery/web-2d-and-cad/sketchjs_particles.png` (360 particles, 240 frames, trails with autoclear off).
+- Checked: drawing on the sketch is drawing on the context (pixel #ff3366); fullscreen vs fixed size; lifecycle
+  order and dt/millis from the clock; autoclear (1 of 4 dots, control keeps 4); interval 3; keys; blur/focus
+  autopause and stop/start; the global helpers; the poster renders twice identically.
+- Learned: `Sketch.create()` already runs setup, resize, update and draw once before any animation frame;
+  every mouse callback also fires its touch twin (and a touchstart fires mousedown), so a sketch that handles
+  both pairs gets each event twice; the first frame's dt is 0 because `now` is set at start.
+- Untested: a real browser, retina mode, the WEBGL and DOM types, `augment()` on a three.js context.
+- Coverage: Sketch.js reference -> verified.
+- Next in the gap queue: real-browser rendering stays blocked; next runnable candidates are picogl.js pixels,
+  Sonic Pi (apt), openFrameworks.
+
 ## 2026-12-16: Hydra (hydra-synth 1.4.0) rendered and checked in Node (sound-and-livecoding)
 
 - Hydra was only a reference line in coverage: its sketches' generated GLSL was compiled, never drawn. Now

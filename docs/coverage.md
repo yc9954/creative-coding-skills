@@ -95,7 +95,7 @@ Status words used below:
 | Fabric.js | web-2d-and-cad | verified (Fabric 7 via fabric/node: render, mouse-event drag, groups, JSON round trip, SVG export and a filter checked in Node; the browser page itself untested) |
 | Maker.js | web-2d-and-cad | verified (DXF output) |
 | JSCAD | web-2d-and-cad | verified (watertight STL check) |
-| Sketch.js | web-2d-and-cad | reference |
+| Sketch.js | web-2d-and-cad | verified (sketch-js 1.1.3 run unchanged in jsdom + node-canvas: context, lifecycle, autoclear with control, interval, mouse/touch, keys, autopause, globals; browser, retina and WebGL/DOM types untested) |
 | Two.js | web-2d-and-cad | verified |
 | lightgl.js | web-3d-engines-and-dcc | partial (not on npm, library not run; our engine on its model, matrix stack + `gl_` built-ins + immediate mode, rendered on headless-gl with a 16-check self-test) |
 | picogl.js | web-3d-engines-and-dcc | partial (shaders compiled, library run on a recording WebGL2 stub; no pixels) |

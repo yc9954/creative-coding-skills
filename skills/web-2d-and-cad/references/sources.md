@@ -41,6 +41,10 @@ Local evidence (run here, Node 22 + Python 3, packages from scripts/package.json
 - https://raw.githubusercontent.com/terkelg/awesome-creative-coding/master/README.md — the F3 entry ("Powerful 3D design app that enables you to live code 3D form", Mac) that the gap queue asked to identify.
 - https://raw.githubusercontent.com/thi-ng/umbrella/develop/packages/geom/README.md — @thi.ng/geom: shape factories, polymorphic operations (asSvg, svgDoc, area, clipConvex, offset, resample, simplify, convexHull), ESM usage, Apache-2.0. Package versions and the ESM-only exports field were read from npm (`npm view`, installed package.json).
 
+## sketch.js (2026-12-16)
+- https://github.com/soulwire/sketch.js/wiki/API — options and defaults (fullscreen, autostart, autoclear, autopause, container, interval, globals, retina, type, eventTarget), callbacks, properties (mouse, touches, dragging, keys, millis, now, dt), create/augment/install.
+- npm package sketch-js@1.1.3 (MIT), installed here: README (example, highlights: the sketch is the context, mouse = touches[0]) and `js/sketch.js` (loop, event map, Date-based clock, rAF shim) read to explain what the checks measured.
+
 ## PixiJS in Node (2026-12-16)
 - https://pixijs.com/8.x/guides/components/scene-objects/particle-container.md — Particle fields, `addParticle`, `dynamicProperties` (position dynamic by default, static properties uploaded only on `update()`), one blend mode per container.
 - https://pixijs.com/8.x/guides/components/renderers — renderer options (`preference`), `generateTexture`, render `target`, extract reads 8-bit pixels.

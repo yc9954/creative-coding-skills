@@ -141,6 +141,18 @@ Measured in 8.3.39 (all asserted or printed by the example):
 Other packages worth a look, not installed or tested here: `@thi.ng/hiccup-svg` (SVG from arrays;
 `asSvg` already converts for you), `@thi.ng/axidraw` (plotter control), `@thi.ng/pixel` (pixel buffers).
 
+## sketch.js (soulwire)
+- npm `sketch-js` 1.1.3 (MIT, 2013 core, ~2 kB gzipped): `Sketch.create(options)` returns a drawing context
+  (2D, WebGL or a DOM element) with an animation loop, normalised mouse/touch/keys and Math helpers added.
+- Options: fullscreen (true), autostart, autoclear, autopause (true), container (body), interval (1), globals
+  (true), retina (false), type (`Sketch.CANVAS` / `WEB_GL` / `DOM`), eventTarget. Callbacks: setup, update, draw,
+  resize, mouse*/touch*, click, keydown/keyup. Properties: mouse {x, y, ox, oy, dx, dy}, touches, dragging, keys,
+  running, millis, now, dt. `Sketch.augment(ctx)` adds all this to a context you made (three.js renderer etc.).
+- Measured in jsdom (`examples/sketchjs_jsdom.mjs`): create() already runs one setup/resize/update/draw before
+  the first animation frame; each mouse callback also fires its touch twin and a touch fires the mouse one; the
+  first frame's dt is 0. jsdom's `pageX` equals `clientX` and `getBoundingClientRect()` is all zeros, so mouse
+  coordinates are page coordinates there.
+
 ## Turtletoy and tixy.land
 - Turtletoy (turtletoy.net): JS turtle sketches on a -100..100 canvas, a `walk(i)` function called
   until it returns false, line-only output (good for plotters). `turtle_hilbert.cjs` implements the

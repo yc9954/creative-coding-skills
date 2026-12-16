@@ -11,6 +11,8 @@
 #     (+ empty-drag control), group scaling, toJSON/loadFromJSON pixel-identical, toSVG vs own render, Grayscale filter
 #   - PixiJS 8 via @pixi/node under xvfb-run (headless-gl, WebGL 1): fill/alpha/'add' pixels, ParticleContainer tint grid,
 #     static props only after update(), extract crop to bounds, poster twice identical (skipped without xvfb-run)
+#   - sketch.js (soulwire) unchanged in jsdom + node-canvas with a manual rAF queue and fake clock: context, lifecycle,
+#     autoclear (+ control), interval, mouse/touch as one standard, keys, autopause, globals, seeded poster twice
 # examples/browser/*.html (Pixi, Pts, Fabric) need a browser: only their inline JS is syntax-checked.
 # Usage: bash scripts/verify.sh [outdir]      (default: <repo>/gallery/web-2d-and-cad)
 set -euo pipefail
@@ -79,6 +81,8 @@ PY
 
 echo "== fabric_poster_editor (Fabric.js 7 in Node: fabric/node = jsdom + node-canvas)"
 node fabric_poster_editor.mjs --out "$OUT/fabric_poster_editor.png"
+echo "== sketchjs_jsdom (sketch.js 1.1.3 in jsdom + node-canvas)"
+node sketchjs_jsdom.mjs --out "$OUT/sketchjs_particles.png"
 echo "== pixi_node_particles (PixiJS 8 via @pixi/node: headless-gl WebGL 1 + node-canvas, needs an X server)"
 if command -v xvfb-run >/dev/null; then
   xvfb-run -a -s "-screen 0 1024x768x24" node pixi_node_particles.mjs --out "$OUT/pixi_node_particles.png"

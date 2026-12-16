@@ -47,6 +47,7 @@ Open the PNG and look at it before telling the user it is done.
 | 3D-printable parametric solid | `examples/jscad_twist_vase.cjs` | extrudeLinear with twist: strictly manifold |
 | CSG part (holes, unions) | `examples/jscad_lantern.cjs` | subtract/union; closure check, T-junctions |
 | Form from functions (F3-style): blends, morphs, lattices, materials -> STL/OBJ | `examples/f3_sdf/vessel.f3.py` + `f3.py` | live-coded SDF scene, sphere-traced preview, marching tetrahedra mesh |
+| Tiny creative-coding loop on a 2D context (sketch.js) | `examples/sketchjs_jsdom.mjs` | `Sketch.create({ setup, update, draw, mousemove })`: the sketch is the context; run in jsdom with a manual rAF |
 | Sprites / particles in WebGL (headless, checked) | `examples/pixi_node_particles.mjs` | Pixi 8 via `@pixi/node` under xvfb-run: Graphics, blend modes, ParticleContainer, RenderTexture + extract |
 | Sprites / particles in WebGL (browser page) | `examples/browser/pixi_particles.html` | Pixi v8 `await app.init()` |
 | Pointer geometry study | `examples/browser/pts_pointer.html` | Pts quickStart, space/form |
@@ -94,6 +95,12 @@ Open the PNG and look at it before telling the user it is done.
   coordinates, render into a full-size `RenderTexture` and extract with `frame: new Rectangle(0, 0, W, H)`.
 - Pixi `ParticleContainer`: only `position` is dynamic by default. A change to alpha, tint, scale or rotation is not
   drawn until `container.update()`; list it in `dynamicProperties` if it changes every frame. One blend mode per container.
+- sketch.js: the returned sketch is the `CanvasRenderingContext2D` itself (draw with `this.fillRect` in `draw`).
+  `Sketch.create()` runs setup, resize, update and draw once at once, before any animation frame. `fullscreen`
+  defaults to true and overrides `width`/`height`; pass `fullscreen: false`. Every mouse callback also fires its
+  touch twin (mousedown -> touchstart and back), so handle one of each pair. `globals` (default true) writes
+  `PI`, `sin`, `random`, `map`, `lerp`... onto `window`. Its loop reads `new Date()`, so stub `Date` and
+  `requestAnimationFrame` in jsdom for repeatable frames; window blur pauses it (`autopause`).
 - Pts: browser only here.
 
 ## Where to look next
@@ -152,7 +159,14 @@ Open the PNG and look at it before telling the user it is done.
   7th particle draws nothing new before `update()` and hides exactly those cells after it; `extract.pixels(container)`
   returns 40x60 for a 40x60 rect; the poster (176,923 particles, one additive ParticleContainer) renders twice identically.
 
+- sketch.js 1.1.3 (2026-12-16) unchanged in jsdom 31 + node-canvas: `sketchjs_jsdom.mjs` passes 9 checks. fillRect on the
+  sketch reads back #ff3366; fullscreen takes the window (1024x768), `fullscreen:false` keeps 200x120; create() runs
+  setup, resize, update, draw at once, then update before draw each frame, 3 frames of 20 ms give dt 20 and millis 60;
+  autoclear leaves 1 of 4 dots, autoclear:false keeps 4; interval 3 draws on frames 0, 3, 6, 9; mouse events fire
+  their touch twins and a touchstart fires mousedown too, mouse (45,32) dx 15 dy -8, dragging follows down/up; keys
+  SPACE/32/A; blur pauses and focus resumes; globals map/lerp/random(array) check; seeded poster renders twice identically.
+
 **Not tested:** F3 itself (Mac app, off sale since 2020), its GPU renderer and material export; JOY.JS itself (a browser library); the canvas-sketch CLI/runtime; the Fragment CLI/GUI, its p5/three/fragment-shader
-renderers and its exports; Pixi.js, Pts.js and Fabric.js in a browser (browser examples are
+renderers and its exports; Pixi.js, Pts.js, Fabric.js and sketch.js in a browser (sketch.js retina mode and its WEBGL/DOM types too) (browser examples are
 only syntax-checked: no browser here; Pixi's and Fabric's Node builds are run, see above), Pixi's WebGPU renderer, WebGL 2 features, text and Assets loading in Node, Fabric text editing (IText/Textbox
 keyboard input), touch gestures and the WebGL filter backend; paper-jsdom-canvas; thi.ng/umbrella beyond `@thi.ng/geom` and `@thi.ng/random` (hiccup-svg, axidraw, pixel); slicer import of the STLs; real laser/CNC/printer runs.
