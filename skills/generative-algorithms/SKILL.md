@@ -1,6 +1,6 @@
 ---
 name: generative-algorithms
-description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, seamless SVG concrete-art pattern tiles (Konstrukt-style CLI), cellular automata (Game of Life, cyclic, elementary), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), Structure Synth / EisenScript 3D rule grammars, cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 17 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
+description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, Physarum slime-mould transport networks, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, seamless SVG concrete-art pattern tiles (Konstrukt-style CLI), cellular automata (Game of Life, cyclic, elementary), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), Structure Synth / EisenScript 3D rule grammars, cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 17 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
 ---
 
 # Generative algorithms
@@ -48,6 +48,7 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
 | trees, veins, roots | space colonization | attract ~9x seg, kill ~1.8x seg, attractor shape | `space_colonization.py` |
 | silky abstract forms | Clifford / De Jong attractors | (a,b,c,d) sets, 10^7 points, log tone map | `strange_attractor.py` |
 | flocks, swarms, trails | particles + Reynolds steering / boids | weights sep 1.6 / ali 1 / coh 0.9, radii | `boids.py` |
+| veins, slime-mould meshes, networks between points | Physarum agents on a diffusing trail map (Jones) | SA 30, RA 45, SO 9, deposit 5, decay 0.1, agent density, food weight | `physarum.py` |
 | 3D branching, towers, recursive structures | EisenScript-style rule grammar (Structure Synth) | rule weights, per-step scale 0.98-0.995, maxdepth, minsize | `eisenscript.py` + `examples/eisenscript/*.es` |
 
 ## Core patterns
@@ -68,11 +69,14 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
 - Cyclic CA with a Moore neighbourhood stays turbulent; von Neumann + ~1000 steps gives spirals.
 - Lloyd relaxation erases density bias unless the centroids are density-weighted.
 - Plain Lloyd/Voronoi/WFC colour per cell or tile looks like confetti; colour by region or component.
+- Physarum agents that skip a blocked move still deposit in naive code; the model deposits only on a
+  successful move, and one agent per cell. Measure the network against the same agents with their sensors
+  ignored: a walk alone already concentrates the trail (19% of it in the top 10% of cells here).
 - Noise ranges differ between libraries ([0,1] in p5 `noise()`, ~[-1,1] here); check before mapping.
 
 ## Where to look next
 - `references/noise-and-fields.md` -- noise types, fBm, domain warping, flow fields, curl noise.
-- `references/agents-and-growth.md` -- particles/forces, boids, DLA, differential growth, space colonization, L-systems.
+- `references/agents-and-growth.md` -- particles/forces, boids, Physarum, DLA, differential growth, space colonization, L-systems.
 - `references/grids-and-patterns.md` -- reaction-diffusion presets table, CA rules, Truchet/tilings, seamless pattern tiles (Konstrukt), WFC.
 - `references/geometry-and-sampling.md` -- Poisson-disc, Voronoi/Delaunay/Lloyd, circle packing, attractor sets.
 - `references/color-and-composition.md` -- cosine palettes, OKLab, curated palettes, composition heuristics.
@@ -100,5 +104,16 @@ Run here (Linux, Python 3.13, numpy 2.5, Pillow 13, Node 22) on 2026-12-12:
   object counts (122 boxes -> 732 faces, 240 grids -> 2880 lines). Not checked against the real
   Structure Synth app (not installed); its raytracer, `triangle`, `mesh`, `set colorpool image:` and
   animation are not implemented.
+- 2026-12-16: `examples/physarum.py` (Jones's multi-agent Physarum model in numpy) added; `--selftest`
+  passes 10 checks: the sensing rule on hand-made readings; 3x3 diffusion keeps the total on a torus;
+  every step's total equals (previous + 5 x successful moves) x (1 - decay), so blocked agents deposit
+  nothing (27% of moves blocked at 2000 agents on 200 x 200); never two agents in one cell; after 1000
+  steps the top 10% of cells hold 51% of the trail against 19% for the same agents with sensors ignored,
+  and agents sit on trail above the map's 90th percentile; holes in the network at RA/SA 0.5, 1, 2 are
+  18, 16, 13 (larger ratio, coarser mesh); with 5 food sources one connected piece of network runs
+  through all 5, while the no-food run passes 1 of those points; same seed gives bit-identical runs.
+  The render (`physarum.png`, 6000 agents on 300 x 300, plus 6 food sources) takes about 20 s and is
+  identical on two runs. Agents move together with a random priority, not one at a time as in the paper,
+  and decay is multiplicative. Untested: a GPU or p5.js version, 3D Physarum, light and repellent stimuli.
 - Reference-only (not executed): the p5.js usage block in `js-snippets.md` (needs a browser) and the
   three.js remark; JS snippets were run in Node, not inside p5/three.

@@ -14,6 +14,26 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: Physarum slime-mould transport networks (generative-algorithms)
+- Gap taken: the queue holds only blocked items; Physarum, a staple of generative art, was not in the repo
+  at all.
+- `examples/physarum.py`: Jeff Jones's multi-agent model in numpy (three sensors, turn rule, move only into
+  an empty cell, deposit on success, 3x3 diffusion, decay, food sources cut to 1% when covered).
+  `gallery/generative-algorithms/physarum.png` (free network, network with 6 food sources, concentration curve).
+- Checked (10): the turn rule; diffusion keeps the total; per-step trail bookkeeping; one agent per cell;
+  the total settles below the all-move equilibrium; network vs the same agents with sensors ignored (51% vs
+  19% of the trail in the top 10% of cells); agents sit on the network; RA/SA 0.5/1/2 give 18/16/13 holes;
+  one piece of network runs through all 5 food sources (the no-food run passes 1); bit-identical reruns.
+- Found on the way: a plain random walk already puts 19% of the trail in the top 10% of cells, so a
+  network check needs that control; 27% of moves are blocked at Jones's density, and those agents must not
+  deposit; a summary of the paper said RA > SA branches the network, but on our hole count a larger RA/SA
+  gives fewer, larger cells, so the docs give the measurement and not that claim.
+- Untested: a GPU (shader) version, p5.js, 3D Physarum, light and repellent stimuli.
+- Sources: Jones et al. arXiv:0901.4556; Jones 2015 abstract (UWE repository).
+- Coverage: new Physarum row (verified in numpy).
+- Next in the gap queue: real-browser rendering stays blocked; openFrameworks needs Alex's OK; the next run
+  takes another missing technique that runs here (oscilloscope music, Lenia, slit-scan, hydraulic erosion).
+
 ## 2026-12-16: Show timecode, SMPTE LTC and MIDI timecode (physical-computing)
 - Gap taken: the queue holds only blocked items; "Physical computing and show control" was partial and had no
   timecode at all (only a "SMPTE time division not supported" note in a MIDI file reader).

@@ -54,3 +54,13 @@ Synth source code was read or copied.
 - https://github.com/MarcelMue/konstrukt (README and LICENSE) -- `konstrukt gen <pattern>`, flags
   `--filename`, `--width/--height` (default 500), `--color1..N`, `--randomize`, `--seed`; pattern list;
   MIT licence. Our generator is original code; no Konstrukt code or pattern designs were copied.
+
+## Physarum transport networks (2026-12-16)
+- https://arxiv.org/pdf/0901.4556 -- Jeff Jones et al., "Programmable reconfiguration of Physarum
+  machines": the multi-agent model (three forward sensors, sensor angle 30 deg, offset 9 px, rotation 45 deg,
+  step 1 px, deposit 5 on a successful move, random heading when blocked, 3x3 mean diffusion, decay,
+  2000 agents on 200 x 200, food projected onto the map and cut to 1% when covered, 0.05 random-turn
+  inertia). Our code is written from that description.
+- https://uwe-repository.worktribe.com/output/837922 -- Jones, "Mechanisms inducing parallel computation
+  in a model of physarum polycephalum transport networks" (Parallel Processing Letters, 2015): abstract
+  only, naming sensor angle, rotation angle and scale as the model's intrinsic parameters.

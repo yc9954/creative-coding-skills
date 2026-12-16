@@ -19,6 +19,20 @@ Three steering behaviours on neighbours within a radius:
 - O(n^2) neighbour search is fine below ~1-2k boids; above that use a uniform grid / bin lattice.
 - Render trails coloured by heading; add a little wander noise so the flock does not lock rigidly.
 
+## Physarum transport networks (Jeff Jones's multi-agent model)
+Agents walk on a trail map that diffuses and decays; each one follows the trail it and the others laid.
+- Per agent: three sensors at -SA, 0, +SA, SO pixels ahead. If F is strongest go straight; if FL or FR is
+  strongest turn that way by RA; if F is weakest (or tied) turn by +-RA at random.
+- Move SS (1 px) forward only if the target cell is empty, then deposit (5 in the paper). If the cell is
+  taken, stay, deposit nothing and pick a random heading. Then diffuse the map with a 3x3 mean and decay.
+- Values in arXiv:0901.4556: 2000 agents on 200 x 200, SA 30 deg, RA 45 deg, SO 9 px, SS 1 px, deposit 5.
+  The paper adds a 0.05 chance per step of a random new heading to damp surging (`p_cd` in the example).
+- RA/SA sets the mesh: measured here, holes after 800 steps fall 18 -> 16 -> 13 as RA/SA goes 0.5 -> 1 -> 2.
+- Food: add stimulus to the map each step at the source; Jones drops it to 1% while agents cover it, which
+  stops a source from swallowing the whole population. The network then routes through the sources.
+- Agent density matters as much as the angles: a few hundred agents on 200 x 200 leave broken strands, a
+  few thousand give a closed mesh. On a GPU each agent is one thread and the map is a ping-pong texture.
+
 ## Diffusion-limited aggregation (DLA)
 Random walkers stick when they touch the cluster -> Brownian trees (fractal dimension ~1.7 in 2D).
 - Spawn walkers on a circle just outside the current cluster radius; respawn walkers that wander

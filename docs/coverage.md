@@ -157,6 +157,7 @@ with onsets checked against the schedule (`lcl-sound.mjs`; its own samples and b
 | Entry | Skill | Status |
 |---|---|---|
 | Structure Synth | generative-algorithms | verified (own EisenScript-subset interpreter, not the app) |
+| Physarum / slime-mould transport networks | generative-algorithms | verified (Jones multi-agent model in numpy: sensing rule, deposit bookkeeping, network vs sensor-blind control, RA/SA mesh size, food routing; no GPU version) |
 | F3 (Form From Function, Reza Ali) | web-2d-and-cad | partial (own F3-style SDF modeller: live-coded scene file, blends, morphs, materials, sphere-traced preview, watertight STL/OBJ export verified; F3 itself untested, off sale since 2020) |
 | ShaderTool, KodeLife, glslViewer | glsl-shaders | partial (glslViewer and KodeLife wrappers compile; glslViewer one-file multipass checked with a headless stand-in; ShaderTool's HLSL side covered by `glsl-to-hlsl.mjs`, all 10 ports pixel-identical through glslang's HLSL front end + spirv-cross; none of the three apps run) |
 | Syphon / Spout / NDI | visual-programming-and-av-tools | reference |
@@ -197,7 +198,7 @@ categories and points to React Bits' own CLI for the real components.
 
 | Category | Skill | Status |
 |---|---|---|
-| Generative algorithms (noise, flow fields, L-systems, DLA, RD, WFC, packing, ...) | generative-algorithms | verified |
+| Generative algorithms (noise, flow fields, L-systems, DLA, RD, WFC, packing, Physarum, ...) | generative-algorithms | verified |
 | Plotter and laser line art | plotter-svg | verified |
 | Projection mapping math | projection-mapping | verified |
 | Audio-reactive visuals | audio-reactive | verified |
