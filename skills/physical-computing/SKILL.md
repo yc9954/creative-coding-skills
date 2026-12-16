@@ -47,6 +47,12 @@ gamma table, power budget. Copy it into a project as is.
   `[seq, data..., crc8]` with COBS; on the computer `examples/serial_reader.py` decodes and forwards OSC.
 - **LEDs**: compute colours on the computer, apply gamma and a brightness limit, send RGB bytes;
   `arduino/serial_to_leds` shows them with FastLED.
+- **Test a sketch with no board**: Ubuntu's `gcc-avr`, `avr-libc`, `arduino-core-avr` and `arduino-mk` compile
+  a .ino with `make -f /usr/share/arduino/Arduino.mk BOARD_TAG=uno ARDUINO_DIR=/usr/share/arduino OBJDIR=...`;
+  `libsimavr-dev` runs the .elf as an ATmega328P in a C program. Feed A0 by answering the ADC's
+  `ADC_IRQ_OUT_TRIGGER` with millivolts on `ADC_IRQ_ADC0`, and log `UART_IRQ_OUTPUT` bytes with `avr->cycle`
+  for exact timing (clear `AVR_UART_FLAG_STDIO` or simavr echoes them). Set `avr->avcc`/`aref` to 5000.
+  simavr scales readings by 1023/Vref, one count under a real chip's 1024/Vref near the top of the range.
 - **MIDI files** for cue tracks: `smf_format0(events)`; read/write real ports with mido + python-rtmidi.
 - **Browser**: `web/webserial.html` reads the same COBS frames with Web Serial and maps a MIDI CC with
   WebMIDI (secure context and a click required; limited browser support).
@@ -80,7 +86,8 @@ gamma table, power budget. Copy it into a project as is.
   `sensor_smoothing.py`, `serial_reader.py`, `arduino_framing_check.py`, `puck_adverts.py`,
   `phidgets_to_osc.py`, `gpiod_button_led.py`.
 - puck/: `sensor_beacon.js` (Espruino script for Puck.js).
-- arduino/: `sensor_to_serial/`, `serial_to_leds/` sketches and `host_test.cpp`.
+- arduino/: `sensor_to_serial/`, `serial_to_leds/` sketches and `host_test.cpp`; `sim/` runs a sketch on a
+  simulated Uno (`sim/run_avr_sim.sh out.png`: arduino-mk build, simavr harness `sim_sensor.c`, `check_avr_sim.py`).
 
 ## Verification status
 Verified headlessly by `scripts/verify.sh` (no hardware attached):
@@ -95,6 +102,12 @@ Verified headlessly by `scripts/verify.sh` (no hardware attached):
 - MIDI file written by pclib is read by mido 1.3 with the right notes, CC ramp, tempo (120 bpm) and length.
 - LED mapping: serpentine map visits all 256 cells with neighbouring indices adjacent; the brightness limit
   keeps the frame under the budget; preview PNG checked. Sensor smoothing numbers and plot checked.
+- Arduino on a simulated Uno (2026-12-16): `sensor_to_serial.ino` compiled with Ubuntu's Arduino 1.8.6 AVR core
+  (2788 bytes of flash) and run for 2 s in simavr 1.6 with 1000 mV, a step to 4000 mV and a 2 Hz sine on A0:
+  201 analogRead calls and 200 frames, all COBS/CRC-good with seq 0..199, frames 10.04 ms apart on average,
+  every value equal (200/200) to a float32 EMA model of the sketch; the step reaches 90% after 11 frames as
+  1 - 0.8^n predicts, the sine lags 4 frames (3.7 predicted). Controls: raw counts or datasheet x1024 scaling
+  don't match. Plot `gallery/physical-computing/avr_sim_sensor.png`.
 - Puck.js (2026-12-14): `sensor_beacon.js` run in Node against a small Espruino stand-in for 120 simulated
   seconds; 67 setAdvertising calls turned into advertising bytes (14 bytes, under 31), decoded back with
   every field within rounding, 6 presses forwarded once each, counter wrap handled; plot
@@ -105,6 +118,7 @@ Verified headlessly by `scripts/verify.sh` (no hardware attached):
 - libgpiod (gpiod 2.6.0, 2026-12-14): line settings and real `EdgeEvent` objects checked, bounce rejection
   tested on scripted edges. No GPIO chip here, so not run on a BeagleBone or Pi.
 
-Untested: the .ino sketches on real boards (arduino-cli was not installed here), FastLED output, real serial
+Untested: the .ino sketches on real boards (uploading, real ADC noise, USB-serial timing), `serial_to_leds.ino`
+(FastLED is not packaged in apt here, so it was not compiled), FastLED output, real serial
 ports (pyserial), real DMX nodes and consoles, multicast on a real network, WebHID/Web Bluetooth, Web Serial
 and WebMIDI in a browser, the systemd unit, Raspberry Pi GPIO, the Puck.js/Phidgets/gpiod examples on real hardware, `--scan` with bleak.

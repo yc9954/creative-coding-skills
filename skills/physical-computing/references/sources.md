@@ -24,6 +24,11 @@
 - https://gitbook.beagleboard.org/books/beaglebone-cookbook/02sensors/code/gpiod — BeagleBone gpiod examples, gpioinfo tip, measured toggle speeds.
 - Installed packages read locally: phidget22 1.27.20261112 (method names, error codes) and gpiod 2.6.0 (EdgeEvent fields, LineSettings signature, Edge/Bias enums).
 
+## Arduino on a simulated Uno (2026-12-16)
+- https://onlinedocs.microchip.com/oxy/GUID-173AD72D-41FE-4760-A93C-7078A02BD908-en-US-7.1.1/GUID-A7D4065A-55C0-4D2E-9736-13E9FDEA4B95.html — AVR single-ended ADC result = Vin * 1024 / Vref (ATtiny102/104 datasheet; same formula as the ATmega328P's).
+- Read locally from Ubuntu packages: /usr/include/simavr (sim_avr.h vcc/avcc/aref in mV, avr_adc.h "send ADC_IRQ_ADC* with millivolts" on ADC_IRQ_OUT_TRIGGER, avr_uart.h UART_IRQ_OUTPUT and AVR_UART_FLAG_STDIO), /usr/share/arduino/Arduino.mk and arduino-mk-vars.md (BOARD_TAG, ARDUINO_DIR, OBJDIR), the Arduino 1.8.6 AVR core (millis via timer0 overflow, analogRead on AVCC by default).
+- The 1023-vs-1024 scaling in simavr is measured (200/200 frames match only with 1023), not read in its source.
+
 Not sourced here (common practice, verify for your parts): LED current per channel, resistor/capacitor
 values, level shifting, DMX refresh rates, board RAM figures, sensor ranges, servo pulse widths, driver
 names in hardware.md. Check the datasheet of the exact part.

@@ -31,7 +31,7 @@ Blender(bpy) 예제는 Python 3.13 가상환경에 `pip install bpy`가 있을 �
 
 ## 스킬 / Skills
 
-마지막 전체 검증(2026-12-16): 검사가 있는 스킬 23개 모두 PASS(허브 스킬 creative-coding은 문서만 있음), 갤러리 PNG 221장. 앱·브라우저·장치가 필요한 부분은 SKIPPED로 따로 표시됩니다.
+마지막 전체 검증(2026-12-16): 검사가 있는 스킬 23개 모두 PASS(허브 스킬 creative-coding은 문서만 있음), 갤러리 PNG 222장. 앱·브라우저·장치가 필요한 부분은 SKIPPED로 따로 표시됩니다.
 
 
 | 스킬 | 내용 | 검증 방법 (이 레포에서 실제로 돌린 것) |
@@ -58,7 +58,7 @@ Blender(bpy) 예제는 Python 3.13 가상환경에 `pip install bpy`가 있을 �
 | `physics-simulation` | Verlet 로프·천, 소프트바디, 스프링, 유체, n체, matter-js | 에너지 드리프트(Euler/Verlet/RK4 비교), 천 변형률, 유체 발산 ~2e-14 |
 | `creative-ml` | CPPN, 신경 세포 자동자(NCA), 잠재공간 slerp, 오토인코더, TF.js | NCA 학습·재생 확인, TF.js와 numpy 결과 3e-6 이내 |
 | `xr-and-spatial` | WebXR VR/AR, A-Frame, MindAR, 360·돔 영상 변환, VR180, 공간 음향 | 등장방형↔큐브맵 왕복 오차 0.42/255, 돔마스터, 스테레오 깊이 |
-| `physical-computing` | 아두이노·ESP32·라즈베리파이, 시리얼 프레이밍(COBS/SLIP/CRC), OSC, MIDI 파일, Art-Net·sACN DMX, LED 매핑과 전력 계산, 센서 스무딩 | python-osc·mido와 바이트 비교, COBS 공식 테스트 벡터, g++로 아두이노 코드 호스트 테스트 |
+| `physical-computing` | 아두이노·ESP32·라즈베리파이, 시리얼 프레이밍(COBS/SLIP/CRC), OSC, MIDI 파일, Art-Net·sACN DMX, LED 매핑과 전력 계산, 센서 스무딩 | python-osc·mido와 바이트 비교, COBS 공식 테스트 벡터, g++로 아두이노 코드 호스트 테스트, 우노용 컴파일 후 simavr 시뮬레이션에서 시리얼 프레임 검사 |
 | `visual-programming-and-av-tools` | VJ용 ISF 셰이더(Resolume, VDMX), Pure Data 패치 생성, Max·vvvv·TiXL 등 안내, 라이브코딩 언어, Syphon/Spout/NDI | ISF를 GLSL로 변환해 렌더, Pd 패치 연결 검사, Csound·ChucK·Glicol 오프라인 렌더 측정 |
 
 ## 커버리지와 매일 학습 / Coverage and daily learning
@@ -76,7 +76,7 @@ React Bits 코드는 MIT + Commons Clause라 재배포가 금지되어 있어, `
 - 실제 프로젝터와 카메라, TouchDesigner·openFrameworks 실행, MadMapper/Resolume 프로젝트 파일
 - vpype(플로터 CLI)와 SuperCollider 실행: 설치가 이 환경에서 허용되지 않아 명령만 문서화
 - three.js 최신(r187)은 WebGL2가 필요해 헤드리스 렌더는 0.162로 대신
-- 실제 보드(아두이노 컴파일·업로드), DMX 조명, LED 스트립, 실제 MIDI/시리얼 장치
+- 실제 보드(아두이노 업로드; 우노 컴파일과 시뮬레이션은 검증), FastLED 스케치, DMX 조명, LED 스트립, 실제 MIDI/시리얼 장치
 - WebXR·AR 페이지와 Pixi·Fabric 브라우저 페이지는 문법 검사만 (헤드셋·브라우저 없음, Pixi·Fabric은 Node 빌드로 실행)
 - 물리 엔진의 관절·소프트 바디(Box2D, Planck, Rapier, cannon-es, Oimo, Ammo 강체는 Node에서 실행), diffusers/ComfyUI, Unity 프로젝트, Godot 4(Godot 3.5는 실행)
 - 라이브코딩: Overtone은 코드 조각만, Tidal은 패턴 엔진만(소리 없음), Glicol은 브라우저 실시간 재생 없이 Rust 엔진 오프라인 렌더만

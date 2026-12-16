@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Runs every physical-computing example without hardware: protocol round trips over UDP loopback,
 # byte-layout checks, host-compiled Arduino framing, browser decoder parity, PNG renders, the Puck.js
-# beacon under an Espruino stand-in, and Phidgets/libgpiod self-tests.
+# beacon under an Espruino stand-in, Phidgets/libgpiod self-tests, and (when gcc-avr, arduino-mk and libsimavr-dev
+# are installed) sensor_to_serial.ino compiled for an Uno and run in simavr with its serial frames checked.
 # Usage: bash scripts/verify.sh [outdir]   (default <repo>/gallery/physical-computing)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
@@ -34,5 +35,11 @@ python3 examples/puck_adverts.py --selftest --out "$OUT/puck_beacon_sim.png"; py
 echo "== phidgets_to_osc (selftest; no Phidget attached here)"; python3 examples/phidgets_to_osc.py --selftest
 echo "== gpiod_button_led (selftest; no GPIO chip here)"; python3 examples/gpiod_button_led.py --selftest
 echo "SKIPPED Puck.js, Phidgets and BeagleBone hardware runs (no BLE adapter, Phidget or GPIO chip here)"
-echo "SKIPPED .ino compile for real boards (arduino-cli not installed here)"
+echo "== sensor_to_serial.ino on a simulated Uno (avr-gcc + Arduino core + simavr; frames checked)"
+if command -v avr-gcc >/dev/null && [ -f /usr/share/arduino/Arduino.mk ] && [ -f /usr/include/simavr/sim_avr.h ]; then
+  arduino/sim/run_avr_sim.sh "$OUT/avr_sim_sensor.png" 2>&1 | grep -v "^stopped at cycle"
+  [ "${PIPESTATUS[0]}" -eq 0 ]
+  python3 "$ROOT/scripts/check_image.py" "$OUT/avr_sim_sensor.png"
+else echo "SKIPPED simulated Uno run (apt-get install gcc-avr avr-libc arduino-core-avr arduino-mk libsimavr-dev)"; fi
+echo "SKIPPED uploading to a real board, serial_to_leds.ino (FastLED is not packaged in apt here) and real serial ports"
 echo "verify: ALL PASSED"

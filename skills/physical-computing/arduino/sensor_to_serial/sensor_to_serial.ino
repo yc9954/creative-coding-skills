@@ -1,6 +1,7 @@
 // Reads an analog sensor (pot, LDR, FSR, IR distance) at 100 Hz, smooths it with an EMA and sends
 // COBS frames [seq, value_hi, value_lo, crc8] over USB serial. examples/serial_reader.py
-// (or web/webserial.html) decodes them. Untested on hardware in this repo; framing.h is host-tested.
+// (or web/webserial.html) decodes them. Runs on a simulated Uno in ../sim (simavr, frames checked);
+// untested on a real board.
 #include "framing.h"
 
 const int SENSOR_PIN = A0;

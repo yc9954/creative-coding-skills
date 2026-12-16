@@ -14,6 +14,25 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: An Arduino sketch compiled for Uno and run in simavr (physical-computing)
+- Gap taken: Overtone was next, but its library comes from Clojars, which this environment's network
+  doesn't reach (Maven got a 403 from the proxy); it stays a snippet. Processing Sound is only on GitHub
+  releases and the Contribution Manager, not a package registry, so it waits too. Took the Arduino row
+  instead ("board compile untested").
+- Ubuntu packages (gcc-avr, avr-libc, arduino-core-avr 1.8.6, arduino-mk, libsimavr-dev 1.6) compile
+  `sensor_to_serial.ino` for an Uno (2788 bytes) and `arduino/sim/sim_sensor.c` runs it as an ATmega328P:
+  A0 gets 1000 mV, a step to 4000 mV, then a 2 Hz sine; every analogRead and UART byte is logged by cycle.
+- `check_avr_sim.py`: 200 frames in 2 s, all COBS/CRC-8 good, seq 0..199, frames 10.04 ms apart; all 200
+  values equal a float32 model of the sketch's EMA; step to 90% in 11 frames, sine lag 4 frames (EMA theory
+  3.7). Found on the way: simavr scales A0 by 1023/Vref, not the datasheet's 1024/Vref (818 vs 819 at 4 V);
+  the check models simavr and shows the 1024 model fails.
+- Untested: uploading to a real board, real ADC noise, serial_to_leds.ino (FastLED isn't packaged in apt).
+- Sources: Microchip AVR ADC conversion-result page; simavr headers, Arduino.mk and the Arduino AVR core read locally.
+- Coverage: Arduino row stays partial with the simulated run added.
+- Next in the gap queue: real-browser rendering stays blocked; openFrameworks needs Alex's OK to build from
+  its release tarball; Overtone needs Clojars allowed; next runnable candidates are nannou (crates.io, needs
+  a GPU backend under xvfb) and FastLED via PlatformIO if its registry is reachable.
+
 ## 2026-12-16: Glicol engine rendered offline in Rust and measured (visual-programming-and-av-tools)
 - Gap taken: Glicol was a snippet only. The `glicol` crate 0.13.5 (crates.io, MIT) is the engine behind
   glicol.org; `examples/livecoding/glicol/` wraps it in a small renderer (Engine::<128>, raw f32 out, an
