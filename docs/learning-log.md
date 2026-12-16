@@ -14,6 +14,26 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-16: Slit-scan and time displacement (computer-vision-input)
+- Gap taken: next missing technique on the list; slit-scan (strip photos, per-pixel delay maps) was not in
+  the repo.
+- `examples/slit_scan.py`: strip photograph, time displacement with any delay map (rows, radius, image),
+  fractional delays by blending, a streaming ring-buffer `SlitScanner` for live cameras, `--video` for any
+  clip OpenCV reads; `references/slit-scan.md`; `gallery/computer-vision-input/slit_scan.png`.
+- Checked (10): strip widths 24/12/6/12 = 24 / speed; photo-finish frames equal ground truth; still rows are
+  streaks; the front shows first (right-movers mirrored); D = 0 and D = 17 exact; rolling-shutter lean
+  -1.500 px/row = -v k; ring buffer of 57 frames equals the whole-clip version; blending cuts row seams
+  24.9 -> 9.2; MJPG AVI round trip through OpenCV within 1.24 levels; propeller blade angles spread
+  3.56 -> 40.4 deg under a rolling shutter.
+- Found on the way: the first lean test wrapped the bar around the 320 px frame and fitted nonsense; a
+  straight-line fit on the rolling-shutter blades failed because they break into fragments, so the check
+  measures the spread of blade angles around the hub instead.
+- Untested: a live webcam, a real rolling-shutter camera, p5.js and shader versions (described only).
+- Sources: Golan Levin's informal catalogue of slit-scan video artworks; Wikipedia, Strip photography.
+- Coverage: new slit-scan row.
+- Next in the gap queue: real-browser rendering stays blocked; openFrameworks needs Alex's OK; next missing
+  techniques that run here: hydraulic erosion, particle life, Chladni figures.
+
 ## 2026-12-16: Lenia, continuous cellular automata (generative-algorithms)
 - Gap taken: the queue holds only blocked items; Lenia (Bert Chan's smooth, continuous Game of Life) was not
   in the repo.

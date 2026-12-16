@@ -77,8 +77,12 @@ else
   echo "== 9. API name + osc-js bridge checks skipped (set API_CHECK=1; needs network for npm)"
 fi
 
+echo "== 9c. slit-scan and time displacement (strip photo, delay maps, ring buffer, video file)"
+python3 "$EX/slit_scan.py" --selftest
+python3 "$EX/slit_scan.py" --out "$OUT/slit_scan.png"
+
 echo "== 10. blank-image check (grayscale stddev >= 3)"
-python3 - "$OUT"/annotated.png "$OUT"/flow.png "$OUT"/homography.png <<'EOF'
+python3 - "$OUT"/annotated.png "$OUT"/flow.png "$OUT"/homography.png "$OUT"/slit_scan.png <<'EOF'
 import sys
 from PIL import Image, ImageStat
 bad = 0

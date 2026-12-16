@@ -1,6 +1,6 @@
 ---
 name: computer-vision-input
-description: Turns cameras into input for interactive art and installations - webcam capture (getUserMedia), hand / pose / face tracking with MediaPipe Tasks Vision and ml5.js (p5.js 2.x), frame differencing and motion energy, OpenCV background subtraction (MOG2) and blob tracking with One Euro smoothing, Farneback optical flow, camera-to-projector homography, depth cameras (Kinect, Azure Kinect / Orbbec Femto, RealSense, OAK-D) and sending the data over OSC / WebSocket to TouchDesigner, p5.js, Max or SuperCollider, plus privacy guidance for public spaces. Use when the user says "webcam", "camera input", "hand tracking", "pose tracking", "body tracking", "MediaPipe", "ml5", "Kinect", "depth camera", "motion detection", "blob tracking", "optical flow", "interactive installation", "people counting", "touch floor", "인터랙티브", "웹캠", "손 인식", "모션 인식", "키넥트", "인터랙티브 설치".
+description: Turns cameras into input for interactive art and installations - webcam capture (getUserMedia), hand / pose / face tracking with MediaPipe Tasks Vision and ml5.js (p5.js 2.x), frame differencing and motion energy, OpenCV background subtraction (MOG2) and blob tracking with One Euro smoothing, Farneback optical flow, camera-to-projector homography, depth cameras (Kinect, Azure Kinect / Orbbec Femto, RealSense, OAK-D) and sending the data over OSC / WebSocket to TouchDesigner, p5.js, Max or SuperCollider, plus privacy guidance for public spaces. Use when the user says "webcam", "camera input", "hand tracking", "pose tracking", "body tracking", "MediaPipe", "ml5", "Kinect", "depth camera", "motion detection", "blob tracking", "optical flow", "interactive installation", "slit-scan", "time displacement", "rolling shutter effect", "photo finish", "슬릿 스캔", "타임 디스플레이스먼트", "people counting", "touch floor", "인터랙티브", "웹캠", "손 인식", "모션 인식", "키넥트", "인터랙티브 설치".
 ---
 
 # Computer vision as input
@@ -54,6 +54,10 @@ OpenCV blobs (`examples/track_blobs.py`): `createBackgroundSubtractorMOG2(300, 3
 during warm-up, `threshold 200` to drop shadows (127), open/close, `connectedComponentsWithStats`, largest
 blob >= min area, One Euro (1 Hz, beta 0.05).
 Flow: `calcOpticalFlowFarneback(prev, next, None, 0.5, 3, 15, 3, 5, 1.2, 0)`, average per grid cell.
+Slit-scan / time displacement (`examples/slit_scan.py`): keep the clip as an x-y-t stack; a strip photo is
+`frames[:, :, x0]` laid side by side (time runs along x); a delay map D gives `out(y, x) =
+frames[t - D(y, x)](y, x)` (D = k * y is a rolling shutter, D = k * radius rings of time). Live: a ring buffer
+of `max(D) + 2` frames (`SlitScanner`), blend the two nearest frames for fractional delays.
 Camera -> projector: `cv2.findHomography(cam_pts, proj_pts, 0)` then `perspectiveTransform`
 (`examples/homography.py`; JS `applyHomography` in `motion.js`).
 
@@ -69,6 +73,9 @@ Camera -> projector: `cv2.findHomography(cam_pts, proj_pts, 0)` then `perspectiv
 - Projectors and RGB cameras form feedback loops; use IR, or sample the camera between projected frames.
 - ml5 / TF.js first inference stalls 1-3 s; warm up before the show. Stop camera tracks when idle.
 - Browsers can't send UDP: use a WebSocket or the osc-js bridge (`examples/osc_bridge_test.cjs`).
+- Slit-scan: in a strip photo anything moving toward the slit's time axis reads front first, so right-movers
+  come out mirrored, and width is width / speed (a still pole becomes a streak). Rounding fractional delays
+  leaves seams (row-to-row jump 24.9 vs 9.2 blended); a radial map needs a buffer of max delay + 2 frames.
 - Azure Kinect DK is discontinued; Orbbec Femto Bolt is the usual replacement but its K4A wrapper is not drop-in.
 - Privacy: process on-device, store no frames, put up a sign; face *recognition* or recording needs consent
   and legal review (`references/networking-and-privacy.md`).
@@ -78,9 +85,10 @@ Camera -> projector: `cv2.findHomography(cam_pts, proj_pts, 0)` then `perspectiv
 - `references/opencv-recipes.md` - differencing, MOG2/KNN, multi-blob IDs, One Euro tuning table, flow, homography, lighting.
 - `references/depth-and-hardware.md` - Kinect / Femto / RealSense / OAK-D / ZED status, depth patterns, TouchDesigner TOPs.
 - `references/networking-and-privacy.md` - OSC/WebSocket message design, TD/Max/Pd/SC receivers, osc-js bridge, privacy.
+- `references/slit-scan.md` - strip photos, delay maps, rolling shutter, streaming buffer, notable works.
 - `references/sources.md` - URLs and packages read.
 - Examples: `make_synthetic_video.py` (ground-truth clip), `track_blobs.py`, `smoothing_test.py`,
-  `optical_flow.py`, `homography.py`, `osc_send.py`, `motion.js` + `test_motion_node.mjs`,
+  `optical_flow.py`, `homography.py`, `slit_scan.py`, `osc_send.py`, `motion.js` + `test_motion_node.mjs`,
   `osc_bridge_test.cjs`, `webcam-motion.html`, `mediapipe-hands.html`, `ml5-handpose-sketch.js`.
 
 ## Verification status
@@ -101,6 +109,15 @@ browser). All checks passed:
 - `node --check` of `ml5-handpose-sketch.js`, `osc_bridge_test.cjs` and the inline modules of both HTML files;
   every MediaPipe 1.4.0 / ml5 1.5.1 API name used was found in the published packages.
 - `annotated.png`, `flow.png`, `homography.png` non-blank and visually inspected.
+- 2026-12-16: `examples/slit_scan.py --selftest` 10/10 on a synthetic scene with known motion: runner widths in
+  the strip photo 24/12/6/12 columns at 1/2/4/-2 px/frame (= 24 / speed); photo-finish frames read from the strip
+  equal ground truth (161, 99, 72, 85); 40 rows without runners do not change along time; every runner's front
+  shows first; D = 0 and D = 17 give frame t and t - 17 exactly; a bar at 3 px/frame leans -1.500 px/row
+  under D = 0.5 y; the streaming ring buffer (57 frames) matches the whole-clip version for 200 frames;
+  blending fractional delays cuts the largest row jump from 24.9 to 9.2; an MJPG AVI written and read back
+  with OpenCV gives the same strip within 1.24 levels; under D = 0.6 y the blade angles of a 3-blade
+  propeller spread 40.4 deg instead of 3.56. `slit_scan.png` renders the same twice; `--video` was run on
+  an ffmpeg test clip. Untested: a live webcam, a real rolling-shutter camera for comparison, GPU/shader versions.
 Untested: real webcams and getUserMedia, MediaPipe and ml5 inference at runtime (API names only), GPU
 delegate, depth cameras and their SDKs, TouchDesigner/Max/Pd/SuperCollider receivers, the osc-js bridge
 from a real browser, performance numbers, and tracking of real people (only synthetic video was scored).

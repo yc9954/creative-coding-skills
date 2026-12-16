@@ -205,6 +205,7 @@ categories and points to React Bits' own CLI for the real components.
 | Projection mapping math | projection-mapping | verified |
 | Audio-reactive visuals | audio-reactive | verified |
 | Camera input and tracking | computer-vision-input | partial (MediaPipe needs a browser) |
+| Slit-scan, strip photography, time displacement | computer-vision-input | verified on synthetic video with known motion (strip widths and crossing times, delay maps, rolling-shutter lean, ring buffer, OpenCV file round trip); no live webcam |
 | Export and delivery (MP4, ProRes, GIF, print) | export-and-delivery | verified |
 | Data art and information design | data-art | verified |
 | Typography, ASCII and pixel art | typography-and-textmode | verified |

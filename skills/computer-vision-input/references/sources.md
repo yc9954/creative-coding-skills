@@ -20,6 +20,13 @@
 - https://docs.opencv.org/5.0/examples/samples_python_snippets_opt_flow_py.html - flow visualisation sample.
 - https://gery.casiez.net/1euro/ - One Euro filter paper (CHI 2012) and tuning procedure.
 
+## Slit-scan (2026-12-16)
+- https://flong.com/archive/texts/lists/slit_scan/index.html - Golan Levin, "An Informal Catalogue of Slit-Scan
+  Video Artworks and Research": XYT cube, fixed and moving slits, per-line and per-pixel delays, rolling
+  shutter, frame buffers, works and dates. No code copied.
+- https://en.wikipedia.org/wiki/Strip_photography - time replaces one axis, still objects become stripes,
+  width = constant / speed.
+
 ## Depth cameras and TouchDesigner
 - https://en.wikipedia.org/wiki/Azure_Kinect - Azure Kinect DK discontinued (October 2023).
 - https://doc.orbbec.com/documentation/Orbbec Femto Bolt Documentation/Femto Bolt Comparison with Azure Kinect DK - same depth modes; wrapper not drop-in.
