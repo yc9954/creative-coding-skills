@@ -1,6 +1,6 @@
 ---
 name: visual-programming-and-av-tools
-description: Bridges creative code with node-based and performance tools. Writes ISF (Interactive Shader Format) shaders for VDMX, Resolume and other VJ apps and converts them to plain GLSL; generates and checks Pure Data patches from code; explains what Max/MSP/Jitter, Pure Data, vvvv, cables.gl, Notch, TiXL, ossia score, Isadora, Vuo, NodeBox and eternal are for and how to drive them with OSC/MIDI; publishes a sketch's parameters over OSCQuery (HTTP JSON namespace + OSC + websocket streaming) so ossia score, VDMX or TouchDesigner can find them, and builds a control panel from any OSCQuery namespace; covers VJ and mapping apps (Resolume, VDMX, MadMapper, Millumin, Modul8, Smode, Veejay), a small runnable node-graph (dataflow) engine with JSON patches in the style of eternal, frame sharing with Syphon, Spout and NDI, and live-coding languages beyond SuperCollider (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Overtone, Orca with a headless grid interpreter). Use when the user mentions ISF, VJ, visuals for a gig, Resolume, VDMX, Max patch, Pd patch, node-based, node graph, dataflow, eternal, Orca, Syphon, Spout, NDI, OSCQuery, OSC parameter discovery, live coding music, or Korean terms like 맥스, 퓨어데이터, VJ, 레졸룸, 노드 기반, 라이브 코딩, 공연 영상.
+description: Bridges creative code with node-based and performance tools. Writes ISF (Interactive Shader Format) shaders for VDMX, Resolume and other VJ apps and converts them to plain GLSL; generates and checks Pure Data patches from code; explains what Max/MSP/Jitter, Pure Data, vvvv, cables.gl, Notch, TiXL, ossia score, Isadora, Vuo, NodeBox and eternal are for and how to drive them with OSC/MIDI; runs NodeBox-style networks from JSON (implicit iteration and list matching over grid, ellipse, colorize, wiggle, connect, sample nodes) to SVG/PNG; publishes a sketch's parameters over OSCQuery (HTTP JSON namespace + OSC + websocket streaming) so ossia score, VDMX or TouchDesigner can find them, and builds a control panel from any OSCQuery namespace; covers VJ and mapping apps (Resolume, VDMX, MadMapper, Millumin, Modul8, Smode, Veejay), a small runnable node-graph (dataflow) engine with JSON patches in the style of eternal, frame sharing with Syphon, Spout and NDI, and live-coding languages beyond SuperCollider (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Overtone, Orca with a headless grid interpreter). Use when the user mentions ISF, VJ, NodeBox, list matching, visuals for a gig, Resolume, VDMX, Max patch, Pd patch, node-based, node graph, dataflow, eternal, Orca, Syphon, Spout, NDI, OSCQuery, OSC parameter discovery, live coding music, or Korean terms like 맥스, 퓨어데이터, VJ, 레졸룸, 노드 기반, 라이브 코딩, 공연 영상.
 ---
 
 # Visual programming and AV tools
@@ -56,6 +56,13 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
   `FRAMEINDEX↔iFrame`. `isf.py` does ISF → plain WebGL1 GLSL.
 - Pd from code: `p = Patch(); a = p.obj(x, y, 'osc~ 220'); b = p.obj(x, y+30, 'dac~'); p.connect(a, 0, b, 0)`.
   Boxes are numbered in order of creation from 0; comments go last. `msg()` escapes `;` `,` `$` as Pd does.
+- NodeBox-style network (`examples/nodebox_style/nbnet.py`, `poster.json`): every node is a plain function
+  and every port is either a value port or a list port. A value port fed a list makes the node run once per
+  element; with several lists it runs as many times as the longest one and shorter lists wrap (`i % len`), so
+  5 shapes and 3 colours give red, green, blue, red, green. A list port (count, slice, shuffle, connect,
+  combine) gets the whole list in one call. Results of the runs are flattened one level. Only nodes upstream of
+  the rendered node run, each once per evaluation, so wire one `sample` of 5 hues into `hsb_color` and it runs 5
+  times while the 256 ellipses cycle through them.
 - OSC into Pd: `[netreceive -u -b 9000] → [oscparse] → [list trim] → [route freq amp]`
   (`examples/pd_osc_synth.py`).
 - OSCQuery host (`examples/oscquery/oscquery_host.py`): `GET /` returns the namespace as JSON (every node has
@@ -114,11 +121,16 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
   urllib drop `#fragment` before sending. Newer python-osc sends a handler's return value back as a reply, so a
   default handler must return None. UDP writes are handled on separate threads, so two quick writes to the
   same address can land in either order.
+- NodeBox-style list matching: an empty list on a value port means zero runs and an empty output, not one run
+  with a default; feed a single value instead. `wiggle` with scope `points` breaks a 64-point ellipse into a
+  fuzzy blob at offsets well under its radius; use scope `contours` or `paths` to move shapes without
+  distorting them. Wiggle here is seeded per call from the seed plus the shape's first point, so the same
+  network draws the same picture.
 - Syphon/Spout share GPU textures on one machine only; NDI goes over the network and adds codec latency.
 
 ## Where to look next
 - references/isf.md, references/tools.md, references/frame-sharing.md, references/sources.md
-- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/oscquery/oscquery_host.py, examples/livecoding/ (orca_grid.py, melody.orca, csound/euclid_fm.csd + check_csound.py, chuck/polyrhythm.ck + check_chuck.py, glicol/ renderer + scenes + check_glicol.py),
+- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/oscquery/oscquery_host.py, examples/nodebox_style/ (nbnet.py, poster.json), examples/livecoding/ (orca_grid.py, melody.orca, csound/euclid_fm.csd + check_csound.py, chuck/polyrhythm.ck + check_chuck.py, glicol/ renderer + scenes + check_glicol.py),
   examples/dataflow/ (graph.py engine, nodes.py, av_patch.json, run_patch.py)
 
 ## Verification status
@@ -181,6 +193,14 @@ Verified headlessly by `scripts/verify.sh`:
   applied and clipped. The client builds 12 widgets of 8 kinds (slider, dropdown, toggle, swatch, XY pad,
   button, readout, label) from TYPE/RANGE/ACCESS alone; 6 runs gave the same PNG:
   `gallery/visual-programming-and-av-tools/oscquery_panel.png`.
+- NodeBox-style network (2026-12-17), 15 checks in `nbnet.py --selftest`: 3x3 and 10x10 grids into ellipse
+  run 9 and 100 times; 5 shapes x 3 colours give red, green, blue, red, green with colorize run 5 times and
+  hsb_color 3 times, and a node the rendered node doesn't need is never run; 10 ellipses fed 10/9/5/2/1 sizes
+  always run 10 times with sizes wrapping; count gets the 100-path list once and returns [100]; slice; a shared
+  upstream grid runs once; an empty list gives 0 runs; wiggle scopes points/contours/paths behave as described
+  and the same seed repeats; unknown node, unknown port and a cycle are refused. The poster network makes 257
+  paths (256 dots + 1 line), the SVG has 257 `<path>` elements, and two renders match. Four separate runs gave
+  the same PNG (md5 4b89dad2...). Render: `gallery/visual-programming-and-av-tools/nodebox_style_poster.png`.
 
 Untested: the Orca app (desktop or web) and real MIDI output from it, and operators R `%` `!` `?` `;` `=` `$`
 (refused by the interpreter); the eternal web app itself (its graphs, Tone.js and three.js nodes); the ISF files inside VDMX/Resolume or any ISF host, the .pd patch with a sound card and in the Pd GUI,
@@ -189,4 +209,4 @@ snippet in examples/livecoding except Csound, chuck/ and glicol/ (TidalCycles, S
 `beeps.ck` loop; none are installed or it never ends), Csound's realtime audio/MIDI and its CsoundQt/Cabbage
 front ends, ChucK with a sound card, Glicol in the browser (glicol.org) with real-time audio and its VST/Bela builds, miniAudicle, chugins, Chunity and WebChucK, Syphon/Spout/NDI, the OSCQuery host against real controllers (ossia score,
 VDMX OSCQuery Browser, TouchDesigner, Chataigne) and zeroconf `_oscjson._tcp` advertising (no mDNS here), OSCQuery over
-TCP/CRITICAL, OVERLOADS, EXTENDED_TYPE and PATH_REMOVED/PATH_RENAMED, and every commercial app named in references/tools.md.
+TCP/CRITICAL, OVERLOADS, EXTENDED_TYPE and PATH_REMOVED/PATH_RENAMED, the NodeBox 3 app itself, its .ndbx files, subnetworks, published ports and its exact node set and random number streams (nbnet.py reimplements the idea, not NodeBox), and every commercial app named in references/tools.md.

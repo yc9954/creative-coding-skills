@@ -49,7 +49,7 @@ Status words used below:
 | Entry | Skill | Status |
 |---|---|---|
 | vvvv | visual-programming-and-av-tools | reference |
-| NodeBox | visual-programming-and-av-tools | reference |
+| NodeBox | visual-programming-and-av-tools | partial (list-matching network engine checked; the NodeBox app not run) |
 | TouchDesigner | touchdesigner | partial (Python/GLSL checked, .toe needs the app) |
 | Quartz Composer | visual-programming-and-av-tools | reference (deprecated by Apple) |
 | Vuo | visual-programming-and-av-tools | reference |

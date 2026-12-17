@@ -1,0 +1,31 @@
+{
+  "name": "ripple poster",
+  "description": "16x16 grid; dot size from a cosine of the distance to the centre; 5 hues cycled over 256 dots by list matching; points wiggled; a thin line through the grid in point order",
+  "nodes": [
+    {"name": "grid", "type": "grid", "values": {"columns": 16, "rows": 16, "width": 620, "height": 620}},
+    {"name": "dist", "type": "distance"},
+    {"name": "size", "type": "wave", "values": {"period": 170, "low": 6, "high": 36}},
+    {"name": "dots", "type": "ellipse"},
+    {"name": "hues", "type": "sample", "values": {"amount": 5, "start": 190, "end": 350}},
+    {"name": "hue", "type": "hsb_color", "values": {"saturation": 0.72, "brightness": 0.88}},
+    {"name": "colored", "type": "colorize"},
+    {"name": "wig", "type": "wiggle", "values": {"scope": "points", "offset": 2.5, "seed": 3}},
+    {"name": "line", "type": "connect", "values": {"closed": false, "stroke": [40, 40, 52], "stroke_width": 0.6}},
+    {"name": "all", "type": "combine"}
+  ],
+  "connections": [
+    {"output": "grid", "input": "dist", "port": "point1"},
+    {"output": "dist", "input": "size", "port": "value"},
+    {"output": "grid", "input": "dots", "port": "position"},
+    {"output": "size", "input": "dots", "port": "width"},
+    {"output": "size", "input": "dots", "port": "height"},
+    {"output": "hues", "input": "hue", "port": "hue"},
+    {"output": "dots", "input": "colored", "port": "shape"},
+    {"output": "hue", "input": "colored", "port": "fill"},
+    {"output": "colored", "input": "wig", "port": "shape"},
+    {"output": "grid", "input": "line", "port": "points"},
+    {"output": "line", "input": "all", "port": "list1"},
+    {"output": "wig", "input": "all", "port": "list2"}
+  ],
+  "rendered": "all"
+}

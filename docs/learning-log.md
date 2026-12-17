@@ -14,6 +14,26 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17: NodeBox-style list matching (visual-programming-and-av-tools)
+- Gap taken: the named gap queue is empty apart from blocked real-browser checks, so I took the NodeBox
+  `reference` row. Its core idea, implicit iteration with list matching, was not in the repo.
+- `examples/nodebox_style/nbnet.py`: a small engine for NodeBox-style networks in JSON (Point/Path geometry,
+  value ports and list ports, lazy pull from the rendered node with a per-evaluation cache, list matching that
+  runs as often as the longest list and wraps the shorter ones, results flattened one level) with 19 node types
+  (grid, ellipse, rect, colorize, translate, rotate, scale, wiggle, connect, range, sample, random_numbers, count,
+  slice, shuffle, combine, hsb_color, distance, wave), SVG and PNG output; `poster.json` draws a 16x16 ripple of
+  dots in 5 cycled hues with a line through the grid; wired into `scripts/verify.sh`;
+  `gallery/visual-programming-and-av-tools/nodebox_style_poster.png`.
+- Checked (15): run counts for 3x3 and 10x10 grids; 5 shapes x 3 colours gives red, green, blue, red, green;
+  unneeded nodes never run; 10 ellipses with 10/9/5/2/1 sizes; count and slice take the whole list once; a
+  shared upstream runs once; empty list gives 0 runs; wiggle scopes and seed repeatability; unknown node,
+  port and cycles refused; poster path count, one SVG path per path, same output twice. Four separate runs
+  gave the same PNG.
+- Sources: NodeBox 3 concepts, geometry and node reference pages (ideas only, no code copied).
+- Untested: the NodeBox 3 app, .ndbx files, subnetworks and its own random streams.
+- Coverage: NodeBox reference -> partial.
+- Next candidates: cables.gl op patterns, Teensy (physical-computing), vvvv-style spreads.
+
 ## 2026-12-17: OSCQuery (visual-programming-and-av-tools)
 - Gap taken: the named gap queue was empty, so I took a `reference` row that can run here (ossia score). Its
   open parameter-discovery protocol, OSCQuery, was not in the repo at all.

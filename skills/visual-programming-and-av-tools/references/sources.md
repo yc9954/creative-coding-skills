@@ -75,3 +75,13 @@ The interpreter was written for this repo from these rules; no Orca code is copi
   IGNORE / PATH_ADDED, zeroconf `_oscjson._tcp`. The page shows no licence; only ideas used, no code copied.
 - python-osc (installed, local): `ThreadingOSCUDPServer` sends a handler's return value back as a reply;
   `r` arguments are packed 32-bit ints. websockets 17.4 from PyPI (BSD-3) for the streaming side.
+
+## NodeBox (2026-12-17)
+- https://nodebox-github-io.pages.dev/node/documentation/concepts/concepts (NodeBox 3 concepts): a "visual
+  functional programming language"; implicit iteration, list matching that runs as many times as the longest
+  list with shorter lists wrapping around (5 shapes with 3 colours, ten ellipses with lists of other lengths);
+  the rendered node.
+- https://nodebox.github.io/node/documentation/concepts/geometry (NodeBox 3 geometry): Geometry, Path, Contour,
+  Point; wiggle scope points/contours/paths; connect; sort.
+- https://nodebox.github.io/node/reference (NodeBox 3 node reference): node categories and one-line node
+  descriptions used to pick the node set. Ideas only; nbnet.py is our own engine and copies no NodeBox code.
