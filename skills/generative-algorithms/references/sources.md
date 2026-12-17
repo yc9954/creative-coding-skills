@@ -90,3 +90,9 @@ Synth source code was read or copied.
   Repository, ChladniFigure: the same square formula with integer m, n; n = m uninteresting.
 - https://en.wikipedia.org/wiki/Chladni -- Ernst Chladni: a bow drawn over a sand-covered metal plate;
   at resonance the sand gathers on the nodal lines.
+- https://ar5iv.labs.arxiv.org/html/2309.10844 -- hypertiling paper (arXiv 2309.10844): Poincaré disc
+  metric 4|dz|^2/(1-|z|^2)^2, the {p,q} hyperbolic condition (p-2)(q-2) > 4, PSU(1,1) Mobius maps
+  e^{i phi}(z - a)/(1 - conj(a) z), and how tile counts grow per layer. Read for the maths; no code copied.
+- https://gitpages.physik.uni-wuerzburg.de/hypertiling/hyperweb/doc/examples/edge-reflections.html --
+  hypertiling docs, edge reflections: edge constant arccosh(cos(pi/q)/sin(pi/p)) and reflecting a tile
+  across an edge by translate, rotate, conjugate. Read only; our fold is written independently.

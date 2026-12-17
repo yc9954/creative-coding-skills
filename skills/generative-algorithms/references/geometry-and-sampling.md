@@ -52,3 +52,19 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
   iterates (transient). Colour by mean orbit speed or by iteration parity for extra structure.
 - Not every random (a, b, c, d) is chaotic: reject parameter sets whose histogram covers too few pixels
   (fixed point / cycle) and retry. Example: `examples/strange_attractor.py --kind clifford|dejong`.
+
+## Hyperbolic tilings in the Poincaré disc
+- Model: the open unit disc with metric ds^2 = 4|dz|^2 / (1 - |z|^2)^2. Geodesics are diameters and
+  circle arcs that meet the unit circle at right angles. Isometries are Mobius maps
+  e^{i phi}(z - a) / (1 - conj(a) z); use z -> (z + a)/(1 + conj(a) z) to pan without distortion.
+- A regular tiling {p,q} (p-gons, q meeting at each vertex) is hyperbolic only when (p-2)(q-2) > 4.
+- Fundamental triangle: angles pi/p at the centre, pi/q at the vertex, pi/2 at the edge midpoint.
+  Distance from the centre to an edge midpoint: om = arccosh(cos(pi/q) / sin(pi/p)). The edge's mirror is
+  the circle centred on the real axis at c = (1 + t^2)/(2t), radius R = c - t, with t = tanh(om/2);
+  it is orthogonal to the unit circle because c^2 - 1 = R^2.
+- Per-pixel fold (shader-friendly): repeat { if Im z < 0: conjugate; if arg z > pi/p: reflect in the
+  line at angle pi/p; if |z - c| < R: invert, z = c + R^2 / conj(z - c) } until nothing changes. Count the
+  inversions and reflections for colour; the folded point's distance to each mirror gives edge lines.
+- Growth: tiles per layer rise by a fixed ratio (about 2.618 for {7,3}), so polygon-by-polygon drawing
+  explodes; folding costs one short loop per pixel and needs no tile list.
+- Example: `examples/hyperbolic_tiling.py` (`--selftest`, `--p 5 --q 4 --size 800` for one disc).

@@ -36,6 +36,7 @@ JOBS=(
   "hydraulic_erosion|hydraulic_erosion.py|"
   "particle_life|particle_life.py|"
   "chladni|chladni.py|"
+  "hyperbolic_tiling|hyperbolic_tiling.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -90,6 +91,9 @@ echo "--- particle life self-test: kernel, forces vs double loop, momentum, chas
 
 echo "--- Chladni self-test: symmetry, diagonals, membrane eigenvalues, free edges, nodal domains, Bessel zeros, disc mode, sand on nodes (examples/chladni.py --selftest) ---"
 "$PY" "$HERE/examples/chladni.py" --selftest || fail=1
+
+echo "--- hyperbolic tiling self-test: {p,q} condition, mirror circle, vertex angle and distance, inversion isometry, fold, Gauss-Bonnet area, symmetry, layer growth (examples/hyperbolic_tiling.py --selftest) ---"
+"$PY" "$HERE/examples/hyperbolic_tiling.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

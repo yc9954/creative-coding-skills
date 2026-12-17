@@ -1,6 +1,6 @@
 ---
 name: generative-algorithms
-description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, Physarum slime-mould transport networks, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, seamless SVG concrete-art pattern tiles (Konstrukt-style CLI), cellular automata (Game of Life, cyclic, elementary), hydraulic erosion of terrain heightmaps, particle life (Clusters, attraction matrix), Chladni figures (sand on vibrating plates, cymatics), Lenia continuous cellular automata (smooth Life, gliders/solitons), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), Structure Synth / EisenScript 3D rule grammars, cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 22 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
+description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, Physarum slime-mould transport networks, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, seamless SVG concrete-art pattern tiles (Konstrukt-style CLI), cellular automata (Game of Life, cyclic, elementary), hydraulic erosion of terrain heightmaps, particle life (Clusters, attraction matrix), Chladni figures (sand on vibrating plates, cymatics), hyperbolic tilings (Poincaré disc, {p,q}, Escher Circle Limit style), Lenia continuous cellular automata (smooth Life, gliders/solitons), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), Structure Synth / EisenScript 3D rule grammars, cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 23 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
 ---
 
 # Generative algorithms
@@ -48,6 +48,7 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
 | eroded mountains, gullies, alluvial fans on a heightmap | droplet hydraulic erosion (Beyer): bilinear gradient, inertia, capacity = max(-dh, min slope) x speed x water x 8, erode with a radius brush, deposit bilinearly | inertia 0.3, capacity 8, erosion 0.7, deposition 0.3, evaporation 0.02, radius 2-3, ttl 32, ~1 droplet per cell | `hydraulic_erosion.py` |
 | cell-like clusters that chase, orbit, divide ("particle life", Ventrella's Clusters) | typed particles, species x species matrix M (not symmetric), force r/beta - 1 below beta then a tent of height M[a][b] out to rmax, velocity half-life | 4-8 species, M uniform in [-1, 1], beta 0.3, rmax ~0.1 of world, half-life 0.04, dt 0.01, 500-2000 particles | `particle_life.py` |
 | Chladni / cymatics figures, sand on a vibrating plate | nodal lines of a mode: square `cos(n pi x)cos(m pi y) -/+ cos(m pi x)cos(n pi y)`, disc `J_n(z_nk r) cos(n theta)`; grains random-walk with step ~ local amplitude | n != m (n = m is blank), n, m 1-9, sign, 20k-60k grains, 150-300 steps | `chladni.py` |
+| hyperbolic tiling, Escher Circle Limit look, {p,q} in a disc | fold each pixel into one triangle by reflections: two straight mirrors (angles 0 and pi/p) and one geodesic circle orthogonal to the unit circle; count the reflections for colour | p, q with (p-2)(q-2) > 4, Mobius pan | `hyperbolic_tiling.py` |
 | brain coral, folded lines | differential growth | R > maxEdge, growth rate, speed clamp | `differential_growth.py` |
 | trees, veins, roots | space colonization | attract ~9x seg, kill ~1.8x seg, attractor shape | `space_colonization.py` |
 | silky abstract forms | Clifford / De Jong attractors | (a,b,c,d) sets, 10^7 points, log tone map | `strange_attractor.py` |
@@ -92,13 +93,14 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
   everywhere); let grains walk with step ~ |u| and they find the lines: mean |u| at the grains 0.298 ->
   0.025 in 150 steps. Low-amplitude areas that are not lines (disc centre for n >= 1, near the rim) also
   collect grains slowly, as in real plates. (n, m) = (m, n) up to sign, and n = m is blank.
+- Hyperbolic tilings: {p,q} needs (p-2)(q-2) > 4 ({4,4}, {6,3} are flat, {5,3} is spherical). Build tiles per pixel by folding into the fundamental triangle, not by drawing polygons outward: the tile count grows exponentially (each {7,3} layer is about 2.6x the last). Anti-alias edges by the distance to the mirror times the conformal factor (1-|z|^2)/2, or the rim turns to noise. Colour by the fold's inversion count is decorative, not a proper tile colouring: one tile can show two colours.
 - Noise ranges differ between libraries ([0,1] in p5 `noise()`, ~[-1,1] here); check before mapping.
 
 ## Where to look next
 - `references/noise-and-fields.md` -- noise types, fBm, domain warping, flow fields, curl noise, hydraulic erosion of terrain, Chladni figures.
 - `references/agents-and-growth.md` -- particles/forces, particle life (Clusters), boids, Physarum, DLA, differential growth, space colonization, L-systems.
 - `references/grids-and-patterns.md` -- reaction-diffusion presets table, CA rules, Lenia, Truchet/tilings, seamless pattern tiles (Konstrukt), WFC.
-- `references/geometry-and-sampling.md` -- Poisson-disc, Voronoi/Delaunay/Lloyd, circle packing, attractor sets.
+- `references/geometry-and-sampling.md` -- Poisson-disc, Voronoi/Delaunay/Lloyd, circle packing, attractor sets, hyperbolic {p,q} tilings.
 - `references/color-and-composition.md` -- cosine palettes, OKLab, curated palettes, composition heuristics.
 - `references/grammars.md` -- EisenScript / Structure Synth rule grammar: syntax, semantics, recipes, OBJ export.
 - `references/js-snippets.md` -- vanilla JS for all core algorithms (p5.js / three.js / canvas / Node).
@@ -180,5 +182,16 @@ Run here (Linux, Python 3.13, numpy 2.5, Pillow 13, Node 22) on 2026-12-12:
   with more steps; seeds repeat. The 12-tile render takes about 9 s and is identical on two runs; `--n 3
   --m 7 --sign +` was run. A real plate obeys the biharmonic equation; this is the membrane model.
   Untested: biharmonic (true plate) modes, free circular plates, audio-driven or GPU versions.
+- 2026-12-17: `examples/hyperbolic_tiling.py` (regular {p,q} tilings in the Poincaré disc by folding
+  into the fundamental triangle, written from the hypertiling paper's disc model and edge-reflection
+  constant) added; `--selftest` passes 10 checks in about 0.5 s: only (p-2)(q-2) > 4 is accepted; the
+  third mirror is a geodesic (c^2 - 1 = R^2 to 4.4e-16); the vertex angle is pi/q and cosh of the vertex
+  distance equals cot(pi/p)cot(pi/q) (both to 4.4e-16); inversion in the mirror keeps hyperbolic distance
+  (8.0e-15 over 400 pairs); 70536 {7,3} pixels fold home in at most 51 reflections; the measured {7,3}
+  triangle area 0.07488 matches Gauss-Bonnet 0.07480; colours agree after a 2pi/7 turn about the centre and
+  a 2pi/3 turn about a vertex; breadth-first {7,3} layers have 7, 21, 56, 147, 385 tiles (ratio 2.619,
+  golden ratio squared 2.618); the panned render is identical twice. The 5-panel render takes about 1 s
+  and is identical on two runs; `--p 5 --q 5 --size 400` was run. Untested: Escher-style motif warping,
+  a GPU shader, uniform (non-regular) tilings, the half-plane and Klein models, a proper tile colouring.
 - Reference-only (not executed): the p5.js usage block in `js-snippets.md` (needs a browser) and the
   three.js remark; JS snippets were run in Node, not inside p5/three.

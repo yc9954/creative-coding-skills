@@ -14,6 +14,27 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17: Hyperbolic tilings in the Poincaré disc (generative-algorithms)
+- Gap taken: next item on my gap list; hyperbolic {p,q} tilings (Escher Circle Limit look) were not in the repo.
+- `examples/hyperbolic_tiling.py`: per-pixel fold into the fundamental triangle (two straight mirrors and one
+  geodesic circle), colour by reflection and inversion counts, edge lines anti-aliased by the conformal
+  factor, Mobius panning, a breadth-first tile counter; a "Hyperbolic tilings" section in
+  `references/geometry-and-sampling.md`; `gallery/generative-algorithms/hyperbolic_tiling.png`
+  ({7,3}, {5,4}, {4,5}, {3,8} and a panned {7,3}).
+- Checked (10): only (p-2)(q-2) > 4 accepted; mirror circle orthogonal to the rim (4.4e-16); vertex angle
+  pi/q and cosh(OV) = cot(pi/p)cot(pi/q) (4.4e-16); inversion keeps hyperbolic distance (8.0e-15); 70536
+  pixels fold home in at most 51 reflections; {7,3} triangle area 0.07488 vs Gauss-Bonnet 0.07480; colours
+  agree after 2pi/7 and 2pi/3 turns; {7,3} layers 1, 7, 21, 56, 147, 385 (ratio 2.619 vs 2.618); panned
+  render identical twice.
+- Found on the way: colouring by the fold's inversion count is not a tile invariant (a heptagon can show two
+  colours), so the docs call it decorative; the CLI now refuses non-hyperbolic {p,q} with a message instead
+  of a traceback.
+- Untested: Escher-style motif warping, a GPU shader, uniform tilings, half-plane and Klein models, a proper
+  tile colouring.
+- Sources: hypertiling paper (ar5iv 2309.10844), hypertiling edge-reflections docs page.
+- Coverage: new row "Hyperbolic tilings" (verified).
+- Next in the gap queue: photomosaic, Mandelbulb; also fix the gpiozero "renders the same twice" claim.
+
 ## 2026-12-17: Chladni figures (generative-algorithms)
 - Gap taken: next item on my gap list; Chladni figures / cymatics were not in the repo.
 - `examples/chladni.py`: square-plate figures (both sign families), disc modes from Bessel functions computed
