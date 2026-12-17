@@ -34,6 +34,7 @@ JOBS=(
   "physarum|physarum.py|"
   "lenia|lenia.py|"
   "hydraulic_erosion|hydraulic_erosion.py|"
+  "particle_life|particle_life.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -82,6 +83,9 @@ echo "--- Lenia self-test: kernel, growth map, FFT, Life as Lenia, symmetry, gli
 
 echo "--- hydraulic erosion self-test: gradient, brush, flat map, mass ledger, downhill, channels vs blur, pits, parameters, batching (examples/hydraulic_erosion.py --selftest) ---"
 "$PY" "$HERE/examples/hydraulic_erosion.py" --selftest || fail=1
+
+echo "--- particle life self-test: kernel, forces vs double loop, momentum, chaser pair, half-life, clumping, species sorting, torus, time step (examples/particle_life.py --selftest) ---"
+"$PY" "$HERE/examples/particle_life.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

@@ -1,6 +1,6 @@
 ---
 name: generative-algorithms
-description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, Physarum slime-mould transport networks, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, seamless SVG concrete-art pattern tiles (Konstrukt-style CLI), cellular automata (Game of Life, cyclic, elementary), hydraulic erosion of terrain heightmaps, Lenia continuous cellular automata (smooth Life, gliders/solitons), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), Structure Synth / EisenScript 3D rule grammars, cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 20 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
+description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, Physarum slime-mould transport networks, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, seamless SVG concrete-art pattern tiles (Konstrukt-style CLI), cellular automata (Game of Life, cyclic, elementary), hydraulic erosion of terrain heightmaps, particle life (Clusters, attraction matrix), Lenia continuous cellular automata (smooth Life, gliders/solitons), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), Structure Synth / EisenScript 3D rule grammars, cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 21 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
 ---
 
 # Generative algorithms
@@ -46,6 +46,7 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
 | spirals, pixel patterns | cellular automata (cyclic / Life / elementary) | states 14, threshold 1, neighbourhood; rule number | `cellular_automata.py` |
 | soft organic "creatures", gliders, smooth-life blobs | Lenia: ring kernel K by FFT, A += G(K*A)/T clipped to [0,1] | R 13, T 10, mu 0.15, sigma 0.015 (glider lives mu ~0.13-0.16, sigma ~0.014-0.02), beta rings | `lenia.py` |
 | eroded mountains, gullies, alluvial fans on a heightmap | droplet hydraulic erosion (Beyer): bilinear gradient, inertia, capacity = max(-dh, min slope) x speed x water x 8, erode with a radius brush, deposit bilinearly | inertia 0.3, capacity 8, erosion 0.7, deposition 0.3, evaporation 0.02, radius 2-3, ttl 32, ~1 droplet per cell | `hydraulic_erosion.py` |
+| cell-like clusters that chase, orbit, divide ("particle life", Ventrella's Clusters) | typed particles, species x species matrix M (not symmetric), force r/beta - 1 below beta then a tent of height M[a][b] out to rmax, velocity half-life | 4-8 species, M uniform in [-1, 1], beta 0.3, rmax ~0.1 of world, half-life 0.04, dt 0.01, 500-2000 particles | `particle_life.py` |
 | brain coral, folded lines | differential growth | R > maxEdge, growth rate, speed clamp | `differential_growth.py` |
 | trees, veins, roots | space colonization | attract ~9x seg, kill ~1.8x seg, attractor shape | `space_colonization.py` |
 | silky abstract forms | Clifford / De Jong attractors | (a,b,c,d) sets, 10^7 points, log tone map | `strange_attractor.py` |
@@ -82,11 +83,15 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
   fill as many pits. With ttl 32 most eroded sediment is still carried when a droplet dies (1306 of 1426
   moved here), so keep a ledger if you need mass to balance. Batch droplets in numpy (`np.add.at`);
   1000 at once moves 437 vs 440 one at a time, same pattern (rank correlation 0.85).
+- Particle life with pure repulsion (M = -1) only spreads evenly when sparse (Clark-Evans 1.48 at 100
+  particles, rmax 0.1); at 500 it collapses into tight clumps (0.42), because the force is zero at beta.
+  An asymmetric M gives the world net momentum (1.24 after 200 steps vs 1e-17 when symmetric), so the
+  whole thing drifts; that is the point of the model, not a bug. O(n^2) forces are fine to ~2000.
 - Noise ranges differ between libraries ([0,1] in p5 `noise()`, ~[-1,1] here); check before mapping.
 
 ## Where to look next
 - `references/noise-and-fields.md` -- noise types, fBm, domain warping, flow fields, curl noise, hydraulic erosion of terrain.
-- `references/agents-and-growth.md` -- particles/forces, boids, Physarum, DLA, differential growth, space colonization, L-systems.
+- `references/agents-and-growth.md` -- particles/forces, particle life (Clusters), boids, Physarum, DLA, differential growth, space colonization, L-systems.
 - `references/grids-and-patterns.md` -- reaction-diffusion presets table, CA rules, Lenia, Truchet/tilings, seamless pattern tiles (Konstrukt), WFC.
 - `references/geometry-and-sampling.md` -- Poisson-disc, Voronoi/Delaunay/Lloyd, circle packing, attractor sets.
 - `references/color-and-composition.md` -- cosine palettes, OKLab, curated palettes, composition heuristics.
@@ -148,5 +153,16 @@ Run here (Linux, Python 3.13, numpy 2.5, Pillow 13, Node 22) on 2026-12-12:
   60k droplets, 4 panels) takes about 1.5 s and is identical on two runs; `--heightmap` was run on a cone
   PNG. Not compared with erodr's own output (not built); untested: GPU/compute-shader erosion, thermal
   erosion, grid (pipe-model) erosion.
+- 2026-12-17: `examples/particle_life.py` (particle life after Ventrella's Clusters, numpy, torus) added;
+  `--selftest` passes 10 checks in about 35 s: kernel -1 / 0 / a / 0 at 0, beta, (1+beta)/2, rmax and
+  continuous; vectorised forces equal a double loop (2.2e-16); a symmetric matrix keeps total momentum
+  at 0 (1.9e-17) and an asymmetric one does not (1.24); a red-chases-blue pair keeps 0.6 rmax apart and
+  moves at 0.053873, equal to F dt / (1 - friction); speed halves in one half-life; Clark-Evans ratio
+  0.38 for self-attraction, 1.48 for sparse and 0.42 for dense self-repulsion (random 0.97); with like
+  attracting like, same-species neighbour share goes 0.34 -> 1.00; shifting the world on the torus
+  commutes with 50 steps (1.8e-15); dt 0.01 vs 0.005 differ by 0.001 while particles moved 0.02, and a
+  seed repeats bit for bit. The render (3 worlds of 700 particles, 340 steps each) takes about 21 s and is
+  identical on two runs. Untested: a GPU/shader or p5.js version, 3D, Ventrella's delays and per-pair
+  ranges, spatial-grid neighbour search.
 - Reference-only (not executed): the p5.js usage block in `js-snippets.md` (needs a browser) and the
   three.js remark; JS snippets were run in Node, not inside p5/three.

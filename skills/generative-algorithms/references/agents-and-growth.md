@@ -78,3 +78,21 @@ Attractors ("auxin sources") fill a crown volume; the tree grows toward them.
   widths make trunks too thin (seen while building `examples/lsystem_plants.py`).
 - Other classics: Koch curve `F -> F+F--F+F` (60 deg), dragon `X -> X+YF+`, `Y -> -FX-Y` (90 deg),
   Hilbert curve (90 deg) -- great as plotter paths.
+
+## Particle life (Ventrella's Clusters)
+Typed particles, each species with its own response to every species (k x k numbers). Jeffrey Ventrella's
+Clusters lets those responses be asymmetric, so Newton's third law is broken: a red that chases a blue
+that flees keeps both moving forever, and random matrices grow cells, orbiting rings and chasing worms.
+- Common modern kernel (r = d / rmax): `r < beta: r/beta - 1` (everyone repels at close range),
+  `beta <= r < 1: M[a][b] * (1 - |2r - 1 - beta| / (1 - beta))`, else 0. beta about 0.3.
+- Ventrella's own profiles are piecewise linear with two distances (r1, r2) and two forces (f1 <= 0, f2 any
+  sign), optionally flat between them, plus response delays of 0-5 steps; different view horizons per
+  species pair are another asymmetry. The example implements the tent kernel, not delays.
+- Update: `v *= 0.5^(dt / half_life); v += F dt; x += v dt` on a torus with shortest-wrap distances.
+  Friction is what turns endless acceleration into steady swimming: a chasing pair settles at speed
+  `F dt / (1 - 0.5^(dt/half_life))`.
+- Density matters as much as the matrix: keep the mean spacing near rmax / 2 or more, or even pure repulsion
+  packs particles into clumps.
+- Show the matrix next to the render (rows pushed by columns). Seeding the matrix apart from the positions
+  lets a good world be rerun with new particles (the example uses one seed for both; pass `M=` to keep a
+  matrix). Example: `examples/particle_life.py`.

@@ -14,6 +14,25 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17: Particle life, Ventrella's Clusters (generative-algorithms)
+- Gap taken: next item on my gap list; particle life (typed particles with an asymmetric attraction
+  matrix) was not in the repo.
+- `examples/particle_life.py`: tent force kernel with short-range repulsion, species-by-species matrix,
+  friction half-life, torus with shortest-wrap distances, chunked O(n^2) forces in numpy; a "Particle
+  life" section in `references/agents-and-growth.md`; `gallery/generative-algorithms/particle_life.png`
+  (kernel and matrix, three random-matrix worlds with motion trails).
+- Checked (10): kernel values and continuity; forces equal a double loop; momentum stays 0 for a symmetric
+  matrix and not for an asymmetric one; a chasing pair keeps 0.6 rmax apart and swims at exactly
+  F dt / (1 - friction); half-life; Clark-Evans ratio for attraction, sparse and dense repulsion; species
+  sort 0.34 -> 1.00; torus shift commutes; dt halving changes little; seeds repeat.
+- Found on the way: pure repulsion at 500 particles clumped (Clark-Evans 0.42) instead of spreading; the
+  kernel's zero force at beta lets dense particles pack, so the check now covers sparse and dense cases.
+  The first render took 97 s; splitting x and y and smaller chunks brought 3 x 700 particles to 21 s.
+- Untested: Ventrella's delays and per-pair view horizons, GPU or p5.js versions, a spatial grid.
+- Sources: Ventrella's Clusters introduction; a particle-life write-up on zong4.github.io (formulas only).
+- Coverage: new row "Particle life (Ventrella's Clusters, attraction matrix)", verified.
+- Next in the gap queue: Chladni figures, hyperbolic tilings, photomosaic, Mandelbulb.
+
 ## 2026-12-17: Hydraulic erosion of terrain, droplet model (generative-algorithms)
 - Gap taken: next item on my own gap list; terrain erosion was not in the repo (terrain only appeared as a
   use of fBm noise).

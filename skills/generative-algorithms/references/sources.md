@@ -77,3 +77,9 @@ Synth source code was read or copied.
   evaporate, stop off the map). Read for the loop; our code is written from it.
 - https://github.com/henrikglass/erodr -- erodr (MIT), a C implementation of Beyer's droplet erosion:
   README read for the method and its default parameters only; no code copied.
+- https://ventrella.com/Clusters/intro.html -- Jeffrey Ventrella, Clusters introduction: species, a
+  species-by-species force matrix that may be asymmetric (breaking Newton's third law), piecewise-linear
+  force profiles (r1, r2, f1 <= 0, f2), view horizons, response delays of 0-5 steps, friction. No numbers given.
+- https://zong4.github.io/2026/01/26/VisualEffects/ParticleLife -- a particle-life write-up: the tent
+  kernel with beta 0.3, matrix lookup, friction half-life, torus wrap with shortest-distance deltas. Read for
+  the formulas; our code is written independently.
