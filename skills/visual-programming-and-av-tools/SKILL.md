@@ -1,6 +1,6 @@
 ---
 name: visual-programming-and-av-tools
-description: Bridges creative code with node-based and performance tools. Writes ISF (Interactive Shader Format) shaders for VDMX, Resolume and other VJ apps and converts them to plain GLSL; generates and checks Pure Data patches from code; explains what Max/MSP/Jitter, Pure Data, vvvv, cables.gl, Notch, TiXL, ossia score, Isadora, Vuo, NodeBox and eternal are for and how to drive them with OSC/MIDI; writes Max .maxpat patches from code with inlet/outlet counts checked against real Max files, and runs a small subset offline; runs NodeBox-style networks from JSON (implicit iteration and list matching over grid, ellipse, colorize, wiggle, connect, sample nodes) to SVG/PNG; publishes a sketch's parameters over OSCQuery (HTTP JSON namespace + OSC + websocket streaming) so ossia score, VDMX or TouchDesigner can find them, and builds a control panel from any OSCQuery namespace; covers VJ and mapping apps (Resolume, VDMX, MadMapper, Millumin, Modul8, Smode, Veejay), a small runnable node-graph (dataflow) engine with JSON patches in the style of eternal, frame sharing with Syphon, Spout and NDI, and live-coding languages beyond SuperCollider (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Overtone, Orca with a headless grid interpreter). Use when the user mentions ISF, VJ, NodeBox, list matching, visuals for a gig, Resolume, VDMX, Max patch, Pd patch, node-based, node graph, dataflow, eternal, Orca, Syphon, Spout, NDI, OSCQuery, OSC parameter discovery, live coding music, or Korean terms like 맥스, 퓨어데이터, VJ, 레졸룸, 노드 기반, 라이브 코딩, 공연 영상.
+description: Bridges creative code with node-based and performance tools. Writes ISF (Interactive Shader Format) shaders for VDMX, Resolume and other VJ apps and converts them to plain GLSL; generates and checks Pure Data patches from code; explains what Max/MSP/Jitter, Pure Data, vvvv, cables.gl, Notch, TiXL, ossia score, Isadora, Vuo, NodeBox and eternal are for and how to drive them with OSC/MIDI; writes Max .maxpat patches from code with inlet/outlet counts checked against real Max files, and runs a small subset offline; runs cables.gl-style patches in Node (trigger ports fire depth first in link order, value ports pass only changed values, MainLoop per frame) and shows how trigger order causes a one-frame lag; runs NodeBox-style networks from JSON (implicit iteration and list matching over grid, ellipse, colorize, wiggle, connect, sample nodes) to SVG/PNG; publishes a sketch's parameters over OSCQuery (HTTP JSON namespace + OSC + websocket streaming) so ossia score, VDMX or TouchDesigner can find them, and builds a control panel from any OSCQuery namespace; covers VJ and mapping apps (Resolume, VDMX, MadMapper, Millumin, Modul8, Smode, Veejay), a small runnable node-graph (dataflow) engine with JSON patches in the style of eternal, frame sharing with Syphon, Spout and NDI, and live-coding languages beyond SuperCollider (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Overtone, Orca with a headless grid interpreter). Use when the user mentions ISF, VJ, cables, cables.gl, trigger port, NodeBox, list matching, visuals for a gig, Resolume, VDMX, Max patch, Pd patch, node-based, node graph, dataflow, eternal, Orca, Syphon, Spout, NDI, OSCQuery, OSC parameter discovery, live coding music, or Korean terms like 맥스, 퓨어데이터, VJ, 레졸룸, 노드 기반, 라이브 코딩, 공연 영상.
 ---
 
 # Visual programming and AV tools
@@ -32,6 +32,8 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
    `[soundfiler]` (`write -wave file.wav name`) and end with a `; pd quit` message
    (`scripts/check_pd.py` does this); for Max, the `.maxpat` is JSON (boxes + patchlines): generate it with `examples/maxpat/maxpatgen.py`,
    which fills inlet/outlet counts from a table read off real Max files and refuses impossible cords.
+   For cables.gl, plan the patch on paper with `examples/cables_style/cablescore.mjs` first: it runs the
+   same trigger/value rules in Node, so the order of the Sequence outputs can be checked before building it.
    To let the controller find your parameters instead of typing addresses, publish them over OSCQuery
    (`examples/oscquery/oscquery_host.py`): ossia score, VDMX's OSCQuery Browser, TouchDesigner's OSCQuery
    COMPs and Chataigne read the namespace and build controls from TYPE/RANGE/ACCESS.
@@ -72,6 +74,13 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
   its arguments in `text`; UI boxes (message, number, flonum, slider, ezdac~, comment) use their own maxclass.
   `check_maxpat()` reads any .maxpat and reports missing keys, bad ids, out-of-range ports, outlettype
   length != numoutlets, signal cords into control-only objects and counts that differ from the table.
+- cables-style patch (`examples/cables_style/cablescore.mjs`, `ring_patch.json`): ops declare ports with
+  `op.inTrigger('Execute')`, `op.outTrigger('Next')`, `op.inFloat('Value')`, `op.outNumber('Result')`,
+  `op.inArray` / `op.outArray`; logic goes in `port.onChange` (values) and `port.onTriggered` (triggers);
+  `out.set(v)` pushes to every linked input, `out.trigger()` runs every linked op. A frame is
+  MainLoop → Sequence → (Clear, Timer, Repeat → Circle): Repeat sets its Index output and triggers Next
+  once per item, so the value chain (index → angle → sin → x) is recomputed by push before each Circle
+  draws. The patch saves to our own JSON (op name, id, typed values, links) and loads back to the same bytes.
 - OSC into Pd: `[netreceive -u -b 9000] → [oscparse] → [list trim] → [route freq amp]`
   (`examples/pd_osc_synth.py`).
 - OSCQuery host (`examples/oscquery/oscquery_host.py`): `GET /` returns the namespace as JSON (every node has
@@ -139,11 +148,19 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
   numinlets/numoutlets/outlettype from files Max saved: Max 6.0.8 saves `scale` with 6 inlets, `cycle~` with
   2, `number` with outlets `["int", "bang"]`, `message` with `[""]`. A box whose counts don't match what the
   object has may lose cords when Max opens it.
+- cables (per core_port.js): a value port ignores a set to the same value (`!==`), so an op that must react
+  to every set needs `changeAlways`; array and object ports fire on every set, even with the same array, so
+  mutating an array in place and setting it again still updates. A trigger output runs its links in the order
+  they were made, depth first; relinking moves a link to the end and changes the order. A value a trigger op
+  writes is only seen by ops triggered after it: here, Timer placed after the draw on the Sequence makes every
+  frame show the previous frame's time. An exception in a triggered op disables that op for good (the others
+  run on); in onChange it marks the port crashed and later sets are ignored. Removing a link from a value input
+  restores the value typed in the op pane; from an array/object input it sets null.
 - Syphon/Spout share GPU textures on one machine only; NDI goes over the network and adds codec latency.
 
 ## Where to look next
 - references/isf.md, references/tools.md, references/frame-sharing.md, references/sources.md
-- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/oscquery/oscquery_host.py, examples/maxpat/maxpatgen.py, examples/nodebox_style/ (nbnet.py, poster.json), examples/livecoding/ (orca_grid.py, melody.orca, csound/euclid_fm.csd + check_csound.py, chuck/polyrhythm.ck + check_chuck.py, glicol/ renderer + scenes + check_glicol.py),
+- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/oscquery/oscquery_host.py, examples/maxpat/maxpatgen.py, examples/cables_style/ (cablescore.mjs, ring_patch.json), examples/nodebox_style/ (nbnet.py, poster.json), examples/livecoding/ (orca_grid.py, melody.orca, csound/euclid_fm.csd + check_csound.py, chuck/polyrhythm.ck + check_chuck.py, glicol/ renderer + scenes + check_glicol.py),
   examples/dataflow/ (graph.py engine, nodes.py, av_patch.json, run_patch.py)
 
 ## Verification status
@@ -225,6 +242,17 @@ Verified headlessly by `scripts/verify.sh`:
   `--samples DIR` it also reads real .maxpat files: three Max 6.0.8 patches from williamjturkel/Max6 (not
   committed) had 114 boxes of tabled objects, all counts matching, and no structural problems. Three
   renders gave the same PNG. Render: `gallery/visual-programming-and-av-tools/maxpat_patch.png`.
+- cables-style engine (2026-12-17), 13 checks in `cablescore.mjs --selftest`, rules taken from the cables docs and
+  the core_port.js jsdoc: a fan-out A, B with A → C logs A, C, B (depth first, link order); after unlinking and
+  relinking A it logs B, A, C; trigger stack depth 2; the same number set twice fires onChange once, with
+  changeAlways 3 times in total, the same array twice fires twice; undefined is stored as null; a linked
+  Multiply gives 24 and after unlinking falls back to the typed 5 (10); an unlinked array input is null; a
+  throwing op is disabled after one exception and the op after it still logs both frames; onChange throwing on
+  13 keeps 13 and ignores 14; trigger → value links are refused. Timer last on the Sequence: frame 4 is
+  byte-identical to the timer-first patch's frame 3 (one frame lag). Frame 0 lights all 24 computed circle
+  centres and leaves the ring centre dark. Saved JSON (15 ops) loads and renders the same bytes, and
+  `ring_patch.json` from the repo renders the same PNG as the built patch (`cmp` in verify.sh).
+  Render (frames 0, 10, 20, 30): `gallery/visual-programming-and-av-tools/cables_style_ring.png`.
 
 Untested: the Orca app (desktop or web) and real MIDI output from it, and operators R `%` `!` `?` `;` `=` `$`
 (refused by the interpreter); the eternal web app itself (its graphs, Tone.js and three.js nodes); the ISF files inside VDMX/Resolume or any ISF host, the .pd patch with a sound card and in the Pd GUI,
@@ -233,4 +261,4 @@ snippet in examples/livecoding except Csound, chuck/ and glicol/ (TidalCycles, S
 `beeps.ck` loop; none are installed or it never ends), Csound's realtime audio/MIDI and its CsoundQt/Cabbage
 front ends, ChucK with a sound card, Glicol in the browser (glicol.org) with real-time audio and its VST/Bela builds, miniAudicle, chugins, Chunity and WebChucK, Syphon/Spout/NDI, the OSCQuery host against real controllers (ossia score,
 VDMX OSCQuery Browser, TouchDesigner, Chataigne) and zeroconf `_oscjson._tcp` advertising (no mDNS here), OSCQuery over
-TCP/CRITICAL, OVERLOADS, EXTENDED_TYPE and PATH_REMOVED/PATH_RENAMED, the NodeBox 3 app itself, its .ndbx files, subnetworks, published ports and its exact node set and random number streams (nbnet.py reimplements the idea, not NodeBox), and every commercial app named in references/tools.md.
+TCP/CRITICAL, OVERLOADS, EXTENDED_TYPE and PATH_REMOVED/PATH_RENAMED, cables.gl itself (its editor, the real core and op library, WebGL ops, exported patches and their .json format; cablescore.mjs follows the documented rules and is not cables), the NodeBox 3 app itself, its .ndbx files, subnetworks, published ports and its exact node set and random number streams (nbnet.py reimplements the idea, not NodeBox), and every commercial app named in references/tools.md.

@@ -14,6 +14,22 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17: cables.gl trigger and value ports (visual-programming-and-av-tools)
+- Gap taken: cables was `reference` (one line in tools.md), next on the list after Max.
+- `examples/cables_style/cablescore.mjs`: our own Node engine with cables' port API shape (inTrigger/outTrigger,
+  inFloat/outNumber, inArray/outArray, onChange/onTriggered, set/trigger), 13 ops, MainLoop per frame, own JSON
+  save/load, PNG strip of frames 0/10/20/30; `ring_patch.json`; wired into `scripts/verify.sh`;
+  `gallery/visual-programming-and-av-tools/cables_style_ring.png`.
+- Checked (13): depth-first link order and relink order, stack depth, equal-value skip vs changeAlways vs arrays,
+  undefined to null, push through links, unlink restores the typed value / null, crash handling for triggers and
+  onChange, trigger/value links refused, one-frame lag from trigger order, 24 circle centres, JSON round trip.
+- Found: in cables a value is only seen by ops triggered after the op that set it, so Sequence order decides
+  whether a frame uses this frame's or last frame's value; relinking silently changes the order.
+- Sources: four cables docs pages and the core_port.js jsdoc page.
+- Untested: cables.gl itself, its real op library, WebGL ops and its patch file format.
+- Coverage: cables reference -> partial.
+- Next candidates: vvvv-style spreads, Isadora/Vuo, TiXL.
+
 ## 2026-12-17: Max .maxpat from code (visual-programming-and-av-tools)
 - Gap taken: Max was `reference`, and .maxpat generation was "described only" in the skill.
 - `examples/maxpat/maxpatgen.py`: builds patches in code (`add`, `connect`, layered layout), writes .maxpat JSON in

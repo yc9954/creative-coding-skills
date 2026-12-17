@@ -59,7 +59,7 @@ Status words used below:
 | TiXL | visual-programming-and-av-tools | reference |
 | XOD | physical-computing | verified (own patch transpiled with xod-cli 0.35.3 libraries, compiled for Uno, run in simavr: D9 PWM and D13 match a model 1856/1856; bundled blink transpile equals XOD's fixture; IDE and upload untested) |
 | Isadora | visual-programming-and-av-tools | reference |
-| cables | visual-programming-and-av-tools | reference |
+| cables | visual-programming-and-av-tools | partial (own engine with the documented port rules: depth-first trigger order, value equality skip, changeAlways, unlink restore, crash handling, 13 checks; cables.gl itself not run) |
 | eternal | visual-programming-and-av-tools | partial (own eternal-style dataflow engine and JSON patch verified; the eternal web app not run) |
 | Notch Builder | visual-programming-and-av-tools | reference |
 | JOY.JS | web-2d-and-cad | partial (own JOY.JS-style action-list engine with URL saving verified; the JOY.JS browser library not run) |

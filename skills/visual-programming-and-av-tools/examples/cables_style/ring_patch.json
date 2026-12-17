@@ -1,0 +1,234 @@
+{
+ "format": "cables-style patch (our own JSON, not the cables.gl file format)",
+ "ops": [
+  {
+   "objName": "Ops.Ours.MainLoop",
+   "id": "loop",
+   "values": {},
+   "links": [
+    [
+     "Trigger",
+     "seq",
+     "Execute"
+    ]
+   ]
+  },
+  {
+   "objName": "Ops.Ours.Sequence",
+   "id": "seq",
+   "values": {},
+   "links": [
+    [
+     "Trigger 0",
+     "clear",
+     "Render"
+    ],
+    [
+     "Trigger 1",
+     "timer",
+     "Update"
+    ],
+    [
+     "Trigger 2",
+     "rep",
+     "Execute"
+    ]
+   ]
+  },
+  {
+   "objName": "Ops.Ours.Clear",
+   "id": "clear",
+   "values": {
+    "r": 0.07,
+    "g": 0.07,
+    "b": 0.1
+   },
+   "links": []
+  },
+  {
+   "objName": "Ops.Ours.Timer",
+   "id": "timer",
+   "values": {},
+   "links": [
+    [
+     "Time",
+     "spin",
+     "Number 1"
+    ]
+   ]
+  },
+  {
+   "objName": "Ops.Ours.Repeat",
+   "id": "rep",
+   "values": {
+    "Num": 24
+   },
+   "links": [
+    [
+     "Next",
+     "dot",
+     "Render"
+    ],
+    [
+     "Index",
+     "ang",
+     "Number 1"
+    ],
+    [
+     "Index",
+     "hue",
+     "Number 1"
+    ]
+   ]
+  },
+  {
+   "objName": "Ops.Ours.Multiply",
+   "id": "ang",
+   "values": {
+    "Number 1": 1,
+    "Number 2": 0.2617993877991494
+   },
+   "links": [
+    [
+     "Result",
+     "phy",
+     "Number 1"
+    ]
+   ]
+  },
+  {
+   "objName": "Ops.Ours.Multiply",
+   "id": "spin",
+   "values": {
+    "Number 1": 1,
+    "Number 2": 1.5
+   },
+   "links": [
+    [
+     "Result",
+     "phy",
+     "Number 2"
+    ]
+   ]
+  },
+  {
+   "objName": "Ops.Ours.Sin",
+   "id": "sx",
+   "values": {
+    "Value": 0
+   },
+   "links": [
+    [
+     "Result",
+     "rx",
+     "Number 1"
+    ]
+   ]
+  },
+  {
+   "objName": "Ops.Ours.Sin",
+   "id": "sy",
+   "values": {
+    "Value": 0
+   },
+   "links": [
+    [
+     "Result",
+     "ry",
+     "Number 1"
+    ]
+   ]
+  },
+  {
+   "objName": "Ops.Ours.Multiply",
+   "id": "rx",
+   "values": {
+    "Number 1": 1,
+    "Number 2": 0.7
+   },
+   "links": [
+    [
+     "Result",
+     "dot",
+     "x"
+    ]
+   ]
+  },
+  {
+   "objName": "Ops.Ours.Multiply",
+   "id": "ry",
+   "values": {
+    "Number 1": 1,
+    "Number 2": 0.7
+   },
+   "links": [
+    [
+     "Result",
+     "dot",
+     "y"
+    ]
+   ]
+  },
+  {
+   "objName": "Ops.Ours.Multiply",
+   "id": "hue",
+   "values": {
+    "Number 1": 1,
+    "Number 2": 0.041666666666666664
+   },
+   "links": [
+    [
+     "Result",
+     "dot",
+     "Hue"
+    ]
+   ]
+  },
+  {
+   "objName": "Ops.Ours.Circle",
+   "id": "dot",
+   "values": {
+    "x": 0,
+    "y": 0,
+    "Radius": 9,
+    "Hue": 0.6
+   },
+   "links": []
+  },
+  {
+   "objName": "Ops.Ours.Sum",
+   "id": "phy",
+   "values": {
+    "Number 1": 0,
+    "Number 2": 0
+   },
+   "links": [
+    [
+     "Result",
+     "phx",
+     "Number 1"
+    ],
+    [
+     "Result",
+     "sy",
+     "Value"
+    ]
+   ]
+  },
+  {
+   "objName": "Ops.Ours.Sum",
+   "id": "phx",
+   "values": {
+    "Number 1": 0,
+    "Number 2": 1.5707963267948966
+   },
+   "links": [
+    [
+     "Result",
+     "sx",
+     "Value"
+    ]
+   ]
+  }
+ ]
+}

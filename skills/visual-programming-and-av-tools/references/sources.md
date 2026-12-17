@@ -96,3 +96,18 @@ The interpreter was written for this repo from these rules; no Orca code is copi
   https://raw.githubusercontent.com/williamjturkel/Max6/master/scaling-clipping-remapping.maxpat — patches saved by
   Max 6.0.8: the patcher keys, box and patchline shape, and the inlet/outlet counts in OBJECTS. Read and
   checked locally; not copied into the repo.
+
+## cables.gl execution model (2026-12-17)
+- https://cables.gl/docs/5_writing_ops/dev_creating_ports/dev_ports_trigger/dev_ports_trigger — inTrigger /
+  inTriggerButton / outTrigger, onTriggered, trigger(), MainLoop firing its trigger every frame.
+- https://cables.gl/docs/5_writing_ops/dev_creating_ports/dev_creating_ports — port types (trigger, value, string,
+  boolean, array, object), onChange, onLinkChanged, get().
+- https://cables.gl/docs/5_writing_ops/dev_callbacks/dev_callbacks — op.init (runs twice on load), op.onLoaded,
+  op.onDelete, port.onLinkChanged.
+- https://cables.gl/docs/5_writing_ops/dev_ops/dev_ops — op naming (Ops.Category.Name), Execute/Trigger port
+  names, port constructors, onChange skipped when the linked value equals the current one, unlink restores the
+  op-pane value, object/array unlink gives null.
+- https://jsdoc.cables.gl/file/cables_dev/cables/src/core/core_port.js — core Port: set() equality check,
+  changeAlways, array/texture ports always change, output ports push to links, trigger() walks links in order
+  with a trigger stack, exceptions mark a port crashed or disable the downstream op, port type numbers.
+  cables is MIT; cablescore.mjs is our own code written from these descriptions, nothing copied or loaded.
