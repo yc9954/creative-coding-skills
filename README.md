@@ -31,14 +31,14 @@ Blender(bpy) 예제는 Python 3.13 가상환경에 `pip install bpy`가 있을 �
 
 ## 스킬 / Skills
 
-마지막 전체 검증(2026-12-17): 검사가 있는 스킬 23개 모두 PASS(허브 스킬 creative-coding은 문서만 있음), 갤러리 PNG 240장. 앱·브라우저·장치가 필요한 부분은 SKIPPED로 따로 표시됩니다.
+마지막 전체 검증(2026-12-17): 검사가 있는 스킬 23개 모두 PASS(허브 스킬 creative-coding은 문서만 있음), 갤러리 PNG 241장. 앱·브라우저·장치가 필요한 부분은 SKIPPED로 따로 표시됩니다.
 
 
 | 스킬 | 내용 | 검증 방법 (이 레포에서 실제로 돌린 것) |
 |---|---|---|
 | `creative-coding` | 시작점. 매체 선택, 공통 작업 흐름(컨셉→파라미터→시드→렌더→확인→납품), 취향 규칙 | 문서만 |
 | `p5js` | p5.js 2.x 스케치 5종 + 시드 뷰어 템플릿, 헤드리스 렌더러 | jsdom+napi canvas로 렌더, 시드 결정성, 프레임 차이 |
-| `glsl-shaders` | ShaderToy식 셰이더 10종 + 피드백 버퍼, 노이즈/SDF/레이마칭 레퍼런스, 포팅 가이드 | glslangValidator(ES1.00/3.00) + headless-gl 렌더 |
+| `glsl-shaders` | ShaderToy식 셰이더 11종(Mandelbulb 포함) + 피드백 버퍼, 노이즈/SDF/레이마칭 레퍼런스, 포팅 가이드 | glslangValidator(ES1.00/3.00) + headless-gl 렌더 |
 | `threejs` | 단일 HTML three.js 예제 6종 + 템플릿 | three 0.162로 headless 렌더, r187 API는 정적 검사만 |
 | `generative-algorithms` | 플로우필드, 반응확산, L-system, 보로노이, 서클 패킹, DLA, 보이드, 피지룸(점균류) 네트워크, Lenia(연속 셀룰러 오토마타), 수력 침식 지형, 파티클 라이프, 클라드니 도형, 쌍곡 타일링, 포토모자이크 등 | Python 렌더 + JS 스니펫 20개 테스트, 피지룸 모델 자체 검사 10개, Lenia 검사 10개, 침식 검사 10개, 파티클 라이프 검사 10개, 클라드니 검사 10개, 쌍곡 타일링 검사 10개, 포토모자이크 검사 10개 |
 | `plotter-svg` | 플로터용 SVG 라이브러리, 펜 이동 최적화, 예제 6종 | 셀프테스트 18/18, 펜업 거리 53.6–95.5% 절감 |

@@ -106,3 +106,15 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord){
   a constant 2x2 loop over sub-pixel offsets (4x cost).
 - **Performance**: bound expensive objects with a cheap sphere/box test first
   (`if (sdSphere(p, R) > current) skip`), lower `MAX_STEPS`, march at reduced resolution.
+
+## Distance-estimated fractals (Mandelbulb)
+- No exact SDF exists; a distance *estimate* drives the same sphere tracer. For the power-n Mandelbulb carry a
+  scalar derivative through the orbit, `dr = n*pow(r, n-1)*dr + 1` (start at 1), and return `0.5*log(r)*r/dr`
+  when the orbit escapes (Hvidtfeldt's DE series). Triplex power: `theta = acos(z/r)`, `phi = atan(y, x)`, then
+  `r^n * (sin(n theta) cos(n phi), sin(n theta) sin(n phi), cos(n theta)) + c` (MathWorld's definition).
+- Stop when `d < 5e-4*t`, not at a fixed epsilon: the surface is fractal, so the threshold sets the level of
+  detail and should shrink with distance on screen. Use the same scaled epsilon for the normal's finite difference.
+- Clip rays to a bounding sphere first (r = 1.25 for power 8) to save steps on rays that miss.
+- Colour from an orbit trap (minimum |w|^2 over the orbit) and use the step count as cheap occlusion.
+- Points whose orbit has not escaped within the iteration count get an estimate <= 0: the tracer treats them as hits.
+- Example: `examples/mandelbulb.frag`; tests in `scripts/check_mandelbulb.py`.

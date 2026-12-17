@@ -1,6 +1,6 @@
 ---
 name: glsl-shaders
-description: Writes, validates, renders and ports GLSL fragment shaders for creative coding — ShaderToy-style mainImage shaders, 2D/3D signed distance fields (SDF), raymarching with soft shadows and AO, noise (value, gradient, simplex, Voronoi/Worley, fBm, domain warping), cosine palettes, tone mapping, kaleidoscopes, Truchet tiles, plasma, metaballs, tunnels and feedback/multipass buffers. Includes a headless renderer, a GLSL ES 1.00/3.00 validator, a Lygia-style #include resolver, plus porting recipes to plain WebGL, three.js ShaderMaterial, p5.js createShader/createFilterShader, TouchDesigner GLSL TOP, ISF, Hydra, glslViewer, KodeLife and HLSL, a Shader Park sculpture-to-GLSL compiler and a vertexshaderart-style renderer. Use when the user mentions a shader, GLSL, fragment shader, pixel shader, ShaderToy, Shader Park, Lygia, vertexshaderart, glslViewer, KodeLife, HLSL, ShaderTool, raymarching, SDF, distance field, procedural texture, noise shader, generative pattern on the GPU, or 셰이더 / 프래그먼트 셰이더 / 레이마칭.
+description: Writes, validates, renders and ports GLSL fragment shaders for creative coding — ShaderToy-style mainImage shaders, 2D/3D signed distance fields (SDF), raymarching with soft shadows and AO, noise (value, gradient, simplex, Voronoi/Worley, fBm, domain warping), cosine palettes, tone mapping, kaleidoscopes, Truchet tiles, plasma, metaballs, Mandelbulb and other distance-estimated 3D fractals, tunnels and feedback/multipass buffers. Includes a headless renderer, a GLSL ES 1.00/3.00 validator, a Lygia-style #include resolver, plus porting recipes to plain WebGL, three.js ShaderMaterial, p5.js createShader/createFilterShader, TouchDesigner GLSL TOP, ISF, Hydra, glslViewer, KodeLife and HLSL, a Shader Park sculpture-to-GLSL compiler and a vertexshaderart-style renderer. Use when the user mentions a shader, GLSL, fragment shader, pixel shader, ShaderToy, Shader Park, Lygia, vertexshaderart, glslViewer, KodeLife, HLSL, ShaderTool, raymarching, SDF, distance field, Mandelbulb, 3D fractal, procedural texture, noise shader, generative pattern on the GPU, or 셰이더 / 프래그먼트 셰이더 / 레이마칭.
 ---
 
 # GLSL shaders (ShaderToy-style, portable)
@@ -115,6 +115,10 @@ Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 s
 - `#include` modules: set an option define **before** the include (the library's `#ifndef` default wins
   otherwise); `-D` on `glsl-include.mjs` beats both. Without `FNC_` guards a diamond include gives
   `function already has a body`. Lygia itself is non-commercial (Prosperity 3.0.0) unless you hold its Patron license.
+- Fractal distance estimates (Mandelbulb): `0.5*log(r)*r/dr` is approximate and can go to 0 or below where the
+  orbit has not escaped in `ITERS` steps; stop at `d < eps*t` (eps ~5e-4) rather than a fixed eps, clip rays to a
+  bounding sphere (power 8 fits in r < 1.1), and keep `ITERS` around 8-12: more iterations sharpen detail near the
+  surface but cost every step. The power-8 bulb has 7-fold symmetry about its own z axis, not 8, and no up/down mirror.
 - Performance: cost = pixels × per-pixel work. Lower loop counts, octaves and raymarch steps first;
   render at half resolution and upscale for heavy scenes; avoid branches that diverge per pixel.
 
@@ -133,11 +137,11 @@ Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 s
 - `references/porting.md` — ShaderToy ↔ WebGL1/2 ↔ three.js ↔ p5.js 2.x ↔ TouchDesigner ↔ ISF ↔ Hydra.
 - `references/sources.md` — URLs read while writing this skill.
 - `examples/` — `domain-warp-fbm`, `sdf-2d-shapes`, `voronoi-cells`, `raymarch-scene`, `sdf-3d-blobs`,
-  `kaleidoscope`, `truchet`, `plasma-palette`, `metaballs`, `tunnel`, `feedback/{bufA,image}`,
+  `kaleidoscope`, `truchet`, `plasma-palette`, `metaballs`, `tunnel`, `mandelbulb`, `feedback/{bufA,image}`,
   `shader-park/coral-bloom.sp.js` (Shader Park sculpture), `vertexshaderart/{phyllotaxis-bloom,harmonograph-strip}.vert`,
   `glslviewer/ink-swirl.frag` (BUFFER_0 + DOUBLE_BUFFER_0 in one file), `modular/ink-rings.frag` + `modular/lib/`
   (our own Lygia-style module library: math, space, generative, color, sdf, draw).
-- Scripts: `render.mjs` (headless renderer), `sp-to-frag.mjs` (Shader Park compiler + port), `vsa-render.mjs` (vertex shader art), `port-host.mjs` (glslViewer / KodeLife wrappers), `glslviewer-render.mjs` (glslViewer-style multipass stand-in), `glsl-to-hlsl.mjs` + `hlsl_roundtrip.py` (HLSL port and its pixel check), `glsl-include.mjs` + `check_modular.sh` (#include resolver and its checks), `validate.sh`, `lint_es1.py`, `port_check.sh`, `verify.sh`.
+- Scripts: `render.mjs` (headless renderer), `sp-to-frag.mjs` (Shader Park compiler + port), `vsa-render.mjs` (vertex shader art), `port-host.mjs` (glslViewer / KodeLife wrappers), `glslviewer-render.mjs` (glslViewer-style multipass stand-in), `glsl-to-hlsl.mjs` + `hlsl_roundtrip.py` (HLSL port and its pixel check), `glsl-include.mjs` + `check_modular.sh` (#include resolver and its checks), `validate.sh`, `lint_es1.py`, `port_check.sh`, `check_mandelbulb.py` (Mandelbulb distance-estimate checks), `verify.sh`.
 
 ## Verification status
 Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run, glslangValidator), 2026-12-12:
@@ -152,6 +156,19 @@ Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run, glslangValidat
   - Rendered to `gallery/glsl-shaders/`: 10 stills (640×640, t=2), the feedback pair (121 simulated
     frames), a 3-frame sequence of `sdf-3d-blobs` (frames differ), the raymarch template. All pass the
     blank check (grayscale stddev ≥ 3); every PNG was also inspected visually.
+- Mandelbulb (2026-12-17): `examples/mandelbulb.frag` (power 8, scalar-derivative distance estimate, orbit-trap
+  colour, soft shadow) passes `validate.sh` and all four `port_check.sh` wrappers and renders at 640×640 in about 9 s
+  under headless-gl, identical on two runs, and its HLSL port matches pixel for pixel (mean |diff| 0.000); the example count above is now 11 single-pass (13 with the feedback pair).
+  `scripts/check_mandelbulb.py` passes 10 checks in about 10 s: the triplex power keeps |w^8| = |w|^8 (3.3e-16), is
+  the identity at power 1 and a complex square on a half-plane at power 2; the farthest set point on 4000 rays is at
+  radius 1.095 (< the 1.25 clip sphere); membership agrees after a 2pi/7 turn and a y-mirror (1.0000) but not after
+  2pi/8 (0.961) or a z-mirror (0.912); the median estimate rises 0.0000 / 0.0020 / 0.0326 at 0.01 / 0.05 / 0.2
+  outside the bisected surface; of 2811 outside points with estimate > 3e-3, none has a set point inside the
+  promised ball (60 probes each), while points with tinier estimates can; 400 random rays never step past the first
+  crossing found by a 0.002 scan; 10 iterations sit 2.9e-4 from 30 near the surface (4 iterations 5.4e-3); 99.1% of
+  traced hits have the set within 0.02 and all are outside 0.02 back along the ray; 98.9% of normals face the
+  viewer; the shader's 96×96 hit mask matches the numpy tracer on 99.99% of pixels. Untested: other powers' looks,
+  Mandelbox / Julia-bulb variants, a trig-free polynomial power, the analytic-Jacobian or gradient estimates.
 - Shader Park (2026-12-14, shader-park-core 0.2.8): `coral-bloom.sp.js` compiles; Shader Park's own GLSL ES 3.00
   output passes glslangValidator; the port (with and without `--bg`) passes `validate.sh`; rendered at t=2
   (`gallery/glsl-shaders/shader-park-coral-bloom.png`, inspected) and t=3.5 (frames differ).

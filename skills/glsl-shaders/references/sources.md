@@ -74,3 +74,8 @@
 - https://raw.githubusercontent.com/patriciogonzalezvivo/lygia/main/LICENSE.md — Prosperity Public License 3.0.0: noncommercial use, a 30-day commercial trial per company.
 - https://raw.githubusercontent.com/patriciogonzalezvivo/lygia/main/DESIGN.md — one function per file, collection files, multi-language files, header fields, `FNC_` guards, `#define` options prefixed with the function name, argument order.
 No Lygia code was copied; `examples/modular/lib/` is written for this repo.
+
+## Mandelbulb (2026-12-17)
+- https://mathworld.wolfram.com/Mandelbulb.html — definition of the n-th spherical (triplex) power with r, phi = arg(x + iy), theta = arccos(z/r), and the iteration v -> v^n + c from 0.
+- https://blog.hvidtfeldts.net/index.php/2011/09/distance-estimated-3d-fractals-v-the-mandelbulb-different-de-approximations/ — the running scalar derivative dr = n r^(n-1) dr + 1, DE = 0.5 ln(r) r / dr, gradient-based alternatives and their relative cost, and the caveat that all of them are approximations. Read only; no code copied.
+- https://en.wikipedia.org/wiki/Mandelbulb — history (White and Nylander, 2009), power 8 as the usual choice; its formulas did not come through, so MathWorld's are the ones used.

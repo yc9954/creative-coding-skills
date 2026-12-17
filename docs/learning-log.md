@@ -14,6 +14,25 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17: Mandelbulb (glsl-shaders)
+- Gap taken: next item on my gap list; the Mandelbulb (distance-estimated 3D fractals) was not in the repo.
+- `examples/mandelbulb.frag`: power-8 triplex iteration, scalar-derivative distance estimate, bounding-sphere
+  clip, distance-scaled hit threshold, orbit-trap colour, soft shadow, ACES; `scripts/check_mandelbulb.py` (numpy
+  copy of the estimate and tracer, run from `verify.sh`); a "Distance-estimated fractals" section in
+  `references/raymarching.md`; `gallery/glsl-shaders/mandelbulb.png`.
+- Checked (10): triplex power identities; set bound radius 1.095 < 1.25; 7-fold and y-mirror symmetry (no 8-fold,
+  no z-mirror); estimate grows away from the surface; 0 set points inside the promised ball for 2811 points with
+  estimate > 3e-3; no tunnelling on 400 rays; iteration convergence; hits on the surface; normals face the viewer;
+  shader hit mask vs numpy 99.99%. The shader also passes ES 1.00/3.00, four port wrappers and the HLSL round trip.
+- Found on the way: points whose orbit has not escaped in 10 steps get an estimate <= 0 (40 of 3000 outside
+  points), and tiny positive estimates (< 3e-3) can still have set points inside their ball, so the hit threshold
+  must stay above that; the power-8 bulb has 7-fold symmetry (2pi/(n-1)), not 8-fold. iquilezles.org refused
+  automated reading, so its article was not used.
+- Untested: other powers, Mandelbox and Julia bulbs, trig-free polynomial power, gradient or Jacobian estimates.
+- Sources: MathWorld "Mandelbulb", Hvidtfeldt "Distance Estimated 3D Fractals (V)", Wikipedia "Mandelbulb".
+- Coverage: new row "Mandelbulb" (verified).
+- Next in the gap queue: fix the gpiozero "renders the same twice" claim; then pick new gaps from awesome-creative-coding.
+
 ## 2026-12-17: Photomosaics (generative-algorithms)
 - Gap taken: next item on my gap list; photomosaics were not in the repo.
 - `examples/photomosaic.py`: generated tile pool (gradients, discs, stripes, checkers, splits, blobs) and a

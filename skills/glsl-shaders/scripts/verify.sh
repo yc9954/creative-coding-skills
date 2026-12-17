@@ -119,6 +119,8 @@ if command -v spirv-cross >/dev/null && command -v spirv-dis >/dev/null; then
 else echo "SKIPPED hlsl round trip (spirv-cross / spirv-dis not installed; apt-get install spirv-cross spirv-tools)"; fi
 echo "== modular GLSL (Lygia-style #include library in examples/modular/lib, glsl-include.mjs resolver, check_modular.sh)"
 if bash "$here/check_modular.sh" "$out"; then imgs+=("$out/modular-ink-rings.png"); else echo "FAIL modular"; fail=1; fi
+echo "== Mandelbulb (numpy copy of the distance estimate vs escape-time membership; shader hit mask vs numpy tracer)"
+python3 "$here/check_mandelbulb.py" || fail=1
 echo "== blank check (grayscale stddev >= 3)"
 python3 - "${imgs[@]}" <<'PY' || fail=1
 import sys
