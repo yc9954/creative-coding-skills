@@ -154,14 +154,19 @@ Verified headlessly by `scripts/verify.sh` (no hardware attached):
   device; the handler-to-OSC path checked over UDP. No Phidget attached.
 - libgpiod (gpiod 2.6.0, 2026-12-14): line settings and real `EdgeEvent` objects checked, bounce rejection
   tested on scripted edges. No GPIO chip here, so not run on a BeagleBone or Pi.
-- gpiozero (2.0.1, 2026-12-16) on its MockFactory, 16 checks: `pulse(1, 1)` writes the fps=25 staircase
+- gpiozero (2.0.1, 2026-12-16) on its MockFactory, 17 checks: `pulse(1, 1)` writes the fps=25 staircase
   (50 changes, 40.2 ms median hold, 2.01 s); `bounce_time` is stored but not applied by MockPin, so a
   3-bounce press calls `when_pressed` 3 times (a 30 ms guard in the callback counts it once); `when_held`
   fires 0.30 s into a press; DistanceSensor's reading lies within the last 9 echo widths x 343.26/2, and
   the mock's threaded echo runs ~160 us long, so 0.687 m reads 0.710 m (+2.4 cm); `inverted(sensor)` drives
   the lamp to 1 - value; `when_in_range` fires once when the echo drops to 0.172 m; AngularServo duty is
-  exactly (1 + (a+90)/180)/20 at 50 Hz and `detach()` turns PWM off. The 4-panel PNG renders the same twice
-  (it is drawn on fixed time grids). Not run on a Pi, with lgpio or pigpio, or with real sensors.
+  exactly (1 + (a+90)/180)/20 at 50 Hz and `detach()` turns PWM off. Correction (2026-12-17): the PNG is not
+  always the same. The HC-SR04 panel draws raw echo widths from the mock's echo thread. A ping already in flight
+  when the distance changes kept the old width in about 1 run in 6, which shifted the step by one bar; the plot
+  is now aligned on the first near ping (new check: 0 or 1 such pings). An isolated late echo still moves one bar
+  by 0.1 to 0.2 m in about 1 run in 10 (2 of 20 runs, 4 at a time, gave 0.9 instead of 0.7 or 0.3 instead of
+  0.2). The other three panels are drawn on fixed time grids and do not change. Not run on a Pi, with lgpio or
+  pigpio, or with real sensors.
 - Timecode (2026-12-16), 24 checks, cross-checked with libltc 1.3.2 (Ubuntu `libltc-dev`): drop-frame
   frame numbers round-trip over 2 h; 1 h of 29.97 DF is 107892 frames, 3.6 ms off the wall clock, while 30 fps
   non-drop played at 29.97 drifts +3.60 s (108 frames); 00:00:59;29 steps to 00:01:00;02 and 00:09:59;29 to

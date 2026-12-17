@@ -14,6 +14,22 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17: gpiozero render claim fixed (physical-computing)
+- Gap taken: first item on my queue; SKILL.md said the gpiozero PNG "renders the same twice", but full
+  verify runs kept changing `gallery/physical-computing/gpiozero_mock_rig.png`.
+- Found: the only changing panel is the HC-SR04 one, which draws raw echo widths from MockTriggerPin's echo
+  thread. Cause 1: a ping in flight when `echo_time` changes finishes with the old width, so the step landed one
+  bar late in 1 of 6 runs. Cause 2: an isolated late echo (thread scheduling) reads 0.1 to 0.2 m long.
+- Changed: `examples/gpiozero_mock_rig.py` aligns the plot on the first near ping and checks that at most one
+  in-flight ping kept the old width (17 checks now). Late echoes are left visible on purpose (they are the
+  software-timing error gpiozero warns about), and SKILL.md now says so instead of claiming a stable PNG.
+- Checked: 8 runs one at a time: 7 identical to the committed PNG, 1 with a late far echo (0.9 m); 12 runs 4 at
+  a time: 11 identical, 1 with a late near echo (0.3 m). All 17 checks passed in all 20 runs, and the full
+  verify-all run left the committed PNG unchanged for the first time.
+- Sources: none new (behaviour measured from gpiozero 2.0.1 MockFactory runs here).
+- Coverage: no row changed (Raspberry Pi row already says MockFactory only).
+- Next in the gap queue: pick new gaps from awesome-creative-coding.
+
 ## 2026-12-17: Mandelbulb (glsl-shaders)
 - Gap taken: next item on my gap list; the Mandelbulb (distance-estimated 3D fractals) was not in the repo.
 - `examples/mandelbulb.frag`: power-8 triplex iteration, scalar-derivative distance estimate, bounding-sphere

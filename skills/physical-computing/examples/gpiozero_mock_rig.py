@@ -138,9 +138,14 @@ def main():
     check(abs(lamp.value - (1 - sensor.value)) < 0.02 and lamp.value > 0.7,
           f'lamp follows: {lamp.value:.3f}')
     lamp.source = None
-    allw = _high_widths(echo)  # 10 pings before the step and 12 after, in 0.1 m bins, so the PNG is stable
-    panels['dist'] = [round(w * C / 2, 1) for w in allw[n_far - 10:n_far + 12]]
-    check(len(allw) - n_far >= 12, f'{len(allw) - n_far} pings after the step (12 drawn)')
+    allw = _high_widths(echo)
+    # A ping already in flight when echo_time changes finishes with the old width, so the first near
+    # ping is n_far or n_far + 1 depending on thread timing. Align the plot on the first near ping
+    # (10 far pings before it, 12 near from it, 0.1 m bins) so the PNG is the same every run.
+    k = next((i for i in range(n_far, len(allw)) if allw[i] * C / 2 < 0.3), len(allw))
+    check(k - n_far <= 1, f'{k - n_far} ping(s) in flight at the step kept the old width (0 or 1 expected)')
+    panels['dist'] = [round(w * C / 2, 1) for w in allw[k - 10:k + 12]]
+    check(len(allw) - k >= 12 and k >= 10, f'{len(allw) - k} near pings after the step (12 drawn)')
 
     # --- pointer servo
     duties = []
