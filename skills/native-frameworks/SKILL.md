@@ -1,6 +1,6 @@
 ---
 name: native-frameworks
-description: Compact, source-checked reference for creative coding outside the browser - Processing (Java; settings/setup/draw, PGraphics offscreen buffers, PDF/SVG vector export, processing-java and the Processing 4.4+ "processing cli" command line, headless batch export), openFrameworks (projectGenerator, ofApp setup/update/draw, addons ofxGui/ofxOsc/ofxOpenCv/ofxKinect, ofFbo, ofShader, GLSL 150), Cinder (incl. its Timeline/Tween animation system; Python model), nannou (Rust), OPENRNDR (Kotlin/JVM, Gradle), py5 (Processing in Python with numpy), AsyncGraphics/PixelKit (Swift image chains; NumPy model) and pointers to Unity VFX Graph / Unreal Niagara - plus choosing browser vs native vs TouchDesigner vs game engines. Use when the user mentions Processing, py5, OPENRNDR, orx, AsyncGraphics, PixelKit, Cinder Timeline, timeline.apply / appendTo, tween chains, .pde, processing-java, openFrameworks, oF, ofApp, Cinder, nannou, a native app for an installation, C++/Java/Rust creative coding, plotter/PDF/SVG export from Processing, or asks which framework to use. For TouchDesigner use the touchdesigner skill; for browser sketches use p5js.
+description: Compact, source-checked reference for creative coding outside the browser - Processing (Java; settings/setup/draw, PGraphics offscreen buffers, PDF/SVG vector export, processing-java and the Processing 4.4+ "processing cli" command line, headless batch export), openFrameworks (projectGenerator, ofApp setup/update/draw, addons ofxGui/ofxOsc/ofxOpenCv/ofxKinect, ofFbo, ofShader, GLSL 150), Cinder (incl. its Timeline/Tween animation system; Python model), NAP Framework (data-driven JSON resources, entities/components, hot reload; Python model), nannou (Rust), OPENRNDR (Kotlin/JVM, Gradle), py5 (Processing in Python with numpy), AsyncGraphics/PixelKit (Swift image chains; NumPy model) and pointers to Unity VFX Graph / Unreal Niagara - plus choosing browser vs native vs TouchDesigner vs game engines. Use when the user mentions Processing, py5, OPENRNDR, orx, AsyncGraphics, PixelKit, Cinder Timeline, timeline.apply / appendTo, tween chains, NAP, nap-framework, Napkin, ResourcePtr / ComponentPtr, .pde, processing-java, openFrameworks, oF, ofApp, Cinder, nannou, a native app for an installation, C++/Java/Rust creative coding, plotter/PDF/SVG export from Processing, or asks which framework to use. For TouchDesigner use the touchdesigner skill; for browser sketches use p5js.
 ---
 
 # Native creative-coding frameworks
@@ -32,6 +32,9 @@ technique itself (glsl-shaders skill).
   to try the chain model anywhere: `python3 examples/graphics_chain/graphic.py --out sheet.png`.
 - **Cinder Timeline** (tween sequencing): plan a sequence with the Python model
   `python3 examples/cinder_style/timeline.py --selftest --out sheet.png`, then write the C++.
+- **NAP Framework** (C++, MPL-2.0, Vulkan; data in JSON edited with Napkin): see
+  `references/nap.md`; to check a data file's structure and the load/reload rules anywhere:
+  `python3 examples/nap_style/napdata.py --selftest --out sheet.png`.
 
 ## Workflow
 1. Pick the tool (`references/choosing.md`); prototype where you will exhibit.
@@ -113,6 +116,14 @@ the timeline's current time; `timeline().appendTo(&mX, 0.0f, 0.5f)` starts where
 `.timelineEnd(offset)`, `.appendTo(&other, offset)` (negative offset overlaps). `timeline().add(fn,
 t)` is a cue, `timeline().findEndTimeOf(&mX)` the end of its last tween, `mX.stop()` removes its
 tweens. The same rules as runnable Python: `examples/cinder_style/timeline.py`.
+**NAP** (from the manual): an app's content is one JSON file, `{"Objects": [{"Type":
+"nap::ImageFromFile", "mID": "BackgroundImage", "ImagePath": "background.jpg"}, ...]}`. A pointer
+property holds the target's `mID` (`"Shader": "FogShader"`), an array of pointers a list of ids;
+components sit embedded in an entity's `Components`, child entities in `Children`, and a
+`nap::Scene` lists `{"Entity": "Bicycle"}` items (the same entity may appear twice with instance
+properties). In C++ a component is a resource (`Component`, `DECLARE_COMPONENT(X, XInstance)`)
+plus a `ComponentInstance` that does the work in `init()` / `update()`; link to a sibling with
+`ComponentPtr<T>` and the path `"./Name"`, resolved per spawned instance via `ComponentInstancePtr`.
 **nannou 0.20 (Bevy-based)**: `nannou::app(model).update(update).run();`, window via
 `app.new_window().view(view).build()` returning an `Entity`; `fn view(app: &App, model: &Model)`
 with `let draw = app.draw();`. 0.19-and-older tutorials use `view(app, model, frame: Frame)`.
@@ -139,6 +150,13 @@ coordinates put (0, 0) at the window centre with +y up. Headless PNG:
   `loop`. Tweens remove themselves when complete unless `autoRemove(false)`; an `infinite()`
   tween is never marked complete, so it stays on the timeline and `findEndTimeOf` keeps counting it. To
   restart a sequence, re-add it (the forum's advice) instead of rewinding a removed tween.
+- NAP: `init()` must not touch global state, because a reload that fails anywhere is cancelled
+  and the old objects keep running; a failed first load exits the app. Pointed-to objects are
+  initialized first and cycles are not supported, so two entities that list each other fail to
+  load. Components update in declaration order, so a component that writes the transform must not
+  rely on the transform running after it; declare dependencies with `getDependentComponents()`
+  so they init first. Runtime-created resources are yours to own (`unique_ptr`) and need their
+  properties set before `init()`.
 - py5: `import py5` itself fails without a display (it starts a non-headless JVM and raises
   `Unable to instantiate Java class py5.util.CheckHeadless`); on servers run under `xvfb-run -a`.
   A headless JRE package does not work at all. Every py5 release on PyPI is tagged alpha
@@ -154,6 +172,7 @@ coordinates put (0, 0) at the window centre with +y up. Headless PNG:
 - `references/processing.md` — renderers, PGraphics, PDF/SVG, CLI/headless, libraries.
 - `references/openframeworks.md` — projectGenerator CLI, skeleton, shaders, ofFbo, addons table.
 - `references/cinder-nannou-engines.md` — Cinder skeleton, nannou versions/skeleton, VFX Graph, Niagara.
+- `references/nap.md` — NAP Framework: platforms, JSON data file, init order, hot reload, entities and components.
 - `references/openrndr.md` — OPENRNDR 0.5 project setup, program structure, drawing, shade styles, orx.
 - `references/pixelkit-asyncgraphics.md` — AsyncGraphics/PixelKit chain model, coordinates,
   blend operators, and the runnable NumPy model `examples/graphics_chain/graphic.py`.
@@ -162,7 +181,8 @@ coordinates put (0, 0) at the window centre with +y up. Headless PNG:
 - `examples/` — Processing (2 sketches + HeadlessJava/HeadlessChecks.java), openFrameworks (feedbackShader), nannou (sketch + `nannou_render` headless renderer),
   py5 (`py5/flow_field.py`, see `py5/README.md`), OPENRNDR (`openrndr/`, Gradle project),
   graphics_chain (`graphics_chain/graphic.py`, AsyncGraphics/PixelKit-style chain in NumPy),
-  cinder_style (`cinder_style/timeline.py`, Cinder Timeline/Tween model in Python);
+  cinder_style (`cinder_style/timeline.py`, Cinder Timeline/Tween model in Python),
+  nap_style (`nap_style/napdata.py`, NAP resource manager + scene model in Python);
   `scripts/check_examples.sh` runs the offline checks.
 
 ## Verification status
@@ -247,10 +267,26 @@ Checked here (Linux container, no Processing / openFrameworks / Cinder SDK, no d
   identical and non-blank. Our reading where the pages are silent: a tween with no start value
   reads the Anim when it starts. Real Cinder (C++) is untested; easing curves are the standard
   formulas, not compared with Cinder's `Easing.h`.
+- nap_style `examples/nap_style/napdata.py` (our Python model of NAP's resource manager and scene,
+  from the manual's Resource Management, Scene Management and FAQ pages, 2026-12-17): `--selftest`
+  passes 11 checks. Pointers resolve by `mID`, embedded components land in the manager (12 objects);
+  a duplicate id, an unknown type, a missing required property and an unresolved pointer each fail;
+  the shader initializes before both materials and a two-entity cycle is rejected; a reload that
+  edits one material makes a new instance that a held `ObjectPtr` follows while unchanged objects
+  keep their identity; a reload with a device whose `init()` fails changes nothing (same objects,
+  pointer and running device); a device logs init, start, init, stop, start, stop over create, change
+  and removal; one entity spawned twice gives separate instances with the overrides only on the
+  second; Transform initializes before the Orbit declared ahead of it and a missing dependency
+  fails; update order is parent components in declaration order, then the child; `"./Transform"`
+  resolves to each instance's own sibling and `"./Nowhere"` fails. The checker renders
+  `gallery/native-frameworks/nap_scene.png` twice, identical and non-blank. Our reading where the
+  pages are silent: change detection by comparing properties, objects that point at a changed
+  object are rebuilt too, destroy in reverse init order; `../` and absolute component paths are
+  not modelled. NAP itself (C++, Vulkan, Napkin) is untested.
 - **Untested**: the Processing PDE itself and its real preprocessor (PdeBuild covers only the
   rewrites listed above, not static-mode sketches); vertex shaders and
   LIGHT/TEXLIGHT/LINE/POINT shader types, textures and `PShape` OBJ loading; `processing cli`; live interaction
   beyond the scripted key presses. The openFrameworks C++ (`ofApp.h/.cpp`, `main.cpp`) was not compiled (needs
-  the oF SDK) and the Cinder snippets (app skeleton, Timeline calls) were not compiled, so their runtime behaviour, visuals and
+  the oF SDK) and the Cinder snippets (app skeleton, Timeline calls) and the NAP C++ lines were not compiled, so their runtime behaviour, visuals and
   export files are untested. CLI flags were copied from docs/source as
   of 2026-12-12.

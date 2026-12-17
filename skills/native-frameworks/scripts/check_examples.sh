@@ -32,6 +32,8 @@
 #                          identity/invert away from edges, automatic texOffset, deterministic poster)
 #  11. cinder_style -> our Python model of Cinder's Timeline (apply/appendTo/Options/cues/pingPong):
 #                     10-check --selftest, renders the gallery sheet twice, identical and not blank
+#  12. nap_style -> our Python model of NAP's JSON resources, hot reload with rollback and entity/component
+#                  instances: 11-check --selftest, renders the gallery sheet twice, identical and not blank
 #   C++ (openFrameworks, Cinder) is NOT compiled: it needs the oF / Cinder headers and libs.
 set -u
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -243,6 +245,16 @@ if (cd "$tmp" && python3 "$ct" --selftest --out "$gal/cinder_timeline.png" > "$t
    && python3 "$here/../../scripts/check_image.py" "$gal/cinder_timeline.png" >/dev/null; then
   echo "OK   cinder_style timeline: $(grep -c '^PASS' "$tmp/st.log") checks pass, render identical twice (gallery/native-frameworks/cinder_timeline.png)"
 else cat "$tmp/st.log"; echo "FAIL cinder_style timeline"; status=1; fi
+rm -rf "$tmp"
+
+echo "== 12. nap_style data model (NAP resources/scene model: selftest + render twice + determinism)"
+nd="$here/examples/nap_style/napdata.py"; tmp=$(mktemp -d)
+if (cd "$tmp" && python3 "$nd" --selftest --out "$gal/nap_scene.png" > "$tmp/st.log" 2>&1) \
+   && grep -q '^11/11 checks passed' "$tmp/st.log" \
+   && python3 "$nd" --out "$tmp/again.png" >/dev/null && cmp -s "$gal/nap_scene.png" "$tmp/again.png" \
+   && python3 "$here/../../scripts/check_image.py" "$gal/nap_scene.png" >/dev/null; then
+  echo "OK   nap_style data model: $(grep -c '^PASS' "$tmp/st.log") checks pass, render identical twice (gallery/native-frameworks/nap_scene.png)"
+else cat "$tmp/st.log"; echo "FAIL nap_style data model"; status=1; fi
 rm -rf "$tmp"
 
 echo "== openFrameworks C++ / Cinder C++: not compiled (no SDK here) -> untested"

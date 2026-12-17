@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17: NAP Framework data model (JSON resources, hot reload, entities)
+- Added: `skills/native-frameworks/examples/nap_style/napdata.py` (resource manager: Objects/Type/mID, pointers by id, embedded objects with generated ids, dependency-first init, cycle and load errors, hot reload that swaps ObjectPtrs and cancels on init failure, device start/stop; scene: entity instances, component dependencies, instance properties, `./` ComponentPtr per instance, update order); `references/nap.md`; SKILL.md NAP pattern, gotchas and verification; check section 12; `gallery/native-frameworks/nap_scene.png`.
+- Sources: NAP GitHub readme; docs.nap-framework.tech welcome, manual list, Resource Management, Scene Management, FAQ, ResourceManager class.
+- Checked: `--selftest` 11/11 (see SKILL.md Verification); render identical twice and non-blank. A first draft reset the transform in update(), so the orbit declared before it was overwritten every frame: the documented declaration-order update made the planets sit still. Our reading: change detection by property comparison, dependents rebuilt, reverse-order destroy. Real NAP (C++, Vulkan, Napkin) untested.
+- Coverage: NAP reference -> partial.
+
 ## 2026-12-17: Cinder Timeline (tween sequencing) as a Python model
 - Added: `skills/native-frameworks/examples/cinder_style/timeline.py` (Anim + Timeline: apply replaces, appendTo chains, Options delay / callbacks / loop / pingPong / infinite / autoRemove / timelineEnd / appendTo(other, offset), cues, findEndTimeOf, Anim.stop, appendPingPong); SKILL.md Cinder Timeline pattern, gotchas and verification; `references/cinder-nannou-engines.md` Timeline notes; check section 11 in `scripts/check_examples.sh`; `gallery/native-frameworks/cinder_timeline.png`.
 - Sources: libcinder.org class reference for Timeline, Tween::Options and TweenBase; the libcinder discourse thread on resetting/restarting timeline animations.

@@ -76,3 +76,12 @@
 - https://libcinder.org/docs/classcinder_1_1_tween_1_1_options.html — Options method list (startFn, updateFn, finishFn, reverse callbacks, easeFn, delay, startTime, autoRemove, loop, pingPong, infinite, timelineEnd(offset), appendTo(Anim*, offset), lerpFn).
 - https://libcinder.org/docs/classcinder_1_1_tween_base.html — end time = start + duration, pingPong overrides loop, updateAtLoopStart, cloneReverse.
 - https://discourse.libcinder.org/t/resetting-restarting-timeline-animations/1907 — apply removes active tweens (no back-to-back applies), Anim::stop() removes all its tweens, restart by re-adding / resetting start time with autoRemove off.
+
+## NAP Framework (2026-12-17)
+- https://github.com/napframework/nap/blob/main/readme.md — what NAP is, MPL-2.0, platforms, create_app / create_module, RequiredModules, Napkin needs Qt 5, hot-loading, links to the docs.
+- https://docs.nap-framework.tech — welcome page (features list only).
+- https://docs.nap-framework.tech/pages.html — manual page list.
+- https://docs.nap-framework.tech/d9/d3b/resources — JSON format (Objects, Type, mID), pointers as ids, embedded objects and compounds, required properties, init order (dependencies first, no cycles), real-time editing with cancel-and-restore on init failure, FileLink, devices start/stop.
+- https://docs.nap-framework.tech/d0/d9b/scene — entities (Components, Children), component vs ComponentInstance, getDependentComponents, scene Entities list, ComponentPtr "./" paths, ComponentInstancePtr, EntityPtr, instance properties.
+- https://docs.nap-framework.tech/d3/d2d/faq — runtime-created resources and unique_ptr, ObjectPtr swapping on hot-reload, update order of entities and components.
+- https://docs.nap-framework.tech/dc/dab/classnap_1_1_resource_manager — loadFile, findObject, createObject, checkForFileChanges, watchDirectory, duplicate-id failure.

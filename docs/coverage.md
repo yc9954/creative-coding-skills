@@ -28,7 +28,7 @@ Status words used below:
 | py5 | native-frameworks | verified (flow-field sketch rendered under xvfb, same seed gives identical pixels) |
 | Cinder | native-frameworks | partial: app skeleton (not compiled) + Timeline/Tween rules as a runnable Python model (`examples/cinder_style/timeline.py`, 10 checks); real C++ untested |
 | openFrameworks | native-frameworks | partial (example source, not built headless) |
-| NAP | native-frameworks | reference |
+| NAP | native-frameworks | partial: `references/nap.md` + JSON resources, reload rollback and entity/component instancing as a runnable Python model (`examples/nap_style/napdata.py`, 11 checks); real C++ untested |
 | C4 | native-frameworks | reference |
 | Unity | web-3d-engines-and-dcc | reference (C# source, not compiled) |
 | Godot | web-3d-engines-and-dcc | partial (Godot 3.5 MultiMesh + shader port run under xvfb with GLES3 and measured; the Godot 4 example and export not run) |
