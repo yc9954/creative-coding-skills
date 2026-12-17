@@ -62,6 +62,11 @@ python3 examples/vuo_style/vuoflow.py --selftest --out "$OUT/vuo_style_sample_ho
 python3 examples/vuo_style/vuoflow.py --out "$TMP/vuo_again.png" > /dev/null
 cmp "$OUT/vuo_style_sample_hold.png" "$TMP/vuo_again.png"
 python3 "$ROOT/scripts/check_image.py" "$OUT/vuo_style_sample_hold.png"
+echo "== TiXL-style pull evaluation (examples/tixl_style/pullgraph.py)"
+python3 examples/tixl_style/pullgraph.py --selftest --out "$OUT/tixl_style_pull.png"
+python3 examples/tixl_style/pullgraph.py --out "$TMP/tixl_again.png" > /dev/null
+cmp "$OUT/tixl_style_pull.png" "$TMP/tixl_again.png"
+python3 "$ROOT/scripts/check_image.py" "$OUT/tixl_style_pull.png"
 echo "== Pd patch"
 python3 examples/pd_osc_synth.py --out "$OUT/osc_synth.pd"
 python3 "$ROOT/scripts/check_image.py" "$OUT/osc_synth.png"

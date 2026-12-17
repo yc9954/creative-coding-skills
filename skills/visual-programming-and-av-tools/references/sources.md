@@ -123,3 +123,13 @@ The interpreter was written for this repo from these rules; no Orca code is copi
 - https://doc.vuo.org/2.0.0/manual/solving-problems-with-event-flow.xhtml — infinite feedback error and the fixes
   (Hold Value, Spin Off Event), deadlocked loops, Enqueue vs Drop event throttling.
   vuoflow.py is our own code written from these pages; no Vuo code used.
+
+## TiXL pull evaluation (2026-12-17)
+- https://help.tixl.app/getting-started/HowTixlWorks/ — the graph is a DAG evaluated starting from the output;
+  a shared context carries resolution, playtime and camera; a multi-input evaluates all children of its first
+  input, then the next; each output keeps its value and a dirty flag and clean outputs return the cache; at frame
+  start animated values and live inputs mark everything downstream dirty; an output's update settings can be
+  overridden to invalidate it every frame.
+- https://github.com/tooll3/t3/wiki/dev.OperatorConventions — PascalCase, short, standard parameter names
+  (Position, Rotate, Scale, Color, Seed, Phase), used for the example's op parameters.
+  TiXL is MIT; pullgraph.py is our own code written from these pages; no TiXL code used.

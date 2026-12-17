@@ -14,6 +14,18 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17 — TiXL-style pull evaluation (visual-programming-and-av-tools)
+- Gap: TiXL was "reference" only in docs/coverage.md.
+- Read: TiXL help "How TiXL works" (evaluation from the output, dirty flags, context, multi-input order, update
+  override) and the Tooll 3 operator conventions wiki page.
+- Added: `examples/tixl_style/pullgraph.py`, our own pull-evaluated graph with cached outputs and dirty flags,
+  Time/Noise/RenderTarget/Ring/Dot/Blend ops, 9 self-checks (pull order, caching, edit locality, unpulled ops,
+  'always' mode, shared op once per frame, loop refusal, cached == uncached pixels, context resolution).
+- Learned: only time and live inputs dirty things by themselves; anything else changing behind TiXL's back needs
+  the update override. The cache ignores the context, so one op pulled at two resolutions in a frame is a trap.
+- Render: gallery/visual-programming-and-av-tools/tixl_style_pull.png. TiXL itself untested (Windows, GPU).
+- Next: Isadora, vvvv spreads.
+
 ## 2026-12-17: Vuo event flow (visual-programming-and-av-tools)
 - Gap taken: Vuo was `reference`. vvvv spreads were next on the list, but NodeBox-style list matching already
   covers the same idea, so Vuo's event model (different from cables' triggers and eternal's push) came first.
