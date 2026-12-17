@@ -14,6 +14,26 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17: Teensy Audio Library patches (physical-computing)
+- Gap taken: the Teensy row was `reference`. The Teensy Audio Library's scheduling rules decide latency and
+  memory on a real build, and none of that was in the repo.
+- `examples/teensy_audio/teensy_audio_sim.py`: our own host simulator of the documented rules (128-sample int16
+  blocks, update() in creation order, fan-out shared, one cord per input with the last one winning, backward
+  cords one block late, NULL as silence, a fixed AudioMemory pool with usage, peak and failed allocations,
+  writable receive copying a shared block) with waveform, mixer, amp, envelope, delay, peak and output objects;
+  a demo patch (two oscillators, envelope, 180 ms echo fed back through a backward cord); `to_cpp()` writes the
+  Arduino sketch; wired into `scripts/verify.sh`; `gallery/physical-computing/teensy_audio_patch.png`.
+- Checked (13): block length; 440 Hz sine; fan-out sharing and when a writable receiver copies; last-cord-wins;
+  empty mixer; latency 0/128/384 by creation order; feedback taps halving every 128 samples; AudioMemory(67)
+  clean vs 66 with 336 failed allocations; no leaked blocks; clipping not wrapping; 100 ms delay at sample 4410;
+  sketch shape plus `g++ -fsyntax-only`; repeatable output.
+- Found: whether a writable receiver copies depends on whether earlier-created readers already released the
+  block, so the same patch can need one more block if the amp is created first.
+- Sources: PJRC's Audio Connections & Memory, Creating New Audio Objects and Teensy Audio Library pages.
+- Untested: the real Audio library, a Teensy board and core, the Design Tool's export, the real objects' maths.
+- Coverage: Teensy reference -> partial.
+- Next candidates: cables.gl op patterns, vvvv-style spreads, Max .maxpat generation.
+
 ## 2026-12-17: NodeBox-style list matching (visual-programming-and-av-tools)
 - Gap taken: the named gap queue is empty apart from blocked real-browser checks, so I took the NodeBox
   `reference` row. Its core idea, implicit iteration with list matching, was not in the repo.

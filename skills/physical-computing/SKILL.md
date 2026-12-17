@@ -1,6 +1,6 @@
 ---
 name: physical-computing
-description: Connects creative code to the physical world for installations and shows. Arduino, Teensy, ESP32 and Raspberry Pi sensors and outputs, serial framing (COBS, SLIP, CRC), OSC, MIDI and MIDI files, SMPTE LTC and MIDI timecode for show sync, DMX lighting over Art-Net and sACN (E1.31), addressable LED strips and matrices with FastLED, LED pixel mapping and power budgets, sensor smoothing (EMA, 1-euro filter, hysteresis), Web Serial and WebMIDI in the browser, and running an installation for weeks (systemd autostart, watchdog, kiosk); testing Arduino firmware and XOD visual patches with no board (simavr). Use when the user mentions Arduino, XOD, sensor, LED strip, NeoPixel, WS2812, DMX, lighting console, Art-Net, sACN, OSC, MIDI controller, serial port, Raspberry Pi installation, show control, timecode, SMPTE LTC, MIDI timecode (MTC), or Korean terms like 피지컬 컴퓨팅, 아두이노, 라즈베리파이, 센서, LED, 조명, DMX, 인터랙티브 설치, OSC, 미디, 타임코드.
+description: Connects creative code to the physical world for installations and shows. Arduino, Teensy, ESP32 and Raspberry Pi sensors and outputs, serial framing (COBS, SLIP, CRC), OSC, MIDI and MIDI files, SMPTE LTC and MIDI timecode for show sync, DMX lighting over Art-Net and sACN (E1.31), addressable LED strips and matrices with FastLED, LED pixel mapping and power budgets, sensor smoothing (EMA, 1-euro filter, hysteresis), Web Serial and WebMIDI in the browser, and running an installation for weeks (systemd autostart, watchdog, kiosk); testing Arduino firmware and XOD visual patches with no board (simavr); planning Teensy Audio Library patches (128-sample blocks, AudioConnection rules, sizing AudioMemory) in a host simulator that also writes the Arduino sketch. Use when the user mentions Arduino, Teensy, Teensy Audio, AudioMemory, XOD, sensor, LED strip, NeoPixel, WS2812, DMX, lighting console, Art-Net, sACN, OSC, MIDI controller, serial port, Raspberry Pi installation, show control, timecode, SMPTE LTC, MIDI timecode (MTC), or Korean terms like 피지컬 컴퓨팅, 아두이노, 라즈베리파이, 센서, LED, 조명, DMX, 인터랙티브 설치, OSC, 미디, 타임코드.
 ---
 
 # Physical computing
@@ -81,8 +81,22 @@ gamma table, power budget. Copy it into a project as is.
   LTC from an audio input and schedule cues on frame starts; to drive one, send MTC to its MIDI port. A
   receiver only has the full time after 8 quarter frames (2 frames), so it shows MTC time + 2 frames.
   `examples/timecode/ltc_ref.c` wraps libltc so the numbers are checked against the reference library.
+- **Teensy Audio patches**: `examples/teensy_audio/teensy_audio_sim.py` runs a patch the way the Teensy
+  Audio Library schedules it: 128-sample int16 blocks (2.9 ms at 44.1 kHz), every object's update() once
+  per block in creation order, cords as `AudioConnection(src, out, dst, in)`. Build the patch there, run it
+  for a few seconds, read the peak block count (AudioMemoryUsageMax) and pass that plus a margin to
+  `AudioMemory()`; `to_cpp()` writes the matching declarations, patchCords and setup(). Create objects in
+  signal order (inputs, synths, effects, mixers, outputs); a cord into an earlier object is the way to make a
+  feedback loop and costs one block of delay.
 
 ## Gotchas
+- Teensy Audio: an input takes one cord, so a second `AudioConnection` into the same input silently replaces
+  the first; join signals with a mixer. A cord to an earlier-created object arrives one block (128 samples)
+  late, so creation order is latency: the same 3-cord chain measured 0, 128 or 384 samples in the simulator.
+  A NULL block (unconnected input, or allocate() failing) plays as silence, so AudioMemory one block short of
+  the peak gives dropouts, not a crash. Delay lines hold pool blocks (180 ms took 64 of the demo's 67).
+  Whether a writable receiver has to copy a shared block depends on whether readers created before it have
+  already let go of it.
 - XOD's `Continuously` is `setTimeout(ctx, 0)`, and a timeout fires only once `millis()` has moved on, so
   continuous nodes run once per millis() tick (about 976 times a second on a 16 MHz Uno, measured 1.024 ms
   apart), not on every `loop()`. The runtime's `setup()` also waits `delay(100)` before the first transaction.
@@ -110,7 +124,7 @@ gamma table, power budget. Copy it into a project as is.
 - references/installation-ops.md: autostart, watchdog, kiosk, fail-safe, logging.
 - examples/: `osc_loopback.py`, `dmx_packets.py`, `serial_framing.py`, `midi_file.py`, `led_mapping.py`,
   `sensor_smoothing.py`, `serial_reader.py`, `arduino_framing_check.py`, `puck_adverts.py`,
-  `phidgets_to_osc.py`, `gpiod_button_led.py`, `gpiozero_mock_rig.py`, `timecode_sync.py`
+  `phidgets_to_osc.py`, `gpiod_button_led.py`, `gpiozero_mock_rig.py`, `timecode_sync.py`, `teensy_audio/teensy_audio_sim.py`
   (with `timecode/ltc_ref.c`, a small libltc wrapper compiled on the fly).
 - puck/: `sensor_beacon.js` (Espruino script for Puck.js).
 - arduino/: `sensor_to_serial/`, `serial_to_leds/` sketches and `host_test.cpp`; `sim/` runs a sketch on a
@@ -180,6 +194,19 @@ Verified headlessly by `scripts/verify.sh` (no hardware attached):
   is `F0 7F 7F 01 01 21 00 00 00 F7`, and the LTC-to-MTC bridge lands every displayed time on its frame
   start in the audio (worst 0.1% of a frame). The 3-panel PNG renders the same twice. Without gcc or
   libltc-dev the libltc checks are skipped and the rest still run.
+- Teensy Audio style engine (2026-12-17), 13 checks in `teensy_audio_sim.py --selftest`: a block is 2.902 ms;
+  a 440 Hz sine reads 439.7 Hz (FFT bin) at half scale; one output into 3 read-only inputs uses 1 block, and a
+  writable amp updated before two peak readers copies (2 blocks) while one updated after them doesn't (1); a
+  second cord into an input replaces the first (the later oscillator is heard, the replaced cord is
+  reported); an empty mixer sends nothing and the output plays silence; an impulse through 3 cords arrives at
+  0, 128 or 384 samples as cords run backward; a mixer<-amp loop gives taps 32767, 16384, 8192... every 128
+  samples; the demo patch's AudioMemoryUsageMax is 67, and AudioMemory(67) runs with 0 failed allocations
+  while 66 fails 336 times and changes 308 of 400 blocks; no blocks leak (65 held between updates = 1 on the
+  backward cord + 64 in the delay); two full-scale sines clip instead of wrapping; a 100 ms delay puts the
+  impulse at sample 4410; the generated sketch declares 9 objects with patchCord1..10 and passes
+  `g++ -fsyntax-only` against a stand-in header; the demo renders the same twice, and three separate runs gave
+  the same PNG. Render: `gallery/physical-computing/teensy_audio_patch.png`. The object maths (mixer, amp,
+  envelope, delay storage) and the reference counting are this file's own model, not PJRC's code.
 
 Untested: the .ino sketches on real boards (uploading, real ADC noise, USB-serial timing), `serial_to_leds.ino`
 (FastLED is not packaged in apt here, so it was not compiled), FastLED output, real serial
@@ -187,4 +214,6 @@ ports (pyserial), real DMX nodes and consoles, multicast on a real network, WebH
 and WebMIDI in a browser, the systemd unit, Raspberry Pi GPIO on a real Pi (gpiozero only on MockFactory), the Puck.js/Phidgets/gpiod examples on real hardware, `--scan` with bleak, LTC from a real
 sound card or console (analog level, cable, sample clock drift), MTC jitter on a real MIDI port, 24 and 30 fps
 non-drop LTC against libltc (only 25 and 29.97 DF were cross-checked), user bits and dates, MIDI Show Control
-and MMC.
+and MMC, the generated Teensy Audio sketch compiled against the real Audio library or run on a Teensy (no
+Teensy core or board here), the real library's object behaviour (envelope stages, delay memory use, mixer
+rounding) and its exact sample rate, and the Audio System Design Tool's export.

@@ -49,3 +49,14 @@ names in hardware.md. Check the datasheet of the exact part.
 - https://en.wikipedia.org/wiki/MIDI_timecode — quarter-frame message layout, rate codes, full-frame SysEx, reverse piece order, the 2-frame delay before a receiver has the full time.
 - https://manpages.ubuntu.com/manpages/noble/man3/ltc.h.3.html — libltc API: `ltc_decoder_*`, `ltc_encoder_*`, `ltc_frame_increment`, LTCFrameExt `off_start`/`off_end`/`reverse`, 40 us rise time, -3 dBFS default level.
 - Read locally: `/usr/include/ltc.h` from Ubuntu's libltc-dev 1.3.2 (LTCFrame bitfields, SMPTETimecode, `LTC_TV_*` standards, `LTC_USE_DATE` and other flags).
+
+## Teensy Audio Library (2026-12-17)
+- https://www.pjrc.com/teensy/td_libs_AudioConnection.html — AudioConnection(source, port, destination, port) and the
+  short form, connect()/disconnect(), fan-out to any number of inputs, one cord per input ("only the last
+  connection will work"), AudioMemory(n), 128-sample blocks (about 2.9 ms), AudioMemoryUsage/UsageMax/MaxReset,
+  creation order and the 1-block delay of backward cords.
+- https://pjrc.com/teensy/td_libs_AudioNewObjects.html — AudioStream, update() every 128 samples from a low-priority
+  interrupt, AUDIO_BLOCK_SAMPLES, int16 data, receiveReadOnly / receiveWritable (copy when shared), transmit,
+  allocate (old contents, may return NULL), release every block, NULL input as silence.
+- https://pjrc.com/teensy/td_libs_Audio.html — 16-bit 44.1 kHz audio, the Audio System Design Tool exports
+  Arduino code. No library code was read or copied; the simulator is our own.
