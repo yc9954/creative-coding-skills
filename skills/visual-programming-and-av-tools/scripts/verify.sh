@@ -72,6 +72,11 @@ python3 examples/isadora_style/sceneshow.py --selftest --out "$OUT/isadora_style
 python3 examples/isadora_style/sceneshow.py --out "$TMP/isadora_again.png" > /dev/null
 cmp "$OUT/isadora_style_scenes.png" "$TMP/isadora_again.png"
 python3 "$ROOT/scripts/check_image.py" "$OUT/isadora_style_scenes.png"
+echo "== vvvv-style spreads and regions (examples/vvvv_style/regions.py)"
+python3 examples/vvvv_style/regions.py --selftest --out "$OUT/vvvv_style_regions.png"
+python3 examples/vvvv_style/regions.py --out "$TMP/vvvv_again.png" > /dev/null
+cmp "$OUT/vvvv_style_regions.png" "$TMP/vvvv_again.png"
+python3 "$ROOT/scripts/check_image.py" "$OUT/vvvv_style_regions.png"
 echo "== Pd patch"
 python3 examples/pd_osc_synth.py --out "$OUT/osc_synth.pd"
 python3 "$ROOT/scripts/check_image.py" "$OUT/osc_synth.png"

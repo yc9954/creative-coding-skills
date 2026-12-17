@@ -14,6 +14,19 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17 — vvvv-style spreads and loop regions (visual-programming-and-av-tools)
+- Gap: vvvv was "reference" only (next after Isadora). NodeBox already covers list matching, so this run
+  takes the part that differs: gamma's loop regions and how they disagree with beta spreading.
+- Read: The Gray Book "Loops" and "Regions" pages, the vvvv beta spreads tutorial, and forum threads on Keep
+  vs accumulators and on counting inside a loop.
+- Added: `examples/vvvv_style/regions.py` with beta spread_node, foreach, repeat, splicers, accumulators,
+  Keep, Break and the immutable-counter pitfall; 11 self-checks.
+- Learned: beta runs to the longest spread, ForEach to the shortest; Repeat with the longest count restores
+  the beta result. Keep never touches accumulators (it used to, and was fixed).
+- Not found in the pages read: how process nodes keep per-slice state inside a ForEach; left untested.
+- Render: gallery/visual-programming-and-av-tools/vvvv_style_regions.png. vvvv itself untested (Windows).
+- Next: Notch, Quartz Composer, Syphon/Spout/NDI if a runnable angle exists; else native-frameworks rows.
+
 ## 2026-12-17 — Isadora-style scene show (visual-programming-and-av-tools)
 - Gap: Isadora was "reference" only in docs/coverage.md (next after TiXL).
 - Read: TroikaTronix's support article on running scenes at once with Activate Scene, and three forum threads

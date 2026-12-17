@@ -147,3 +147,20 @@ The interpreter was written for this repo from these rules; no Orca code is copi
 - https://community.troikatronix.com/topic/3011/fade-times-with-jump-and-go-triggers/3 — read; only a bug
   report about jump fades and go triggers, nothing used.
   sceneshow.py is our own code written from these pages; no Isadora code exists to copy.
+
+## vvvv spreads and loop regions (2026-12-17)
+- https://thegraybook.vvvv.org/reference/language/loops.html — Repeat and ForEach, input/output splicers,
+  accumulators, ForEach runs to the lowest slice count (20 and 15 give 15), Repeat ignores slice counts and
+  reads modulo, no direct links out of a region, Index, Break (the breaking iteration completes), Keep has no
+  influence on accumulators.
+- https://thegraybook.vvvv.org/introduction/lo_6_regions.html — ForEach iterates collections at the same pace,
+  Repeat cycles shorter lists.
+- https://forum.vvvv.org/t/keep-0-in-foreach-throws-away-accumulator/14234 — Keep throwing away the accumulator
+  was a bug; a vvvv dev: keep "will not interfere anymore with accumulators".
+- https://forum.vvvv.org/t/how-to-count-within-loop/13015 — an immutable counter in a loop resets unless stored
+  back (field or accumulator) or made mutable.
+- https://vvvv.org/documentation/tutorial-spreads — beta spreads: 5 X with 2 Y, the third point takes Y slice 0;
+  inputs that don't take spreads use the first slice.
+- https://forum.vvvv.org/t/question-how-to-do-1-per-second-for-individual-slices/8728 — read; beta-era
+  per-slice counting advice, nothing used.
+  regions.py is our own code written from these pages; no vvvv code used.
