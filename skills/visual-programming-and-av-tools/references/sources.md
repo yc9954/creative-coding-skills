@@ -183,3 +183,16 @@ The interpreter was written for this repo from these rules; no Orca code is copi
   CHANGELOG, LICENSE (the Unlicense, public domain) and Runtime/CdsTween.cs, ExpTween.cs, Noise.cs, XXHash.cs,
   Rotation.cs, RandomExtensions.cs. klakmath.py is our Python port of the ideas.
 - xxhash 4.1.0 from PyPI, used only to check our XXH32 implementation.
+
+## Quartz Composer (2026-12-17)
+- https://developer.apple.com/library/archive/documentation/GraphicsImaging/Conceptual/QuartzComposerUserGuide/qc_concepts/qc_concepts.html
+  — consumers, processors, providers; rendering layer = execution order, lowest first; consumers pull; providers
+  at most once per frame; macros like subroutines, consumers inside run first by layer; Interpolation patch.
+- https://developer.apple.com/library/archive/documentation/GraphicsImaging/Conceptual/QuartzComposer_Patch_PlugIn_ProgGuide/plugin_1/plugin_1.html
+  — execution modes (provider: when outputs needed, at most once per frame; processor: when outputs needed and
+  inputs change; consumer: every frame) and time modes none / idle / time base.
+- https://developer.apple.com/library/archive/documentation/GraphicsImaging/Conceptual/QuartzComposer_Patch_PlugIn_ProgGuide/WritingProcessorPatches/WritingProcessorPatches.html
+  — processor examples that run only when their input changes (time mode none).
+- https://developer.apple.com/library/archive/documentation/GraphicsImaging/Conceptual/QuartzComposerUserGuide/qc_glossary/qc_glossary.html
+  — glossary entries for consumer, processor, provider, macro patch.
+  qcflow.py is our own code; no Apple code used.

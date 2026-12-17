@@ -87,6 +87,11 @@ python3 examples/klak_style/klakmath.py --selftest --out "$OUT/klak_style_math.p
 python3 examples/klak_style/klakmath.py --out "$TMP/klak_again.png" > /dev/null
 cmp "$OUT/klak_style_math.png" "$TMP/klak_again.png"
 python3 "$ROOT/scripts/check_image.py" "$OUT/klak_style_math.png"
+echo "== Quartz Composer-style evaluation (examples/quartz_style/qcflow.py)"
+python3 examples/quartz_style/qcflow.py --selftest --out "$OUT/quartz_style_layers.png"
+python3 examples/quartz_style/qcflow.py --out "$TMP/qc_again.png" > /dev/null
+cmp "$OUT/quartz_style_layers.png" "$TMP/qc_again.png"
+python3 "$ROOT/scripts/check_image.py" "$OUT/quartz_style_layers.png"
 echo "== Pd patch"
 python3 examples/pd_osc_synth.py --out "$OUT/osc_synth.pd"
 python3 "$ROOT/scripts/check_image.py" "$OUT/osc_synth.png"

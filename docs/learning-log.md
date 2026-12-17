@@ -14,6 +14,17 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17 — Quartz Composer-style evaluation (visual-programming-and-av-tools)
+- Gap: Quartz Composer was "reference" only (the gap queue has only blocked items).
+- Read: Apple's Quartz Composer User Guide (Basic Concepts, glossary) and the Custom Patch Programming Guide
+  (execution and time modes, processor examples).
+- Added: `examples/quartz_style/qcflow.py` with providers, processors, consumers, rendering layers, macros and
+  an Interpolation patch; 10 self-checks with run counts.
+- Learned: the rendering layer is the execution order, so Clear must sit below what it should not erase;
+  only consumers drive a frame, and a processor nobody pulls never runs.
+- Not in the pages read: time bases (parent, local, external) and Iterator; left untested.
+- Render: gallery/visual-programming-and-av-tools/quartz_style_layers.png.
+
 ## 2026-12-17 — KlakMath-style motion helpers (visual-programming-and-av-tools)
 - Gap: only blocked items left in the gap queue, so this run took the Klak row ("reference").
 - Read: the npm package page and the jp.keijiro.klak.math 2.1.1 package itself (public domain): CdsTween,
