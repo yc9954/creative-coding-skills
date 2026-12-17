@@ -85,3 +85,14 @@ The interpreter was written for this repo from these rules; no Orca code is copi
   Point; wiggle scope points/contours/paths; connect; sort.
 - https://nodebox.github.io/node/reference (NodeBox 3 node reference): node categories and one-line node
   descriptions used to pick the node set. Ideas only; nbnet.py is our own engine and copies no NodeBox code.
+
+## Max .maxpat (2026-12-17)
+- https://cycling74.com/forums/specification-for-maxpat-json-format — forum thread asking for a .maxpat spec; the
+  reply says the format was reverse-engineered and points to py2max; no official spec is given.
+- https://github.com/shakfu/py2max — README only (MIT, PyPI, Patcher/add/link/save API, object database of inlet and
+  outlet counts, connection validation). Not installed or used; no code copied.
+- https://raw.githubusercontent.com/williamjturkel/Max6/master/patch010.maxpat,
+  https://raw.githubusercontent.com/williamjturkel/Max6/master/patch065.maxpat and
+  https://raw.githubusercontent.com/williamjturkel/Max6/master/scaling-clipping-remapping.maxpat — patches saved by
+  Max 6.0.8: the patcher keys, box and patchline shape, and the inlet/outlet counts in OBJECTS. Read and
+  checked locally; not copied into the repo.

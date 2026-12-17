@@ -1,6 +1,6 @@
 ---
 name: visual-programming-and-av-tools
-description: Bridges creative code with node-based and performance tools. Writes ISF (Interactive Shader Format) shaders for VDMX, Resolume and other VJ apps and converts them to plain GLSL; generates and checks Pure Data patches from code; explains what Max/MSP/Jitter, Pure Data, vvvv, cables.gl, Notch, TiXL, ossia score, Isadora, Vuo, NodeBox and eternal are for and how to drive them with OSC/MIDI; runs NodeBox-style networks from JSON (implicit iteration and list matching over grid, ellipse, colorize, wiggle, connect, sample nodes) to SVG/PNG; publishes a sketch's parameters over OSCQuery (HTTP JSON namespace + OSC + websocket streaming) so ossia score, VDMX or TouchDesigner can find them, and builds a control panel from any OSCQuery namespace; covers VJ and mapping apps (Resolume, VDMX, MadMapper, Millumin, Modul8, Smode, Veejay), a small runnable node-graph (dataflow) engine with JSON patches in the style of eternal, frame sharing with Syphon, Spout and NDI, and live-coding languages beyond SuperCollider (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Overtone, Orca with a headless grid interpreter). Use when the user mentions ISF, VJ, NodeBox, list matching, visuals for a gig, Resolume, VDMX, Max patch, Pd patch, node-based, node graph, dataflow, eternal, Orca, Syphon, Spout, NDI, OSCQuery, OSC parameter discovery, live coding music, or Korean terms like 맥스, 퓨어데이터, VJ, 레졸룸, 노드 기반, 라이브 코딩, 공연 영상.
+description: Bridges creative code with node-based and performance tools. Writes ISF (Interactive Shader Format) shaders for VDMX, Resolume and other VJ apps and converts them to plain GLSL; generates and checks Pure Data patches from code; explains what Max/MSP/Jitter, Pure Data, vvvv, cables.gl, Notch, TiXL, ossia score, Isadora, Vuo, NodeBox and eternal are for and how to drive them with OSC/MIDI; writes Max .maxpat patches from code with inlet/outlet counts checked against real Max files, and runs a small subset offline; runs NodeBox-style networks from JSON (implicit iteration and list matching over grid, ellipse, colorize, wiggle, connect, sample nodes) to SVG/PNG; publishes a sketch's parameters over OSCQuery (HTTP JSON namespace + OSC + websocket streaming) so ossia score, VDMX or TouchDesigner can find them, and builds a control panel from any OSCQuery namespace; covers VJ and mapping apps (Resolume, VDMX, MadMapper, Millumin, Modul8, Smode, Veejay), a small runnable node-graph (dataflow) engine with JSON patches in the style of eternal, frame sharing with Syphon, Spout and NDI, and live-coding languages beyond SuperCollider (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Overtone, Orca with a headless grid interpreter). Use when the user mentions ISF, VJ, NodeBox, list matching, visuals for a gig, Resolume, VDMX, Max patch, Pd patch, node-based, node graph, dataflow, eternal, Orca, Syphon, Spout, NDI, OSCQuery, OSC parameter discovery, live coding music, or Korean terms like 맥스, 퓨어데이터, VJ, 레졸룸, 노드 기반, 라이브 코딩, 공연 영상.
 ---
 
 # Visual programming and AV tools
@@ -30,7 +30,8 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
    `check()` on it, then run it without a GUI: `pd -nogui -batch -nosound -noprefs -stderr patch.pd`
    computes faster than real time; record with `[tabwrite~]` into a `[table]`, write it with
    `[soundfiler]` (`write -wave file.wav name`) and end with a `; pd quit` message
-   (`scripts/check_pd.py` does this); for Max, the `.maxpat` is JSON (boxes + patchlines) and can be generated the same way.
+   (`scripts/check_pd.py` does this); for Max, the `.maxpat` is JSON (boxes + patchlines): generate it with `examples/maxpat/maxpatgen.py`,
+   which fills inlet/outlet counts from a table read off real Max files and refuses impossible cords.
    To let the controller find your parameters instead of typing addresses, publish them over OSCQuery
    (`examples/oscquery/oscquery_host.py`): ossia score, VDMX's OSCQuery Browser, TouchDesigner's OSCQuery
    COMPs and Chataigne read the namespace and build controls from TYPE/RANGE/ACCESS.
@@ -63,6 +64,14 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
   combine) gets the whole list in one call. Results of the runs are flattened one level. Only nodes upstream of
   the rendered node run, each once per evaluation, so wire one `sample` of 5 hues into `hsb_color` and it runs 5
   times while the 256 ellipses cycle through them.
+- Max patch from code (`examples/maxpat/maxpatgen.py`): `P = Patch(); osc = P.add('cycle~')`,
+  `P.connect(osc, 0, dac, 0)`, `open('x.maxpat','w').write(P.to_json())`. The file is
+  `{"patcher": {fileversion 1, appversion, rect, ..., "boxes": [{"box": {id "obj-N", maxclass, text,
+  numinlets, numoutlets, outlettype, patching_rect}}], "lines": [{"patchline": {source [id, outlet],
+  destination [id, inlet], hidden, disabled}}]}}`. Objects are `maxclass: "newobj"` with the object and
+  its arguments in `text`; UI boxes (message, number, flonum, slider, ezdac~, comment) use their own maxclass.
+  `check_maxpat()` reads any .maxpat and reports missing keys, bad ids, out-of-range ports, outlettype
+  length != numoutlets, signal cords into control-only objects and counts that differ from the table.
 - OSC into Pd: `[netreceive -u -b 9000] → [oscparse] → [list trim] → [route freq amp]`
   (`examples/pd_osc_synth.py`).
 - OSCQuery host (`examples/oscquery/oscquery_host.py`): `GET /` returns the namespace as JSON (every node has
@@ -126,11 +135,15 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
   fuzzy blob at offsets well under its radius; use scope `contours` or `paths` to move shapes without
   distorting them. Wiggle here is seeded per call from the seed plus the shape's first point, so the same
   network draws the same picture.
+- .maxpat has no published spec (a Cycling '74 forum thread asking for one got none), so take
+  numinlets/numoutlets/outlettype from files Max saved: Max 6.0.8 saves `scale` with 6 inlets, `cycle~` with
+  2, `number` with outlets `["int", "bang"]`, `message` with `[""]`. A box whose counts don't match what the
+  object has may lose cords when Max opens it.
 - Syphon/Spout share GPU textures on one machine only; NDI goes over the network and adds codec latency.
 
 ## Where to look next
 - references/isf.md, references/tools.md, references/frame-sharing.md, references/sources.md
-- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/oscquery/oscquery_host.py, examples/nodebox_style/ (nbnet.py, poster.json), examples/livecoding/ (orca_grid.py, melody.orca, csound/euclid_fm.csd + check_csound.py, chuck/polyrhythm.ck + check_chuck.py, glicol/ renderer + scenes + check_glicol.py),
+- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/oscquery/oscquery_host.py, examples/maxpat/maxpatgen.py, examples/nodebox_style/ (nbnet.py, poster.json), examples/livecoding/ (orca_grid.py, melody.orca, csound/euclid_fm.csd + check_csound.py, chuck/polyrhythm.ck + check_chuck.py, glicol/ renderer + scenes + check_glicol.py),
   examples/dataflow/ (graph.py engine, nodes.py, av_patch.json, run_patch.py)
 
 ## Verification status
@@ -201,10 +214,21 @@ Verified headlessly by `scripts/verify.sh`:
   and the same seed repeats; unknown node, unknown port and a cycle are refused. The poster network makes 257
   paths (256 dots + 1 line), the SVG has 257 `<path>` elements, and two renders match. Four separate runs gave
   the same PNG (md5 4b89dad2...). Render: `gallery/visual-programming-and-av-tools/nodebox_style_poster.png`.
+- Max .maxpat (2026-12-17), 10 checks in `maxpatgen.py --selftest`: the demo writes one top-level
+  `patcher` with fileversion 1, 14 boxes and 14 patchlines and every patcher key the sample files carry;
+  `check_maxpat` finds nothing wrong in it; the layout has no overlapping boxes and every cord runs downward;
+  an unknown object, a missing outlet, a missing inlet and a signal into `number` are refused; a broken copy
+  (signal cord into a slider, flonum without outlettype, cycle~ saved with 3 inlets) gives exactly those 4
+  problems; read back from JSON and run, the left channel is 220.000 Hz (MIDI 57) and the right 329.601 Hz
+  (MIDI 64, 329.628 expected; FFT estimate), the slider at 64 through `scale 0 127 0. 1.` gives 0.5039 and
+  replaces the `*~ 0.2` argument, untouched it stays 0.2; the same patch writes the same bytes twice. With
+  `--samples DIR` it also reads real .maxpat files: three Max 6.0.8 patches from williamjturkel/Max6 (not
+  committed) had 114 boxes of tabled objects, all counts matching, and no structural problems. Three
+  renders gave the same PNG. Render: `gallery/visual-programming-and-av-tools/maxpat_patch.png`.
 
 Untested: the Orca app (desktop or web) and real MIDI output from it, and operators R `%` `!` `?` `;` `=` `$`
 (refused by the interpreter); the eternal web app itself (its graphs, Tone.js and three.js nodes); the ISF files inside VDMX/Resolume or any ISF host, the .pd patch with a sound card and in the Pd GUI,
-objects outside the 12 checked in pdpatch.py's table, Max .maxpat generation (described only), every
+objects outside the 12 checked in pdpatch.py's table, opening the generated .maxpat in Max (no Max here; counts are from Max 6.0.8 files, newer versions may save more keys), py2max as a cross-check (its install was not allowed here), Max's own object behaviour (`simulate()` is our reading of 11 objects), every
 snippet in examples/livecoding except Csound, chuck/ and glicol/ (TidalCycles, Sonic Pi, Overtone, the ChucK
 `beeps.ck` loop; none are installed or it never ends), Csound's realtime audio/MIDI and its CsoundQt/Cabbage
 front ends, ChucK with a sound card, Glicol in the browser (glicol.org) with real-time audio and its VST/Bela builds, miniAudicle, chugins, Chunity and WebChucK, Syphon/Spout/NDI, the OSCQuery host against real controllers (ossia score,

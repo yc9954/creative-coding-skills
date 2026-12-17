@@ -14,6 +14,22 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17: Max .maxpat from code (visual-programming-and-av-tools)
+- Gap taken: Max was `reference`, and .maxpat generation was "described only" in the skill.
+- `examples/maxpat/maxpatgen.py`: builds patches in code (`add`, `connect`, layered layout), writes .maxpat JSON in
+  the shape Max 6.0.8 saves, `check_maxpat()` for any .maxpat, and `simulate()` that reads the file back and runs
+  loadbang, message, number/flonum, slider, scale, cycle~, *~, mtof~ and ezdac~ offline; wired into
+  `scripts/verify.sh`; `gallery/visual-programming-and-av-tools/maxpat_patch.png`.
+- Checked (10, plus 1 with `--samples`): file shape and keys, clean check, layout, 4 refusals, 4 problems found in a
+  broken copy, 220.000 / 329.601 Hz from the read-back file, slider gain 0.5039 vs default 0.2, same bytes twice;
+  three real Max 6.0.8 patches: 114 boxes, all counts agree with the table.
+- Found: there is no public .maxpat spec; counts have to come from files Max saved (`scale` has 6 inlets).
+- Not done: installing py2max from PyPI for a cross-check was blocked here, so it is only cited.
+- Sources: the Cycling '74 forum thread, the py2max README, three .maxpat files.
+- Untested: opening the files in Max, newer Max versions' extra keys, Max's own object behaviour.
+- Coverage: Max reference -> partial.
+- Next candidates: cables.gl op patterns, vvvv-style spreads, Isadora/Vuo.
+
 ## 2026-12-17: Teensy Audio Library patches (physical-computing)
 - Gap taken: the Teensy row was `reference`. The Teensy Audio Library's scheduling rules decide latency and
   memory on a real build, and none of that was in the repo.
