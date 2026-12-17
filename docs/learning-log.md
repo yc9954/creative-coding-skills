@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17: C4 (iOS, Swift) shapes and animation timing as a Python model
+- Added: `skills/native-frameworks/examples/c4_style/c4model.py` (Math helpers, RegularPolygon / Star / Wedge with bounding-box placement, the RegularPolygon setter that rebuilds at width/2, ViewAnimation options and curve bits, ViewAnimation / Sequence / Group on a simulated main run loop); SKILL.md C4 pattern, gotchas and verification; check section 13; `gallery/native-frameworks/c4_shapes_curves.png`.
+- Sources: C4iOS README and repository page; C4iOS source (MIT, master cadf156, podspec 3.0.1) read locally; UIViewAnimationOptions values (Microsoft .NET binding page) and Apple's UIView.AnimationOptions page; an Apple developer forum thread on curves with springs; W3C CSS Easing Level 1 for the curve shapes.
+- Checked: `--selftest` 11/11. Findings read from the source and made runnable: `.easeInOut` ORs curveEaseIn | curveEaseOut = 0x30000 = curveLinear for view properties; RegularPolygon setters shrink odd-sided or turned polygons (50 -> 45.225 -> 40.907 -> 37.001 for a pentagon); autoreverse without repeat; `random(below:)` traps only for Int.min. Swift/UIKit itself untested (no Xcode); the infinite-repeat completion and the CA curve control points are our reading.
+- Coverage: C4 reference -> partial.
+
 ## 2026-12-17: NAP Framework data model (JSON resources, hot reload, entities)
 - Added: `skills/native-frameworks/examples/nap_style/napdata.py` (resource manager: Objects/Type/mID, pointers by id, embedded objects with generated ids, dependency-first init, cycle and load errors, hot reload that swaps ObjectPtrs and cancels on init failure, device start/stop; scene: entity instances, component dependencies, instance properties, `./` ComponentPtr per instance, update order); `references/nap.md`; SKILL.md NAP pattern, gotchas and verification; check section 12; `gallery/native-frameworks/nap_scene.png`.
 - Sources: NAP GitHub readme; docs.nap-framework.tech welcome, manual list, Resource Management, Scene Management, FAQ, ResourceManager class.

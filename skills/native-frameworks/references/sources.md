@@ -85,3 +85,12 @@
 - https://docs.nap-framework.tech/d0/d9b/scene — entities (Components, Children), component vs ComponentInstance, getDependentComponents, scene Entities list, ComponentPtr "./" paths, ComponentInstancePtr, EntityPtr, instance properties.
 - https://docs.nap-framework.tech/d3/d2d/faq — runtime-created resources and unique_ptr, ObjectPtr swapping on hot-reload, update order of entities and components.
 - https://docs.nap-framework.tech/dc/dab/classnap_1_1_resource_manager — loadFile, findObject, createObject, checkForFileChanges, watchDirectory, duplicate-id failure.
+
+## C4 for iOS (2026-12-17)
+- https://raw.githubusercontent.com/C4Labs/C4iOS/master/README.md — what C4 is, MIT licence, ViewAnimation and Movie examples.
+- https://www.github.com/C4Labs/C4iOS — repository page: default branch, licence, top-level layout.
+- C4iOS source, shallow clone of master (cadf156, 2018-09-24; podspec 3.0.1), read locally: `C4/Core/Math.swift`, `C4/UI/Star.swift`, `RegularPolygon.swift`, `Wedge.swift`, `Polygon.swift`, `Shape.swift` (adjustToFitPath), `Animation.swift`, `ViewAnimation.swift` (ViewAnimation, ViewAnimationSequence, ViewAnimationGroup, options).
+- https://learn.microsoft.com/en-us/dotnet/api/uikit.uiviewanimationoptions — numeric values of the UIView animation options (curve field 0 / 65536 / 131072 / 196608, Repeat 8, Autoreverse 16, BeginFromCurrentState 4).
+- https://developer.apple.com/documentation/uikit/uiview/animationoptions.md — option list; autoreverse "must be combined with the repeat option".
+- https://developer.apple.com/forums/thread/77315 — report that the curve options make no difference with the spring animate call.
+- https://www.w3.org/TR/2021/CRD-css-easing-1-20210401/ — cubic-bezier values of ease-in, ease-out, ease-in-out (used as the curve shapes in the model).

@@ -34,6 +34,8 @@
 #                     10-check --selftest, renders the gallery sheet twice, identical and not blank
 #  12. nap_style -> our Python model of NAP's JSON resources, hot reload with rollback and entity/component
 #                  instances: 11-check --selftest, renders the gallery sheet twice, identical and not blank
+#  13. c4_style -> our Python model of C4 (iOS, Swift): math helpers, shapes, ViewAnimation sequence/group
+#                 timing and the curve option bits: 11-check --selftest, render twice, identical, not blank
 #   C++ (openFrameworks, Cinder) is NOT compiled: it needs the oF / Cinder headers and libs.
 set -u
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -257,5 +259,15 @@ if (cd "$tmp" && python3 "$nd" --selftest --out "$gal/nap_scene.png" > "$tmp/st.
 else cat "$tmp/st.log"; echo "FAIL nap_style data model"; status=1; fi
 rm -rf "$tmp"
 
-echo "== openFrameworks C++ / Cinder C++: not compiled (no SDK here) -> untested"
+echo "== 13. c4_style model (C4 iOS math/shapes/animation timing: selftest + render twice + determinism)"
+c4="$here/examples/c4_style/c4model.py"; tmp=$(mktemp -d)
+if (cd "$tmp" && python3 "$c4" --selftest --out "$gal/c4_shapes_curves.png" > "$tmp/st.log" 2>&1) \
+   && grep -q '^11/11 checks passed' "$tmp/st.log" \
+   && python3 "$c4" --out "$tmp/again.png" >/dev/null && cmp -s "$gal/c4_shapes_curves.png" "$tmp/again.png" \
+   && python3 "$here/../../scripts/check_image.py" "$gal/c4_shapes_curves.png" >/dev/null; then
+  echo "OK   c4_style model: $(grep -c '^PASS' "$tmp/st.log") checks pass, render identical twice (gallery/native-frameworks/c4_shapes_curves.png)"
+else cat "$tmp/st.log"; echo "FAIL c4_style model"; status=1; fi
+rm -rf "$tmp"
+
+echo "== openFrameworks C++ / Cinder C++ / C4 Swift: not compiled (no SDK or Xcode here) -> untested"
 exit $status

@@ -1,6 +1,6 @@
 ---
 name: native-frameworks
-description: Compact, source-checked reference for creative coding outside the browser - Processing (Java; settings/setup/draw, PGraphics offscreen buffers, PDF/SVG vector export, processing-java and the Processing 4.4+ "processing cli" command line, headless batch export), openFrameworks (projectGenerator, ofApp setup/update/draw, addons ofxGui/ofxOsc/ofxOpenCv/ofxKinect, ofFbo, ofShader, GLSL 150), Cinder (incl. its Timeline/Tween animation system; Python model), NAP Framework (data-driven JSON resources, entities/components, hot reload; Python model), nannou (Rust), OPENRNDR (Kotlin/JVM, Gradle), py5 (Processing in Python with numpy), AsyncGraphics/PixelKit (Swift image chains; NumPy model) and pointers to Unity VFX Graph / Unreal Niagara - plus choosing browser vs native vs TouchDesigner vs game engines. Use when the user mentions Processing, py5, OPENRNDR, orx, AsyncGraphics, PixelKit, Cinder Timeline, timeline.apply / appendTo, tween chains, NAP, nap-framework, Napkin, ResourcePtr / ComponentPtr, .pde, processing-java, openFrameworks, oF, ofApp, Cinder, nannou, a native app for an installation, C++/Java/Rust creative coding, plotter/PDF/SVG export from Processing, or asks which framework to use. For TouchDesigner use the touchdesigner skill; for browser sketches use p5js.
+description: Compact, source-checked reference for creative coding outside the browser - Processing (Java; settings/setup/draw, PGraphics offscreen buffers, PDF/SVG vector export, processing-java and the Processing 4.4+ "processing cli" command line, headless batch export), openFrameworks (projectGenerator, ofApp setup/update/draw, addons ofxGui/ofxOsc/ofxOpenCv/ofxKinect, ofFbo, ofShader, GLSL 150), Cinder (incl. its Timeline/Tween animation system; Python model), NAP Framework (data-driven JSON resources, entities/components, hot reload; Python model), C4 (iOS/Swift; shapes and ViewAnimation timing as a Python model), nannou (Rust), OPENRNDR (Kotlin/JVM, Gradle), py5 (Processing in Python with numpy), AsyncGraphics/PixelKit (Swift image chains; NumPy model) and pointers to Unity VFX Graph / Unreal Niagara - plus choosing browser vs native vs TouchDesigner vs game engines. Use when the user mentions Processing, py5, OPENRNDR, orx, AsyncGraphics, PixelKit, Cinder Timeline, timeline.apply / appendTo, tween chains, NAP, nap-framework, Napkin, ResourcePtr / ComponentPtr, C4, C4iOS, ViewAnimation, ViewAnimationSequence, .pde, processing-java, openFrameworks, oF, ofApp, Cinder, nannou, a native app for an installation, C++/Java/Rust creative coding, plotter/PDF/SVG export from Processing, or asks which framework to use. For TouchDesigner use the touchdesigner skill; for browser sketches use p5js.
 ---
 
 # Native creative-coding frameworks
@@ -35,6 +35,9 @@ technique itself (glsl-shaders skill).
 - **NAP Framework** (C++, MPL-2.0, Vulkan; data in JSON edited with Napkin): see
   `references/nap.md`; to check a data file's structure and the load/reload rules anywhere:
   `python3 examples/nap_style/napdata.py --selftest --out sheet.png`.
+- **C4** (iOS, Swift, MIT; last release 3.0.1, last commit 2018): see the pattern below; to
+  check shape placement and animation timing without Xcode:
+  `python3 examples/c4_style/c4model.py --selftest --out sheet.png`.
 
 ## Workflow
 1. Pick the tool (`references/choosing.md`); prototype where you will exhibit.
@@ -124,6 +127,16 @@ components sit embedded in an entity's `Components`, child entities in `Children
 properties). In C++ a component is a resource (`Component`, `DECLARE_COMPONENT(X, XInstance)`)
 plus a `ComponentInstance` that does the work in `init()` / `update()`; link to a sibling with
 `ComponentPtr<T>` and the path `"./Name"`, resolved per spawned instance via `ComponentInstancePtr`.
+**C4** (iOS, read from the C4iOS source): a `CanvasController` with `setup()`; shapes such as
+`Circle(center:radius:)`, `RegularPolygon(center:radius:sides:phase:)`,
+`Star(center:pointCount:innerRadius:outerRadius:)`, `Wedge(center:radius:start:end:)` are added
+with `canvas.add(shape)`. Animate with
+`let a = ViewAnimation(duration: 0.5) { shape.center = self.canvas.center; shape.lineWidth = 5 }`,
+set `a.curve`, `a.delay`, `a.autoreverses`, `a.repeats`, then `a.animate()`; chain with
+`ViewAnimationSequence(animations: [a, b]).animate()` or run together with
+`ViewAnimationGroup(animations: [a, b])`; `addCompletionObserver { }` fires after each run.
+Helpers: `map(x, from: 0...1, to: 0...100)` (no clamping), `lerp`, `clamp`, `random(below:)`,
+`degToRad`.
 **nannou 0.20 (Bevy-based)**: `nannou::app(model).update(update).run();`, window via
 `app.new_window().view(view).build()` returning an `Entity`; `fn view(app: &App, model: &Model)`
 with `let draw = app.draw();`. 0.19-and-older tutorials use `view(app, model, frame: Frame)`.
@@ -157,6 +170,16 @@ coordinates put (0, 0) at the window centre with +y up. Headless PNG:
   rely on the transform running after it; declare dependencies with `getDependentComponents()`
   so they init first. Runtime-created resources are yours to own (`unique_ptr`) and need their
   properties set before `init()`.
+- C4: `curve = .easeInOut` (the default) ends up as UIView `.curveLinear`, because C4 ORs
+  `.curveEaseIn` and `.curveEaseOut` into a two-bit field; view properties (center, frame) then
+  move linearly while layer properties in the same block ease. Pick `.easeIn` / `.easeOut` /
+  `.linear` explicitly, or set the frame through a layer property, when the feel matters.
+  Setting `sides` or `phase` on a `RegularPolygon` rebuilds it at radius = width/2, so odd-sided
+  or turned polygons shrink each time; set them once in the initializer. Shapes are placed by
+  their bounding box, so a pentagon's centre is not its circumcentre. `autoreverses` alone does
+  not add `.repeat`, which Apple says autoreverse needs. Spring animations ignore the curve
+  option (Apple developer forum report). C4 targets Swift 4-era UIKit names
+  (`UIViewAnimationOptions`, `kCAMediaTimingFunction...`); expect renames on a current Xcode.
 - py5: `import py5` itself fails without a display (it starts a non-headless JVM and raises
   `Unable to instantiate Java class py5.util.CheckHeadless`); on servers run under `xvfb-run -a`.
   A headless JRE package does not work at all. Every py5 release on PyPI is tagged alpha
@@ -182,7 +205,8 @@ coordinates put (0, 0) at the window centre with +y up. Headless PNG:
   py5 (`py5/flow_field.py`, see `py5/README.md`), OPENRNDR (`openrndr/`, Gradle project),
   graphics_chain (`graphics_chain/graphic.py`, AsyncGraphics/PixelKit-style chain in NumPy),
   cinder_style (`cinder_style/timeline.py`, Cinder Timeline/Tween model in Python),
-  nap_style (`nap_style/napdata.py`, NAP resource manager + scene model in Python);
+  nap_style (`nap_style/napdata.py`, NAP resource manager + scene model in Python),
+  c4_style (`c4_style/c4model.py`, C4 math, shapes and animation timing in Python);
   `scripts/check_examples.sh` runs the offline checks.
 
 ## Verification status
@@ -283,10 +307,25 @@ Checked here (Linux container, no Processing / openFrameworks / Cinder SDK, no d
   pages are silent: change detection by comparing properties, objects that point at a changed
   object are rebuilt too, destroy in reverse init order; `../` and absolute component paths are
   not modelled. NAP itself (C++, Vulkan, Napkin) is untested.
+- c4_style `examples/c4_style/c4model.py` (our Python model of the C4iOS 3.0.1 source, read
+  2026-12-17): `--selftest` passes 11 checks. `map` gives 150 and extrapolates to 300, `clamp`
+  asserts when min == max; `random(below:)` overflows only for `Int.min`; a pentagon placed at
+  the origin has its circumcentre 4.775 px off; setting `sides = 5` three times shrinks a radius-50
+  pentagon to 45.225, 40.907, 37.001 while a hexagon stays 50 and a hexagon turned by 30 degrees
+  drops to 43.30; `Star` gives 10 points alternating radii, 36 degrees apart, first at -108
+  degrees; `.easeInOut` gives option bits 0x30004 (curve field = linear), so at 25% a view property
+  is at 0.25 and a layer property at 0.129; autoreverse is set without repeat; a sequence of 0.5,
+  1.0 and 0.25 s starts its steps at 0, 0.5 and 1.5 and completes at 1.75, ignoring a second
+  `animate()`; a group completes once at 1.0 and can rerun; delay 0.3 + autoreverse 0.5 ends at
+  1.3, `repeats = true` never completes, and a repeating 2 s sequence starts its third lap at 4 s.
+  The checker renders `gallery/native-frameworks/c4_shapes_curves.png` twice, identical and
+  non-blank. Our reading: finite repeat counts and the infinite-repeat completion are left to
+  UIKit in the source; the ease curves are the CSS named Béziers. C4 itself (Swift, UIKit, a
+  device or simulator) is untested.
 - **Untested**: the Processing PDE itself and its real preprocessor (PdeBuild covers only the
   rewrites listed above, not static-mode sketches); vertex shaders and
   LIGHT/TEXLIGHT/LINE/POINT shader types, textures and `PShape` OBJ loading; `processing cli`; live interaction
   beyond the scripted key presses. The openFrameworks C++ (`ofApp.h/.cpp`, `main.cpp`) was not compiled (needs
-  the oF SDK) and the Cinder snippets (app skeleton, Timeline calls) and the NAP C++ lines were not compiled, so their runtime behaviour, visuals and
+  the oF SDK) and the Cinder snippets (app skeleton, Timeline calls) the NAP C++ lines and the C4 Swift lines were not compiled, so their runtime behaviour, visuals and
   export files are untested. CLI flags were copied from docs/source as
   of 2026-12-12.
