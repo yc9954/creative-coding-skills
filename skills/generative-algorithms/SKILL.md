@@ -1,6 +1,6 @@
 ---
 name: generative-algorithms
-description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, Physarum slime-mould transport networks, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, seamless SVG concrete-art pattern tiles (Konstrukt-style CLI), cellular automata (Game of Life, cyclic, elementary), hydraulic erosion of terrain heightmaps, particle life (Clusters, attraction matrix), Chladni figures (sand on vibrating plates, cymatics), hyperbolic tilings (Poincaré disc, {p,q}, Escher Circle Limit style), Lenia continuous cellular automata (smooth Life, gliders/solitons), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), Structure Synth / EisenScript 3D rule grammars, cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 23 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
+description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, Physarum slime-mould transport networks, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, seamless SVG concrete-art pattern tiles (Konstrukt-style CLI), cellular automata (Game of Life, cyclic, elementary), hydraulic erosion of terrain heightmaps, particle life (Clusters, attraction matrix), Chladni figures (sand on vibrating plates, cymatics), hyperbolic tilings (Poincaré disc, {p,q}, Escher Circle Limit style), photomosaics (image mosaics from a tile pool, no-repeat optimal assignment), Lenia continuous cellular automata (smooth Life, gliders/solitons), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), Structure Synth / EisenScript 3D rule grammars, cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 24 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
 ---
 
 # Generative algorithms
@@ -49,6 +49,7 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
 | cell-like clusters that chase, orbit, divide ("particle life", Ventrella's Clusters) | typed particles, species x species matrix M (not symmetric), force r/beta - 1 below beta then a tent of height M[a][b] out to rmax, velocity half-life | 4-8 species, M uniform in [-1, 1], beta 0.3, rmax ~0.1 of world, half-life 0.04, dt 0.01, 500-2000 particles | `particle_life.py` |
 | Chladni / cymatics figures, sand on a vibrating plate | nodal lines of a mode: square `cos(n pi x)cos(m pi y) -/+ cos(m pi x)cos(n pi y)`, disc `J_n(z_nk r) cos(n theta)`; grains random-walk with step ~ local amplitude | n != m (n = m is blank), n, m 1-9, sign, 20k-60k grains, 150-300 steps | `chladni.py` |
 | hyperbolic tiling, Escher Circle Limit look, {p,q} in a disc | fold each pixel into one triangle by reflections: two straight mirrors (angles 0 and pi/p) and one geodesic circle orthogonal to the unit circle; count the reflections for colour | p, q with (p-2)(q-2) > 4, Mobius pan | `hyperbolic_tiling.py` |
+| photomosaic, picture made of pictures | signature per tile and per cell (k x k mean colours), cost = squared distance, then nearest (repeats), greedy or optimal no-repeat assignment, then shift-and-scale colour fix | k (1 = mean colour, 3 keeps shape), pool size vs cell count, correction 0.3-0.7 | `photomosaic.py` |
 | brain coral, folded lines | differential growth | R > maxEdge, growth rate, speed clamp | `differential_growth.py` |
 | trees, veins, roots | space colonization | attract ~9x seg, kill ~1.8x seg, attractor shape | `space_colonization.py` |
 | silky abstract forms | Clifford / De Jong attractors | (a,b,c,d) sets, 10^7 points, log tone map | `strange_attractor.py` |
@@ -94,13 +95,14 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
   0.025 in 150 steps. Low-amplitude areas that are not lines (disc centre for n >= 1, near the rim) also
   collect grains slowly, as in real plates. (n, m) = (m, n) up to sign, and n = m is blank.
 - Hyperbolic tilings: {p,q} needs (p-2)(q-2) > 4 ({4,4}, {6,3} are flat, {5,3} is spherical). Build tiles per pixel by folding into the fundamental triangle, not by drawing polygons outward: the tile count grows exponentially (each {7,3} layer is about 2.6x the last). Anti-alias edges by the distance to the mirror times the conformal factor (1-|z|^2)/2, or the rim turns to noise. Colour by the fold's inversion count is decorative, not a proper tile colouring: one tile can show two colours.
+- Photomosaics: mean-colour nearest matching collapses onto a few tiles (394 of 432 cells were repeats in the self-test), giving flat bands; forbid repeats and solve the assignment (Hungarian), not greedy, which cost 36% more here. A no-repeat mosaic needs more tiles than cells, and a pool whose colours miss the target's needs colour correction; full correction turns every tile into a tinted copy, so stop around 0.5-0.7.
 - Noise ranges differ between libraries ([0,1] in p5 `noise()`, ~[-1,1] here); check before mapping.
 
 ## Where to look next
 - `references/noise-and-fields.md` -- noise types, fBm, domain warping, flow fields, curl noise, hydraulic erosion of terrain, Chladni figures.
 - `references/agents-and-growth.md` -- particles/forces, particle life (Clusters), boids, Physarum, DLA, differential growth, space colonization, L-systems.
 - `references/grids-and-patterns.md` -- reaction-diffusion presets table, CA rules, Lenia, Truchet/tilings, seamless pattern tiles (Konstrukt), WFC.
-- `references/geometry-and-sampling.md` -- Poisson-disc, Voronoi/Delaunay/Lloyd, circle packing, attractor sets, hyperbolic {p,q} tilings.
+- `references/geometry-and-sampling.md` -- Poisson-disc, Voronoi/Delaunay/Lloyd, circle packing, attractor sets, hyperbolic {p,q} tilings, photomosaics.
 - `references/color-and-composition.md` -- cosine palettes, OKLab, curated palettes, composition heuristics.
 - `references/grammars.md` -- EisenScript / Structure Synth rule grammar: syntax, semantics, recipes, OBJ export.
 - `references/js-snippets.md` -- vanilla JS for all core algorithms (p5.js / three.js / canvas / Node).
@@ -193,5 +195,19 @@ Run here (Linux, Python 3.13, numpy 2.5, Pillow 13, Node 22) on 2026-12-12:
   golden ratio squared 2.618); the panned render is identical twice. The 5-panel render takes about 1 s
   and is identical on two runs; `--p 5 --q 5 --size 400` was run. Untested: Escher-style motif warping,
   a GPU shader, uniform (non-regular) tilings, the half-plane and Klein models, a proper tile colouring.
+- 2026-12-17: `examples/photomosaic.py` (photomosaic from a generated tile pool: k x k colour signatures,
+  nearest / greedy / optimal no-repeat matching with an own Hungarian solver, shift-and-scale colour
+  correction after Finkelstein & Range) added; `--selftest` passes 10 checks in about 12 s: the cost matrix
+  equals direct distances (8.9e-15); finer signatures average back to the mean colour; the solver equals
+  brute force over every permutation on 20 small problems (gap 0); on 432 cells and 600 tiles total cost is
+  nearest 53.88 (394 repeats) <= optimal 225.47 <= greedy 307.39; no random pair or free-tile swap improves
+  the optimum (0 of 2000); the 3x3 signature lowers pixel MSE from 0.0398 to 0.0340; correction hits the cell
+  mean to 6.8e-15, stays in [0, 1] and a pure shift keeps contrast; MSE falls 0.0340 / 0.0265 / 0.0214 /
+  0.0183 as correction goes 0 / 0.3 / 0.6 / 1; cell-mean correlation with the target is 0.807 raw and
+  0.966 with 60% correction (random tiles 0.024), and optimal cost falls with pool size; renders repeat. The
+  5-panel render (2400 tiles, 660 cells) takes about 4 s and is identical on two runs; `--target` with
+  `--tiles-dir` (30 tiles, falls back to repeats) and with generated tiles was run. Untested: real photo
+  pools, Lab or wavelet signatures, adjacency penalties against neighbouring repeats, non-grid
+  (Voronoi or variable-size) cells, video mosaics.
 - Reference-only (not executed): the p5.js usage block in `js-snippets.md` (needs a browser) and the
   three.js remark; JS snippets were run in Node, not inside p5/three.

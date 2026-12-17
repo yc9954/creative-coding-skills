@@ -37,6 +37,7 @@ JOBS=(
   "particle_life|particle_life.py|"
   "chladni|chladni.py|"
   "hyperbolic_tiling|hyperbolic_tiling.py|"
+  "photomosaic|photomosaic.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -94,6 +95,9 @@ echo "--- Chladni self-test: symmetry, diagonals, membrane eigenvalues, free edg
 
 echo "--- hyperbolic tiling self-test: {p,q} condition, mirror circle, vertex angle and distance, inversion isometry, fold, Gauss-Bonnet area, symmetry, layer growth (examples/hyperbolic_tiling.py --selftest) ---"
 "$PY" "$HERE/examples/hyperbolic_tiling.py" --selftest || fail=1
+
+echo "--- photomosaic self-test: cost, signatures, optimal assignment vs brute force, no-repeat matching, swap stability, shape signature, shift-and-scale colour, correction, likeness, render (examples/photomosaic.py --selftest) ---"
+"$PY" "$HERE/examples/photomosaic.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

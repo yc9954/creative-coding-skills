@@ -96,3 +96,9 @@ Synth source code was read or copied.
 - https://gitpages.physik.uni-wuerzburg.de/hypertiling/hyperweb/doc/examples/edge-reflections.html --
   hypertiling docs, edge reflections: edge constant arccosh(cos(pi/q)/sin(pi/p)) and reflecting a tile
   across an edge by translate, rotate, conjugate. Read only; our fold is written independently.
+- https://www.cs.princeton.edu/techreports/1998/574.pdf -- Finkelstein & Range, "Image Mosaics" (Princeton
+  TR-574-98): tiles on a grid matched by colour or by image signatures, one optional no-repeat mosaic, and
+  the shift-and-scale colour correction that moves a tile's mean to the target without clipping. Ideas only.
+- https://blog.wolfram.com/2008/05/02/making-photo-mosaics/ -- Wolfram blog, Making Photo Mosaics: nearest
+  mean RGB matching, removing used tiles from the pool, fill order by distance from mid-brightness, pair
+  swaps, and the optimum of the full assignment problem. Read only; no code copied.

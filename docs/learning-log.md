@@ -14,6 +14,23 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17: Photomosaics (generative-algorithms)
+- Gap taken: next item on my gap list; photomosaics were not in the repo.
+- `examples/photomosaic.py`: generated tile pool (gradients, discs, stripes, checkers, splits, blobs) and a
+  generated target scene, k x k colour signatures, nearest / greedy / optimal no-repeat matching with my own
+  Hungarian solver, shift-and-scale colour correction, a `--target` / `--tiles-dir` CLI for real images; a
+  "Photomosaics" section in `references/geometry-and-sampling.md`; `gallery/generative-algorithms/photomosaic.png`.
+- Checked (10): cost matrix vs direct distances; signatures; solver equals brute force on 20 small problems;
+  nearest 53.88 <= optimal 225.47 <= greedy 307.39 on 432 cells x 600 tiles; optimum stable under 2000 swaps;
+  3x3 signature MSE 0.0340 vs mean colour 0.0398; correction exact to 6.8e-15 and in range; MSE falls with the
+  correction amount; cell-mean correlation 0.807 raw, 0.966 corrected, 0.024 random; render repeats.
+- Found on the way: nearest matching used only 38 distinct tiles for 432 cells (flat bands); a no-repeat
+  mosaic with a pool that misses the target's colours reads noisy (correlation 0.807) until colour correction.
+- Untested: real photo pools, Lab or wavelet signatures, neighbour-repeat penalties, non-grid cells, video.
+- Sources: Finkelstein & Range "Image Mosaics" (Princeton TR-574-98), Wolfram blog "Making Photo Mosaics".
+- Coverage: new row "Photomosaics" (verified).
+- Next in the gap queue: Mandelbulb; also fix the gpiozero "renders the same twice" claim.
+
 ## 2026-12-17: Hyperbolic tilings in the Poincaré disc (generative-algorithms)
 - Gap taken: next item on my gap list; hyperbolic {p,q} tilings (Escher Circle Limit look) were not in the repo.
 - `examples/hyperbolic_tiling.py`: per-pixel fold into the fundamental triangle (two straight mirrors and one

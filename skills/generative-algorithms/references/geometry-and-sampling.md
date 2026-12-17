@@ -68,3 +68,18 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - Growth: tiles per layer rise by a fixed ratio (about 2.618 for {7,3}), so polygon-by-polygon drawing
   explodes; folding costs one short loop per pixel and needs no tile list.
 - Example: `examples/hyperbolic_tiling.py` (`--selftest`, `--p 5 --q 4 --size 800` for one disc).
+
+## Photomosaics (image mosaics)
+- Reduce every tile and every target cell to a signature: the mean colour (k = 1), or a k x k grid of
+  mean colours (k = 3 keeps where the tile is dark or bright). Cost = squared distance between signatures;
+  for N cells and M tiles build it in one matrix product: |a|^2 + |b|^2 - 2 a.b.
+- Matching: nearest per cell is fast but reuses a few tiles everywhere (flat bands of one tile). For each
+  tile at most once, the best total is the assignment problem (Hungarian method, O(N^2 M)); a greedy fill
+  is a fallback, and filling cells far from mid-grey first helps it (Wolfram blog). Need M >= N; a few
+  times more tiles than cells gives the solver room.
+- Colour fix (Finkelstein & Range): shift each tile so its mean equals the cell mean; where the shift would
+  clip, shift as far as it fits and then scale toward the clipping end. Blend the fixed tile with the raw
+  one (0.3-0.7) so tiles still read as themselves.
+- Use your own photos by centre-cropping to squares and resizing to the tile size; a pool with few colours
+  near the target needs more correction.
+- Example: `examples/photomosaic.py` (`--selftest`, `--target pic.jpg --tiles-dir folder/ --cols 40`).
