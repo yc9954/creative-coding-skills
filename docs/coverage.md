@@ -168,7 +168,7 @@ with onsets checked against the schedule (`lcl-sound.mjs`; its own samples and b
 | Physarum / slime-mould transport networks | generative-algorithms | verified (Jones multi-agent model in numpy: sensing rule, deposit bookkeeping, network vs sensor-blind control, RA/SA mesh size, food routing; no GPU version) |
 | F3 (Form From Function, Reza Ali) | web-2d-and-cad | partial (own F3-style SDF modeller: live-coded scene file, blends, morphs, materials, sphere-traced preview, watertight STL/OBJ export verified; F3 itself untested, off sale since 2020) |
 | ShaderTool, KodeLife, glslViewer | glsl-shaders | partial (glslViewer and KodeLife wrappers compile; glslViewer one-file multipass checked with a headless stand-in; ShaderTool's HLSL side covered by `glsl-to-hlsl.mjs`, all 10 ports pixel-identical through glslang's HLSL front end + spirv-cross; none of the three apps run) |
-| Syphon / Spout / NDI | visual-programming-and-av-tools | reference |
+| Syphon / Spout / NDI | visual-programming-and-av-tools | partial: Spout-style sender/receiver handshake over shared memory (names, active sender, frame count, resize, lock) run between two processes; real GPU sharing and NDI untested |
 | ISF | visual-programming-and-av-tools | verified |
 | shoebot, DrawBot, basil.js | typography-and-textmode | partial (DrawBot API via drawbot-skia and shoebot rendered and verified; basil.js notes only, needs InDesign) |
 | Klak | visual-programming-and-av-tools | reference |

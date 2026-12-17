@@ -14,6 +14,18 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17 — Spout-style frame sharing between processes (visual-programming-and-av-tools)
+- Gap: Syphon / Spout / NDI was "reference" only. Real Spout needs Windows and a GPU, so this run models the
+  part that is the same everywhere: how senders and receivers find each other and agree on frames.
+- Read: the Spout2 README and docs index, and Spout's sender/receiver source (BSD-2-Clause) for behaviour.
+- Added: `examples/frame_sharing/memshare.py`, a sender in a child process and receivers in the parent over
+  POSIX shared memory with a names list, an active sender, frame counting, resize handling and a file lock;
+  10 self-checks.
+- Learned: a receiver drops its link and reports "updated" when the sender's handle changes, and gives no
+  frame until that flag is read; a taken name gets _1; an unnamed receiver jumps to the next active sender.
+- Numbers: a 400-frame burst read under the lock gave 332 frames and 0 torn.
+- Render: gallery/visual-programming-and-av-tools/spout_style_memshare.png. Real Spout, Syphon, NDI untested.
+
 ## 2026-12-17 — vvvv-style spreads and loop regions (visual-programming-and-av-tools)
 - Gap: vvvv was "reference" only (next after Isadora). NodeBox already covers list matching, so this run
   takes the part that differs: gamma's loop regions and how they disagree with beta spreading.

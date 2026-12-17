@@ -77,6 +77,11 @@ python3 examples/vvvv_style/regions.py --selftest --out "$OUT/vvvv_style_regions
 python3 examples/vvvv_style/regions.py --out "$TMP/vvvv_again.png" > /dev/null
 cmp "$OUT/vvvv_style_regions.png" "$TMP/vvvv_again.png"
 python3 "$ROOT/scripts/check_image.py" "$OUT/vvvv_style_regions.png"
+echo "== Spout-style frame sharing (examples/frame_sharing/memshare.py)"
+python3 examples/frame_sharing/memshare.py --selftest --out "$OUT/spout_style_memshare.png"
+python3 examples/frame_sharing/memshare.py --selftest --out "$TMP/memshare_again.png" > /dev/null
+cmp "$OUT/spout_style_memshare.png" "$TMP/memshare_again.png"
+python3 "$ROOT/scripts/check_image.py" "$OUT/spout_style_memshare.png"
 echo "== Pd patch"
 python3 examples/pd_osc_synth.py --out "$OUT/osc_synth.pd"
 python3 "$ROOT/scripts/check_image.py" "$OUT/osc_synth.png"

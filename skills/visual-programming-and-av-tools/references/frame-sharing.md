@@ -14,3 +14,7 @@
   KlakNDI). A browser cannot publish Syphon/Spout; capture the window in OBS or render natively instead.
 - Match resolution and frame rate at both ends, and send straight (not premultiplied) alpha only if the
   receiver expects it.
+- Runnable model of the sender/receiver handshake (no GPU, no Spout): `examples/frame_sharing/memshare.py`
+  passes frames between two Python processes through shared memory with Spout's rules for names, the active
+  sender, frame counting, resize ("updated") and closing. Real Spout shares a DirectX texture by handle and only
+  falls back to a CPU memory share; the layout there is ours, so it will not talk to Spout apps.

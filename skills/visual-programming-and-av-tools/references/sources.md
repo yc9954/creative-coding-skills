@@ -164,3 +164,15 @@ The interpreter was written for this repo from these rules; no Orca code is copi
 - https://forum.vvvv.org/t/question-how-to-do-1-per-second-for-individual-slices/8728 — read; beta-era
   per-slice counting advice, nothing used.
   regions.py is our own code written from these pages; no vvvv code used.
+
+## Spout-style frame sharing (2026-12-17)
+- https://github.com/leadedge/spout2 — README: video frame sharing for Windows, texture sharing between
+  DirectX/OpenGL apps, a CPU memory-share fallback, the SpoutSettings program; BSD-2-Clause.
+- https://docsearch.algolia.com/mcp/docs/repo/leadedge/spout2 — indexed Spout2 docs: DX9 formats, DX11 native
+  sharing, the SpoutLibrary C DLL.
+- https://rust-digger.code-maven.com/src/spout_texture_share-0.1.0/SpoutGL/Spout.cpp — Spout's sender/receiver
+  source, read for behaviour only: taken sender names get _1, _2; sender info holds width, height, share handle,
+  format and a top-bit CPU flag; a receiver uses a set name or the active sender; a handle or name change
+  re-initialises the receiver and raises IsUpdated(); frame counting with an access mutex; a closed sender
+  releases the receiver, which keeps its name and waits.
+  memshare.py is our own code and layout; no Spout code copied.
