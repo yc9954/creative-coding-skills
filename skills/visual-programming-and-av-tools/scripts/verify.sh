@@ -67,6 +67,12 @@ python3 examples/tixl_style/pullgraph.py --selftest --out "$OUT/tixl_style_pull.
 python3 examples/tixl_style/pullgraph.py --out "$TMP/tixl_again.png" > /dev/null
 cmp "$OUT/tixl_style_pull.png" "$TMP/tixl_again.png"
 python3 "$ROOT/scripts/check_image.py" "$OUT/tixl_style_pull.png"
+echo "== Notch-style JS node + exposed parameters (examples/notch_style/notchscript.py)"
+python3 examples/notch_style/notchscript.py --selftest --out "$OUT/notch_style_exposed.png" | tee "$TMP/notch.log"
+grep -q '^12/12 checks passed' "$TMP/notch.log"
+python3 examples/notch_style/notchscript.py --out "$TMP/notch_again.png" > /dev/null
+cmp "$OUT/notch_style_exposed.png" "$TMP/notch_again.png"
+python3 "$ROOT/scripts/check_image.py" "$OUT/notch_style_exposed.png"
 echo "== Isadora-style scene show (examples/isadora_style/sceneshow.py)"
 python3 examples/isadora_style/sceneshow.py --selftest --out "$OUT/isadora_style_scenes.png"
 python3 examples/isadora_style/sceneshow.py --out "$TMP/isadora_again.png" > /dev/null

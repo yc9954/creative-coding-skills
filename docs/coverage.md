@@ -61,7 +61,7 @@ Status words used below:
 | Isadora | visual-programming-and-av-tools | partial (Isadora-style scene show with secondary scenes, crossfades and link scaling, runnable; Isadora itself untested) |
 | cables | visual-programming-and-av-tools | partial (own engine with the documented port rules: depth-first trigger order, value equality skip, changeAlways, unlink restore, crash handling, 13 checks; cables.gl itself not run) |
 | eternal | visual-programming-and-av-tools | partial (own eternal-style dataflow engine and JSON patch verified; the eternal web app not run) |
-| Notch Builder | visual-programming-and-av-tools | reference |
+| Notch Builder | visual-programming-and-av-tools | partial: JavaScript node lifecycle, SetFloat vs SetEnvelopeValue, exposed parameters (Unique ID links, Read Only, DMX offset and 16-bit) and the CSV export as a runnable Python model (`examples/notch_style/notchscript.py`, 12 checks); Notch itself untested |
 | JOY.JS | web-2d-and-cad | partial (own JOY.JS-style action-list engine with URL saving verified; the JOY.JS browser library not run) |
 | TIC-80 | typography-and-textmode | verified (palette + 240x136 constraint emulated in Python) |
 

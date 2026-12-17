@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17: Notch JavaScript node and exposed parameters as a Python model
+- Added: `skills/visual-programming-and-av-tools/examples/notch_style/notchscript.py` (Document / Layer / Node with keyframes and modifiers, a JavaScript-node runtime with Init / Update / OnKeyPress and UpdateContext, SetFloat vs SetEnvelopeValue, an Exposed node with Unique IDs, Read Only, DMX offset and 16-bit channels, CSV export); SKILL.md gotchas, usage and verification; `references/tools.md` row; a step in `scripts/verify.sh`; `gallery/visual-programming-and-av-tools/notch_style_exposed.png`.
+- Sources: Notch manual pages on the anatomy of a JS script, UpdateContext, manipulating the scene with JS, SetEnvelopeValue, Exposed Parameters, Expose To Block and Notch Blocks.
+- Checked: `--selftest` 12/12. SetFloat lands in the saved project and SetEnvelopeValue doesn't; a host write by Unique ID overrides a script and moves both linked properties; Read Only refuses host writes; DMX offset 100 gives channels 101, 102-103 (16-bit), 104 and a 16-bit step 257 times finer. Our reading: envelope vs keyframe/modifier combination, DMX channel layout and linear mapping. Notch itself untested (commercial, Windows, dongle licence).
+- Coverage: Notch Builder reference -> partial.
+
 ## 2026-12-17: Unity engine rules as a Python model
 - Added: `skills/web-3d-engines-and-dcc/examples/unity_style/unitymodel.py` (Euler ZXY rotation order, Time.deltaTime capped by maximumDeltaTime with the fixed-step clock, MonoBehaviour event order with a mid-frame Instantiate and a `yield return null` coroutine, Mathf.SmoothDamp); SKILL.md gotchas and verification, `references/dcc-tools.md` notes, a step in `scripts/verify.sh`; `gallery/web-3d-engines-and-dcc/unity-time-euler-damp.png`.
 - Sources: Unity scripting reference (Transform.eulerAngles, Time.maximumDeltaTime, Time.fixedDeltaTime, Mathf.SmoothDamp, Mathf.PerlinNoise) and manual (Fixed updates, Handling variation in time, Order of execution for event functions). Unity's C# reference source was not read (reference-only licence).

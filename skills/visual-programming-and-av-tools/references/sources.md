@@ -196,3 +196,12 @@ The interpreter was written for this repo from these rules; no Orca code is copi
 - https://developer.apple.com/library/archive/documentation/GraphicsImaging/Conceptual/QuartzComposerUserGuide/qc_glossary/qc_glossary.html
   — glossary entries for consumer, processor, provider, macro patch.
   qcflow.py is our own code; no Apple code used.
+
+## Notch (2026-12-17)
+- https://manual.notch.one/0.9.23/en/docs/javascript/anatomy-of-a-notch-js-script/ — Init (once), Update (every frame), OnKeyPress(key); inputs and outputs as globals declared on the JavaScript node.
+- https://manual.notch.one/0.9.23/en/docs/javascript/reference/updatecontext — GlobalTime, Layer, LocalTime, Node, TimeDelta.
+- https://manual.notch.one/0.9.23/en/docs/javascript/manipulating-the-scene-with-js/ — Document.FindLayer, layer.FindNode returning undefined; "Group.Property" names for SetFloat, bare names for envelopes; SetFloat persists, SetEnvelopeValue doesn't; globals not available in Initialize.
+- https://manual.notch.one/0.9.23/en/docs/javascript/reference/node/setenvelopevalue/ — run-time only, still responds to keyframes and modifiers.
+- https://manual.notch.one/1.0/en/docs/workflows/working-with-media-servers/exposed-parameters/ — exposable types, media server data overwrites the property, Unique IDs link compositions, CSV export columns, RFX licence, re-export after network edits, no audio from the server.
+- https://manual.notch.one/2026.1/en/docs/reference/nodes/exposed-nodes/expose-to-block/ — Exposed Name, Group, Unique ID, Slider Min/Max, Read Only, DMX Offset, DMX 16 Bit, scope.
+- https://manual.notch.one/1.0/en/docs/workflows/working-with-media-servers/blocks/ — a block has no playback of its own; RFX export plus Playback licence; 4 GB file limit; RFX plays up to 4K.

@@ -11,7 +11,7 @@ github.com/terkelg/awesome-creative-coding). "How to drive it from code" is the 
 | Pure Data | cross-platform | open-source visual programming for multimedia | OSC (`netreceive -u -b` + `oscparse`); `.pd` is plain text, generate it with `scripts/pdpatch.py` |
 | vvvv | Win | hybrid visual/textual live programming | OSC, Spout |
 | cables | Web | browser node editor for interactive content | exported patches run in a web page |
-| Notch Builder | Win | node-based realtime graphics | used inside media servers; OSC/DMX control |
+| Notch Builder | Win | node-based realtime graphics | used inside media servers as Notch Blocks (RFX export + Playback licence); exposed parameters by Unique ID, DMX 8/16-bit; JS node with Init/Update; show logic modelled in `examples/notch_style/notchscript.py` |
 | TiXL | Win | open-source interactive 3D/animation tool | OSC, MIDI |
 | ossia score | cross-platform | intermedia sequencer | OSC, MIDI, DMX timelines |
 | Isadora | cross-platform | scene-based media control with projection mapper | OSC, MIDI |

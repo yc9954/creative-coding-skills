@@ -31,7 +31,7 @@ Blender(bpy) 예제는 Python 3.13 가상환경에 `pip install bpy`가 있을 �
 
 ## 스킬 / Skills
 
-마지막 전체 검증(2026-12-17): 검사가 있는 스킬 23개 모두 PASS(허브 스킬 creative-coding은 문서만 있음), 갤러리 PNG 257장. 앱·브라우저·장치가 필요한 부분은 SKIPPED로 따로 표시됩니다.
+마지막 전체 검증(2026-12-17): 검사가 있는 스킬 23개 모두 PASS(허브 스킬 creative-coding은 문서만 있음), 갤러리 PNG 258장. 앱·브라우저·장치가 필요한 부분은 SKIPPED로 따로 표시됩니다.
 
 
 | 스킬 | 내용 | 검증 방법 (이 레포에서 실제로 돌린 것) |
@@ -59,7 +59,7 @@ Blender(bpy) 예제는 Python 3.13 가상환경에 `pip install bpy`가 있을 �
 | `creative-ml` | CPPN, 신경 세포 자동자(NCA), 잠재공간 slerp, 오토인코더, TF.js, 오프라인 OCR | NCA 학습·재생 확인, TF.js와 numpy 결과 3e-6 이내, Tesseract.js OCR 정답 대조 |
 | `xr-and-spatial` | WebXR VR/AR, A-Frame, MindAR, 360·돔 영상 변환, VR180, 공간 음향 | 등장방형↔큐브맵 왕복 오차 0.42/255, 돔마스터, 스테레오 깊이 |
 | `physical-computing` | 아두이노·ESP32·라즈베리파이(gpiozero), XOD 비주얼 패치, 시리얼 프레이밍(COBS/SLIP/CRC), OSC, MIDI 파일, Art-Net·sACN DMX, 쇼 타임코드(SMPTE LTC·MTC), LED 매핑과 전력 계산, 센서 스무딩, Teensy 오디오 패치 설계 | python-osc·mido와 바이트 비교, COBS 공식 테스트 벡터, g++로 아두이노 코드 호스트 테스트, 우노용 컴파일 후 simavr 시뮬레이션에서 시리얼 프레임 검사, XOD 패치를 C++로 변환해 같은 방식으로 PWM·LED 검사, gpiozero 모의 핀으로 타이밍 검사, LTC 인코더·디코더를 libltc와 비트 단위 교차 검증, Teensy 오디오 블록 엔진으로 AudioMemory 크기 측정 |
-| `visual-programming-and-av-tools` | VJ용 ISF 셰이더(Resolume, VDMX), Pure Data 패치 생성, Max·vvvv 등 안내, TiXL식 풀 평가·더티 플래그 엔진, Isadora식 씬 쇼 엔진, vvvv식 스프레드·루프 영역, Spout식 프로세스 간 프레임 공유(공유 메모리), KlakMath식 해시 난수·스프링 트윈, Quartz Composer식 공급자·처리기·소비자 평가, 라이브코딩 언어, Syphon/Spout/NDI, OSCQuery 파라미터 공개, NodeBox식 리스트 매칭 노드 네트워크, Max .maxpat 패치 생성, cables.gl식 트리거·값 포트 패치, Vuo식 이벤트 흐름(벽·문·트리거) | ISF를 GLSL로 변환해 렌더, Pd 패치 연결 검사, Csound·ChucK·Glicol 오프라인 렌더 측정, OSCQuery 호스트를 HTTP·OSC·웹소켓으로 검사, 리스트 매칭 실행 횟수 검사, 생성한 .maxpat을 실제 Max 파일의 입출력 개수와 대조하고 다시 읽어 소리 시뮬레이션, cables식 트리거 순서·값 전달 규칙 13개 검사, Vuo식 이벤트 규칙 10개 검사 |
+| `visual-programming-and-av-tools` | VJ용 ISF 셰이더(Resolume, VDMX), Pure Data 패치 생성, Max·vvvv 등 안내, TiXL식 풀 평가·더티 플래그 엔진, Isadora식 씬 쇼 엔진, Notch식 JS 노드·노출 파라미터 모델, vvvv식 스프레드·루프 영역, Spout식 프로세스 간 프레임 공유(공유 메모리), KlakMath식 해시 난수·스프링 트윈, Quartz Composer식 공급자·처리기·소비자 평가, 라이브코딩 언어, Syphon/Spout/NDI, OSCQuery 파라미터 공개, NodeBox식 리스트 매칭 노드 네트워크, Max .maxpat 패치 생성, cables.gl식 트리거·값 포트 패치, Vuo식 이벤트 흐름(벽·문·트리거) | ISF를 GLSL로 변환해 렌더, Pd 패치 연결 검사, Csound·ChucK·Glicol 오프라인 렌더 측정, OSCQuery 호스트를 HTTP·OSC·웹소켓으로 검사, 리스트 매칭 실행 횟수 검사, 생성한 .maxpat을 실제 Max 파일의 입출력 개수와 대조하고 다시 읽어 소리 시뮬레이션, cables식 트리거 순서·값 전달 규칙 13개 검사, Vuo식 이벤트 규칙 10개 검사 |
 
 ## 커버리지와 매일 학습 / Coverage and daily learning
 [docs/coverage.md](docs/coverage.md)는 awesome-creative-coding과 React Bits의 모든 카테고리를 어느 스킬이
