@@ -14,6 +14,29 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17: OSCQuery (visual-programming-and-av-tools)
+- Gap taken: the named gap queue was empty, so I took a `reference` row that can run here (ossia score). Its
+  open parameter-discovery protocol, OSCQuery, was not in the repo at all.
+- `examples/oscquery/oscquery_host.py`: OSCQuery host for a ring sketch (HTTP JSON namespace, attribute queries,
+  HOST_INFO, OSC over UDP with RANGE / CLIPMODE / VALS, websocket LISTEN / IGNORE / PATH_ADDED and binary OSC
+  frames) and a client that builds a control panel from TYPE / RANGE / ACCESS and renders the sketch from the
+  values it reads back; `--serve` for real controllers; wired into `scripts/verify.sh`;
+  `gallery/visual-programming-and-av-tools/oscquery_panel.png`.
+- Checked (20): HOST_INFO ports; tree FULL_PATHs and subtree equality; single-attribute queries; status codes
+  404/400/204 and a dropped fragment; JSON type mapping; float32 landing (0.3 -> 0.30000001192092896); CLIPMODE
+  both vs none; per-element `ff` clipping; VALS enum rejection; read-only and wrong-type writes ignored; `r`
+  colour; `N` bang; LISTEN gives exactly 1 frame; IGNORE; PATH_ADDED; OSC over the websocket; 12 widgets of 8
+  kinds; same sketch twice. 6 full runs gave the same PNG.
+- Found on the way: the proposal gives both 204 and 400 for an unsupported attribute (I answer 400); newer
+  python-osc sends a handler's return value back as a reply message, so a default handler that returns a bool
+  makes it try to build a message with address True; python-osc packs `r` as one 32-bit int, not a tuple;
+  urllib drops `#fragment` before sending, so the fragment rule needs a raw request to test.
+- Untested: real controllers (ossia score, VDMX OSCQuery Browser, TouchDesigner, Chataigne), zeroconf
+  `_oscjson._tcp` advertising, TCP / CRITICAL, OVERLOADS, EXTENDED_TYPE, PATH_REMOVED / PATH_RENAMED.
+- Sources: github.com/Vidvox/OSCQueryProposal (README).
+- Coverage: "ossia score" reference -> partial.
+- Next in the gap queue: another `reference` row that can run here (candidates: cables, NodeBox, Teensy).
+
 ## 2026-12-17: gpiozero render claim fixed (physical-computing)
 - Gap taken: first item on my queue; SKILL.md said the gpiozero PNG "renders the same twice", but full
   verify runs kept changing `gallery/physical-computing/gpiozero_mock_rig.png`.

@@ -67,3 +67,11 @@ The interpreter was written for this repo from these rules; no Orca code is copi
 - dasp_signal 0.11.0 crate source (local): Noise, the 1-D integer hash (primes 15731, 789221, 1376312589),
   seed incremented per call. MIT OR Apache-2.0.
 
+
+## OSCQuery (2026-12-17)
+- https://github.com/Vidvox/OSCQueryProposal (README of the OSCQuery proposal): HTTP JSON namespace, attributes
+  FULL_PATH / CONTENTS / TYPE / VALUE / RANGE (MIN, MAX, VALS) / ACCESS 0-3 / CLIPMODE / UNIT / DESCRIPTION / TAGS,
+  type-tag to JSON mapping (`r` as "#RRGGBBAA"), HOST_INFO fields, status codes 204/400/404, websocket LISTEN /
+  IGNORE / PATH_ADDED, zeroconf `_oscjson._tcp`. The page shows no licence; only ideas used, no code copied.
+- python-osc (installed, local): `ThreadingOSCUDPServer` sends a handler's return value back as a reply;
+  `r` arguments are packed 32-bit ints. websockets 17.4 from PyPI (BSD-3) for the streaming side.

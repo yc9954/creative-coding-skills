@@ -11,6 +11,8 @@
 # When `cargo` is installed (https://rustup.rs), builds the glicol crate's engine into a small offline renderer and checks
 # pitch, low-pass, an edit landing on the bar line without a click, the parse-error fallback, seq timing and pitch,
 # and choose against a model of its block-hash noise.
+# Runs an OSCQuery host (HTTP namespace, OSC over UDP, websocket LISTEN/PATH_ADDED when `websockets` is
+# installed) against a client that builds a control panel from the namespace.
 # Usage: bash scripts/verify.sh [outdir]   (default <repo>/gallery/visual-programming-and-av-tools)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
@@ -41,6 +43,9 @@ for hdr in ['{"INPUTS":[{"NAME":"inputImage","TYPE":"image"}]}', '{"PASSES":[{"T
     try: convert('/*' + hdr + '*/ void main(){}'); raise SystemExit('should have refused ' + hdr)
     except ValueError as e: print('refused:', e)
 PY
+echo "== OSCQuery host + panel (examples/oscquery/oscquery_host.py)"
+python3 examples/oscquery/oscquery_host.py --selftest --out "$OUT/oscquery_panel.png"
+python3 "$ROOT/scripts/check_image.py" "$OUT/oscquery_panel.png"
 echo "== Pd patch"
 python3 examples/pd_osc_synth.py --out "$OUT/osc_synth.pd"
 python3 "$ROOT/scripts/check_image.py" "$OUT/osc_synth.png"

@@ -1,6 +1,6 @@
 ---
 name: visual-programming-and-av-tools
-description: Bridges creative code with node-based and performance tools. Writes ISF (Interactive Shader Format) shaders for VDMX, Resolume and other VJ apps and converts them to plain GLSL; generates and checks Pure Data patches from code; explains what Max/MSP/Jitter, Pure Data, vvvv, cables.gl, Notch, TiXL, ossia score, Isadora, Vuo, NodeBox and eternal are for and how to drive them with OSC/MIDI; covers VJ and mapping apps (Resolume, VDMX, MadMapper, Millumin, Modul8, Smode, Veejay), a small runnable node-graph (dataflow) engine with JSON patches in the style of eternal, frame sharing with Syphon, Spout and NDI, and live-coding languages beyond SuperCollider (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Overtone, Orca with a headless grid interpreter). Use when the user mentions ISF, VJ, visuals for a gig, Resolume, VDMX, Max patch, Pd patch, node-based, node graph, dataflow, eternal, Orca, Syphon, Spout, NDI, live coding music, or Korean terms like 맥스, 퓨어데이터, VJ, 레졸룸, 노드 기반, 라이브 코딩, 공연 영상.
+description: Bridges creative code with node-based and performance tools. Writes ISF (Interactive Shader Format) shaders for VDMX, Resolume and other VJ apps and converts them to plain GLSL; generates and checks Pure Data patches from code; explains what Max/MSP/Jitter, Pure Data, vvvv, cables.gl, Notch, TiXL, ossia score, Isadora, Vuo, NodeBox and eternal are for and how to drive them with OSC/MIDI; publishes a sketch's parameters over OSCQuery (HTTP JSON namespace + OSC + websocket streaming) so ossia score, VDMX or TouchDesigner can find them, and builds a control panel from any OSCQuery namespace; covers VJ and mapping apps (Resolume, VDMX, MadMapper, Millumin, Modul8, Smode, Veejay), a small runnable node-graph (dataflow) engine with JSON patches in the style of eternal, frame sharing with Syphon, Spout and NDI, and live-coding languages beyond SuperCollider (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Overtone, Orca with a headless grid interpreter). Use when the user mentions ISF, VJ, visuals for a gig, Resolume, VDMX, Max patch, Pd patch, node-based, node graph, dataflow, eternal, Orca, Syphon, Spout, NDI, OSCQuery, OSC parameter discovery, live coding music, or Korean terms like 맥스, 퓨어데이터, VJ, 레졸룸, 노드 기반, 라이브 코딩, 공연 영상.
 ---
 
 # Visual programming and AV tools
@@ -31,6 +31,9 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
    computes faster than real time; record with `[tabwrite~]` into a `[table]`, write it with
    `[soundfiler]` (`write -wave file.wav name`) and end with a `; pd quit` message
    (`scripts/check_pd.py` does this); for Max, the `.maxpat` is JSON (boxes + patchlines) and can be generated the same way.
+   To let the controller find your parameters instead of typing addresses, publish them over OSCQuery
+   (`examples/oscquery/oscquery_host.py`): ossia score, VDMX's OSCQuery Browser, TouchDesigner's OSCQuery
+   COMPs and Chataigne read the namespace and build controls from TYPE/RANGE/ACCESS.
 4. **For live video between apps** use Syphon (Mac) or Spout (Windows) on one machine, NDI across machines
    (references/frame-sharing.md).
 5. **For live-coded music** pick the language the performer knows; examples/livecoding has a starting
@@ -55,6 +58,14 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
   Boxes are numbered in order of creation from 0; comments go last. `msg()` escapes `;` `,` `$` as Pd does.
 - OSC into Pd: `[netreceive -u -b 9000] → [oscparse] → [list trim] → [route freq amp]`
   (`examples/pd_osc_synth.py`).
+- OSCQuery host (`examples/oscquery/oscquery_host.py`): `GET /` returns the namespace as JSON (every node has
+  `FULL_PATH`; containers have `CONTENTS` and no `TYPE`; methods have `TYPE` plus optional `VALUE`, `RANGE`
+  `[{MIN, MAX}]` or `[{VALS: [...]}]`, `ACCESS` 0/1/2/3, `CLIPMODE` none/low/high/both, `UNIT`, `DESCRIPTION`,
+  `TAGS`), each as an array with one entry per type-tag letter. `GET /path?VALUE` returns only that attribute,
+  `GET /?HOST_INFO` gives `NAME`, `EXTENSIONS`, `OSC_PORT`/`OSC_TRANSPORT` and `WS_PORT`. Values are written
+  with plain OSC to `OSC_PORT`; a websocket client sends `{"COMMAND": "LISTEN", "DATA": "/sketch/twist"}` and
+  gets each change as a binary OSC frame; the host sends `PATH_ADDED` when a node appears. Run it for a real
+  controller with `--serve` (binds 0.0.0.0 and prints the ports).
 - Node graph in code (eternal-style, `examples/dataflow/`): nodes declare `inputs` / `outputs` / `state`,
   edges join `node.out` to `node.in` (one edge per input, cycles refused), an input change recomputes
   the node and pushes only outputs whose value changed; `start()` evaluates once in topological order;
@@ -96,11 +107,18 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
   are A and B of the same octave, not of the next.
 - ChucK: UGens declared inside a shred leave the graph when the shred ends, before the sample it just set
   is computed, so a shred whose last act is `x => imp.next` is never heard; advance `1::samp => now` first.
+- OSCQuery: VALUE, RANGE and the rest are arrays even for one number (`{"VALUE": [0.25]}`); a `f` written
+  over OSC comes back as float32 (0.3 reads 0.30000001192092896), so compare with a tolerance. `r` is
+  `"#RRGGBBAA"` in JSON but one packed 32-bit int in python-osc. The spec gives both 204 and 400 for an
+  unsupported attribute; this host answers 400, and 204 for `?VALUE` on a node that can't be read. Browsers and
+  urllib drop `#fragment` before sending. Newer python-osc sends a handler's return value back as a reply, so a
+  default handler must return None. UDP writes are handled on separate threads, so two quick writes to the
+  same address can land in either order.
 - Syphon/Spout share GPU textures on one machine only; NDI goes over the network and adds codec latency.
 
 ## Where to look next
 - references/isf.md, references/tools.md, references/frame-sharing.md, references/sources.md
-- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/livecoding/ (orca_grid.py, melody.orca, csound/euclid_fm.csd + check_csound.py, chuck/polyrhythm.ck + check_chuck.py, glicol/ renderer + scenes + check_glicol.py),
+- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/oscquery/oscquery_host.py, examples/livecoding/ (orca_grid.py, melody.orca, csound/euclid_fm.csd + check_csound.py, chuck/polyrhythm.ck + check_chuck.py, glicol/ renderer + scenes + check_glicol.py),
   examples/dataflow/ (graph.py engine, nodes.py, av_patch.json, run_patch.py)
 
 ## Verification status
@@ -150,9 +168,25 @@ Verified headlessly by `scripts/verify.sh`:
   16/16 notes for two seeds (and why seed 2026 plays ten C4s in a row). The skill's `glicol.glicol` snippet:
   440 Hz, envelope 0.200..0.800 at 1 Hz. Spectrogram: `gallery/visual-programming-and-av-tools/glicol_piece.png`.
 
+- OSCQuery (2026-12-17), 20 checks in `oscquery_host.py --selftest`, run against its own HTTP, UDP and websocket
+  servers: HOST_INFO ports equal the bound ones and the path is ignored; `GET /` has FULL_PATH equal to the address
+  at every level (11 methods) and `GET /sketch/twist` equals that subtree; `?VALUE`/`?RANGE` return one attribute;
+  status 404 missing, 400 unknown or unsupported attribute, 204 `?VALUE` on write-only, ACCESS 0 and containers,
+  a raw `#fragment` dropped (200); JSON types follow the tags (`r` "#E0603AFF", `T` false, `ff` two numbers,
+  `i` 9). Over UDP: 0.3 lands as 0.30000001192092896; CLIPMODE both clips 2.5 to 1.0 and 100 to 24, none keeps
+  1.7 over MAX 1; `ff` clips per element ((3.0, -0.5) to (1.0, -0.5)); VALS rejects 7 and "blob"; read-only and
+  wrongly typed writes are ignored; `r` 0x20C8A0FF reads "#20C8A0FF"; a TYPE `N` bang counts 2 sends. With
+  `websockets` 17.4: LISTEN gives exactly 1 binary OSC frame for one change (none for another address or a
+  repeat), IGNORE stops it, adding a node sends PATH_ADDED, and a binary OSC frame sent over the socket is
+  applied and clipped. The client builds 12 widgets of 8 kinds (slider, dropdown, toggle, swatch, XY pad,
+  button, readout, label) from TYPE/RANGE/ACCESS alone; 6 runs gave the same PNG:
+  `gallery/visual-programming-and-av-tools/oscquery_panel.png`.
+
 Untested: the Orca app (desktop or web) and real MIDI output from it, and operators R `%` `!` `?` `;` `=` `$`
 (refused by the interpreter); the eternal web app itself (its graphs, Tone.js and three.js nodes); the ISF files inside VDMX/Resolume or any ISF host, the .pd patch with a sound card and in the Pd GUI,
 objects outside the 12 checked in pdpatch.py's table, Max .maxpat generation (described only), every
 snippet in examples/livecoding except Csound, chuck/ and glicol/ (TidalCycles, Sonic Pi, Overtone, the ChucK
 `beeps.ck` loop; none are installed or it never ends), Csound's realtime audio/MIDI and its CsoundQt/Cabbage
-front ends, ChucK with a sound card, Glicol in the browser (glicol.org) with real-time audio and its VST/Bela builds, miniAudicle, chugins, Chunity and WebChucK, Syphon/Spout/NDI, and every commercial app named in references/tools.md.
+front ends, ChucK with a sound card, Glicol in the browser (glicol.org) with real-time audio and its VST/Bela builds, miniAudicle, chugins, Chunity and WebChucK, Syphon/Spout/NDI, the OSCQuery host against real controllers (ossia score,
+VDMX OSCQuery Browser, TouchDesigner, Chataigne) and zeroconf `_oscjson._tcp` advertising (no mDNS here), OSCQuery over
+TCP/CRITICAL, OVERLOADS, EXTENDED_TYPE and PATH_REMOVED/PATH_RENAMED, and every commercial app named in references/tools.md.
