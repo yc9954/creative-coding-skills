@@ -93,9 +93,17 @@ if command -v godot3 >/dev/null 2>&1 && command -v xvfb-run >/dev/null 2>&1; the
   else echo "FAIL godot3"; fail=1; fi
 else echo "SKIPPED Godot 3 example (godot3 or xvfb-run not installed; apt-get install --no-install-recommends godot3)"; fi
 
+echo "== Unity behaviour model (examples/unity_style: Euler ZXY, fixed timestep, event order, SmoothDamp)"
+utmp="$(mktemp -d)"
+if (cd "$utmp" && python3 "$skill/examples/unity_style/unitymodel.py" --selftest --out "$out/unity-time-euler-damp.png") >"$utmp/st.log" 2>&1 \
+   && grep -q '^12/12 checks passed' "$utmp/st.log"; then
+  grep -c '^PASS' "$utmp/st.log" | sed 's/^/unity_style checks passed: /'; imgs+=("$out/unity-time-euler-damp.png")
+else cat "$utmp/st.log"; echo "FAIL unity_style model"; fail=1; fi
+rm -rf "$utmp"
+
 echo "== blank check (grayscale stddev >= 3)"
 if [ ${#imgs[@]} -gt 0 ]; then python3 "$repo/scripts/check_image.py" "${imgs[@]}" || fail=1; fi
-echo "SKIPPED Unity C# examples/unity/*.cs (no Unity editor in this environment)"
+echo "SKIPPED Unity C# examples/unity/*.cs (no Unity editor in this environment; examples/unity_style models the engine rules in Python)"
 echo "SKIPPED Godot 4 examples/godot/*.gd + bead.gdshader (only Godot 3.5 is packaged here; examples/godot3 is the run port)"
 echo "SKIPPED Houdini / Unreal / TiXL / Notch (pointers only, no runnable example); PlayCanvas in a real browser canvas not run"
 [ $fail -eq 0 ] && echo "verify: ALL PASSED" || echo "verify: FAILED"

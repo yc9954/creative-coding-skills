@@ -30,7 +30,7 @@ Status words used below:
 | openFrameworks | native-frameworks | partial (example source, not built headless) |
 | NAP | native-frameworks | partial: `references/nap.md` + JSON resources, reload rollback and entity/component instancing as a runnable Python model (`examples/nap_style/napdata.py`, 11 checks); real C++ untested |
 | C4 | native-frameworks | partial: C4iOS (MIT) math, shape placement and ViewAnimation sequence/group timing as a runnable Python model (`examples/c4_style/c4model.py`, 11 checks); Swift/UIKit untested |
-| Unity | web-3d-engines-and-dcc | reference (C# source, not compiled) |
+| Unity | web-3d-engines-and-dcc | partial: engine rules (Euler ZXY order, capped deltaTime and fixed-step clock, event order, Mathf.SmoothDamp) as a runnable Python model (`examples/unity_style/unitymodel.py`, 12 checks); C# examples not compiled, Unity untested |
 | Godot | web-3d-engines-and-dcc | partial (Godot 3.5 MultiMesh + shader port run under xvfb with GLES3 and measured; the Godot 4 example and export not run) |
 | PlayCanvas | web-3d-engines-and-dcc | partial (engine on headless WebGPU with pixel checks; glTF loaded from memory as a container asset, LINEAR/STEP/CUBICSPLINE anim checked against references, GltfExporter round trip; browser, textures in glTF, skinning, editor untested) |
 | hg_sdf | glsl-shaders | partial (same SDF operators written from scratch, hg_sdf itself not vendored) |

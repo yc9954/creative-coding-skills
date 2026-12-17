@@ -1,6 +1,6 @@
 ---
 name: web-3d-engines-and-dcc
-description: Builds 3D creative-coding work beyond three.js — the WebGL helpers twgl.js, regl, OGL, luma.gl and Alfrid (instancing, framebuffers, raw GLSL), a lightgl.js-style matrix stack, Babylon.js (scene graph, keyframe animation, Node Material in code, NullEngine tests) and PlayCanvas (run on WebGPU) on the web, plus engine and DCC tools — Unity (GPU instancing with RenderMeshInstanced, VFX Graph and Shader Graph, Keijiro's Klak packages), Godot 4 and 3.5 (MultiMesh, GDScript, shaders, headless), Blender Python (bpy procedural meshes, Geometry Nodes built from Python, headless Cycles render with blender -b -P or pip bpy), Houdini (hython), Unreal (Python, Niagara), TiXL / Notch. Includes headless renderers (headless-gl, Dawn WebGPU). Use when the user mentions Babylon, babylon.js, OGL, regl, twgl, luma.gl, picogl, Alfrid, lightgl.js, stack.gl, glslify, PlayCanvas, Unity, VFX Graph, Godot, gdshader, Blender Python, bpy, geometry nodes, Houdini, Unreal, TiXL, Notch, or 바빌론 / 유니티 / 고도 / 블렌더 파이썬 / 지오메트리 노드 / 언리얼 / 후디니.
+description: Builds 3D creative-coding work beyond three.js — the WebGL helpers twgl.js, regl, OGL, luma.gl and Alfrid (instancing, framebuffers, raw GLSL), a lightgl.js-style matrix stack, Babylon.js (scene graph, keyframe animation, Node Material in code, NullEngine tests) and PlayCanvas (run on WebGPU) on the web, plus engine and DCC tools — Unity (GPU instancing with RenderMeshInstanced, VFX Graph and Shader Graph, Keijiro's Klak packages; Euler order, fixed timestep, event order and SmoothDamp checked in a Python model), Godot 4 and 3.5 (MultiMesh, GDScript, shaders, headless), Blender Python (bpy procedural meshes, Geometry Nodes built from Python, headless Cycles render with blender -b -P or pip bpy), Houdini (hython), Unreal (Python, Niagara), TiXL / Notch. Includes headless renderers (headless-gl, Dawn WebGPU). Use when the user mentions Babylon, babylon.js, OGL, regl, twgl, luma.gl, picogl, Alfrid, lightgl.js, stack.gl, glslify, PlayCanvas, Unity, VFX Graph, FixedUpdate, Mathf.SmoothDamp, eulerAngles, Godot, gdshader, Blender Python, bpy, geometry nodes, Houdini, Unreal, TiXL, Notch, or 바빌론 / 유니티 / 고도 / 블렌더 파이썬 / 지오메트리 노드 / 언리얼 / 후디니.
 ---
 
 # Web 3D engines and DCC tools (beyond three.js)
@@ -142,6 +142,20 @@ bash verify.sh                                               # everything -> gal
 - Blender 5.x deprecates `Material.use_nodes`, because new materials and worlds already have node trees.
   The default AgX view transform lifts the blacks, so set `view_transform = 'Standard'` for graphic looks.
 - Unity throws if the material lacks `enableInstancing`. RenderMeshInstanced draws only in the current frame.
+- Unity Euler angles rotate about **Z, then X, then Y**. A rotation ported from a ZYX / XYZ tool (Blender's
+  default XYZ, three.js 'XYZ') lands elsewhere unless the order is converted; Euler(90, 0, 90) on forward points down
+  in Unity and along +X in XYZ order. Values read back from `eulerAngles` may differ from what you set (180,0,0
+  equals 0,180,180), so keep your own angle and assign the whole vector, or multiply quaternions.
+- Unity time: `Time.deltaTime` is capped at `Time.maximumDeltaTime` (default 1/3 s), so after a hitch `Time.time`
+  lags the wall clock for good; drive installation shows that must stay in sync from `Time.unscaledTime` or
+  `Time.realtimeSinceStartupAsDouble`. FixedUpdate runs 0 or 1 times per frame above 50 fps and 1 or 2 at 30 fps
+  (fixedDeltaTime 0.02), and up to maximumDeltaTime / fixedDeltaTime (17) times after a hitch: put physics and
+  per-step simulation there, input and visuals in Update. Awake order across objects is not defined; read other
+  objects in Start. An object instantiated in Update starts on the next frame.
+- `Mathf.SmoothDamp` keeps state in `ref currentVelocity`: keep one velocity field per smoothed value, and never call it
+  with deltaTime 0 (the reference says the velocity becomes NaN). `smoothTime` is approximate: the value is about 59%
+  of the way after one smoothTime and 98% after three. `Mathf.PerlinNoise` can return slightly below 0 or above 1:
+  clamp it before using it as a colour or index.
 - Godot: changing `MultiMesh.transform_format` after `instance_count` is not allowed.
 - Godot 3 (seen in 3.5.2 GLES3): MultiMesh instance colours arrive in the shader's `COLOR` as linear values
   and the frame is sRGB-encoded on output, so `Color(0.2, ...)` shows as about 124/255, not 51; with
@@ -175,6 +189,8 @@ bash verify.sh                                               # everything -> gal
   - `examples/godot3/`: Godot 3.5 port of the knot beads (MultiMesh, INSTANCE_ID pulse, instance colour), run under
     xvfb with GLES3 by `check_godot.py`, which measures the renders
   - `examples/unity/*.cs`, `examples/godot/*` (Godot 4): code only
+  - `examples/unity_style/unitymodel.py`: Unity's Euler order, frame and fixed-step clock, event order and
+    SmoothDamp modelled in Python from the manual and scripting reference (`--selftest`, 12 checks)
 - Helpers: `scripts/headless.mjs` (context, fake canvas, PNG writer), `scripts/webgpu-node.mjs` (Dawn device,
   texture readback; trimmed copy of the webgpu-wgsl skill's helper), `scripts/fake-webgl2.mjs` (a recording WebGL2
   stand-in that draws nothing) and `scripts/verify.sh`.
@@ -250,6 +266,17 @@ Run in this repo on Linux (node 22, Mesa llvmpipe, xvfb-run), 2026-12-12. `bash 
   73/255); 29 isolated beads have radius 0.12*scale within 0.6 px; the INSTANCE_ID pulse fits 21/21 within
   0.13 px (reversed order 9/21, no pulse 4/21); with MultiMesh colours off every centre is white (254);
   seed 7 twice gives identical pixels. `gallery/web-3d-engines-and-dcc/godot3-knot-beads.png`.
+- **Unity behaviour model** (added 2026-12-17): `examples/unity_style/unitymodel.py --selftest` passes 12 checks,
+  run by `scripts/verify.sh`: yaw 90 turns forward into +X and pitch 90 turns up into forward; Euler(90,0,90) on
+  forward is down in ZXY and +X in XYZ; 1, 361 and -359 give one rotation; (180,0,0) equals (0,180,180); at 120 fps
+  each frame has 0 or 1 FixedUpdate and at 30 fps 1 or 2, 50 per second in both; a 1.016 s hitch gives
+  deltaTime 1/3, Time.time 0.683 s behind real time and 17 fixed steps (the bound); Awake/OnEnable, Start,
+  FixedUpdate, Update, resumed coroutine, LateUpdate in that order, and an object spawned in Update starts next
+  frame; SmoothDamp 0 -> 10 with smoothTime 0.3 is monotonic, never past 10, 5.93 at 0.3 s against 5.94 for the
+  critically damped curve; maxSpeed 5 holds the speed at 4.86/s and reaches 9.9 at frame 144 instead of 60;
+  smoothTime 0 acts as 0.0001; a fast approach stops at the target with zero velocity. The render
+  `gallery/web-3d-engines-and-dcc/unity-time-euler-damp.png` is identical twice and not blank. Our reading: the
+  axis sign conventions, the overshoot guard and the 0.02 s fixed step default; Unity itself not run.
 - **Untested (code only, no runtime here):**
   - Unity C# (`InstancedPhyllotaxis.cs`, `VfxGraphDriver.cs`)
   - Godot 4 GDScript + `.gdshader` (the Godot 3 port runs), `--headless`, export, and Godot 3 with GLES2

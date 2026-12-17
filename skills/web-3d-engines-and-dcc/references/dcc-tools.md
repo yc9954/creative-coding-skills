@@ -50,6 +50,12 @@ this repo.
   - KlakNDI and KlakHap
   - OscKlak: OSC input on UDP port 9000
 - **Batch mode:** `Unity -batchmode -quit -projectPath P -executeMethod Class.Method` (not run here).
+- **Engine rules a port must respect** (manual and scripting reference, modelled in `examples/unity_style/unitymodel.py`):
+  Euler rotations apply Z, then X, then Y; `Time.deltaTime` is capped by `Time.maximumDeltaTime` (default 0.3333333)
+  and Time.time never catches up after a hitch; fixed updates run while Time.time is a whole fixed step ahead of the
+  fixed clock, so 0..N per frame; Awake order across objects is not deterministic; Start runs before an object's
+  first Update; `yield return null` resumes after all Updates; LateUpdate runs after Update. `Mathf.SmoothDamp` is
+  the Game Programming Gems 4 ch. 1.10 spring-damper with smoothTime clamped to 0.0001 and maxSpeed default infinity.
 
 ## Godot 4 — reference only
 - **Instancing:** `MultiMesh`. Set `transform_format` (and `use_colors`/`use_custom_data`) **before**

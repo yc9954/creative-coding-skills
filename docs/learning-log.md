@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17: Unity engine rules as a Python model
+- Added: `skills/web-3d-engines-and-dcc/examples/unity_style/unitymodel.py` (Euler ZXY rotation order, Time.deltaTime capped by maximumDeltaTime with the fixed-step clock, MonoBehaviour event order with a mid-frame Instantiate and a `yield return null` coroutine, Mathf.SmoothDamp); SKILL.md gotchas and verification, `references/dcc-tools.md` notes, a step in `scripts/verify.sh`; `gallery/web-3d-engines-and-dcc/unity-time-euler-damp.png`.
+- Sources: Unity scripting reference (Transform.eulerAngles, Time.maximumDeltaTime, Time.fixedDeltaTime, Mathf.SmoothDamp, Mathf.PerlinNoise) and manual (Fixed updates, Handling variation in time, Order of execution for event functions). Unity's C# reference source was not read (reference-only licence).
+- Checked: `--selftest` 12/12. Euler(90,0,90) on forward is down in Unity's order and +X in XYZ order; FixedUpdate 0/1 per frame at 120 fps and 1/2 at 30 fps, 50 per second; a 1.016 s hitch gives deltaTime 1/3 and 17 fixed steps; SmoothDamp at one smoothTime is 5.93 of 10 (critically damped curve 5.94), maxSpeed 5 caps speed at 4.86/s. Our reading: axis sign conventions, the overshoot guard, fixedDeltaTime default 0.02. Unity itself untested.
+- Coverage: Unity reference -> partial.
+
 ## 2026-12-17: C4 (iOS, Swift) shapes and animation timing as a Python model
 - Added: `skills/native-frameworks/examples/c4_style/c4model.py` (Math helpers, RegularPolygon / Star / Wedge with bounding-box placement, the RegularPolygon setter that rebuilds at width/2, ViewAnimation options and curve bits, ViewAnimation / Sequence / Group on a simulated main run loop); SKILL.md C4 pattern, gotchas and verification; check section 13; `gallery/native-frameworks/c4_shapes_curves.png`.
 - Sources: C4iOS README and repository page; C4iOS source (MIT, master cadf156, podspec 3.0.1) read locally; UIViewAnimationOptions values (Microsoft .NET binding page) and Apple's UIView.AnimationOptions page; an Apple developer forum thread on curves with springs; W3C CSS Easing Level 1 for the curve shapes.

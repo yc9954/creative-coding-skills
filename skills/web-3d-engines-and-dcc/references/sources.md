@@ -59,3 +59,13 @@ the Arch man page, the PyPI page and the local `bpy` 5.3.1 module itself.
 ## PlayCanvas glTF (2026-12-16)
 - https://github.com/KhronosGroup/glTF/blob/27988cbe931308c7b57bdfae3e4ca9e1a34292e1/specification/2.0/schema/animation.sampler.schema.json — glTF 2.0 sampler schema: LINEAR ("When targeting a rotation, spherical linear interpolation (slerp) should be used"), STEP, CUBICSPLINE (in-tangent, value, out-tangent per key).
 - npm package playcanvas@2.24.4 (MIT), `build/playcanvas.mjs` read locally: `Asset.fetchArrayBuffer` (uses `file.contents` when present), `GlbContainerParser`/`GlbParser.parse`, material creation (`baseColorFactor` -> `diffuse.gamma()`), `KHR_materials_unlit`, animation track creation (quaternion sign flip), `AnimCache` (LINEAR = per-component lerp, CUBIC Hermite weights), `GltfExporter.build` and `writeStandardMaterial`, `linearToSrgb`.
+
+## Unity engine rules (2026-12-17)
+- https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/transform/eulerangles — rotation order Z, X, Y; modulo 360; values read back may differ; don't set one axis alone.
+- https://docs.unity.com/en-us/engine/current/manual/scripting/managing-time-and-frame-rate/fixed-updates — 0 or 1 fixed updates per frame at high frame rates, a backlog of several at low ones.
+- https://docs.unity.com/en-us/engine/6000.0/manual/scripting/managing-time-and-frame-rate/time-handling-variations — maximumDeltaTime default 0.3333333; deltaTime and Time.time capped after a hitch; time-logic flowchart caption.
+- https://docs.unity3d.com/ja/ScriptReference/Time-maximumDeltaTime.html — bounds FixedUpdate calls per frame to maximumDeltaTime / fixedDeltaTime.
+- https://docs.unity3d.com/es//ScriptReference/Time-fixedDeltaTime.html — deltaTime inside FixedUpdate returns the fixed step (2019.4 page; no default stated).
+- https://docs.unity3d.com/2022.3/Documentation/Manual/ExecutionOrder.html — Awake, OnEnable, Start, FixedUpdate, Update, yield null, LateUpdate; Awake order across objects not deterministic; Start of objects instantiated mid-frame.
+- https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/mathf/smoothdamp — parameters, smoothTime minimum 0.0001, maxSpeed default infinity, Game Programming Gems 4 ch. 1.10, avoids overshoot, NaN with deltaTime 0.
+- https://docs.unity.com/en-us/engine/current/script-reference/unityengine/mathf/perlinnoise — returns may be slightly below 0 or above 1; same coordinates give the same value.
