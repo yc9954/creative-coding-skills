@@ -72,3 +72,8 @@ Synth source code was read or copied.
 - https://uwe-repository.worktribe.com/output/837922 -- Jones, "Mechanisms inducing parallel computation
   in a model of physarum polycephalum transport networks" (Parallel Processing Letters, 2015): abstract
   only, naming sensor angle, rotation angle and scale as the model's intrinsic parameters.
+- https://cs418.cs.illinois.edu/website/text/erosion.html -- UIUC CS 418 notes on erosion: the particle
+  loop (accelerate along the surface normal, friction, capacity from speed and water, deposit or erode,
+  evaporate, stop off the map). Read for the loop; our code is written from it.
+- https://github.com/henrikglass/erodr -- erodr (MIT), a C implementation of Beyer's droplet erosion:
+  README read for the method and its default parameters only; no code copied.

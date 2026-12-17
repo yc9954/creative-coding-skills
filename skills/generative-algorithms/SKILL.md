@@ -1,6 +1,6 @@
 ---
 name: generative-algorithms
-description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, Physarum slime-mould transport networks, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, seamless SVG concrete-art pattern tiles (Konstrukt-style CLI), cellular automata (Game of Life, cyclic, elementary), Lenia continuous cellular automata (smooth Life, gliders/solitons), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), Structure Synth / EisenScript 3D rule grammars, cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 19 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
+description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, Physarum slime-mould transport networks, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, seamless SVG concrete-art pattern tiles (Konstrukt-style CLI), cellular automata (Game of Life, cyclic, elementary), hydraulic erosion of terrain heightmaps, Lenia continuous cellular automata (smooth Life, gliders/solitons), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), Structure Synth / EisenScript 3D rule grammars, cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 20 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
 ---
 
 # Generative algorithms
@@ -45,6 +45,7 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
 | constrained tilings, pipes, levels | wave function collapse | tile weights, sockets, border rules | `wfc.py` |
 | spirals, pixel patterns | cellular automata (cyclic / Life / elementary) | states 14, threshold 1, neighbourhood; rule number | `cellular_automata.py` |
 | soft organic "creatures", gliders, smooth-life blobs | Lenia: ring kernel K by FFT, A += G(K*A)/T clipped to [0,1] | R 13, T 10, mu 0.15, sigma 0.015 (glider lives mu ~0.13-0.16, sigma ~0.014-0.02), beta rings | `lenia.py` |
+| eroded mountains, gullies, alluvial fans on a heightmap | droplet hydraulic erosion (Beyer): bilinear gradient, inertia, capacity = max(-dh, min slope) x speed x water x 8, erode with a radius brush, deposit bilinearly | inertia 0.3, capacity 8, erosion 0.7, deposition 0.3, evaporation 0.02, radius 2-3, ttl 32, ~1 droplet per cell | `hydraulic_erosion.py` |
 | brain coral, folded lines | differential growth | R > maxEdge, growth rate, speed clamp | `differential_growth.py` |
 | trees, veins, roots | space colonization | attract ~9x seg, kill ~1.8x seg, attractor shape | `space_colonization.py` |
 | silky abstract forms | Clifford / De Jong attractors | (a,b,c,d) sets, 10^7 points, log tone map | `strange_attractor.py` |
@@ -76,10 +77,15 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
 - Lenia creatures live in a narrow (mu, sigma, T) band: the glider here dies at mu 0.17 or sigma 0.013,
   fills the world at mu 0.11 or sigma 0.025, and dies at T 40 although it lives from T 5 to 35. Isolated
   noisy squares die too; smooth blobs found by a seed search (`lenia.py --search`) grow into the glider.
+- Droplet erosion on raw fBm mostly smooths (any blur also fills pits); the sign that it carves is flow
+  gathering into channels: Gini of D8 flow accumulation 0.615 -> 0.825 here, above blurs (0.73-0.76) that
+  fill as many pits. With ttl 32 most eroded sediment is still carried when a droplet dies (1306 of 1426
+  moved here), so keep a ledger if you need mass to balance. Batch droplets in numpy (`np.add.at`);
+  1000 at once moves 437 vs 440 one at a time, same pattern (rank correlation 0.85).
 - Noise ranges differ between libraries ([0,1] in p5 `noise()`, ~[-1,1] here); check before mapping.
 
 ## Where to look next
-- `references/noise-and-fields.md` -- noise types, fBm, domain warping, flow fields, curl noise.
+- `references/noise-and-fields.md` -- noise types, fBm, domain warping, flow fields, curl noise, hydraulic erosion of terrain.
 - `references/agents-and-growth.md` -- particles/forces, boids, Physarum, DLA, differential growth, space colonization, L-systems.
 - `references/grids-and-patterns.md` -- reaction-diffusion presets table, CA rules, Lenia, Truchet/tilings, seamless pattern tiles (Konstrukt), WFC.
 - `references/geometry-and-sampling.md` -- Poisson-disc, Voronoi/Delaunay/Lloyd, circle packing, attractor sets.
@@ -130,5 +136,17 @@ Run here (Linux, Python 3.13, numpy 2.5, Pillow 13, Node 22) on 2026-12-12:
   speed/R 0.0473 and mass x f^2 exactly; it lives at T 5, 20, 35 and dies at T 40. `--search 400`
   finds 2 gliders (seeds 329, 354). The render is identical on two runs. No creature data was copied
   from the Lenia project. Untested: a GPU/shader version, multi-channel and 3D Lenia, other species.
+- 2026-12-17: `examples/hydraulic_erosion.py` (droplet erosion after Beyer's thesis as described by the
+  erodr README and the UIUC CS 418 notes) added; `--selftest` passes 10 checks in about 10 s: bilinear
+  height and gradient exact on a plane (2.5e-16); brush cells match the lattice count (9 / 25 for radius
+  2 / 3) and weights sum to 1; a flat map does not change; terrain lost equals sediment carried off or held
+  (difference 4.5e-13 of 1426 moved); droplets on a tilted plane only go downhill; eroded cells started at
+  height 0.535 on average, filled cells at 0.261; Gini of D8 flow accumulation 0.615 -> 0.825 against
+  0.731 / 0.763 for Gaussian blurs (sigma 1 / 1.67); pits 703 -> 135; material moved rises with capacity
+  2 / 8 / 32 (472 / 780 / 1149) and radius 3 leaves a smoother change than radius 1; batches of 1000 move
+  437 vs 440 one at a time (rank correlation 0.85) and a seed repeats bit for bit. The render (256 x 256,
+  60k droplets, 4 panels) takes about 1.5 s and is identical on two runs; `--heightmap` was run on a cone
+  PNG. Not compared with erodr's own output (not built); untested: GPU/compute-shader erosion, thermal
+  erosion, grid (pipe-model) erosion.
 - Reference-only (not executed): the p5.js usage block in `js-snippets.md` (needs a browser) and the
   three.js remark; JS snippets were run in Node, not inside p5/three.

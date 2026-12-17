@@ -56,3 +56,25 @@ Grid of angles (usually from noise), particles step along the local angle.
   the canvas) -> silky density images. In numpy, accumulate a histogram instead of drawing points.
 - Curl noise (`(dN/dy, -dN/dx)`) gives a divergence-free field: particles never bunch into sinks.
 - Animate a field by sampling 3D noise `(x, y, t)` -- with frame-count time, never wall-clock time.
+
+## Hydraulic erosion of a heightmap (droplet model)
+Noise terrain looks like crumpled paper until water has run over it. The droplet ("particle") method from
+Hans Theobald Beyer's thesis, as summarised by the erodr README and the UIUC CS 418 notes:
+- A droplet has position, direction, speed, water and sediment. Each step: bilinear gradient g at the
+  position; `dir = dir*inertia - g*(1-inertia)`, normalised; move one cell; `dh = h_new - h_old`.
+- Capacity `c = max(-dh, min_slope) * speed * water * capacity`. Going uphill (dh > 0) it drops
+  `min(dh, sediment)` to fill the hole behind it; over capacity it drops `(sediment - c) * deposition`;
+  otherwise it erodes `min((c - sediment) * erosion, -dh)` (never deeper than the drop, so no new pits).
+- Deposit bilinearly at the old position (the four corner cells); erode with a round brush of radius
+  r (weights `r - d`, normalised), which keeps single-cell holes from forming.
+- `speed = sqrt(speed^2 - dh*gravity)`, `water *= 1 - evaporation`; stop after `ttl` steps, off the map
+  or when water is gone. Sediment still carried is lost unless you drop it.
+- erodr defaults: inertia 0.3, capacity 8, min slope 0.0001, deposition 0.3, erosion 0.7, evaporation
+  0.02, gravity 1, max path 32, radius 2, 70 000 droplets (about one per cell of a 256 map). Our example
+  uses gravity 4 so droplets keep speed on a 0..1 height scale.
+- Heights scale matters: the same parameters erode a 0..1 map and a 0..100 map very differently,
+  because capacity grows with the drop per step. Normalise first, then tune capacity.
+- Check that it carved rather than smoothed: flow accumulation (D8) should concentrate into fewer, longer
+  channels than a blur gives. Example: `examples/hydraulic_erosion.py` (`--selftest`, `--heightmap`).
+- Other families not implemented here: grid "virtual pipe" erosion (Mei et al.; water and sediment as
+  fields, GPU friendly) and thermal erosion (talus angle slumping).

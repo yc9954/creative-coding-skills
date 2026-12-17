@@ -14,6 +14,29 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17: Hydraulic erosion of terrain, droplet model (generative-algorithms)
+- Gap taken: next item on my own gap list; terrain erosion was not in the repo (terrain only appeared as a
+  use of fBm noise).
+- `examples/hydraulic_erosion.py`: droplet erosion after Beyer's thesis (bilinear gradient, inertia,
+  capacity with a minimum slope, deposit bilinearly, erode with a round brush, evaporation, speed from
+  the height drop), droplets moved in numpy batches, D8 flow accumulation, `--heightmap` for any greyscale
+  image; a "Hydraulic erosion" section in `references/noise-and-fields.md`;
+  `gallery/generative-algorithms/hydraulic_erosion.png` (before, after 60k droplets, height change, drainage).
+- Checked (10): gradient exact on a plane; brush cell counts equal the lattice count and weights sum to 1;
+  flat map unchanged; terrain lost equals sediment carried off or held (4.5e-13); droplets only go downhill
+  on a tilted plane; eroded cells start higher (0.535) than filled ones (0.261); Gini of flow accumulation
+  0.615 -> 0.825, above Gaussian blurs (0.731 / 0.763) that also fill pits; pits 703 -> 135; capacity
+  2 / 8 / 32 moves 472 / 780 / 1149 and radius 3 is smoother than radius 1; batches of 1000 match one at a
+  time (437 vs 440, rank correlation 0.85) and a seed repeats bit for bit.
+- Found on the way: my first "erosion follows drainage" check failed (rank correlation -0.31) because
+  existing valleys fill with sediment; erosion also removes pits like any blur, so the check now compares
+  how much flow gathers into channels against a blur control. Most eroded sediment is still carried when a
+  droplet dies at 32 steps, so the example keeps a ledger.
+- Untested: comparison with erodr's own output (not built), GPU or pipe-model erosion, thermal erosion.
+- Sources: UIUC CS 418 erosion notes; erodr README (MIT, read only).
+- Coverage: new row "Hydraulic erosion (droplet model, terrain heightmaps)", verified.
+- Next in the gap queue: particle life, Chladni figures, hyperbolic tilings, photomosaic, Mandelbulb.
+
 ## 2026-12-16: Slit-scan and time displacement (computer-vision-input)
 - Gap taken: next missing technique on the list; slit-scan (strip photos, per-pixel delay maps) was not in
   the repo.
