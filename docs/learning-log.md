@@ -14,6 +14,17 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17 — KlakMath-style motion helpers (visual-programming-and-av-tools)
+- Gap: only blocked items left in the gap queue, so this run took the Klak row ("reference").
+- Read: the npm package page and the jp.keijiro.klak.math 2.1.1 package itself (public domain): CdsTween,
+  ExpTween, Noise, XXHash, Rotation.
+- Added: `examples/klak_style/klakmath.py`, a Python port with 10 self-checks, including our XXH32 against
+  the xxhash package.
+- Learned: the exponential tween gives the same value at any frame rate, while the usual per-frame lerp does
+  not (0.62 vs 1.00 after 0.2 s at 30 vs 240 fps). The spring keeps velocity through a target jump. KlakMath's
+  1D noise repeats the (0, 1) cell on (-1, 0) because it mixes int() and floor().
+- Render: gallery/visual-programming-and-av-tools/klak_style_math.png. Unity itself untested.
+
 ## 2026-12-17 — Spout-style frame sharing between processes (visual-programming-and-av-tools)
 - Gap: Syphon / Spout / NDI was "reference" only. Real Spout needs Windows and a GPU, so this run models the
   part that is the same everywhere: how senders and receivers find each other and agree on frames.

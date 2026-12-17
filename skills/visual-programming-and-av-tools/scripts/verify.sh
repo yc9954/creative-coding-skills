@@ -82,6 +82,11 @@ python3 examples/frame_sharing/memshare.py --selftest --out "$OUT/spout_style_me
 python3 examples/frame_sharing/memshare.py --selftest --out "$TMP/memshare_again.png" > /dev/null
 cmp "$OUT/spout_style_memshare.png" "$TMP/memshare_again.png"
 python3 "$ROOT/scripts/check_image.py" "$OUT/spout_style_memshare.png"
+echo "== KlakMath-style motion helpers (examples/klak_style/klakmath.py)"
+python3 examples/klak_style/klakmath.py --selftest --out "$OUT/klak_style_math.png"
+python3 examples/klak_style/klakmath.py --out "$TMP/klak_again.png" > /dev/null
+cmp "$OUT/klak_style_math.png" "$TMP/klak_again.png"
+python3 "$ROOT/scripts/check_image.py" "$OUT/klak_style_math.png"
 echo "== Pd patch"
 python3 examples/pd_osc_synth.py --out "$OUT/osc_synth.pd"
 python3 "$ROOT/scripts/check_image.py" "$OUT/osc_synth.png"

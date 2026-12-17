@@ -171,7 +171,7 @@ with onsets checked against the schedule (`lcl-sound.mjs`; its own samples and b
 | Syphon / Spout / NDI | visual-programming-and-av-tools | partial: Spout-style sender/receiver handshake over shared memory (names, active sender, frame count, resize, lock) run between two processes; real GPU sharing and NDI untested |
 | ISF | visual-programming-and-av-tools | verified |
 | shoebot, DrawBot, basil.js | typography-and-textmode | partial (DrawBot API via drawbot-skia and shoebot rendered and verified; basil.js notes only, needs InDesign) |
-| Klak | visual-programming-and-av-tools | reference |
+| Klak | visual-programming-and-av-tools | partial: KlakMath ported to Python and checked (XXHash vs XXH32, spring and exponential tweens, noise, from-to); Unity and the other Klak packages untested |
 | Konstrukt | generative-algorithms | partial (own Konstrukt-style seamless SVG pattern generator verified; Konstrukt binary not run here) |
 
 ## awesome-creative-coding: Learning sections

@@ -176,3 +176,10 @@ The interpreter was written for this repo from these rules; no Orca code is copi
   re-initialises the receiver and raises IsUpdated(); frame counting with an access mutex; a closed sender
   releases the receiver, which keeps its name and waits.
   memshare.py is our own code and layout; no Spout code copied.
+
+## KlakMath (2026-12-17)
+- https://www.npmjs.com/package/jp.keijiro.klak.math — package page: CdsTween, ExpTween, Noise, XXHash, FromTo.
+- jp.keijiro.klak.math 2.1.1 from the npm registry (`npm pack`, read locally, not committed): README,
+  CHANGELOG, LICENSE (the Unlicense, public domain) and Runtime/CdsTween.cs, ExpTween.cs, Noise.cs, XXHash.cs,
+  Rotation.cs, RandomExtensions.cs. klakmath.py is our Python port of the ideas.
+- xxhash 4.1.0 from PyPI, used only to check our XXH32 implementation.
