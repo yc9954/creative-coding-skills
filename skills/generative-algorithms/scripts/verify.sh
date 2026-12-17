@@ -35,6 +35,7 @@ JOBS=(
   "lenia|lenia.py|"
   "hydraulic_erosion|hydraulic_erosion.py|"
   "particle_life|particle_life.py|"
+  "chladni|chladni.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -86,6 +87,9 @@ echo "--- hydraulic erosion self-test: gradient, brush, flat map, mass ledger, d
 
 echo "--- particle life self-test: kernel, forces vs double loop, momentum, chaser pair, half-life, clumping, species sorting, torus, time step (examples/particle_life.py --selftest) ---"
 "$PY" "$HERE/examples/particle_life.py" --selftest || fail=1
+
+echo "--- Chladni self-test: symmetry, diagonals, membrane eigenvalues, free edges, nodal domains, Bessel zeros, disc mode, sand on nodes (examples/chladni.py --selftest) ---"
+"$PY" "$HERE/examples/chladni.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

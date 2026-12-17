@@ -83,3 +83,10 @@ Synth source code was read or copied.
 - https://zong4.github.io/2026/01/26/VisualEffects/ParticleLife -- a particle-life write-up: the tent
   kernel with beta 0.3, matrix lookup, friction half-life, torus wrap with shortest-distance deltas. Read for
   the formulas; our code is written independently.
+- https://paulbourke.net/geometry/chladni/ -- Paul Bourke, Chladni plate interference surfaces: the
+  centre-constrained square plate formula cos(n pi x/L) cos(m pi y/L) - cos(m pi x/L) cos(n pi y/L) = 0,
+  n = m is uninteresting, and the circular plate J_n(K r)(C1 cos n theta + C2 sin n theta) with K = Z_nm / R.
+- https://resources.wolframcloud.com/FunctionRepository/resources/ChladniFigure -- Wolfram Function
+  Repository, ChladniFigure: the same square formula with integer m, n; n = m uninteresting.
+- https://en.wikipedia.org/wiki/Chladni -- Ernst Chladni: a bow drawn over a sand-covered metal plate;
+  at resonance the sand gathers on the nodal lines.

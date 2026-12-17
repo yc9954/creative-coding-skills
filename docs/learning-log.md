@@ -14,6 +14,25 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17: Chladni figures (generative-algorithms)
+- Gap taken: next item on my gap list; Chladni figures / cymatics were not in the repo.
+- `examples/chladni.py`: square-plate figures (both sign families), disc modes from Bessel functions computed
+  by Bessel's integral (no scipy), sand drawn by a random walk with step ~ local amplitude, a nodal-domain
+  counter; a "Chladni figures" section in `references/noise-and-fields.md`;
+  `gallery/generative-algorithms/chladni.png` (8 square figures, 4 disc modes).
+- Checked (10): sign flip on swapping n and m, n = m blank; diagonal nodal lines; membrane eigenvalue
+  pi^2 (n^2 + m^2) within 2.1e-4; zero slope at the edges; domain counter n x m on sine products; domains
+  rise with mode number; Bessel zeros match tables to 1e-9; J3 disc mode has 1 nodal circle and 3
+  diameters; grains end at mean |u| 0.025 vs 0.298 uniform and 0.300 for the same walk on a flat plate; more
+  steps settle further; seeds repeat.
+- Found on the way: a one-sided first difference at the edge is O(h), not 0, so the free-edge check uses a
+  second-order formula; the walk called the disc field (Bessel integral) every step and was slow, so the
+  field is sampled once on a 512 grid and looked up bilinearly (render 9 s).
+- Untested: true plate (biharmonic) modes, free circular plates, sound-driven or GPU versions.
+- Sources: Paul Bourke's Chladni page; Wolfram Function Repository ChladniFigure; Wikipedia, Ernst Chladni.
+- Coverage: new row "Chladni figures (cymatics, nodal lines of plates)", verified.
+- Next in the gap queue: hyperbolic tilings, photomosaic, Mandelbulb.
+
 ## 2026-12-17: Particle life, Ventrella's Clusters (generative-algorithms)
 - Gap taken: next item on my gap list; particle life (typed particles with an asymmetric attraction
   matrix) was not in the repo.

@@ -78,3 +78,21 @@ Hans Theobald Beyer's thesis, as summarised by the erodr README and the UIUC CS 
   channels than a blur gives. Example: `examples/hydraulic_erosion.py` (`--selftest`, `--heightmap`).
 - Other families not implemented here: grid "virtual pipe" erosion (Mei et al.; water and sediment as
   fields, GPU friendly) and thermal erosion (talus angle slumping).
+
+## Chladni figures (standing waves, cymatics)
+Sand on a bowed or speaker-driven plate jumps off the parts that move and comes to rest on the nodal
+lines, where the plate stays still.
+- Square plate, side L (Paul Bourke; Wolfram's ChladniFigure):
+  `u = cos(n pi x/L) cos(m pi y/L) - cos(m pi x/L) cos(n pi y/L)`, nodal lines where u = 0. The "+" mix
+  gives the other family. n = m is blank, (n, m) and (m, n) give the same figure.
+- Why it works: each product is a mode of a square membrane with free edges and frequency ~ n^2 + m^2,
+  so the pair (n, m), (m, n) rings at one frequency and any mix of them is also a mode. A real metal plate
+  follows the biharmonic equation and its free-plate modes have no closed form; the cosine mix is the
+  standard visual stand-in.
+- Disc fixed at the rim (drum): `J_n(z_nk r / R) (c1 cos n theta + c2 sin n theta)`, z_nk the k-th zero of
+  J_n: n nodal diameters and k - 1 nodal circles. Without scipy, `J_n(x) = (1/pi) int_0^pi cos(n t - x sin t) dt`
+  by the midpoint rule with 400 points gave J0(1) to 1e-12 and the first zeros to 1e-9 here.
+- Drawing: scatter grains and move each by a Gaussian step scaled by the local |u| (normalised); they
+  stop where |u| is small. Sample |u| once on a grid and look it up bilinearly; it makes the walk cheap
+  for any field. For animation, blend two modes or step (n, m) and keep walking the same grains (not tried here).
+- Example: `examples/chladni.py` (`--selftest`, `--n 3 --m 7 --sign +` for one large plate).
