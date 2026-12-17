@@ -1,6 +1,6 @@
 ---
 name: native-frameworks
-description: Compact, source-checked reference for creative coding outside the browser - Processing (Java; settings/setup/draw, PGraphics offscreen buffers, PDF/SVG vector export, processing-java and the Processing 4.4+ "processing cli" command line, headless batch export), openFrameworks (projectGenerator, ofApp setup/update/draw, addons ofxGui/ofxOsc/ofxOpenCv/ofxKinect, ofFbo, ofShader, GLSL 150), Cinder, nannou (Rust), OPENRNDR (Kotlin/JVM, Gradle), py5 (Processing in Python with numpy), AsyncGraphics/PixelKit (Swift image chains; NumPy model) and pointers to Unity VFX Graph / Unreal Niagara - plus choosing browser vs native vs TouchDesigner vs game engines. Use when the user mentions Processing, py5, OPENRNDR, orx, AsyncGraphics, PixelKit, .pde, processing-java, openFrameworks, oF, ofApp, Cinder, nannou, a native app for an installation, C++/Java/Rust creative coding, plotter/PDF/SVG export from Processing, or asks which framework to use. For TouchDesigner use the touchdesigner skill; for browser sketches use p5js.
+description: Compact, source-checked reference for creative coding outside the browser - Processing (Java; settings/setup/draw, PGraphics offscreen buffers, PDF/SVG vector export, processing-java and the Processing 4.4+ "processing cli" command line, headless batch export), openFrameworks (projectGenerator, ofApp setup/update/draw, addons ofxGui/ofxOsc/ofxOpenCv/ofxKinect, ofFbo, ofShader, GLSL 150), Cinder (incl. its Timeline/Tween animation system; Python model), nannou (Rust), OPENRNDR (Kotlin/JVM, Gradle), py5 (Processing in Python with numpy), AsyncGraphics/PixelKit (Swift image chains; NumPy model) and pointers to Unity VFX Graph / Unreal Niagara - plus choosing browser vs native vs TouchDesigner vs game engines. Use when the user mentions Processing, py5, OPENRNDR, orx, AsyncGraphics, PixelKit, Cinder Timeline, timeline.apply / appendTo, tween chains, .pde, processing-java, openFrameworks, oF, ofApp, Cinder, nannou, a native app for an installation, C++/Java/Rust creative coding, plotter/PDF/SVG export from Processing, or asks which framework to use. For TouchDesigner use the touchdesigner skill; for browser sketches use p5js.
 ---
 
 # Native creative-coding frameworks
@@ -30,6 +30,8 @@ technique itself (glsl-shaders skill).
   Kotlin and OPENRNDR from Maven Central.
 - **AsyncGraphics / PixelKit** (Swift, Apple GPUs): see `references/pixelkit-asyncgraphics.md`;
   to try the chain model anywhere: `python3 examples/graphics_chain/graphic.py --out sheet.png`.
+- **Cinder Timeline** (tween sequencing): plan a sequence with the Python model
+  `python3 examples/cinder_style/timeline.py --selftest --out sheet.png`, then write the C++.
 
 ## Workflow
 1. Pick the tool (`references/choosing.md`); prototype where you will exhibit.
@@ -103,6 +105,14 @@ Gradle: depend on `openrndr-application` + `openrndr-application-glfw` (+ `-draw
 `-shape`) and add the LWJGL `natives-<os>` jar for every LWJGL module on the runtime classpath.
 **Cinder**: `class MyApp : public App { void setup() override; void draw() override; };`
 `CINDER_APP(MyApp, RendererGl, prepareSettings)`; projects via TinderBox.
+**Cinder Timeline** (from the reference pages): `Anim<float> mX;` then
+`timeline().apply(&mX, 1.0f, 0.5f, EaseInOutQuad())` replaces every tween on `mX` and starts at
+the timeline's current time; `timeline().appendTo(&mX, 0.0f, 0.5f)` starts where the last tween on
+`mX` ends (or now, if there is none). Both return options to chain: `.delay(s)`, `.startFn()`,
+`.updateFn()`, `.finishFn()`, `.loop()`, `.pingPong()`, `.infinite()`, `.autoRemove(false)`,
+`.timelineEnd(offset)`, `.appendTo(&other, offset)` (negative offset overlaps). `timeline().add(fn,
+t)` is a cue, `timeline().findEndTimeOf(&mX)` the end of its last tween, `mX.stop()` removes its
+tweens. The same rules as runnable Python: `examples/cinder_style/timeline.py`.
 **nannou 0.20 (Bevy-based)**: `nannou::app(model).update(update).run();`, window via
 `app.new_window().view(view).build()` returning an `Entity`; `fn view(app: &App, model: &Model)`
 with `let draw = app.draw();`. 0.19-and-older tutorials use `view(app, model, frame: Frame)`.
@@ -124,6 +134,11 @@ coordinates put (0, 0) at the window centre with +y up. Headless PNG:
   4 cores for a debug build), system deps (audio/GPU). With no GPU, Bevy picks Mesa llvmpipe
   (lavapipe) through Vulkan and warns that it is software rendering; that is fine for stills.
 - Cinder's last tagged release (0.9.3) is old; check GitHub master before relying on docs.
+- Cinder Timeline: `apply` cancels whatever the Anim was doing, so a second `apply` in the same
+  frame wins and the first never plays; use `appendTo` for consecutive moves. `pingPong` overrides
+  `loop`. Tweens remove themselves when complete unless `autoRemove(false)`; an `infinite()`
+  tween is never marked complete, so it stays on the timeline and `findEndTimeOf` keeps counting it. To
+  restart a sequence, re-add it (the forum's advice) instead of rewinding a removed tween.
 - py5: `import py5` itself fails without a display (it starts a non-headless JVM and raises
   `Unable to instantiate Java class py5.util.CheckHeadless`); on servers run under `xvfb-run -a`.
   A headless JRE package does not work at all. Every py5 release on PyPI is tagged alpha
@@ -146,7 +161,8 @@ coordinates put (0, 0) at the window centre with +y up. Headless PNG:
 - `references/sources.md` — every URL used.
 - `examples/` — Processing (2 sketches + HeadlessJava/HeadlessChecks.java), openFrameworks (feedbackShader), nannou (sketch + `nannou_render` headless renderer),
   py5 (`py5/flow_field.py`, see `py5/README.md`), OPENRNDR (`openrndr/`, Gradle project),
-  graphics_chain (`graphics_chain/graphic.py`, AsyncGraphics/PixelKit-style chain in NumPy);
+  graphics_chain (`graphics_chain/graphic.py`, AsyncGraphics/PixelKit-style chain in NumPy),
+  cinder_style (`cinder_style/timeline.py`, Cinder Timeline/Tween model in Python);
   `scripts/check_examples.sh` runs the offline checks.
 
 ## Verification status
@@ -218,10 +234,23 @@ Checked here (Linux container, no Processing / openFrameworks / Cinder SDK, no d
   coordinates, blur symmetry, 8 vs 16-bit, immutability, seeded noise) on 2026-12-15; the
   checker renders `gallery/native-frameworks/graphics_chain.png` and requires it non-blank.
   AsyncGraphics and PixelKit themselves are untested (no Swift or Metal here).
+- cinder_style `examples/cinder_style/timeline.py` (our Python model of Cinder's Timeline,
+  written from the class reference pages and a forum answer, 2026-12-17): `--selftest` passes
+  10 checks. `apply` at 0.5 s into a 0->10 tween over 2 s leaves 1 tween on the Anim and starts
+  the new one from 2.5; three `appendTo` calls at t=3 start at 3, 4 and 6; `delay(0.25)` fires
+  `startFn` once at 0.25 and `finishFn` once at 0.75 with 11 `updateFn` calls at 20 fps;
+  `appendTo(&a, -0.5)` starts 1.5 (a ends at 2) and `timelineEnd(0.25)` starts at 2.75; loop at
+  2.25 s and pingPong (with loop also set) at 1.25 s give 1.0 and 3.0 on a 0->4 tween; only the
+  `autoRemove(false)` and `infinite()` items stay; a cue fires once; `stop()` puts
+  `findEndTimeOf` back at the current time; `appendPingPong` mirrors the sequence (value at 4-t
+  equals value at t). The checker renders `gallery/native-frameworks/cinder_timeline.png` twice,
+  identical and non-blank. Our reading where the pages are silent: a tween with no start value
+  reads the Anim when it starts. Real Cinder (C++) is untested; easing curves are the standard
+  formulas, not compared with Cinder's `Easing.h`.
 - **Untested**: the Processing PDE itself and its real preprocessor (PdeBuild covers only the
   rewrites listed above, not static-mode sketches); vertex shaders and
   LIGHT/TEXLIGHT/LINE/POINT shader types, textures and `PShape` OBJ loading; `processing cli`; live interaction
   beyond the scripted key presses. The openFrameworks C++ (`ofApp.h/.cpp`, `main.cpp`) was not compiled (needs
-  the oF SDK) and the Cinder snippet was not compiled, so their runtime behaviour, visuals and
+  the oF SDK) and the Cinder snippets (app skeleton, Timeline calls) were not compiled, so their runtime behaviour, visuals and
   export files are untested. CLI flags were copied from docs/source as
   of 2026-12-12.

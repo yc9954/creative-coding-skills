@@ -31,6 +31,18 @@ CINDER_APP(MyApp, RendererGl, prepareSettings)
   used in commercial installations. Weaker: smaller community and slower release cadence
   than openFrameworks; TinderBox/TinderBox templates may lag the master branch.
 
+### Cinder Timeline (animation)
+- `App::timeline()` steps once per frame. `apply(&anim, end, dur, ease)` replaces existing tweens
+  on the target at the current time; `appendTo(&anim, ...)` adds after the target's last tween (or
+  at the current time). `appendPingPong()`, `add(fn, atTime)` (cue), `find` / `findEndTimeOf`,
+  `remove` / `removeTarget` / `clear`, `step` / `stepTo`, `setDefaultAutoRemove`.
+- `Tween::Options`: `startFn`, `reverseStartFn`, `updateFn`, `finishFn`, `reverseFinishFn`,
+  `easeFn`, `delay`, `startTime`, `autoRemove`, `loop`, `pingPong`, `infinite`,
+  `timelineEnd(offset)`, `appendTo(Anim*, offset)`, `lerpFn`.
+- Forum (2018): `apply` removes active tweens, so it cannot be used for back-to-back moves;
+  `Anim::stop()` removes all tweens on the Anim. Runnable model of these rules:
+  `examples/cinder_style/timeline.py` (Python, untested against real Cinder).
+
 ## nannou (Rust)
 - `examples/nannou/nannou_sketch` (this skeleton + a loop of ellipses) passed `cargo check`
   against nannou 0.20.0 / bevy 0.19.1 on 2026-12-12.

@@ -30,7 +30,9 @@
 #  10. Processing PShader -> javac ShaderChecks.java (shaders in HeadlessJava/shaders/), run with P2D under
 #                          xvfb: 5 checks (set() uniforms + resetShader, gl_FragCoord direction, filter()
 #                          identity/invert away from edges, automatic texOffset, deterministic poster)
-#   C++ (openFrameworks) is NOT compiled: it needs the oF headers/libs.
+#  11. cinder_style -> our Python model of Cinder's Timeline (apply/appendTo/Options/cues/pingPong):
+#                     10-check --selftest, renders the gallery sheet twice, identical and not blank
+#   C++ (openFrameworks, Cinder) is NOT compiled: it needs the oF / Cinder headers and libs.
 set -u
 here=$(cd "$(dirname "$0")/.." && pwd)
 status=0
@@ -233,5 +235,15 @@ else
   rm -rf "$tmp"
 fi
 
-echo "== openFrameworks C++ / Cinder: not compiled (no SDK here) -> untested"
+echo "== 11. cinder_style timeline (Cinder Timeline/Tween model: selftest + render twice + determinism)"
+ct="$here/examples/cinder_style/timeline.py"; tmp=$(mktemp -d)
+if (cd "$tmp" && python3 "$ct" --selftest --out "$gal/cinder_timeline.png" > "$tmp/st.log" 2>&1) \
+   && grep -q '^10/10 checks passed' "$tmp/st.log" \
+   && python3 "$ct" --out "$tmp/again.png" >/dev/null && cmp -s "$gal/cinder_timeline.png" "$tmp/again.png" \
+   && python3 "$here/../../scripts/check_image.py" "$gal/cinder_timeline.png" >/dev/null; then
+  echo "OK   cinder_style timeline: $(grep -c '^PASS' "$tmp/st.log") checks pass, render identical twice (gallery/native-frameworks/cinder_timeline.png)"
+else cat "$tmp/st.log"; echo "FAIL cinder_style timeline"; status=1; fi
+rm -rf "$tmp"
+
+echo "== openFrameworks C++ / Cinder C++: not compiled (no SDK here) -> untested"
 exit $status

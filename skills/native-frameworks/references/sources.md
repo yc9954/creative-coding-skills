@@ -70,3 +70,9 @@
 ## AsyncGraphics and PixelKit (2026-12-15)
 - https://github.com/heestand-xyz/AsyncGraphics — README: MIT, iOS 17 / macOS 14 / tvOS 17 / visionOS 1, `Graphic` backed by a Metal texture, async content and effect functions, `blended(with:blendingMode:placement:)`, camera as an async sequence, SwiftUI `AGView` family, v4 Codable `Angle` in radians.
 - https://github.com/heestand-xyz/PixelKit — README: MIT, archived 2025-02-16 pointing to AsyncGraphics; PIX node types (content, effect single/merger/multi, output), operators `&` `+` `*` `**` `%` `<>`, default fit placement, height-1 centre-origin y-up coordinates, `PixelKit.main.render.bits`.
+
+## Cinder Timeline (2026-12-17)
+- https://libcinder.org/docs/classcinder_1_1_timeline.html — apply ("replaces any existing tweens on the target"), appendTo (end of the last tween on the target, else current time), appendPingPong, add (cue), insert, find / findEndTimeOf, remove / removeTarget / clear, step / stepTo, setDefaultAutoRemove; TimelineItem autoRemove, infinite ("never marked complete"), loop, pingPong.
+- https://libcinder.org/docs/classcinder_1_1_tween_1_1_options.html — Options method list (startFn, updateFn, finishFn, reverse callbacks, easeFn, delay, startTime, autoRemove, loop, pingPong, infinite, timelineEnd(offset), appendTo(Anim*, offset), lerpFn).
+- https://libcinder.org/docs/classcinder_1_1_tween_base.html — end time = start + duration, pingPong overrides loop, updateAtLoopStart, cloneReverse.
+- https://discourse.libcinder.org/t/resetting-restarting-timeline-animations/1907 — apply removes active tweens (no back-to-back applies), Anim::stop() removes all its tweens, restart by re-adding / resetting start time with autoRemove off.

@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17: Cinder Timeline (tween sequencing) as a Python model
+- Added: `skills/native-frameworks/examples/cinder_style/timeline.py` (Anim + Timeline: apply replaces, appendTo chains, Options delay / callbacks / loop / pingPong / infinite / autoRemove / timelineEnd / appendTo(other, offset), cues, findEndTimeOf, Anim.stop, appendPingPong); SKILL.md Cinder Timeline pattern, gotchas and verification; `references/cinder-nannou-engines.md` Timeline notes; check section 11 in `scripts/check_examples.sh`; `gallery/native-frameworks/cinder_timeline.png`.
+- Sources: libcinder.org class reference for Timeline, Tween::Options and TweenBase; the libcinder discourse thread on resetting/restarting timeline animations.
+- Checked: `--selftest` 10/10 (apply replaces and starts from the current value, appendTo starts 3/4/6, delay + callbacks once, offset -0.5 overlap and timelineEnd, loop and pingPong values, autoRemove/infinite, single cue, stop + findEndTimeOf, mirrored appendPingPong); render identical twice and non-blank. Our reading: a tween with no start value reads the Anim when it starts; finishFn once on reaching the end. Real Cinder C++ untested (no SDK).
+- Coverage: Cinder reference -> partial.
+
 ## 2026-12-17 — Quartz Composer-style evaluation (visual-programming-and-av-tools)
 - Gap: Quartz Composer was "reference" only (the gap queue has only blocked items).
 - Read: Apple's Quartz Composer User Guide (Basic Concepts, glossary) and the Custom Patch Programming Guide
