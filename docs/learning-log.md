@@ -14,6 +14,22 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17: Vuo event flow (visual-programming-and-av-tools)
+- Gap taken: Vuo was `reference`. vvvv spreads were next on the list, but NodeBox-style list matching already
+  covers the same idea, so Vuo's event model (different from cables' triggers and eternal's push) came first.
+- `examples/vuo_style/vuoflow.py`: our own engine with pass/wall/door inputs, trigger outputs, event-only cables,
+  split-and-join per event, compile-time infinite feedback check, Spin Off Event, Enqueue/Drop throttling with a
+  work-time model; demo is a sample-and-hold routed by sign; wired into `scripts/verify.sh`;
+  `gallery/visual-programming-and-av-tools/vuo_style_sample_hold.png`.
+- Checked (10): join runs once per event, wall stops the event, data behind a wall doesn't move, event-only cable
+  carries no data, Count port actions, door routing with a join after it, feedback loop refused / accepted with a
+  wall, Spin Off loop 1..5, throttling 60 vs 30 events and 516.7 ms lag, 16 held samples and routing.
+- Found: Enqueue on a slow chain lags more every frame; sin(pi) = 1.2e-16 lands on the positive branch.
+- Sources: four Vuo manual pages.
+- Untested: Vuo itself, real concurrency between triggers, Select Output with an event on Which alone.
+- Coverage: Vuo reference -> partial.
+- Next candidates: TiXL (pull evaluation with dirty flags), Isadora, vvvv spreads.
+
 ## 2026-12-17: cables.gl trigger and value ports (visual-programming-and-av-tools)
 - Gap taken: cables was `reference` (one line in tools.md), next on the list after Max.
 - `examples/cables_style/cablescore.mjs`: our own Node engine with cables' port API shape (inTrigger/outTrigger,

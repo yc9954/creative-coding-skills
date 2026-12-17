@@ -57,6 +57,11 @@ node examples/cables_style/cablescore.mjs --selftest --out "$OUT/cables_style_ri
 node examples/cables_style/cablescore.mjs --load examples/cables_style/ring_patch.json --out "$TMP/cables_reload.png" > /dev/null
 cmp "$OUT/cables_style_ring.png" "$TMP/cables_reload.png"
 python3 "$ROOT/scripts/check_image.py" "$OUT/cables_style_ring.png"
+echo "== Vuo-style event flow (examples/vuo_style/vuoflow.py)"
+python3 examples/vuo_style/vuoflow.py --selftest --out "$OUT/vuo_style_sample_hold.png"
+python3 examples/vuo_style/vuoflow.py --out "$TMP/vuo_again.png" > /dev/null
+cmp "$OUT/vuo_style_sample_hold.png" "$TMP/vuo_again.png"
+python3 "$ROOT/scripts/check_image.py" "$OUT/vuo_style_sample_hold.png"
 echo "== Pd patch"
 python3 examples/pd_osc_synth.py --out "$OUT/osc_synth.pd"
 python3 "$ROOT/scripts/check_image.py" "$OUT/osc_synth.png"

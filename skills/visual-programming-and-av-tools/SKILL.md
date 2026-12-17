@@ -1,6 +1,6 @@
 ---
 name: visual-programming-and-av-tools
-description: Bridges creative code with node-based and performance tools. Writes ISF (Interactive Shader Format) shaders for VDMX, Resolume and other VJ apps and converts them to plain GLSL; generates and checks Pure Data patches from code; explains what Max/MSP/Jitter, Pure Data, vvvv, cables.gl, Notch, TiXL, ossia score, Isadora, Vuo, NodeBox and eternal are for and how to drive them with OSC/MIDI; writes Max .maxpat patches from code with inlet/outlet counts checked against real Max files, and runs a small subset offline; runs cables.gl-style patches in Node (trigger ports fire depth first in link order, value ports pass only changed values, MainLoop per frame) and shows how trigger order causes a one-frame lag; runs NodeBox-style networks from JSON (implicit iteration and list matching over grid, ellipse, colorize, wiggle, connect, sample nodes) to SVG/PNG; publishes a sketch's parameters over OSCQuery (HTTP JSON namespace + OSC + websocket streaming) so ossia score, VDMX or TouchDesigner can find them, and builds a control panel from any OSCQuery namespace; covers VJ and mapping apps (Resolume, VDMX, MadMapper, Millumin, Modul8, Smode, Veejay), a small runnable node-graph (dataflow) engine with JSON patches in the style of eternal, frame sharing with Syphon, Spout and NDI, and live-coding languages beyond SuperCollider (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Overtone, Orca with a headless grid interpreter). Use when the user mentions ISF, VJ, cables, cables.gl, trigger port, NodeBox, list matching, visuals for a gig, Resolume, VDMX, Max patch, Pd patch, node-based, node graph, dataflow, eternal, Orca, Syphon, Spout, NDI, OSCQuery, OSC parameter discovery, live coding music, or Korean terms like 맥스, 퓨어데이터, VJ, 레졸룸, 노드 기반, 라이브 코딩, 공연 영상.
+description: Bridges creative code with node-based and performance tools. Writes ISF (Interactive Shader Format) shaders for VDMX, Resolume and other VJ apps and converts them to plain GLSL; generates and checks Pure Data patches from code; explains what Max/MSP/Jitter, Pure Data, vvvv, cables.gl, Notch, TiXL, ossia score, Isadora, Vuo, NodeBox and eternal are for and how to drive them with OSC/MIDI; writes Max .maxpat patches from code with inlet/outlet counts checked against real Max files, and runs a small subset offline; runs cables.gl-style patches in Node (trigger ports fire depth first in link order, value ports pass only changed values, MainLoop per frame) and shows how trigger order causes a one-frame lag; runs Vuo-style event flow in Python (split events join, walls and doors, data moves only with events, feedback loops refused unless a wall or Spin Off Event breaks them, Enqueue vs Drop throttling); runs NodeBox-style networks from JSON (implicit iteration and list matching over grid, ellipse, colorize, wiggle, connect, sample nodes) to SVG/PNG; publishes a sketch's parameters over OSCQuery (HTTP JSON namespace + OSC + websocket streaming) so ossia score, VDMX or TouchDesigner can find them, and builds a control panel from any OSCQuery namespace; covers VJ and mapping apps (Resolume, VDMX, MadMapper, Millumin, Modul8, Smode, Veejay), a small runnable node-graph (dataflow) engine with JSON patches in the style of eternal, frame sharing with Syphon, Spout and NDI, and live-coding languages beyond SuperCollider (TidalCycles, Sonic Pi, ChucK, Csound, Glicol, Overtone, Orca with a headless grid interpreter). Use when the user mentions ISF, VJ, cables, cables.gl, trigger port, Vuo, event wall, event door, Hold Value, event throttling, NodeBox, list matching, visuals for a gig, Resolume, VDMX, Max patch, Pd patch, node-based, node graph, dataflow, eternal, Orca, Syphon, Spout, NDI, OSCQuery, OSC parameter discovery, live coding music, or Korean terms like 맥스, 퓨어데이터, VJ, 레졸룸, 노드 기반, 라이브 코딩, 공연 영상.
 ---
 
 # Visual programming and AV tools
@@ -81,6 +81,11 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
   MainLoop → Sequence → (Clear, Timer, Repeat → Circle): Repeat sets its Index output and triggers Next
   once per item, so the value chain (index → angle → sin → x) is recomputed by push before each Circle
   draws. The patch saves to our own JSON (op name, id, typed values, links) and loads back to the same bytes.
+- Vuo-style composition (`examples/vuo_style/vuoflow.py`): nodes declare inputs as pass, wall or door and
+  outputs as data/event or trigger; `c.cable(src, out, dst, in, event_only=False)`; `c.schedule(t, trigger,
+  port, value)` then `c.run()`. Sample and hold: Fire on Display Refresh (time) → Sine → Hold Value's walled
+  Value input; Fire Periodically → Hold Value's Refresh → Is Greater + Select Output → two recorders. Each
+  trigger has a throttle mode, `c.throttle[(node, port)] = 'enqueue' | 'drop'`.
 - OSC into Pd: `[netreceive -u -b 9000] → [oscparse] → [list trim] → [route freq amp]`
   (`examples/pd_osc_synth.py`).
 - OSCQuery host (`examples/oscquery/oscquery_host.py`): `GET /` returns the namespace as JSON (every node has
@@ -156,11 +161,18 @@ node scripts/render.mjs out.frag --out out.png --size 1280x720 --time 2
   frame show the previous frame's time. An exception in a triggered op disables that op for good (the others
   run on); in onChange it marks the port crashed and later sets are ignored. Removing a link from a value input
   restores the value typed in the op pane; from an array/object input it sets null.
+- Vuo (per its manual): data only moves when an event crosses the cable, so a value computed behind a wall
+  (Hold Value's Value) stays put until something sends an event on (Refresh). A node fed one event through two
+  paths waits for both and runs once; fed by two different triggers it runs once per event. A loop an event
+  could go round is refused as infinite feedback; put a walled port or Spin Off Event in it (Spin Off starts a
+  new event, the old one stops). A slow chain behind an Enqueue trigger falls further behind every frame (here
+  60 Hz with 25 ms of work is 517 ms late after 1 s); Drop keeps it live by skipping fires. Comparisons on
+  computed values bite: sin(pi) is 1.2e-16, so Is Greater than 0 routes t = 1 s to the positive branch.
 - Syphon/Spout share GPU textures on one machine only; NDI goes over the network and adds codec latency.
 
 ## Where to look next
 - references/isf.md, references/tools.md, references/frame-sharing.md, references/sources.md
-- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/oscquery/oscquery_host.py, examples/maxpat/maxpatgen.py, examples/cables_style/ (cablescore.mjs, ring_patch.json), examples/nodebox_style/ (nbnet.py, poster.json), examples/livecoding/ (orca_grid.py, melody.orca, csound/euclid_fm.csd + check_csound.py, chuck/polyrhythm.ck + check_chuck.py, glicol/ renderer + scenes + check_glicol.py),
+- examples/isf/ (plasma, rays, truchet), examples/pd_osc_synth.py, examples/oscquery/oscquery_host.py, examples/maxpat/maxpatgen.py, examples/cables_style/ (cablescore.mjs, ring_patch.json), examples/vuo_style/vuoflow.py, examples/nodebox_style/ (nbnet.py, poster.json), examples/livecoding/ (orca_grid.py, melody.orca, csound/euclid_fm.csd + check_csound.py, chuck/polyrhythm.ck + check_chuck.py, glicol/ renderer + scenes + check_glicol.py),
   examples/dataflow/ (graph.py engine, nodes.py, av_patch.json, run_patch.py)
 
 ## Verification status
@@ -253,6 +265,16 @@ Verified headlessly by `scripts/verify.sh`:
   centres and leaves the ring centre dark. Saved JSON (15 ops) loads and renders the same bytes, and
   `ring_patch.json` from the repo renders the same PNG as the built patch (`cmp` in verify.sh).
   Render (frames 0, 10, 20, 30): `gallery/visual-programming-and-av-tools/cables_style_ring.png`.
+- Vuo-style event flow (2026-12-17), 10 checks in `vuoflow.py --selftest`, rules from four Vuo manual pages: one
+  event split into two Sines and joined at Add runs Add 3 times for 3 events with both new values; two events
+  into Hold Value's walled Value run it twice and send nothing (the input behind it stays empty), Refresh sends
+  9.0; an event-only cable leaves Count stepping by its own 1 and the recorder keeping 5; Count port actions
+  give 1, 2, 3, 2, 10, 11; Select Output runs one branch per event (2 and 1) and the join after both runs 3
+  times; a loop a -> b -> a is refused, the same loop through Hold Value is accepted; a loop through Spin Off
+  Event counts 1..5 as 1 triggered + 4 spun-off events; 60 Hz with 25 ms of work for 1 s: Enqueue does all 60
+  with the last one 516.7 ms late (60 x 25 ms - 59/60 s), Drop does 30 and drops 30. Demo over 4 s: 120 frames,
+  16 held samples each equal to sin at the newest frame time, 8 routed positive and 8 not; Hold Value ran 136
+  times. Two renders are byte-identical. Render: `gallery/visual-programming-and-av-tools/vuo_style_sample_hold.png`.
 
 Untested: the Orca app (desktop or web) and real MIDI output from it, and operators R `%` `!` `?` `;` `=` `$`
 (refused by the interpreter); the eternal web app itself (its graphs, Tone.js and three.js nodes); the ISF files inside VDMX/Resolume or any ISF host, the .pd patch with a sound card and in the Pd GUI,
@@ -261,4 +283,4 @@ snippet in examples/livecoding except Csound, chuck/ and glicol/ (TidalCycles, S
 `beeps.ck` loop; none are installed or it never ends), Csound's realtime audio/MIDI and its CsoundQt/Cabbage
 front ends, ChucK with a sound card, Glicol in the browser (glicol.org) with real-time audio and its VST/Bela builds, miniAudicle, chugins, Chunity and WebChucK, Syphon/Spout/NDI, the OSCQuery host against real controllers (ossia score,
 VDMX OSCQuery Browser, TouchDesigner, Chataigne) and zeroconf `_oscjson._tcp` advertising (no mDNS here), OSCQuery over
-TCP/CRITICAL, OVERLOADS, EXTENDED_TYPE and PATH_REMOVED/PATH_RENAMED, cables.gl itself (its editor, the real core and op library, WebGL ops, exported patches and their .json format; cablescore.mjs follows the documented rules and is not cables), the NodeBox 3 app itself, its .ndbx files, subnetworks, published ports and its exact node set and random number streams (nbnet.py reimplements the idea, not NodeBox), and every commercial app named in references/tools.md.
+TCP/CRITICAL, OVERLOADS, EXTENDED_TYPE and PATH_REMOVED/PATH_RENAMED, Vuo itself (the editor, its real node library, .vuo files, concurrency between triggers on several cores, what Select Output does with an event on Which alone; vuoflow.py runs events one at a time), cables.gl itself (its editor, the real core and op library, WebGL ops, exported patches and their .json format; cablescore.mjs follows the documented rules and is not cables), the NodeBox 3 app itself, its .ndbx files, subnetworks, published ports and its exact node set and random number streams (nbnet.py reimplements the idea, not NodeBox), and every commercial app named in references/tools.md.

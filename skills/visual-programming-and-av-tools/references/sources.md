@@ -111,3 +111,15 @@ The interpreter was written for this repo from these rules; no Orca code is copi
   changeAlways, array/texture ports always change, output ports push to links, trigger() walks links in order
   with a trigger stack, exceptions mark a port crashed or disable the downstream op, port type numbers.
   cables is MIT; cablescore.mjs is our own code written from these descriptions, nothing copied or loaded.
+
+## Vuo event flow (2026-12-17)
+- https://doc.vuo.org/2.0.0/manual/how-events-travel-through-a-node.xhtml — event-only vs data-and-event cables,
+  walls, doors, port actions (Count's Increment/Decrement/Set Count), trigger ports never pass input events.
+- https://doc.vuo.org/2.0.0/manual/how-events-travel-through-a-composition.xhtml — events move forward only, can't
+  overtake, split and join (a node waits for all pieces of one event), one cable at most once per event, nodes
+  run once per distinct event.
+- https://doc.vuo.org/2.0.2/manual/how-data-travels-through-a-composition.xhtml — data travels with events; the
+  only exceptions are drawers and published inputs.
+- https://doc.vuo.org/2.0.0/manual/solving-problems-with-event-flow.xhtml — infinite feedback error and the fixes
+  (Hold Value, Spin Off Event), deadlocked loops, Enqueue vs Drop event throttling.
+  vuoflow.py is our own code written from these pages; no Vuo code used.
