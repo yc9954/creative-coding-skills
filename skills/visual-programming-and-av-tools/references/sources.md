@@ -133,3 +133,17 @@ The interpreter was written for this repo from these rules; no Orca code is copi
 - https://github.com/tooll3/t3/wiki/dev.OperatorConventions — PascalCase, short, standard parameter names
   (Position, Rotate, Scale, Color, Seed, Phase), used for the example's op parameters.
   TiXL is MIT; pullgraph.py is our own code written from these pages; no TiXL code used.
+
+## Isadora scene show (2026-12-17)
+- https://support.troikatronix.com/support/solutions/articles/13000046020-how-to-run-multiple-scenes-simultaneously-using-the-activate-scene-actor
+  — primary vs secondary scenes, Activate/Deactivate Scene inputs (trigger, mode relative/absolute, scene,
+  transition above/additive, fade), primary can't be activated, re-activating doesn't reset, Deactivate doesn't
+  check, an activated scene that becomes primary loses its status, Broadcaster/Listener send only on change,
+  scene order advice (activated scenes first, then blackout and pre-show).
+- https://community.troikatronix.com/post/51302 — link scaling needs min/max on both ends (0..1 onto 10..30),
+  an integer 0..1 control gives only 0 or 1, Limit Value Scale actor.
+- https://community.troikatronix.com/post/50141 — jumps use the scenes' own fade times; a Go trigger uses the
+  crossfade times set.
+- https://community.troikatronix.com/topic/3011/fade-times-with-jump-and-go-triggers/3 — read; only a bug
+  report about jump fades and go triggers, nothing used.
+  sceneshow.py is our own code written from these pages; no Isadora code exists to copy.

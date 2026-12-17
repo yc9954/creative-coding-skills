@@ -14,6 +14,19 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-17 — Isadora-style scene show (visual-programming-and-av-tools)
+- Gap: Isadora was "reference" only in docs/coverage.md (next after TiXL).
+- Read: TroikaTronix's support article on running scenes at once with Activate Scene, and three forum threads
+  on link scaling and jump/scene fades.
+- Added: `examples/isadora_style/sceneshow.py`, our own scene engine (primary + secondary scenes, Activate and
+  Deactivate Scene, Jump with overlapping fades, Enter Scene Trigger, Broadcaster/Listener, Wave Generator,
+  link scaling, additive/above compositing), 10 self-checks.
+- Learned: the failure modes are about state that outlives a scene: a secondary scene runs until something
+  turns it off and Deactivate won't tell you it missed; a Broadcaster that repeats a value stays silent.
+- Our choices where the sources are silent: linear overlapping crossfade on a jump, clamping past a range.
+- Render: gallery/visual-programming-and-av-tools/isadora_style_scenes.png. Isadora itself untested.
+- Next: vvvv spreads, or Notch/Quartz Composer if a runnable angle exists.
+
 ## 2026-12-17 — TiXL-style pull evaluation (visual-programming-and-av-tools)
 - Gap: TiXL was "reference" only in docs/coverage.md.
 - Read: TiXL help "How TiXL works" (evaluation from the output, dirty flags, context, multi-input order, update

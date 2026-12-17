@@ -58,7 +58,7 @@ Status words used below:
 | ossia score | visual-programming-and-av-tools | partial (its parameter-discovery protocol OSCQuery is verified with an own host + client: HTTP namespace, attribute queries, status codes, OSC writes with RANGE/CLIPMODE/VALS, websocket LISTEN/IGNORE/PATH_ADDED, 20 checks; ossia score itself and zeroconf untested) |
 | TiXL | visual-programming-and-av-tools | partial (TiXL-style pull evaluation with dirty flags, runnable; TiXL itself untested) |
 | XOD | physical-computing | verified (own patch transpiled with xod-cli 0.35.3 libraries, compiled for Uno, run in simavr: D9 PWM and D13 match a model 1856/1856; bundled blink transpile equals XOD's fixture; IDE and upload untested) |
-| Isadora | visual-programming-and-av-tools | reference |
+| Isadora | visual-programming-and-av-tools | partial (Isadora-style scene show with secondary scenes, crossfades and link scaling, runnable; Isadora itself untested) |
 | cables | visual-programming-and-av-tools | partial (own engine with the documented port rules: depth-first trigger order, value equality skip, changeAlways, unlink restore, crash handling, 13 checks; cables.gl itself not run) |
 | eternal | visual-programming-and-av-tools | partial (own eternal-style dataflow engine and JSON patch verified; the eternal web app not run) |
 | Notch Builder | visual-programming-and-av-tools | reference |

@@ -67,6 +67,11 @@ python3 examples/tixl_style/pullgraph.py --selftest --out "$OUT/tixl_style_pull.
 python3 examples/tixl_style/pullgraph.py --out "$TMP/tixl_again.png" > /dev/null
 cmp "$OUT/tixl_style_pull.png" "$TMP/tixl_again.png"
 python3 "$ROOT/scripts/check_image.py" "$OUT/tixl_style_pull.png"
+echo "== Isadora-style scene show (examples/isadora_style/sceneshow.py)"
+python3 examples/isadora_style/sceneshow.py --selftest --out "$OUT/isadora_style_scenes.png"
+python3 examples/isadora_style/sceneshow.py --out "$TMP/isadora_again.png" > /dev/null
+cmp "$OUT/isadora_style_scenes.png" "$TMP/isadora_again.png"
+python3 "$ROOT/scripts/check_image.py" "$OUT/isadora_style_scenes.png"
 echo "== Pd patch"
 python3 examples/pd_osc_synth.py --out "$OUT/osc_synth.pd"
 python3 "$ROOT/scripts/check_image.py" "$OUT/osc_synth.png"
