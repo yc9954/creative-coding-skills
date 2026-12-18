@@ -144,3 +144,10 @@ Synth source code was read or copied.
 - https://www.math.ucdavis.edu/~anne/SQ2014/thematic_tutorials/sandpile.html -- Sage sandpile tutorial:
   stabilisation, recurrent = stab(c_max + a), burning configuration, sandpile group order = spanning
   trees, identity is usually not zero. No licence stated on the part read; nothing copied.
+- https://www.ams.org/featurecolumn/archive/ribbons.html -- David Austin, Penrose Tilings Tied up in
+  Ribbons (AMS Feature Column, 2005): pentagrid line families, offsets, crossing -> rhomb via sum n_j e_j,
+  72/36-degree crossings -> thick/thin, ratio -> golden ratio. Nothing copied.
+- https://en.wikipedia.org/wiki/Penrose_tile -- Penrose tiling: P3 rhomb angles, area ratio phi, only
+  seven vertex neighbourhoods, Robinson triangles, cut and project. Nothing copied.
+- https://arxiv.org/pdf/2310.18950 -- Francesco D'Andrea, A Guide to Penrose Tilings (preface and
+  contents only): projection Z^n -> C by sum k_j zeta^j, rhombus vs kite-and-dart tilings. Nothing copied.

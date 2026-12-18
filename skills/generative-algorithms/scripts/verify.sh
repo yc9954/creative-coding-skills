@@ -44,6 +44,7 @@ JOBS=(
   "string_art|string_art.py|"
   "islamic_star|islamic_star.py|"
   "sandpile|sandpile.py|"
+  "penrose_pentagrid|penrose_pentagrid.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -122,6 +123,9 @@ echo "--- Islamic star pattern self-test: tilings, star tips, contact angle, Kap
 
 echo "--- Abelian sandpile self-test: abelian property, odometer, recurrent count = det, burning test, identity, inverses, symmetry, density, driven pile, burning vector (examples/sandpile.py --selftest) ---"
 "$PY" "$HERE/examples/sandpile.py" --selftest || fail=1
+
+echo "--- Penrose pentagrid self-test: rhomb shapes, phi ratio, edge-to-edge, coverage, vertex index, seven vertex kinds, fivefold symmetry, aperiodicity, cut and project, quasicrystal waves (examples/penrose_pentagrid.py --selftest) ---"
+"$PY" "$HERE/examples/penrose_pentagrid.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

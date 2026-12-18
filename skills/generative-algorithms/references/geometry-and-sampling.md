@@ -196,3 +196,18 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - Feeding grains at random gives avalanches of every size (self-organised criticality); on a 48x48 grid
   56% of grains topple nothing and the largest avalanche ran over 5000 topplings.
 - Example: `examples/sandpile.py` (`--selftest`; `--seed` changes the driven panel).
+
+## Penrose tilings and quasicrystals (de Bruijn pentagrid)
+
+- Five unit vectors e_j at 72-degree steps. Family j: lines z . e_j + gamma_j = k, k any integer. Every
+  point gets K_j(z) = ceil(z . e_j + gamma_j). A crossing of families r and s has four cells around it;
+  their K vectors mapped by sum K_j e_j are the four corners of a unit rhomb.
+- Families 72 degrees apart give a thick rhomb (72/108), 144 apart a thin one (36/144). Area ratio and,
+  in a big patch, count ratio are the golden ratio (1.614 in a radius-14 patch).
+- Keep sum(gamma) = 0 and no three lines through one point (random offsets do this). Then the tiling
+  is a true Penrose P3: only seven kinds of vertex. Equal offsets (0.2 each) give fivefold symmetry.
+- Cut and project: the same integer K vectors sent through e'_j = angle 4 pi j / 5 land in a bounded
+  window. That bounded window is why the tiling is ordered but never periodic.
+- Soft quasicrystal look: sum_j cos(2 pi f z . e_j) over 5 directions is 10-fold symmetric; animate a
+  phase on each wave for the familiar quasicrystal loop. Four waves only give a periodic square grid.
+- Example: `examples/penrose_pentagrid.py` (`--selftest`; `--seed` picks the random offsets).

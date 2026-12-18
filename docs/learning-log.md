@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Penrose tilings from de Bruijn's pentagrid
+- Added: `skills/generative-algorithms/examples/penrose_pentagrid.py` (pentagrid -> P3 thick/thin rhombs, symmetric and random offsets, cut and project check, five-wave quasicrystal interference); a Pick-the-job row, gotcha and changelog entry in SKILL.md; a section in references/geometry-and-sampling.md; `gallery/generative-algorithms/penrose_pentagrid.png`. Penrose tilings had only a one-line mention before.
+- Sources: David Austin, Penrose Tilings Tied up in Ribbons (AMS Feature Column); Wikipedia, Penrose tiling; preface of D'Andrea, A Guide to Penrose Tilings.
+- Checked: `--selftest` 11/11. Unit rhombs with 36/72/108/144 corners, area ratio phi to 1e-9; 2931 thick / 1816 thin = 1.614; edges shared by exactly two rhombs; 600 random points each in exactly one rhomb; sum gamma 0 gives 7 vertex kinds (Wikipedia's number) and vertex index 1..4, sum 0.3 gives 11 kinds and 1..5 (our measurement); equal offsets give exact fivefold symmetry; best translation matches 57% of vertices; perpendicular image radius 1.80 -> 1.85 while the patch doubles; five waves 10-fold symmetric to 5e-14.
+- Coverage: new verified row. Untested: kite-and-dart (P2), deflation/substitution, 7- and 8-fold multigrids.
+
 ## 2026-12-18: Abelian sandpiles (chip-firing)
 - Added: `skills/generative-algorithms/examples/sandpile.py` (batch toppling with numpy, odometer, Dhar's burning test, sandpile group identity and inverses, one-cell fractal pile, random driving and avalanches); a Pick-the-job row, gotcha and changelog entry in SKILL.md; a section in references/geometry-and-sampling.md; `gallery/generative-algorithms/sandpile.png`.
 - Sources: Meester, Redig and Znamenski, The Abelian sandpile; a mathematical introduction (arXiv cond-mat/0301481); the Sage sandpile tutorial (math.ucdavis.edu).
