@@ -251,3 +251,19 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
   along the curve, sweeping reveals, colour ramps along the path.
 - Example: `examples/space_filling_curves.py` (`--selftest`; `--seed` shifts the colours and the dithered
   test image). A JavaScript turtle Hilbert curve is in `web-2d-and-cad`.
+
+## Rose curves, Maurer roses and times-table circles
+- Rose (rhodonea): r = a cos(k theta). Integer k: k petals for odd k, 2k for even k; each petal has area
+  pi a^2 / (4k), so the whole rose is pi a^2 / 4 (odd k) or pi a^2 / 2 (even k). k = n/d in lowest
+  terms: n petals if n and d are both odd, else 2n; run theta over d pi (nd odd) or 2 d pi, or the
+  curve is cut short. Irrational k never closes and fills the disc.
+- Maurer rose (Maurer 1987): take r = sin(n theta) at theta = 0, d, 2d, ..., 360 d degrees and join the
+  361 points in order. It starts and ends at the origin. Only 360 / gcd(d, 360) different angles occur,
+  so d coprime to 360 gives the densest figures; for odd n the angles a and a + 180 give the same point.
+  d = 1 is just the rose; (n, 360 - d) is the mirror image of (n, d) (our derivation, checked).
+- Times table on a circle: N points, join j to m j mod N. The chords from angle phi to m phi touch the
+  curve E = (m P + Q) / (m + 1), P = e^{i phi}, Q = e^{i m phi}: an epicycloid with m - 1 cusps at
+  radius (m-1)/(m+1) that touches the circle. m = 2 is the cardioid (Cremona's construction), m = 3 has
+  two cusps. Draw the chords thin and translucent; the envelope appears where they crowd.
+- All three are single strokes or plain line lists: good plotter jobs. A Maurer rose is one closed path.
+- Example: `examples/maurer_rose.py` (`--n 6 --d 71 --svg rose.svg`, `--selftest`).

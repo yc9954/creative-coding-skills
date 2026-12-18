@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Maurer roses, rose curves and times-table circles
+- Added: `skills/generative-algorithms/examples/maurer_rose.py` (rose curves for integer and rational k, Maurer roses in integer degrees, times-table chords and their envelope, a single-path SVG for plotters); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`.
+- Sources: Wikipedia, Maurer rose; Rose (mathematics); Cardioid.
+- Checked: `--selftest` 11/11. Petals 1, 4, 3, 8, 5, 12, 7, 16 for k = 1..8; 7 rational k close exactly at the stated range and not before; area error 1e-16; the walk is 361 points from and to the origin; distinct vertices match the gcd(d, 360) count on 18 (n, d) pairs; d = 1 midpoints within 0.0006 of the rose; (5, 263) mirrors (5, 97); envelope formula vs chord intersections within 8e-6 for m = 2..5; m - 1 cusps at radius 1/3, 1/2, 3/5 ... for m = 2..7; SVG one polyline of 361 points; render stddev 54.3. The vertex count, mirror and envelope formula are our derivations, checked numerically.
+- Coverage: new verified row (no mention before). Untested: a physical plot, animated d sweeps.
+
 ## 2026-12-18: Langton's ant, multi-colour ants and turmites
 - Added: `skills/generative-algorithms/examples/langtons_ant.py` (rule-string ants and relative turmites on a flat bytearray, reverse stepping, highway detection from the turn sequence, symmetry test, 4-panel render, `--rule` for one ant); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`.
 - Sources: Wikipedia, Langton's ant; Wikipedia, Turmite.

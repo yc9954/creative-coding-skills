@@ -178,3 +178,10 @@ Synth source code was read or copied.
   each draws, the paired-letter symmetry condition, the Cohen-Kong theorem (CC BY-SA text; nothing copied).
 - https://en.wikipedia.org/wiki/Turmite -- turmites as 2D Turing machines, the (state, colour) table,
   relative turns N / R / U / L and isotropy of relative turmites (nothing copied).
+- https://en.wikipedia.org/wiki/Maurer_rose -- the construction (361 points of r = sin(n theta) at
+  multiples of d degrees, joined in order), Maurer's 1987 Monthly paper, the n = 2, d = 29 and n = 5,
+  d = 97 examples (CC BY-SA text; its Python sample was not used).
+- https://en.wikipedia.org/wiki/Rose_(mathematics) -- petal counts for integer and rational k, closing
+  ranges, petal area pi a^2 / 4k, irrational k filling the disc (nothing copied).
+- https://en.wikipedia.org/wiki/Cardioid -- Cremona's construction: chords to a point moving at double
+  speed envelope a cardioid (nothing copied; the general m - 1 cusp formula is our derivation).
