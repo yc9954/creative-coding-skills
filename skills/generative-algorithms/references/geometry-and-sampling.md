@@ -14,6 +14,28 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - Uses: seeds for flow fields, stippling/halftone (`examples/poisson_halftone.py`), tree/rock
   placement, Voronoi sites.
 
+## Phyllotaxis: sunflowers, cones and the Fibonacci sphere
+
+- Vogel's model (ABOP ch. 4, MathWorld): floret n at angle n alpha, radius c sqrt(n). The square root
+  keeps the density even (nearest-neighbour distance about 1.69 c at every radius, our measurement).
+- alpha = golden angle = pi (3 - sqrt 5) = 137.50776 deg = 360 (1 - 1/phi). Nearest neighbours are
+  consecutive Fibonacci numbers apart and the pair grows outward: 34/55 around n = 100, 144/233 around
+  n = 6000 (our measurement). ABOP: sunflower heads show 34/55 up to 144/233 visible spirals.
+- Sensitivity: ABOP's figure compares 137.3, 137.5 and 137.6 deg; we measured the nearest-neighbour
+  spread as 0.096 / 0.127 / 0.015 (golden) / 0.186. A rational turn (144 deg = 2/5) gives exactly 5
+  spokes and the minimum spacing falls towards 0 as n grows; golden keeps 1.676 c (MathWorld: a Vogel
+  spiral is a Delone set when the turn fraction is badly approximable).
+- Cylinder (pineapples, cones): angle n alpha, height h n. Encyclic numbers of a Fibonacci pair satisfy
+  n Dm - m Dn = +-1. For (m, n) the window of alpha has two hexagonal ends from equations 4.7, 4.10,
+  4.12, 4.13: delta_m = pi (m + 2n) / (m^2 + mn + n^2), h = sqrt((delta_m^2 - delta_n^2) / (n^2 - m^2)),
+  diameter 2 pi / sqrt(m^2 + mn + n^2). For (5, 8): 135.918 deg ((3, 5, 8) hexagon) to 138.140 deg
+  ((5, 8, 13) hexagon, the pineapple), each scale touching six neighbours exactly.
+- Fibonacci sphere (Gonzalez 2010): P = 2N + 1 points, latitude asin(2i / P), longitude 2 pi i / phi.
+  Each point has its own latitude and equal-area bands hold equal counts. On 1500 random caps it
+  estimated areas with 15% lower RMS and 22% lower max error than a cos-weighted lat-long grid with the
+  same number of points (our measurement; Gonzalez reports at least 40% on his tests).
+- Example: `examples/phyllotaxis.py` (`--angle 137.3 --single spokes.png`, `--selftest`).
+
 ## Voronoi, Delaunay, Lloyd relaxation
 - **Voronoi** cell of a site = points closer to it than to any other site. **Delaunay** triangulation
   is its dual: connect sites whose cells share an edge; no site lies inside any triangle's circumcircle.

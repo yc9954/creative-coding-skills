@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Phyllotaxis (sunflowers, cones, the Fibonacci sphere)
+- Added: `skills/generative-algorithms/examples/phyllotaxis.py` (Vogel heads at any divergence angle, parastichy detection from nearest-neighbour index differences, the cylindrical model with the hexagonal ends of the (5, 8) window, the Fibonacci sphere lattice with a cap-area comparison, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; gallery `gallery/generative-algorithms/phyllotaxis.png`.
+- Sources: Prusinkiewicz and Lindenmayer, The Algorithmic Beauty of Plants, ch. 4; MathWorld, Vogel Spiral; Gonzalez, arXiv:0912.4540.
+- Checked: 11 self-test checks (golden angle 137.507764 and even spacing within 0.9% across rings, neighbour pairs (34, 55) to (144, 233) outward, golden spread 0.015 against 0.096-0.190 for nearby angles, 5 spokes at 144 deg, minimum spacing 1.676 c for golden and 0.079 to 0.020 for 2/5, encyclic numbers +-1 for six Fibonacci pairs, six equal neighbours at 5/8/13 and 3/5/8 at 138.139535 and 135.918367 deg (ABOP prints 138.139542 and 135.918365), equal sphere bands, cap areas 15% lower RMS and 22% lower max error than a lat-long grid, deterministic render). 3D cone meshes untested.
+- Coverage: new row "Phyllotaxis".
+
 ## 2026-12-18: Guilloché (engine-turned security patterns)
 - Added: `skills/generative-algorithms/examples/guilloche.py` (band rosettes of curves woven between two wavy envelopes, geometric-lathe roulettes with phased copies, rose-engine passes with cams and pumping, a straight-line engine, the moiré beat of sampled fine lines, SVG export, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; gallery `gallery/generative-algorithms/guilloche.png`.
 - Sources: Wikipedia, Guilloché; MathWorld, Guilloche Pattern; Ed Pegg Jr, Math Games: Guilloché Patterns (MAA); Keith Peters, Coding Curves 12 (bit-101.com).

@@ -55,6 +55,7 @@ JOBS=(
   "escape_time|escape_time.py|"
   "apollonian|apollonian.py|"
   "guilloche|guilloche.py|"
+  "phyllotaxis|phyllotaxis.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -157,6 +158,8 @@ echo "--- Apollonian gasket self-test: Descartes real and complex, tangency, int
 "$PY" "$HERE/examples/apollonian.py" --selftest || fail=1
 echo "--- Guilloche self-test: band containment, mean radius, 2m crossings, rosette and lathe symmetry, rational closure, rose-engine and line-engine spacing, moire beat, SVG (examples/guilloche.py --selftest) ---"
 "$PY" "$HERE/examples/guilloche.py" --selftest || fail=1
+echo "--- Phyllotaxis self-test: golden angle and even spacing, Fibonacci parastichies, angle sensitivity, rational spokes, minimum spacing, encyclic numbers, pineapple and cone hexagons, Fibonacci sphere bands and cap areas (examples/phyllotaxis.py --selftest) ---"
+"$PY" "$HERE/examples/phyllotaxis.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

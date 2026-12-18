@@ -199,6 +199,15 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://www.algorithmicbotany.org/papers/abop/abop-ch4.pdf -- Prusinkiewicz and Lindenmayer, The
+  Algorithmic Beauty of Plants, ch. 4: Vogel's formula, the 137.3 / 137.5 / 137.6 comparison, Fibonacci
+  parastichies on sunflowers, the cylindrical model with equations 4.3-4.13, the (5, 8) window and the
+  pineapple at 138.139542 deg (no code copied; L-system listings not used).
+- https://mathworld.wolfram.com/VogelSpiral.html -- r_n = c sqrt(n), theta_n = n alpha, golden angle
+  pi (3 - sqrt 5), Delone set iff the turn fraction is badly approximable (Akiyama).
+- https://ar5iv.arxiv.org/html/0912.4540 -- Alvaro Gonzalez, "Measurement of areas on a sphere using
+  Fibonacci and latitude-longitude lattices": P = 2N + 1, latitude asin(2i / P), longitude 2 pi i / phi,
+  equal weights, at least 40% lower RMS area error (nothing copied).
 - https://en.wikipedia.org/wiki/Guilloch%C3%A9 -- what guilloché is, rose engine and straight-line engine,
   uses on watches, Fabergé eggs and security printing, the security pattern as a hypotrochoid (no
   equations on the page; nothing copied).
