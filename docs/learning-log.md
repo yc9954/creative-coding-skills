@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Dragon curves (paper folding)
+- Added: `skills/generative-algorithms/examples/dragon_curve.py` (Heighway dragon from the paperfolding sequence in numpy, four dragons around a point, twindragon and terdragon L-systems); a Pick-the-job row, gotcha and changelog entry in SKILL.md; a section in references/geometry-and-sampling.md; `gallery/generative-algorithms/dragon_curve.png`.
+- Sources: Wikipedia, Dragon curve; Wikipedia, Regular paperfolding sequence.
+- Checked: `--selftest` 11/11. Lowest-set-bit rule, fold-and-reverse and substitution give the same 4095 turns (RRLRRLLRRRLLRLL..., as on Wikipedia); longest run 3; no edge reused up to order 16; 6727 double points and 0 crossings at order 14; end distance sqrt(2)^n; inside squares 0.436 of 2^n at n = 16, 0.4997 with boundary/4 added (our measurement); boundary 9859 -> 16769 edges (ratio 1.70, dimension about 1.53, our measurement); four order-12 dragons disjoint and covering all 610 edges within radius 10; twindragon closes after 2048 steps; terdragon 2187 steps, end at 3^3.5.
+- Coverage: new verified row (no mention before). Untested: Levy C curve, other folding sequences, plotter output.
+
 ## 2026-12-18: Penrose tilings from de Bruijn's pentagrid
 - Added: `skills/generative-algorithms/examples/penrose_pentagrid.py` (pentagrid -> P3 thick/thin rhombs, symmetric and random offsets, cut and project check, five-wave quasicrystal interference); a Pick-the-job row, gotcha and changelog entry in SKILL.md; a section in references/geometry-and-sampling.md; `gallery/generative-algorithms/penrose_pentagrid.png`. Penrose tilings had only a one-line mention before.
 - Sources: David Austin, Penrose Tilings Tied up in Ribbons (AMS Feature Column); Wikipedia, Penrose tiling; preface of D'Andrea, A Guide to Penrose Tilings.

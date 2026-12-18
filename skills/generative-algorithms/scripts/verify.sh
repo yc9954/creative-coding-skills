@@ -45,6 +45,7 @@ JOBS=(
   "islamic_star|islamic_star.py|"
   "sandpile|sandpile.py|"
   "penrose_pentagrid|penrose_pentagrid.py|"
+  "dragon_curve|dragon_curve.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -126,6 +127,9 @@ echo "--- Abelian sandpile self-test: abelian property, odometer, recurrent coun
 
 echo "--- Penrose pentagrid self-test: rhomb shapes, phi ratio, edge-to-edge, coverage, vertex index, seven vertex kinds, fivefold symmetry, aperiodicity, cut and project, quasicrystal waves (examples/penrose_pentagrid.py --selftest) ---"
 "$PY" "$HERE/examples/penrose_pentagrid.py" --selftest || fail=1
+
+echo "--- dragon curve self-test: three turn rules agree, runs, no repeated edge, no crossing, end point, area, boundary growth, four dragons, twindragon, terdragon (examples/dragon_curve.py --selftest) ---"
+"$PY" "$HERE/examples/dragon_curve.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

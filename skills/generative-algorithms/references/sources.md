@@ -151,3 +151,8 @@ Synth source code was read or copied.
   seven vertex neighbourhoods, Robinson triangles, cut and project. Nothing copied.
 - https://arxiv.org/pdf/2310.18950 -- Francesco D'Andrea, A Guide to Penrose Tilings (preface and
   contents only): projection Z^n -> C by sum k_j zeta^j, rhombus vs kite-and-dart tilings. Nothing copied.
+- https://en.wikipedia.org/wiki/Dragon_curve -- Dragon curve: folding construction and turn strings,
+  area 1/2, tiling, twindragon and terdragon L-systems, Levy C curve. Nothing copied.
+- https://en.wikipedia.org/wiki/Regular_paperfolding_sequence -- regular paperfolding sequence: odd part
+  mod 4 rule, fold-and-reverse construction, substitution 11->1101 etc., at most three equal symbols in a
+  row. Nothing copied.

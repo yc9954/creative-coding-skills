@@ -211,3 +211,19 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - Soft quasicrystal look: sum_j cos(2 pi f z . e_j) over 5 directions is 10-fold symmetric; animate a
   phase on each wave for the familiar quasicrystal loop. Four waves only give a periodic square grid.
 - Example: `examples/penrose_pentagrid.py` (`--selftest`; `--seed` picks the random offsets).
+
+## Dragon curves (paper folding)
+
+- Turn k of the Heighway dragon (k = 1 .. 2^n - 1): k = m 2^j with m odd; one way if m = 1 (mod 4),
+  the other if m = 3. In numpy: `m = k // (k & -k); t = np.where(m % 4 == 1, -1, 1)`, then
+  `dirs = cumsum(t) % 4` and the points are the cumulative sum of the unit steps.
+- Same sequence by folding (s -> s + [R] + reversed(s) with turns swapped) or by the substitution
+  11->1101, 01->1001, 10->1100, 00->1000. The order-n curve has 2^n steps, ends sqrt(2)^n from the
+  start, and turns 45 degrees per order.
+- It never reuses a lattice edge and never crosses itself; points can be visited twice (corners touch).
+  Four copies turned 90 degrees about the shared start fit together with no shared edge.
+- The limit encloses half the square on its start-to-end segment. Boundary edges grow about 1.70x
+  per order in our count (dimension about 1.53), so the boundary is fractal while the area is not.
+- Relatives: twindragon (90 degrees, axiom FX+FX+, X -> X+YF, Y -> FX-Y) is a closed loop; terdragon
+  (120 degrees, F -> F+F-F) has 3^n steps.
+- Example: `examples/dragon_curve.py` (`--selftest`; `--seed` shifts the colour ramp).
