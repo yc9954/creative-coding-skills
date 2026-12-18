@@ -79,6 +79,35 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
   search seeds and keep those that light 12-55% of the frame.
 - Example: `examples/ifs_flames.py` (`--flame-seed 7 --flame flame.png --size 1200`, `--selftest`).
 
+## Escape-time fractals: Mandelbrot, Julia, Burning Ship, Newton
+
+- Escape time: per pixel iterate z -> z^2 + c (Mandelbrot: z0 = 0, c = pixel; Julia: z0 = pixel, c fixed)
+  until abs(z) > R or max_iter. Points that never escape are inside; the rest are coloured by the count.
+- Smooth count: nu = n + 1 - log2(log abs(z)) removes the bands, but only with a large bailout (R = 2^16);
+  with R = 2 the bands stay. Neighbouring pixels then differ by 0.004 instead of 1, and moving the bailout
+  from 2^16 to 2^20 shifts nu by under 1e-4 (our measurement).
+- Histogram colouring: hue = fraction of escaped pixels with a lower count, so the palette spreads evenly
+  and does not shift when max_iter grows (hue change 0.0014 from 300 to 600 iterations, our measurement).
+- Distance estimate: carry dz along (Mandelbrot dz -> 2 z dz + 1, Julia dz -> 2 z dz with dz0 = 1); the
+  standard estimate b = 2 abs(z) log abs(z) / abs(dz) satisfies b/4 <= distance <= b (Koebe 1/4 theorem).
+  Checked exactly on Julia c = 0 (the unit disc, ratio 0.45-0.50) and c = -2 (the segment [-2, 2], ratio
+  0.25-0.50 near the set, our measurement). Shade by b / pixel size so filaments thinner than a pixel stay
+  visible.
+- Interior shortcuts: the main cardioid (q = (x - 1/4)^2 + y^2, q (q + x - 1/4) <= y^2 / 4) and the period-2
+  bulb ((x + 1)^2 + y^2 <= 1/16) catch about 91% of inside points in the full view; a periodicity check
+  (save z every 20 steps, stop when it comes back within 1e-13) catches cycles elsewhere. Together the full
+  view costs about 5% of plain iteration (our measurement).
+- Julia sets: connected when c is in the Mandelbrot set, dust otherwise (outside c leave no pixels). Inverse
+  iteration (z -> +/- sqrt(z - c), random sign) draws the boundary fast but misses the deep cusps.
+- Burning Ship: z -> (abs(x) + i abs(y))^2 + c; not mirror symmetric (20% of pixels differ from the mirror
+  image), but on the real axis it equals the Mandelbrot slice [-2, 1/4]. Plot with y flipped.
+- Newton fractals: z -> z - a p(z) / p'(z); colour by the root reached and shade by steps. For z^3 - 1 each
+  basin is a third of a centred disc and almost every boundary pixel touches all three basins (Wada
+  property). z^3 - 2z + 2 has an attracting cycle 0 -> 1 -> 0, so a quarter of the view never converges.
+- Double precision runs out around a view width of 1e-13; deeper zooms need perturbation theory with one
+  high-precision reference orbit. For the 3D cousin see the Mandelbulb in the glsl-shaders skill.
+- Example: `examples/escape_time.py` (`--kind julia --c -0.8+0.156j --single out.png --size 1200`, `--selftest`).
+
 ## Hyperbolic tilings in the Poincaré disc
 - Model: the open unit disc with metric ds^2 = 4|dz|^2 / (1 - |z|^2)^2. Geodesics are diameters and
   circle arcs that meet the unit circle at right angles. Isometries are Mobius maps

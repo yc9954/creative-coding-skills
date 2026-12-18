@@ -52,6 +52,7 @@ JOBS=(
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
   "ifs_flames|ifs_flames.py|"
+  "escape_time|escape_time.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -148,6 +149,8 @@ echo "--- Mirror curves self-test: gcd rule, steps used once, mirror join/split,
 "$PY" "$HERE/examples/mirror_curves.py" --selftest || fail=1
 echo "--- IFS and fractal flame self-test: fern maps, Sierpinski, chaos vs deterministic, probabilities, restricted square, variations, colour index, log display, flame search (examples/ifs_flames.py --selftest) ---"
 "$PY" "$HERE/examples/ifs_flames.py" --selftest || fail=1
+echo "--- Escape-time fractal self-test: known points, smooth count, distance estimate, interior tests, Julia connectedness, IIM, Burning Ship, Newton basins and cycle, histogram colouring (examples/escape_time.py --selftest) ---"
+"$PY" "$HERE/examples/escape_time.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

@@ -199,6 +199,17 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Plotting_algorithms_for_the_Mandelbrot_set -- escape-time loop, smooth
+  (continuous) colouring with a large bailout, histogram colouring, distance estimation and the Koebe 1/4
+  bound, cardioid and period-2 bulb tests, periodicity checking, border tracing, perturbation for deep
+  zooms (the page's formulas did not render; the example uses the standard forms it describes; nothing copied).
+- https://en.wikipedia.org/wiki/Julia_set -- connected iff c is in the Mandelbrot set, Cantor dust otherwise,
+  inverse iteration with a random square-root sign and its weak spots, distance estimation for Julia sets,
+  c = -2 segment and c = i dendrite (pseudocode on the page not used).
+- https://www.wikiwand.com/en/Burning_Ship_fractal -- the abs() update, y axis flipped when plotting,
+  Michelitsch and Rössler 1992, the usual view (-2.5, 1) x (-1, 1).
+- https://www.wikiwand.com/en/Newton_fractal -- Newton update with damping a, colour by root and by steps,
+  z^3 - 2z + 2 with its attracting cycle 0, 1.
 - https://en.wikipedia.org/wiki/Kolam -- sikku (line) kolams around a grid of dots, one closed loop,
   symmetric designs drawn on the ground in rice flour (nothing copied). The 4-fold-turn and odd-size
   result for one-line kolams is our measurement.

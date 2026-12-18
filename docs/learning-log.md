@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Escape-time fractals (Mandelbrot, Julia, Burning Ship, Newton)
+- Added: `skills/generative-algorithms/examples/escape_time.py` (vectorised escape-time iteration with smooth count, distance estimate and histogram colouring, cardioid/bulb and periodicity shortcuts, inverse iteration for Julia boundaries, Burning Ship, damped Newton basins, a 4-panel render and single-image mode); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; gallery `gallery/generative-algorithms/escape_time.png`.
+- Sources: Wikipedia, Plotting algorithms for the Mandelbrot set; Julia set; Wikiwand, Burning Ship fractal; Newton fractal.
+- Checked: 11 self-test checks (known points, smooth count step 0.004 and stable across bailouts, distance estimate ratio 0.45-0.50 on the c = 0 disc and 0.25-0.50 on the c = -2 segment, interior tests catch 91% of inside points at 5% of the work, Julia sets one piece for c in M and empty for c outside, inverse iteration points on the boundary, Burning Ship 20% asymmetric with the Mandelbrot real slice, Newton z^3 - 1 basins 1/3 each and 99.7% three-basin boundary pixels, z^3 - 2z + 2 cycle, histogram hue change 0.0014, render stddev). Deep zoom by perturbation and a GLSL version untested.
+- Coverage: new row "Escape-time fractals".
+
 ## 2026-12-18: Iterated function systems, the chaos game and fractal flames
 - Added: `skills/generative-algorithms/examples/ifs_flames.py` (parallel chaos game for affine IFS and polygons with vertex rules, Barnsley fern, deterministic IFS, abs(det) probabilities, fractal flames with 14 variations from the paper's table, colour index, log-density display with gamma, vibrancy and supersampling, random flame search); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; gallery `generative-algorithms/ifs_flames.png`.
 - Sources: Draves and Reckase, "The Fractal Flame Algorithm" (flam3.com); Wikipedia, Barnsley fern; Chaos game; Fractal flame.
