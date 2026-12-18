@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Guilloché (engine-turned security patterns)
+- Added: `skills/generative-algorithms/examples/guilloche.py` (band rosettes of curves woven between two wavy envelopes, geometric-lathe roulettes with phased copies, rose-engine passes with cams and pumping, a straight-line engine, the moiré beat of sampled fine lines, SVG export, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; gallery `gallery/generative-algorithms/guilloche.png`.
+- Sources: Wikipedia, Guilloché; MathWorld, Guilloche Pattern; Ed Pegg Jr, Math Games: Guilloché Patterns (MAA); Keith Peters, Coding Curves 12 (bit-101.com).
+- Checked: 11 self-test checks (band curves inside the envelopes and touching both, family mean equal to the band centre to 3e-16, exactly 2m = 36 crossings on all 66 pairs, rosette order 12 and 6 equal to the frequency gcd, lathe orders 12/6/7 equal to gcd(n_k - n_1), a 7/3 wheel closes after 3 turns, rose-engine and line-engine closest approach equal to step - 2A|sin(dphase/2)|, moiré beat within one FFT bin on 4 settings, SVG with one polygon per curve, deterministic render). Engraving, printing and pen-plotter output untested.
+- Coverage: new row "Guilloché".
+
 ## 2026-12-18: Apollonian gaskets
 - Added: `skills/generative-algorithms/examples/apollonian.py` (gaskets from Descartes' theorem: four tangent circles with square roots, then exact swaps k' = 2(k1 + k2 + k3) - k on curvature and curvature times centre; integral gaskets, gaskets from any three tangent circles, the D3 gasket, dual circles and a random-inversion chaos game, SVG export, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; gallery `gallery/generative-algorithms/apollonian.png`.
 - Sources: Wikipedia, Apollonian gasket; Descartes' theorem (Soddy circles); Graham, Lagarias, Mallows, Wilks and Yan, arXiv math/0010298.

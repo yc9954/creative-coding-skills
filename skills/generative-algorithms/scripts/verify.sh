@@ -54,6 +54,7 @@ JOBS=(
   "ifs_flames|ifs_flames.py|"
   "escape_time|escape_time.py|"
   "apollonian|apollonian.py|"
+  "guilloche|guilloche.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -154,6 +155,8 @@ echo "--- Escape-time fractal self-test: known points, smooth count, distance es
 "$PY" "$HERE/examples/escape_time.py" --selftest || fail=1
 echo "--- Apollonian gasket self-test: Descartes real and complex, tangency, integral circles, mod 24, D2, growth exponent, area, general triple, D3, inversions, render and SVG (examples/apollonian.py --selftest) ---"
 "$PY" "$HERE/examples/apollonian.py" --selftest || fail=1
+echo "--- Guilloche self-test: band containment, mean radius, 2m crossings, rosette and lathe symmetry, rational closure, rose-engine and line-engine spacing, moire beat, SVG (examples/guilloche.py --selftest) ---"
+"$PY" "$HERE/examples/guilloche.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

@@ -188,6 +188,27 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
   an ellipse with semi-axes r + d and r - d; d = r gives a hypocycloid with cusps.
 - Example: `examples/fourier_epicycles.py` (`--selftest`, `--seed` picks the spirograph wheels).
 
+## Guilloché (engine-turned security patterns)
+
+- What it is: fine machine-engraved line patterns on watch dials, certificates and banknotes, cut by
+  rose engines, straight-line engines and geometric lathes; MathWorld calls them spirograph-like curves
+  framed between an inner and an outer envelope, built from nested sums and products of sinusoids.
+- Band rosette (Pegg's construction, Peters' rings): envelopes r_in(t) = R_in + a_in sin(f_in t) and
+  r_out(t) = R_out + a_out sin(f_out t + p); curve i of N is
+  r_i(t) = r_in + (r_out - r_in)(1 + sin(m t + 2 pi i / N)) / 2. Every curve touches both edges; any two
+  cross exactly 2m times per turn; the N curves average to the middle of the band (the phase-shifted sines
+  sum to 0). Stack bands whose edges are shared for a full rosette.
+- Geometric lathe: z(t) = sum_k a_k exp(i (n_k t + p_k)), one term per wheel. Integer n_k close after one
+  turn; rotational symmetry = gcd(n_k - n_1); a wheel at 7/3 closes after 3 turns. Copies with the small
+  wheels advanced in phase give the dense engraved look.
+- Rose engine: radius R - j step + A cam(k t + j dphase) for passes j; a k-lobe cam gives k lobes per pass.
+  Neighbouring passes come closest at step - 2A |sin(dphase / 2)|; below zero they cross into a basket weave.
+- Straight-line engine: y_j(x) = j d + A sin(2 pi x / L + j dphi); closest approach d - 2A |sin(dphi / 2)|,
+  the spacing to keep for a pen plotter.
+- Moiré is the anti-copy idea: lines of period p sampled on a grid of pitch s show a beat at
+  |1/p - 1/s| folded into the sampling band (checked by FFT on four settings, our measurement).
+- Example: `examples/guilloche.py` (`--svg rosette.svg`, `--selftest`).
+
 ## Superformula (Gielis supershapes)
 - r(phi) = (|cos(m phi / 4) / a|^n2 + |sin(m phi / 4) / b|^n3)^(-1 / n1), x = r cos phi, y = r sin phi
   (Gielis, American Journal of Botany 2003, a generalisation of Lamé's superellipse).

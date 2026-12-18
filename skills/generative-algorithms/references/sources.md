@@ -199,6 +199,17 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Guilloch%C3%A9 -- what guilloché is, rose engine and straight-line engine,
+  uses on watches, Fabergé eggs and security printing, the security pattern as a hypotrochoid (no
+  equations on the page; nothing copied).
+- https://mathworld.wolfram.com/GuillochePattern.html -- definition: spirograph-like curves framed by an
+  inner and outer envelope, nested sums and products of sinusoids, anti-counterfeiting use.
+- https://www.mathpuzzle.com/MAA/13-Guilloche%20Patterns/mathgames_02_09_04.html -- Ed Pegg Jr, "Math Games:
+  Guilloché Patterns" (MAA, 2004): banknote geometric lathes with many wheels, a family of curves blended
+  between two sine boundaries with an index-shifted weight (its Mathematica code not used).
+- https://bit-101.com/2017/2023/01/coding-curves-12-guilloche-patterns/ -- Keith Peters, Coding Curves 12:
+  a sine wave wrapped between inner and outer radii, wavy radii, rings that share edges (no licence
+  stated; ideas only, no code copied).
 - https://en.wikipedia.org/wiki/Apollonian_gasket -- construction from three tangent circles, lines as
   circles, integral gaskets (-1, 2, 2, 3), (-6, 10, 15, 19), (-6, 11, 14, 15) and their symmetries, the
   2 sqrt 3 - 3 ratio for D3, dimension about 1.3057, the mod 24 local-global question (page formulas did
