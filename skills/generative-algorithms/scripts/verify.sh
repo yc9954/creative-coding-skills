@@ -51,6 +51,7 @@ JOBS=(
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
+  "ifs_flames|ifs_flames.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -145,6 +146,8 @@ echo "--- Maurer rose self-test: rose petals, closing ranges and area, Maurer wa
 "$PY" "$HERE/examples/maurer_rose.py" --selftest || fail=1
 echo "--- Mirror curves self-test: gcd rule, steps used once, mirror join/split, joining to one line, weave, rounded kolam, 4-fold kolam, SVG (examples/mirror_curves.py --selftest) ---"
 "$PY" "$HERE/examples/mirror_curves.py" --selftest || fail=1
+echo "--- IFS and fractal flame self-test: fern maps, Sierpinski, chaos vs deterministic, probabilities, restricted square, variations, colour index, log display, flame search (examples/ifs_flames.py --selftest) ---"
+"$PY" "$HERE/examples/ifs_flames.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

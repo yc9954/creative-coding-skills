@@ -190,6 +190,15 @@ Synth source code was read or copied.
   curves as Celtic knots, kolams and sona (no licence shown; nothing copied).
 - https://www.mi.sanu.ac.rs/vismath/mir/mir.htm -- Visual Mathematics, mirror-curves pages: a mirror at
   a crossing of two curves joins them, at a self-crossing it keeps or splits (nothing copied).
+- https://flam3.com/flame_draves.pdf -- Scott Draves and Erik Reckase, "The Fractal Flame Algorithm"
+  (2003, revised 2008): flame map structure, variation table, colour index, log-density display, gamma,
+  vibrancy, supersampling, density estimation (no licence shown; flam3 itself is GPL; nothing copied).
+- https://en.wikipedia.org/wiki/Barnsley_fern -- the four affine maps and probabilities, what each map
+  draws (coefficients used; the page's pseudocode was not used).
+- https://en.wikipedia.org/wiki/Chaos_game -- polygon chaos game, jump ratio, restricted vertex choices
+  on a square, discarding the first points (nothing copied).
+- https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
+  density estimation, software list (nothing copied).
 - https://en.wikipedia.org/wiki/Kolam -- sikku (line) kolams around a grid of dots, one closed loop,
   symmetric designs drawn on the ground in rice flour (nothing copied). The 4-fold-turn and odd-size
   result for one-line kolams is our measurement.

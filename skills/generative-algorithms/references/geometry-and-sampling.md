@@ -53,6 +53,32 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - Not every random (a, b, c, d) is chaotic: reject parameter sets whose histogram covers too few pixels
   (fixed point / cycle) and retry. Example: `examples/strange_attractor.py --kind clifford|dejong`.
 
+## Iterated function systems, the chaos game and fractal flames
+- **IFS**: a few contracting maps; the attractor is the shape equal to the union of its images. Chaos
+  game: start anywhere, apply map i with probability p_i, plot, repeat; drop the first ~20 points.
+  Run thousands of walkers in parallel with numpy (1M points in well under a second here).
+- **Polygon chaos game**: jump a ratio r towards a random vertex. Triangle, r = 1/2: Sierpinski
+  triangle (box dimension log 3 / log 2 = 1.585, measured 1.585). Square, r = 1/2: fills the square;
+  forbid choosing the same vertex twice and it becomes a fractal of dimension 1.585 too (three choices,
+  half size; our derivation, measured 1.585).
+- **Barnsley fern** (Wikipedia's table, x' = a x + b y + e, y' = c x + d y + f):
+  (0, 0, 0, 0.16, 0, 0; p 0.01) stem, (0.85, 0.04, -0.04, 0.85, 0, 1.6; 0.85) the fern shrunk and
+  turned, (0.2, -0.26, 0.23, 0.22, 0, 1.6; 0.07) left leaflet, (-0.15, 0.28, 0.26, 0.24, 0, 0.44; 0.07)
+  right leaflet. Attractor about x -2.18..2.66, y 0..10 (our measurement).
+- **Probabilities**: p_i in proportion to abs(det) of map i's linear part (floor 0.01) gives 0.01 / 0.76 /
+  0.11 / 0.11 for the fern, close to Barnsley's; equal p_i covered only 47% of the fern's cells after 1M
+  points (our measurement).
+- **Fractal flames** (Draves and Reckase): map i = post-affine( sum_j v_ij V_j( a x + b y + c, d x + e y + f ) );
+  variations V_j from the paper's table (linear, sinusoidal, spherical, swirl, horseshoe, polar,
+  handkerchief, heart, disc, spiral, hyperbolic, diamond, julia, fisheye, ...), with theta = atan2(x, y).
+  Colour index c = (c + c_i) / 2 per step. Histogram of colour sums and hits alpha; display each pixel
+  scaled by log(alpha) / alpha, then gamma ~2.2; vibrancy 1 applies gamma through alpha and keeps
+  saturation (0.91 vs 0.70 mean saturation at vibrancy 0, our measurement). Supersample 2-3x and
+  shrink. flam3 adds density estimation (blur wider where hits are sparse) and a final transform.
+- Random flames: 3 maps with 2 variations each and colour indices 0, 0.5, 1; most draws collapse, so
+  search seeds and keep those that light 12-55% of the frame.
+- Example: `examples/ifs_flames.py` (`--flame-seed 7 --flame flame.png --size 1200`, `--selftest`).
+
 ## Hyperbolic tilings in the Poincaré disc
 - Model: the open unit disc with metric ds^2 = 4|dz|^2 / (1 - |z|^2)^2. Geodesics are diameters and
   circle arcs that meet the unit circle at right angles. Isometries are Mobius maps

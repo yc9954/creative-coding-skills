@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Iterated function systems, the chaos game and fractal flames
+- Added: `skills/generative-algorithms/examples/ifs_flames.py` (parallel chaos game for affine IFS and polygons with vertex rules, Barnsley fern, deterministic IFS, abs(det) probabilities, fractal flames with 14 variations from the paper's table, colour index, log-density display with gamma, vibrancy and supersampling, random flame search); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; gallery `generative-algorithms/ifs_flames.png`.
+- Sources: Draves and Reckase, "The Fractal Flame Algorithm" (flam3.com); Wikipedia, Barnsley fern; Chaos game; Fractal flame.
+- Checked: 11 self-test checks (fern maps and box, Sierpinski empty middle and dimension 1.585, chaos game vs deterministic IoU 0.99, probabilities, restricted square, julia square root and spherical inversion, bounded variations, colour index halving, log display ratio 10x for 1000x hits, flame search and vibrancy, deterministic render). Our measurements: equal fern probabilities cover 47% of the cells after 1M points; "never the same vertex" on a square has dimension 1.585. Untested: density estimation, final transforms, animation, GPU renderers.
+- Coverage: new row "Iterated function systems, chaos game and fractal flames".
+
 ## 2026-12-18: Mirror curves (kolam, sona, Celtic knots)
 - Added: `skills/generative-algorithms/examples/mirror_curves.py` (ray tracing between edge midpoints of a dot grid with two-sided mirrors, gcd rule, mirrors that join curves, a one-line kolam with 4-fold turn symmetry, Celtic over/under weave, Chaikin rounding, single-path SVG); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`; gallery `generative-algorithms/mirror_curves.png`.
 - Sources: Jablan, Radovic, Sazdanovic and Zekovic, arXiv:1106.3784; Visual Mathematics mirror-curves pages (mi.sanu.ac.rs); Wikipedia, Kolam.
