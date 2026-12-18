@@ -29,7 +29,8 @@
   Needs a camera whose pixels are smaller on the surface than the projector's, or the finest bit
   planes blur out (you see that as the moiré gaps in the decoded maps in the gallery).
 - **Non-flat objects** (food domes, sculpture): a homography is not enough. Use a mesh warp
-  (grid of control points with bilinear or Bezier interpolation) or 3D mapping (a 3D model of the
+  (grid of control points with bilinear or Bezier interpolation; `examples/mesh_warp.py` builds one
+  inside four perspective corners and measures Linear vs Bezier on a curved band) or 3D mapping (a 3D model of the
   object rendered from a virtual camera that matches the projector's position and lens).
 
 ## Multiple projectors

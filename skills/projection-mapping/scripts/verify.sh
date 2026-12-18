@@ -10,6 +10,9 @@ for e in corner_pin edge_blend graycode_calibrate table_space lightform_scan; do
   echo "== $e"; python3 "examples/$e.py" --out "$OUT/$e.png"
   python3 "$ROOT/scripts/check_image.py" "$OUT/$e.png"
 done
+echo "== mesh_warp (MadMapper/Resolume-style perspective corners + Linear/Bezier warp points, handles, Precision)"
+python3 examples/mesh_warp.py --selftest --out "$OUT/mesh_warp.png" | tee /tmp/pm_mesh.log
+grep -q '^13/13 checks passed' /tmp/pm_mesh.log; python3 "$ROOT/scripts/check_image.py" "$OUT/mesh_warp.png"
 echo "== throw_calc"; python3 examples/throw_calc.py --width-cm 180 --ratio 1.2 --res 1920x1200 --lumens 4800
 python3 examples/throw_calc.py --width-cm 180 --distance-cm 260 >/dev/null
 echo "== JS corner-pin vs Python"

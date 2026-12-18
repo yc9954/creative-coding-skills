@@ -13,3 +13,6 @@ Lightform workflow (`examples/lightform_scan.py`, the Lightform section of tools
 - Lightform blog, "Top 5 things to know about Lightform projected AR" (visible structured light, scan timing, projector-camera stereo, colour + depth selection): https://lightform.com/blog/top-5-things-to-know-about-lightform-projected-ar
 - SIGGRAPH 2018 Labs, Factura, "Lightform" (dense correspondence after Yamazaki et al. 2011, projector image, Canny "TRON" effect, magic wand style tools, Shadertoy GLSL): https://history.siggraph.org/wp-content/uploads/2022/06/2018-Labs-Factura_Lightform.pdf
 - awesome-creative-coding, Lightform entry: https://github.com/terkelg/awesome-creative-coding
+- MadMapper, "Mesh Warping" guide (PDF): Perspective checkbox, Alt+click to add a warp point, Delete and Remove Horizontal/Vertical, a grid from subdivision counts, the Bezier checkbox with tangent handles that can be unlinked (breaks continuity), Precision adds polygons, masks: https://madmapper.com/files/05-Mesh%20Warping.pdf
+- Resolume, "Output Transformation": Arena only; Transform vs Edit Points; four large corner points for perspective, four smaller points for Linear warping with extra points, Bezier mode with two handles per point, poly slice limits: https://resolume.com/article/52
+  Neither page gives the warp maths; `examples/mesh_warp.py` is our own model.

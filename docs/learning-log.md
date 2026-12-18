@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: MadMapper / Resolume-style mesh warp
+- Added: `skills/projection-mapping/examples/mesh_warp.py` (a `Mesh` of warp points inside four perspective corners, Linear and Bezier modes, linked and unlinked tangent handles, adding and removing grid lines, Precision as k x k sub-quads); Pick-the-job row, gotcha and verification in SKILL.md; rows in `references/tools.md` and `concepts.md`; a step in `scripts/verify.sh`; `gallery/projection-mapping/mesh_warp.png`.
+- Sources: MadMapper "Mesh Warping" guide and Resolume "Output Transformation".
+- Checked: `--selftest` 13/13. Perspective centre on the diagonals' crossing vs the corner mean for linear (60 px apart); diagonal straight vs bent 47 px; Bezier with untouched handles equals Linear; linked tangents continuous, unlinked 67 deg; Precision 1/2/4/8 gives 42/12/3.1/0.8 px; on a curved band 4x2 points give Bezier 0.8 px vs Linear 43 px. Our reading: all the maths. The apps themselves untested.
+- Coverage: the MadMapper/Resolume row now lists the mesh warp model (the apps stay reference).
+
 ## 2026-12-18: Leap Motion / Ultraleap hand data model
 - Added: `skills/computer-vision-input/examples/leap_style/leapmodel.py` (synthetic hand shaped like LeapC's LEAP_HAND with digits and bones, pinch/grab measures, a tracker that renews ids after loss, an InteractionBox with clamped and unclamped normalization and the 2D app map, pinch events with hysteresis); SKILL.md usage, gotcha and verification; a Leap section in `references/depth-and-hardware.md`; a step in `scripts/verify.sh`; `gallery/computer-vision-input/leap_hand_model.png`.
 - Sources: Ultraleap LeapC reference (LEAP_HAND, LEAP_DIGIT, LEAP_BONE, LeapC Guide) and the Leap Motion developer guide on coordinate systems.

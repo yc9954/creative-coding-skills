@@ -118,7 +118,7 @@ Status words used below:
 
 | Entry | Skill | Status |
 |---|---|---|
-| MadMapper, Millumin, Resolume, VDMX, Modul8, Smode, Veejay, VirtualMapper | projection-mapping, visual-programming-and-av-tools, export-and-delivery | reference for the apps; homography, edge blend, Gray-code calibration, ISF and delivery codecs are verified |
+| MadMapper, Millumin, Resolume, VDMX, Modul8, Smode, Veejay, VirtualMapper | projection-mapping, visual-programming-and-av-tools, export-and-delivery | reference for the apps; homography, edge blend, Gray-code calibration, ISF, delivery codecs and a MadMapper/Resolume-style mesh warp (perspective corners, Linear/Bezier points, handles, Precision; 13 checks) are verified as our own models |
 | ISF shaders for these apps | visual-programming-and-av-tools | verified (converted to GLSL and rendered) |
 
 ### Online editors and playgrounds
