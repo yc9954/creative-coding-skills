@@ -1,6 +1,6 @@
 ---
 name: plotter-svg
-description: Produces clean, plot-ready SVG line art for pen plotters, laser cutters and vinyl cutters, and teaches the plotter workflow. Use when the user mentions a pen plotter, plotter art, 플로터, 펜 플로터, AxiDraw, NextDraw, Bantam Tools, vpype, vsketch, "plottable SVG", line art, hatching or cross-hatching, hidden-line removal, single-line output, pen-up travel, path optimisation or ordering, multi-pen or multi-colour layers, mm page sizes (A4/A3/letter), laser-cut SVG, or exporting SVG from p5.js (p5.js-svg, p5.plotSvg), Processing, Paper.js or canvas-sketch. Includes a dependency-light Python library (numpy only) that writes mm-unit SVGs with Inkscape layers, merges and sorts paths, reports draw and pen-up length before and after, hatches polygons and tone fields, and clips; plus six seeded examples (flow lines, hatched sphere, Truchet arcs, offset rings, ridgelines with hidden lines, geometric grid) and a verify script.
+description: Produces clean, plot-ready SVG line art for pen plotters, laser cutters and vinyl cutters, and teaches the plotter workflow. Use when the user mentions a pen plotter, plotter art, 플로터, 펜 플로터, AxiDraw, NextDraw, Bantam Tools, vpype, vsketch, "plottable SVG", line art, hatching or cross-hatching, hidden-line removal, single-line output, TSP art / continuous-line drawings (weighted Voronoi stippling plus a travelling-salesman tour),  pen-up travel, path optimisation or ordering, multi-pen or multi-colour layers, mm page sizes (A4/A3/letter), laser-cut SVG, or exporting SVG from p5.js (p5.js-svg, p5.plotSvg), Processing, Paper.js or canvas-sketch. Includes a dependency-light Python library (numpy only) that writes mm-unit SVGs with Inkscape layers, merges and sorts paths, reports draw and pen-up length before and after, hatches polygons and tone fields, and clips; plus seven seeded examples (flow lines, hatched sphere, Truchet arcs, offset rings, ridgelines with hidden lines, geometric grid, TSP art) and a verify script.
 ---
 
 # Plotter SVG
@@ -73,6 +73,9 @@ Examples (each is self-contained, seeded, and writes `--out x.svg`):
 - `ridgelines.py`: stacked noise ridges with horizon-buffer hidden-line removal.
 - `geometric_grid.py`: Molnar-style disordered nested squares, with annular hatching (a hole via
   even-odd).
+- `tsp_art.py`: a picture as one closed line (Kaplan and Bosch TSP art): weighted Voronoi stippling
+  with jump flooding, a Hilbert-order start, 2-opt, and a B-spline version with no corners. `--image`
+  stipples your own picture; `--selftest` runs 11 checks.
 
 ## Gotchas
 - **Fills and wide strokes don't plot.** A white fill "hiding" a line on screen still gets drawn.
@@ -94,6 +97,10 @@ Examples (each is self-contained, seeded, and writes `--out x.svg`):
   this library uses 0.05 mm too.
 - **Plot area versus paper.** The AxiDraw SE/A3 travels 430 × 297 mm, so an A3 portrait SVG must be
   rotated to landscape.
+- **TSP art has long bridges.** The tour must cross every white area once, so a picture with islands
+  of tone gets straight jumps across the paper (visible in `tsp_art.png`). Keep some tone between
+  islands, or accept them as part of the look. 2-opt with nearest-neighbour lists and don't-look bits
+  can stop with an improving move left; repeat full sweeps until one finds nothing.
 - **`read_svg` / the CLI** handle only M/L/H/V/Z, polyline, polygon and line, without transforms. Flatten
   anything else with vpype first.
 
@@ -106,6 +113,10 @@ Examples (each is self-contained, seeded, and writes `--out x.svg`):
 - `scripts/plotsvg.py` docstrings, and `scripts/selftest.py` for usage by example.
 
 ## Verification status
+Added 2026-12-18: `examples/tsp_art.py --selftest` 11/11 (about 5 s) and the `tsp_art` row in
+`verify.sh` (2 paths, one closed line per pen, stddev 42.5). `--image` ran on a drawn test PNG (600
+points). Not plotted on paper; no photograph was tried.
+
 Run here (Linux, Python 3.13, numpy 2.5, cairosvg 2.9, Pillow 13) on 2026-12-12:
 - **`scripts/verify.sh /home/user/creative-coding-skills/gallery/plotter-svg`: ALL PASSED.**
   - `scripts/selftest.py`: 18/18 checks passed.

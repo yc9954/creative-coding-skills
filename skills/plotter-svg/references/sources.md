@@ -30,5 +30,13 @@
 - https://cdn.jsdelivr.net/npm/paper@0.17.0/CHANGELOG.md: Paper.js exportSVG `precision`, `bounds` and
   `matrix` options (0.10+, fixed in 0.17).
 
+- https://cs.uwaterloo.ca/~csk/publications/Papers/kaplan_bosch_2005.pdf: Kaplan and Bosch, TSP Art
+  (Bridges 2005): grid, weighted Voronoi stippling and dithering city placement, contrast boost, Concorde
+  Lin-Kernighan tours, B-spline curves, line width from cell size, point counts. Nothing copied.
+- https://wiki.evilmadscientist.com/TSP_art: TSP art workflow for plotters (stippling, then a tour;
+  StippleGen; pen-lowering speed). GFDL text, nothing copied.
+- https://en.wikipedia.org/wiki/2-opt: the 2-opt move (remove two edges, reverse the segment), gain
+  from four edges, repeat until no improvement. Nothing copied.
+
 Not taken from a source: the library's algorithms (greedy NN sort, endpoint merge, RDP, scanline hatching,
 horizon-buffer occlusion) are standard techniques, implemented here and checked by `scripts/selftest.py`.

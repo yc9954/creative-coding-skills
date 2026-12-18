@@ -20,6 +20,7 @@ JOBS=(
   "offset_rings|offset_rings.py --seed 11"
   "ridgelines|ridgelines.py --seed 2"
   "geometric_grid|geometric_grid.py --seed 4"
+  "tsp_art|tsp_art.py --seed 1"
 )
 
 printf '\n%-16s %6s %7s %10s %12s %12s %7s %s\n' example time paths draw_mm penup_before penup_after saved result
@@ -53,6 +54,10 @@ PY
   case "$row" in *FAIL*) FAIL=1;; esac
   printf '%-16s %6s %s\n' "$name" "$secs" "$row"
 done
+
+echo
+echo "== TSP art self-test: Lloyd stippling, jump-flood Voronoi, tone, spacing, tour, 2-opt, crossings, small-instance optimum, B-spline, SVG (examples/tsp_art.py --selftest)"
+(cd "$HERE/examples" && python3 tsp_art.py --selftest) || FAIL=1
 
 if [ $FAIL -ne 0 ]; then echo "verify: FAILED"; exit 1; fi
 echo "verify: ALL PASSED -> $OUT"

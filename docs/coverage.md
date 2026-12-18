@@ -218,6 +218,7 @@ categories and points to React Bits' own CLI for the real components.
 |---|---|---|
 | Generative algorithms (noise, flow fields, L-systems, DLA, RD, WFC, packing, Physarum, ...) | generative-algorithms | verified |
 | Plotter and laser line art | plotter-svg | verified |
+| TSP art / continuous-line drawings (weighted Voronoi stippling, travelling-salesman tour, 2-opt, B-spline line) | plotter-svg | verified (Lloyd convergence, jump-flood Voronoi vs brute force, empty highlights, density vs tone, even spacing, tour permutation, 2-opt optimality and no crossings, small-instance optimum, B-spline smoothness, one closed path per pen, 11 checks; Lin-Kernighan, photographs and a physical plot untested) |
 | Projection mapping math | projection-mapping | verified |
 | Audio-reactive visuals | audio-reactive | verified |
 | Camera input and tracking | computer-vision-input | partial (MediaPipe needs a browser) |

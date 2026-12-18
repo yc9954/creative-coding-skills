@@ -32,6 +32,25 @@ So the rules for plotter output are:
   - `hatch_field(inside, bbox, spacing, angle)`: takes any vectorised predicate such as `tone(x, y) < t`,
     sampled every `step` mm.
 
+## TSP art (one continuous line)
+
+- Method (Kaplan and Bosch, Bridges 2005): place points ("cities") whose density follows darkness, then
+  join them with one closed travelling-salesman tour. Tone is carried by how tightly the line folds.
+- **Point placement.** Weighted Voronoi stippling (Secord) beats random or grid placement: each point
+  moves to the darkness-weighted centroid of its Voronoi cell, a few dozen times. In
+  `examples/tsp_art.py` the nearest-neighbour spread (std/mean) falls from 0.58 for random samples to
+  0.44, and points per block track darkness with r = 0.985. Boost contrast first and send light greys
+  to white so highlights stay empty. The paper's drawings use 5,000-22,000 points.
+- **Voronoi cells without scipy.** Jump flooding on a pixel grid (steps n/2, n/4, ..., 1, then 1 again)
+  matched brute force on 99.99% of pixels.
+- **Tour.** The paper used Lin-Kernighan from Concorde; a Hilbert-curve order plus 2-opt is enough for a
+  plot. Hilbert alone came within 11% of the 2-opt length here; 2-opt removed all 44 crossings, and on
+  random 8-city instances it found the exact optimum 18 times out of 20 (worst 0.8% over).
+- **Curves.** Use the cities as control points of a closed uniform cubic B-spline for a line with no
+  corners; it passes through (P[i-1] + 4 P[i] + P[i+1]) / 6, so it rounds off and slightly shrinks.
+- **Plotting.** One pen-down for the whole picture (the Evil Mad Scientist wiki notes that long
+  continuous paths suit plotters better than thousands of dots).
+
 ## Hidden lines (occlusion)
 
 - **Painter's order in reverse.** Process shapes from front to back, keep a mask or a geometric union of

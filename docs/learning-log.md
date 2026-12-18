@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: TSP art (a picture as one continuous plotter line)
+- Added: `skills/plotter-svg/examples/tsp_art.py` (weighted Voronoi stippling with jump flooding, Hilbert-order start, 2-opt with neighbour lists, closed cubic B-spline version, `--image` for your own picture); a `tsp_art` job and self-test in the skill's verify.sh; example, gotcha and verification lines in SKILL.md; a TSP art section in references/techniques.md; `gallery/plotter-svg/tsp_art.svg` and `.png`.
+- Sources: Kaplan and Bosch, TSP Art (Bridges 2005); Evil Mad Scientist wiki, TSP art; Wikipedia, 2-opt.
+- Checked: `--selftest` 11/11. Lloyd move 0.51 -> 0 px; jump flooding = brute force on 99.99% of pixels; 0 of 900 points on white paper; points per block vs darkness r = 0.985; nearest-neighbour spread 0.58 -> 0.44 (our measurement); random 34355 / Hilbert 2331 / 2-opt 2096 px; a second 2-opt run finds nothing; crossings 44 -> 0; 2-opt exact on 18 of 20 random 8-city tours, worst 0.8% (our measurement); B-spline turn per sample 61 -> 23 degrees from 6 to 24 samples while the polygon has 157-degree corners; SVG has one closed path per pen and is identical on two runs.
+- Coverage: new verified row (no mention before). `--image` ran on a drawn test PNG. Untested: Lin-Kernighan / Concorde, a photograph, line width from cell size, a physical plot.
+
 ## 2026-12-18: Space-filling curves (Hilbert, Moore, Peano, Z-order, Gosper)
 - Added: `skills/generative-algorithms/examples/space_filling_curves.py` (Hilbert and Peano by copying and mirroring numpy arrays, Moore and Gosper L-systems, Z-order bit interleaving, error diffusion along the Hilbert order); a Pick-the-job row, gotcha and changelog entry in SKILL.md; a section in references/geometry-and-sampling.md; `gallery/generative-algorithms/space_filling_curves.png`. Before this the repo had only a JS turtle Hilbert in web-2d-and-cad and one passing mention.
 - Sources: Wikipedia, Hilbert curve; Moore curve; Z-order curve; Gosper curve; Forbes, L-systems course notes (Gosper productions).
