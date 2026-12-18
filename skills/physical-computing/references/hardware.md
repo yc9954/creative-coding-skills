@@ -11,7 +11,7 @@
 | Phidgets (VINT hub) | plug-in sensors and relays, no soldering or firmware | Python/JS/C# library, see boards-ble-phidgets-gpio.md |
 | BeagleBone | Linux board with many GPIO and real-time PRUs | libgpiod for GPIO, see boards-ble-phidgets-gpio.md |
 | Makey Makey | touch anything conductive → keyboard keys and mouse | acts as a USB keyboard/mouse; 18 inputs, reflash keys and thresholds with the MaKey MaKey Arduino add-on; model in `examples/makey_style/makeymodel.py` |
-| Leap Motion / Ultraleap | hand tracking | see the computer-vision-input skill for camera-based tracking |
+| Leap Motion / Ultraleap | hand tracking (skeletal hands in mm) | see the computer-vision-input skill: `references/depth-and-hardware.md` and `examples/leap_style/leapmodel.py` |
 | AxiDraw | pen plotting | see the plotter-svg skill |
 
 ## Sensors

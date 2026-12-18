@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Leap Motion / Ultraleap hand data model
+- Added: `skills/computer-vision-input/examples/leap_style/leapmodel.py` (synthetic hand shaped like LeapC's LEAP_HAND with digits and bones, pinch/grab measures, a tracker that renews ids after loss, an InteractionBox with clamped and unclamped normalization and the 2D app map, pinch events with hysteresis); SKILL.md usage, gotcha and verification; a Leap section in `references/depth-and-hardware.md`; a step in `scripts/verify.sh`; `gallery/computer-vision-input/leap_hand_model.png`.
+- Sources: Ultraleap LeapC reference (LEAP_HAND, LEAP_DIGIT, LEAP_BONE, LeapC Guide) and the Leap Motion developer guide on coordinate systems.
+- Checked: `--selftest` 15/15. Open hand pinch 0 / grab 0, fist grab 1.00, pinch distance 89 to 0 mm, zero-length thumb metacarpal, bone chains continuous, thumb on the middle fingertip gives strength 1 at 21 mm index distance, ids renew after a gap, box centre -> (400, 300), one threshold 4 pinch starts vs hysteresis 1. Our reading: strength/grab formulas, bone lengths, box size. A real controller untested.
+- Coverage: Leap Motion reference -> partial.
+
 ## 2026-12-18: Makey Makey touch-to-key model
 - Added: `skills/physical-computing/examples/makey_style/makeymodel.py` (18 high-resistance pull-up inputs with mains hum and hiss, a moving window per input, press above bias+offset and release below bias-offset as settings.h describes, the stock keyCodes map, mouse ramp every 35 loops); SKILL.md usage, gotcha and verification; `references/hardware.md` row; a step in `scripts/verify.sh`; `gallery/physical-computing/makey_touch_keys.png`.
 - Sources: SparkFun MaKey MaKey Advanced Guide (programming page), the sparkfun/MaKeyMaKey README, Wikipedia on Makey Makey.

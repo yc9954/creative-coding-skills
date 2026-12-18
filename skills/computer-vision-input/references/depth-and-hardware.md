@@ -23,6 +23,18 @@ lighting, projection on bodies, or the need for "how far / how high".
 - ToF cameras interfere with each other; multi-camera rigs need sync cables or different modulation settings.
 - Sunlight blinds most ToF/structured-light IR; active stereo (RealSense) and passive stereo (ZED/OAK) cope better.
 
+## Leap Motion / Ultraleap hand trackers
+- A small IR stereo controller that tracks hands above it (desktop) and reports skeletal hands, not images.
+  LeapC is the C API: the app pumps messages with `LeapPollConnection()` (messages drop if the queue fills),
+  and tracking frames carry `LEAP_HAND`s. Engine plugins (Unity, Unreal) wrap the same data.
+- Hand fields: `id` (new after loss), `type`, `visible_time` (us), `pinch_distance` (thumb to index),
+  `pinch_strength` and `grab_strength` (0..1), `grab_angle`, `palm`, `digits[5]` with `bones[4]`
+  (metacarpal, proximal, intermediate, distal; `prev_joint` toward the body, `next_joint` away, `width` mm),
+  `is_extended`, and an `arm` bone. `confidence` is documented as unused (always 1.0).
+- Space: mm from the top centre of the device, right-handed, +y up, +z toward the user. Use an
+  InteractionBox to normalize into 0..1, then flip y for 2D screens and z for left-handed engines.
+- Model and tests with no device: `examples/leap_style/leapmodel.py`.
+
 ## TouchDesigner device TOPs (names from docs.derivative.ca/TOP)
 `Video Device In TOP` (webcams/capture cards), `NDI In TOP`, `Kinect TOP`, `Kinect Azure TOP`,
 `Kinect Azure Select TOP`, `RealSense TOP`, `OAK Select TOP`, `ZED TOP`, `Orbbec TOP`, `Orbbec Select TOP`.

@@ -81,8 +81,12 @@ echo "== 9c. slit-scan and time displacement (strip photo, delay maps, ring buff
 python3 "$EX/slit_scan.py" --selftest
 python3 "$EX/slit_scan.py" --out "$OUT/slit_scan.png"
 
+echo "== 9d. Leap Motion / Ultraleap style hand data (LEAP_HAND/DIGIT/BONE layout, pinch and grab, ids, InteractionBox)"
+python3 "$EX/leap_style/leapmodel.py" --selftest --out "$OUT/leap_hand_model.png" | tee "$WORK/leap.log"
+grep -q '^15/15 checks passed' "$WORK/leap.log"
+
 echo "== 10. blank-image check (grayscale stddev >= 3)"
-python3 - "$OUT"/annotated.png "$OUT"/flow.png "$OUT"/homography.png "$OUT"/slit_scan.png <<'EOF'
+python3 - "$OUT"/annotated.png "$OUT"/flow.png "$OUT"/homography.png "$OUT"/slit_scan.png "$OUT"/leap_hand_model.png <<'EOF'
 import sys
 from PIL import Image, ImageStat
 bad = 0

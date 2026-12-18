@@ -1,6 +1,6 @@
 ---
 name: computer-vision-input
-description: Turns cameras into input for interactive art and installations - webcam capture (getUserMedia), hand / pose / face tracking with MediaPipe Tasks Vision and ml5.js (p5.js 2.x), frame differencing and motion energy, OpenCV background subtraction (MOG2) and blob tracking with One Euro smoothing, Farneback optical flow, camera-to-projector homography, depth cameras (Kinect, Azure Kinect / Orbbec Femto, RealSense, OAK-D) and sending the data over OSC / WebSocket to TouchDesigner, p5.js, Max or SuperCollider, plus privacy guidance for public spaces. Use when the user says "webcam", "camera input", "hand tracking", "pose tracking", "body tracking", "MediaPipe", "ml5", "Kinect", "depth camera", "motion detection", "blob tracking", "optical flow", "interactive installation", "slit-scan", "time displacement", "rolling shutter effect", "photo finish", "슬릿 스캔", "타임 디스플레이스먼트", "people counting", "touch floor", "인터랙티브", "웹캠", "손 인식", "모션 인식", "키넥트", "인터랙티브 설치".
+description: Turns cameras into input for interactive art and installations - webcam capture (getUserMedia), hand / pose / face tracking with MediaPipe Tasks Vision and ml5.js (p5.js 2.x), frame differencing and motion energy, OpenCV background subtraction (MOG2) and blob tracking with One Euro smoothing, Farneback optical flow, camera-to-projector homography, depth cameras (Kinect, Azure Kinect / Orbbec Femto, RealSense, OAK-D), Leap Motion / Ultraleap hand data (LeapC hands, digits and bones, pinch and grab, InteractionBox mapping) and sending the data over OSC / WebSocket to TouchDesigner, p5.js, Max or SuperCollider, plus privacy guidance for public spaces. Use when the user says "webcam", "camera input", "hand tracking", "pose tracking", "body tracking", "MediaPipe", "ml5", "Kinect", "Leap Motion", "Ultraleap", "립모션", "depth camera", "motion detection", "blob tracking", "optical flow", "interactive installation", "slit-scan", "time displacement", "rolling shutter effect", "photo finish", "슬릿 스캔", "타임 디스플레이스먼트", "people counting", "touch floor", "인터랙티브", "웹캠", "손 인식", "모션 인식", "키넥트", "인터랙티브 설치".
 ---
 
 # Computer vision as input
@@ -61,7 +61,22 @@ of `max(D) + 2` frames (`SlitScanner`), blend the two nearest frames for fractio
 Camera -> projector: `cv2.findHomography(cam_pts, proj_pts, 0)` then `perspectiveTransform`
 (`examples/homography.py`; JS `applyHomography` in `motion.js`).
 
+- **Leap Motion / Ultraleap hand data**: `examples/leap_style/leapmodel.py` builds frames shaped like LeapC's
+  `LEAP_HAND` (id, type, visible_time in us, pinch_distance, pinch_strength, grab_angle, grab_strength,
+  digits[5] thumb..pinky, each with bones[4] metacarpal..distal and is_extended) from a synthetic hand, keeps
+  ids the documented way (new id after the hand is lost), maps palm positions through an InteractionBox
+  (`normalize_point`, then `appX = nx*W`, `appY = (1-ny)*H`) and turns pinch strength into start/end events
+  with hysteresis. Write the piece against these fields, test it here, then swap in real frames from LeapC's
+  `LeapPollConnection` loop or an engine plugin. Units are mm from the top centre of the device,
+  right-handed, +y up, +z toward the user.
+
 ## Gotchas
+- Leap/Ultraleap: the thumb's metacarpal is a zero-length bone (both joints at one point, width 0), so
+  code that normalizes every bone direction divides by zero on it. pinch_strength counts the thumb against
+  ANY finger, while pinch_distance is thumb to index only: a thumb on the middle fingertip gives strength 1
+  and 21 mm in our model. A hand that leaves and comes back gets a new id, so key per-hand state by id and
+  drop it on loss. The InteractionBox can change every frame; reuse one box for stable normalized
+  coordinates, and flip z for a left-handed engine.
 - Auto exposure / white balance turns every entrance into whole-frame "motion" - lock them.
 - MOG2 absorbs people who stand still (after ~`history` frames) - lower the learning rate while occupied.
 - MediaPipe `handedness` assumes a mirrored selfie image; Left/Right swap on an un-mirrored camera.
@@ -89,7 +104,8 @@ Camera -> projector: `cv2.findHomography(cam_pts, proj_pts, 0)` then `perspectiv
 - `references/sources.md` - URLs and packages read.
 - Examples: `make_synthetic_video.py` (ground-truth clip), `track_blobs.py`, `smoothing_test.py`,
   `optical_flow.py`, `homography.py`, `slit_scan.py`, `osc_send.py`, `motion.js` + `test_motion_node.mjs`,
-  `osc_bridge_test.cjs`, `webcam-motion.html`, `mediapipe-hands.html`, `ml5-handpose-sketch.js`.
+  `osc_bridge_test.cjs`, `webcam-motion.html`, `mediapipe-hands.html`, `ml5-handpose-sketch.js`,
+  `leap_style/leapmodel.py`.
 
 ## Verification status
 Command run: `API_CHECK=1 bash skills/computer-vision-input/scripts/verify.sh gallery/computer-vision-input`
@@ -118,6 +134,16 @@ browser). All checks passed:
   with OpenCV gives the same strip within 1.24 levels; under D = 0.6 y the blade angles of a 3-blade
   propeller spread 40.4 deg instead of 3.56. `slit_scan.png` renders the same twice; `--video` was run on
   an ffmpeg test clip. Untested: a live webcam, a real rolling-shutter camera for comparison, GPU/shader versions.
+- 2026-12-18: `examples/leap_style/leapmodel.py --selftest` 15/15: an open hand gives pinch 0, grab 0 and five
+  extended digits; a fist gives grab_strength 1.00 and no extended finger; closing the pinch drops
+  pinch_distance 89, 67, 44, 22, 0 mm while strength rises to 1; the thumb metacarpal has zero length and
+  width; every bone starts where the previous one ends; digits are thumb..pinky with ids 0..4; a thumb on
+  the middle fingertip gives strength 1 with the index distance at 21 mm; ids stay while visible and change
+  after a 4-frame gap with visible_time restarting; InteractionBox corners map to 0 and 1, clamped and
+  unclamped; the box centre lands at (400, 300) in an 800x600 app; one 0.7 threshold gives 4 pinch starts on
+  a wobbling signal and 0.8/0.6 hysteresis gives 1; a left hand mirrors the right; the render is the same
+  twice (`leap_hand_model.png`). The strength and grab formulas, bone lengths, box size and hysteresis
+  values are our own; no Ultraleap SDK, service or controller was used.
 Untested: real webcams and getUserMedia, MediaPipe and ml5 inference at runtime (API names only), GPU
-delegate, depth cameras and their SDKs, TouchDesigner/Max/Pd/SuperCollider receivers, the osc-js bridge
+delegate, depth cameras and their SDKs, a Leap Motion / Ultraleap controller with LeapC or its plugins, TouchDesigner/Max/Pd/SuperCollider receivers, the osc-js bridge
 from a real browser, performance numbers, and tracking of real people (only synthetic video was scored).

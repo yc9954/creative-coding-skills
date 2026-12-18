@@ -35,5 +35,18 @@
 - https://docs.derivative.ca/TOP - device TOP names (Kinect, Kinect Azure, RealSense, OAK, ZED, Orbbec, Video Device In, NDI In).
 - https://docs.derivative.ca/CHOP - OSC In/Out CHOP and related CHOPs.
 
+## Leap Motion / Ultraleap (2026-12-18)
+- https://docs.ultraleap.com/api-reference/tracking-api/struct/struct_l_e_a_p___h_a_n_d.html - LEAP_HAND fields
+  (id after loss, type, confidence unused, visible_time us, pinch_distance, grab_angle, pinch/grab strength 0..1).
+- https://docs.ultraleap.com/api-reference/tracking-api/struct/struct_l_e_a_p___d_i_g_i_t.html - LEAP_DIGIT bones and
+  the zero-length thumb metacarpal, is_extended.
+- https://docs.ultraleap.com/api-reference/tracking-api/struct/struct_l_e_a_p___b_o_n_e.html - prev_joint,
+  next_joint, width (mm), rotation.
+- https://docs.ultraleap.com/api-reference/tracking-api/leapc-guide.html - LeapC as a message pump
+  (LeapPollConnection), dropped messages when the queue fills, SDK layout.
+- https://www.leapmotiontechnology.com/developer-sub/documentation/cpp/devguide/Leap_Coordinate_Mapping - mm,
+  origin at the top centre, right-handed, +z toward the user, InteractionBox normalizePoint and the 2D map.
+  No SDK code was read or copied; `examples/leap_style/leapmodel.py` is our own.
+
 ## Networking
 - npm package `osc-js@2.4.1` (`README.md`, `lib/osc.js`) - plugins, BridgePlugin config and default ports (WS 8080).
