@@ -58,3 +58,17 @@
   gestures, 8 features), MLP MAE 0.006 vs 0.175 for a constant guess vs 0.032 for 3-NN regression from 60 demos.
 - Practice: record examples at the performance position and lighting; include "nothing" as a class; retrain
   live; smooth outputs (One Euro, see computer-vision-input) before mapping to sound.
+
+## Gestures over time: N-dimensional DTW (`examples/dtw_gestures.py`)
+- Wekinator's DTW mode and the Gesture Recognition Toolkit's DTW classifier match a live window against one
+  template per gesture and fire when it is close enough. Gillian, Knapp & O'Modhrain (NIME 2011) describe it:
+  Euclidean distance across all N channels per step; accumulated cost of the best warp path divided by the path
+  length; Sakoe-Chiba band as a percentage of the length; template = the training take with the lowest mean
+  distance to the others; threshold `tau = mu + gamma*sigma` of the template's distances to its other takes
+  (sigma with M-2 in the denominator), gamma about 2, tuned live (their stream test used 5); farther -> null.
+- Pre-processing in the paper: per-channel min-max scaling, optional z-normalisation (offset/size invariance),
+  downsampling by 5 with a rectangular FIR; the same chain when computing thresholds and when classifying.
+- Paper numbers: ~99 % 10-fold accuracy on cut-out gestures; 75 % with 3 examples per gesture, 92 % with 20;
+  74-84 % on continuous streams, mostly real gestures rejected as null rather than confused.
+- Our synthetic run (3 gestures, 2 channels, 12 takes each): 95 % held-out, every scribble rejected, 6/6 stream
+  gestures found once with a hold-off; the gamma sweep and the z-norm vs min-max case are in SKILL.md.

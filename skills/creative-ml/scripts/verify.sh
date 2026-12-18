@@ -34,6 +34,12 @@ echo "== 4. Wekinator-style mapping: kNN classifier + MLP regressor on held-out 
 python3 "$EX/wekinator_mapping.py" "$OUT"
 judge "$OUT/mapping_report.json" 'r["knn5_accuracy_heldout"] > 0.95 and r["mlp_mae_heldout"] < 0.25*r["predict_mean_mae"]' "mapping"
 
+echo "== 4b. Wekinator/GRT-style gesture recognition with N-dimensional DTW (templates, tau = mu + 2 sigma, stream)"
+python3 "$EX/dtw_gestures.py" --selftest | tee "$WORK/dtw.txt" | sed 's/^/  /'
+grep -q '^14/14 checks passed' "$WORK/dtw.txt"
+python3 "$EX/dtw_gestures.py" --render "$OUT/dtw_gestures.png" >/dev/null
+python3 -c "from PIL import Image, ImageStat; import sys; s=ImageStat.Stat(Image.open(sys.argv[1]).convert('L')).stddev[0]; print(f'  dtw_gestures.png stddev {s:.1f}:', 'PASS' if s>10 else 'FAIL'); sys.exit(s<=10)" "$OUT/dtw_gestures.png"
+
 echo "== 5. Neural CA: gradient check, train (numpy BPTT), grow, damage, regrow"
 python3 -c "import sys; sys.path.insert(0, '$EX'); import nca; e = nca.grad_check(); print(f'  backprop vs finite differences: worst rel err {e:.2e}'); sys.exit(0 if e < 1e-3 else 1)"
 python3 "$EX/nca_train.py" "$OUT" --iters "${NCA_ITERS:-900}"

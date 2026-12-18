@@ -8,6 +8,8 @@
 - https://docubase.mit.edu/tools/wekinator - Wekinator: Fiebrink, 2009, regression/classification, OSC "switchboard".
 - https://publicityreform.github.io/findbyimage/day-5-notes.html - Wekinator modes (classification, continuous, DTW), `/wek/inputs` on 6448 example.
 - https://chuck.stanford.edu/doc/examples/ai/wekinator/outputs/wek-outputs.ck - Wekinator output OSC: port 12000, `/wek/outputs`.
+- https://www.nime.org/proceedings/2011/nime2011_337.pdf - Gillian, Knapp, O'Modhrain 2011, ND-DTW: Euclidean step cost / path length, template by min mean distance, tau = mu + gamma sigma, Sakoe-Chiba band, downsample 5, min-max / z-norm, sliding window, accuracies.
+- https://github.com/nickgillian/grt/wiki/dtw - GRT DTW wiki: one template per gesture, automatic rejection thresholds, TimeSeriesClassificationData.
 - https://ml4a.github.io - ml4a: free ML-for-artists guides by Gene Kogan (site deprecated, moved to ml4a.net).
 - https://arxiv.org/abs/1803.09010v7 - Datasheets for Datasets (abstract): motivation, composition, collection, recommended uses.
 

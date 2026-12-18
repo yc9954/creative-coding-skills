@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Gesture-over-time recognition with N-dimensional DTW (Wekinator DTW mode / GRT)
+- Added: `skills/creative-ml/examples/dtw_gestures.py` (ND-DTW with path-length normalisation and a Sakoe-Chiba band, a classifier that picks each gesture's template and rejection threshold from its takes, min-max or z-normalisation, moving-average downsampling, a sliding-window stream with a hold-off); Quick start, core pattern, gotcha and verification in SKILL.md; a DTW section in `references/techniques.md`; step 4b in `scripts/verify.sh`; `gallery/creative-ml/dtw_gestures.png`.
+- Sources: Gillian, Knapp & O'Modhrain, NIME 2011 (ND-DTW paper) and the GRT DTW wiki page.
+- Checked: `--selftest` 14/14. Tempo-warped circle 0.051 vs lockstep 0.683; widening the band never raises the cost; an offset costs 0.424 at 30 and 90 samples (raw 12.7 vs 38.2); template = lowest mean distance; tau = mu + 2 sigma with M-2; held-out 0.95; scribbles rejected 1.00 vs 0.00 with no threshold; gamma 0.5/1/2/4 rejects 27/16/4/0 % of real takes; z-norm accepts a 2.5x moved circle that min-max rejects; downsampling by 5 gives 25x fewer cells at the same accuracy; stream 6/6 gestures found once, 0 false, 11 events without the hold-off. Our reading: the paper's formulas; the hold-off and per-gesture window lengths are ours. Real Wekinator and GRT untested.
+- Coverage: the ML row now lists the DTW model. Gap queue: only Overtone (blocked) is left, so runs keep taking thin rows.
+
 ## 2026-12-18: MadMapper / Resolume-style mesh warp
 - Added: `skills/projection-mapping/examples/mesh_warp.py` (a `Mesh` of warp points inside four perspective corners, Linear and Bezier modes, linked and unlinked tangent handles, adding and removing grid lines, Precision as k x k sub-quads); Pick-the-job row, gotcha and verification in SKILL.md; rows in `references/tools.md` and `concepts.md`; a step in `scripts/verify.sh`; `gallery/projection-mapping/mesh_warp.png`.
 - Sources: MadMapper "Mesh Warping" guide and Resolume "Output Transformation".
