@@ -121,3 +121,8 @@ Synth source code was read or copied.
 - https://en.wikipedia.org/wiki/Superellipse -- Superellipse: |x/a|^n + |y/b|^n = 1, n = 1 rhombus, n = 2/3
   astroid, n = 4 squircle, Piet Hein's n = 2.5 with a/b = 6/5. The gamma-function area is checked here by
   integration.
+- https://en.wikipedia.org/wiki/Harmonograph -- Harmonograph: lateral (two pendulums), three or more
+  pendulums, rotary on gimbals, pintograph; Blackburn pendulum 1844; the damped-sine model.
+- https://www.bit-101.com/2017/2022/11/coding-curves-05-harmonographs/ -- Keith Peters, Coding Curves 05:
+  x = A sin(a t + p1) exp(-d1 t), the two-pendulum sum, near-integer frequencies with small detuning
+  (2 vs 2.01), 5.7/3.2 looking chaotic, t step 0.01. No code licence stated; ideas only, code ours.

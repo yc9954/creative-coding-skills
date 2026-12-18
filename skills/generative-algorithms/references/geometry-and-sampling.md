@@ -126,3 +126,20 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
   z = r2(phi) sin phi, theta in [-pi, pi] (longitude), phi in [-pi/2, pi/2] (latitude). Two circles
   give the sphere, two near-squares a cube.
 - Example: `examples/superformula.py` (`--selftest`; `--seed` varies three of the nine 2D shapes).
+
+## Harmonographs (damped pendulums)
+- A lateral harmonograph moves the pen with one pendulum per axis (or two: pen and paper); each is a
+  damped sine, x = sum A_i sin(f_i t + p_i) exp(-d_i t), y likewise. A rotary pendulum on gimbals moves
+  the table in a circle: (x, y) += R exp(-d t) (cos(f t + p), +-sin(f t + p)). Three or more pendulums
+  and the pintograph (pen on linked arms) are variants (Wikipedia).
+- Undamped, these are Lissajous figures: 1:1 is an ellipse of area pi A B |sin(phase difference)|,
+  p:q closes after 2pi / gcd. Damping turns the closed figure into an inward spiral.
+- Pick frequencies near small whole-number ratios and detune slightly (2 vs 2.01): the figure then
+  turns as it shrinks, a 1:1 figure going line -> ellipse -> line every pi / delta. Far-from-integer
+  ratios such as 5.7:3.2 look scribbled (Keith Peters, Coding Curves 05).
+- Stop at t = ln(2A)/d, where the swing is under half a pixel; past that, points pile on one pixel.
+- A lateral swing is two counter-rotating circles of half the amplitude, so a harmonograph is a set of
+  damped epicycles (see Fourier epicycles above).
+- Building one: angular frequency sqrt(g/L), so 3:2 needs lengths 4:9; big swings run slow (30 degrees:
+  1.7%), which shifts the ratio as the swing dies down.
+- Example: `examples/harmonograph.py` (`--selftest`; `--seed` varies the fourth design).

@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Harmonographs (damped pendulum drawings)
+- Added: `skills/generative-algorithms/examples/harmonograph.py` (lateral harmonographs with one or two pendulums per axis, an optional rotary term, additive-ink rendering, an RK4 pendulum for period checks); a Pick-the-job row, gotcha and changelog in SKILL.md; a section in `references/geometry-and-sampling.md`; self-test and render in `scripts/verify.sh`.
+- Sources: Wikipedia on the harmonograph, Keith Peters' Coding Curves 05 (harmonographs).
+- Checked: `--selftest` 10/10. Undamped 1:1 ellipse area pi A B |sin dphi| for 0, 0.5, pi/2; 3:2 closes after 2pi, gap 2.00 after pi; fitted decay 0.013000 for d = 0.013; detuning 0.01 brings the line back every 314.2 (pi/delta); A = 390 px, d = 0.001 puts 93.3% of 10 million points under half a pixel after t = 6659; lateral = two counter-rotating circles to 5e-15; small-swing period 2.00622 s vs 2.00607 and 4:9 lengths give exactly 1.5; a 30-degree swing is 1.01741x, equal to the elliptic-integral series; pen stays inside the summed envelope.
+- Coverage: new verified row (only mentioned before as untested). Untested: p5.js or plotter SVG version, pintographs, friction in real machines.
+
 ## 2026-12-18: Gielis superformula (2D and 3D supershapes)
 - Added: `skills/generative-algorithms/examples/superformula.py` (the superformula, a log-space form for huge exponents, closing length for integer and rational m, the 3D supershape as a spherical product with a painter's-algorithm render); a Pick-the-job row, gotcha and changelog in SKILL.md; a section in `references/geometry-and-sampling.md`; self-test and render in `scripts/verify.sh`.
 - Sources: Paul Bourke's Supershapes page, Wikipedia on the superformula and on the superellipse.

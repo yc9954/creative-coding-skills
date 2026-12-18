@@ -40,6 +40,7 @@ JOBS=(
   "photomosaic|photomosaic.py|"
   "fourier_epicycles|fourier_epicycles.py|"
   "superformula|superformula.py|"
+  "harmonograph|harmonograph.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -106,6 +107,9 @@ echo "--- Fourier epicycles self-test: DFT vs FFT, redraw, signed frequency, Par
 
 echo "--- superformula self-test: circles, superellipse identity, gamma area, symmetry and closing, abs, log space, starfish, sphere, cube, 3D mesh (examples/superformula.py --selftest) ---"
 "$PY" "$HERE/examples/superformula.py" --selftest || fail=1
+
+echo "--- harmonograph self-test: ellipse area, closing, damping, detuning, wasted points, rotary vs lateral, pendulum periods, envelope (examples/harmonograph.py --selftest) ---"
+"$PY" "$HERE/examples/harmonograph.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"
