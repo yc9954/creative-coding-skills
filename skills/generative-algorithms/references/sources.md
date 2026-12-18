@@ -199,6 +199,16 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Apollonian_gasket -- construction from three tangent circles, lines as
+  circles, integral gaskets (-1, 2, 2, 3), (-6, 10, 15, 19), (-6, 11, 14, 15) and their symmetries, the
+  2 sqrt 3 - 3 ratio for D3, dimension about 1.3057, the mod 24 local-global question (page formulas did
+  not render; Python on the page not used; nothing copied).
+- https://en.wikipedia.org/wiki/Soddy_circles (Descartes' theorem) -- curvature sign convention, two
+  solutions for the fourth circle, the complex version for centres and that its sign need not match the
+  curvature sign, lines as zero curvature (formulas did not render; standard forms used; nothing copied).
+- https://arxiv.org/pdf/math/0010298v1 -- Graham, Lagarias, Mallows, Wilks and Yan, "Apollonian circle
+  packings: geometry and group theory I": complex Descartes theorem, swap a4' = 2a1 + 2a2 + 2a3 - a4 and
+  the same for curvature times centre, swap as inversion in the dual circle (nothing copied).
 - https://en.wikipedia.org/wiki/Plotting_algorithms_for_the_Mandelbrot_set -- escape-time loop, smooth
   (continuous) colouring with a large bailout, histogram colouring, distance estimation and the Koebe 1/4
   bound, cardioid and period-2 bulb tests, periodicity checking, border tracing, perturbation for deep

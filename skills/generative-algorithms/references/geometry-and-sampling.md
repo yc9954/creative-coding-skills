@@ -34,7 +34,7 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
   Thousands of attempts; test candidates in vectorised batches.
 - **Growth** variant: spawn circles at radius 0 and grow all of them each frame until they touch
   (good for animation).
-- **Front-chain / Apollonian** packings are exact but more complex.
+- **Front-chain / Apollonian** packings are exact: see "Apollonian gaskets" below (`examples/apollonian.py`).
 - Look: power-law size distribution (few big, many small); put detail (rings, patterns) inside big
   circles only; tiny gaps (2-3 px) read better than touching circles.
 - For > ~5k circles use a spatial grid instead of testing all circles.
@@ -107,6 +107,30 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - Double precision runs out around a view width of 1e-13; deeper zooms need perturbation theory with one
   high-precision reference orbit. For the 3D cousin see the Mandelbulb in the glsl-shaders skill.
 - Example: `examples/escape_time.py` (`--kind julia --c -0.8+0.156j --single out.png --size 1200`, `--selftest`).
+
+## Apollonian gaskets
+
+- Curvature k = 1/r, negative for the circle that encloses the other three; w = k z for centre z.
+  Descartes: (k1 + k2 + k3 + k4)^2 = 2 (k1^2 + k2^2 + k3^2 + k4^2); the same holds for the w's (complex
+  Descartes theorem, Lagarias, Mallows and Wilks).
+- First four circles: place three tangent circles by the triangle of radius sums, then
+  k4 = k1 + k2 + k3 +/- 2 sqrt(k1 k2 + k2 k3 + k3 k1) (minus: the enclosing circle) and
+  w4 = w1 + w2 + w3 +/- 2 sqrt(w1 w2 + w2 w3 + w3 w1), choosing the w sign that makes circle 4 tangent.
+- Everything after that: swap one circle of a quadruple, k' = 2 (k1 + k2 + k3) - k and
+  w' = 2 (w1 + w2 + w3) - w (Graham et al., eq. 3.11). Recurse from the newest circle only; each circle
+  appears once and curvatures grow, so stop at k > kmax. 8259 circles up to k = 2000 for (-1, 2, 2, 3).
+- Integral gaskets: (-1, 2, 2, 3) with the outer circle at 0 gives integer k and Gaussian-integer w for
+  every circle; curvatures fall in 8 classes mod 24 (2, 3, 6, 11, 14, 15, 18, 23; our measurement on
+  166k circles). Other roots from the page: (-6, 10, 15, 19), (-6, 11, 14, 15).
+- Size law: the number of circles with k <= x grows like x^1.3057 (the Hausdorff dimension; fitted
+  1.3061 with N ~ 0.40 x^1.3057 for (-1, 2, 2, 3), and the uncovered area shrinks like x^-0.70; our
+  measurements). Draw with a small gap so tangencies read, and colour by log k.
+- Three equal circles: inner radius = (2 sqrt 3 - 3) of the outer; the gasket is 3-fold symmetric.
+- Group view: the swap of circle i is the inversion in the dual circle through the three tangency
+  points of the other circles (tangency of a and b at (w_a + w_b) / (k_a + k_b)). Random inversions in the
+  four dual circles (never the same one twice) draw the gasket as points; if three tangency points are
+  collinear the dual "circle" is a line (reflection), so use another quadruple.
+- Example: `examples/apollonian.py` (`--curvatures -6 10 15 19 --svg gasket.svg`, `--triple 2 3 5 --single g.png`, `--selftest`).
 
 ## Hyperbolic tilings in the Poincaré disc
 - Model: the open unit disc with metric ds^2 = 4|dz|^2 / (1 - |z|^2)^2. Geodesics are diameters and

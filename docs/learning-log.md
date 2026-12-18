@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Apollonian gaskets
+- Added: `skills/generative-algorithms/examples/apollonian.py` (gaskets from Descartes' theorem: four tangent circles with square roots, then exact swaps k' = 2(k1 + k2 + k3) - k on curvature and curvature times centre; integral gaskets, gaskets from any three tangent circles, the D3 gasket, dual circles and a random-inversion chaos game, SVG export, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; gallery `gallery/generative-algorithms/apollonian.png`.
+- Sources: Wikipedia, Apollonian gasket; Descartes' theorem (Soddy circles); Graham, Lagarias, Mallows, Wilks and Yan, arXiv math/0010298.
+- Checked: 11 self-test checks (real and complex Descartes exact on 8256 quadruples, tangency error 2e-13, integer curvatures and Gaussian-integer w, 8 residues mod 24 over 166k circles, D2 symmetry, growth exponent 1.3061 against dimension 1.3057, covered area 0.99874 at k <= 10000 with the gap shrinking as k^-0.70, no overlaps from k = 1.6, 2.5, 4.1, D3 ratio 2 sqrt 3 - 3 and 3-fold symmetry, swap equals inversion in the dual circle with chaos points on the gasket, deterministic render and SVG). Strip packings with lines as circles and a p5.js version untested.
+- Coverage: new row "Apollonian gaskets".
+
 ## 2026-12-18: Escape-time fractals (Mandelbrot, Julia, Burning Ship, Newton)
 - Added: `skills/generative-algorithms/examples/escape_time.py` (vectorised escape-time iteration with smooth count, distance estimate and histogram colouring, cardioid/bulb and periodicity shortcuts, inverse iteration for Julia boundaries, Burning Ship, damped Newton basins, a 4-panel render and single-image mode); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; gallery `gallery/generative-algorithms/escape_time.png`.
 - Sources: Wikipedia, Plotting algorithms for the Mandelbrot set; Julia set; Wikiwand, Burning Ship fractal; Newton fractal.

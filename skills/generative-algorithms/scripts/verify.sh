@@ -53,6 +53,7 @@ JOBS=(
   "mirror_curves|mirror_curves.py|"
   "ifs_flames|ifs_flames.py|"
   "escape_time|escape_time.py|"
+  "apollonian|apollonian.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -151,6 +152,8 @@ echo "--- IFS and fractal flame self-test: fern maps, Sierpinski, chaos vs deter
 "$PY" "$HERE/examples/ifs_flames.py" --selftest || fail=1
 echo "--- Escape-time fractal self-test: known points, smooth count, distance estimate, interior tests, Julia connectedness, IIM, Burning Ship, Newton basins and cycle, histogram colouring (examples/escape_time.py --selftest) ---"
 "$PY" "$HERE/examples/escape_time.py" --selftest || fail=1
+echo "--- Apollonian gasket self-test: Descartes real and complex, tangency, integral circles, mod 24, D2, growth exponent, area, general triple, D3, inversions, render and SVG (examples/apollonian.py --selftest) ---"
+"$PY" "$HERE/examples/apollonian.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"
