@@ -1,6 +1,6 @@
 ---
 name: physical-computing
-description: Connects creative code to the physical world for installations and shows. Arduino, Teensy, ESP32 and Raspberry Pi sensors and outputs, serial framing (COBS, SLIP, CRC), OSC, MIDI and MIDI files, SMPTE LTC and MIDI timecode for show sync, DMX lighting over Art-Net and sACN (E1.31), addressable LED strips and matrices with FastLED, LED pixel mapping and power budgets, sensor smoothing (EMA, 1-euro filter, hysteresis), Web Serial and WebMIDI in the browser, and running an installation for weeks (systemd autostart, watchdog, kiosk); testing Arduino firmware and XOD visual patches with no board (simavr); planning Teensy Audio Library patches (128-sample blocks, AudioConnection rules, sizing AudioMemory) in a host simulator that also writes the Arduino sketch. Use when the user mentions Arduino, Teensy, Teensy Audio, AudioMemory, XOD, sensor, LED strip, NeoPixel, WS2812, DMX, lighting console, Art-Net, sACN, OSC, MIDI controller, serial port, Raspberry Pi installation, show control, timecode, SMPTE LTC, MIDI timecode (MTC), or Korean terms like 피지컬 컴퓨팅, 아두이노, 라즈베리파이, 센서, LED, 조명, DMX, 인터랙티브 설치, OSC, 미디, 타임코드.
+description: Connects creative code to the physical world for installations and shows. Arduino, Teensy, ESP32 and Raspberry Pi sensors and outputs, serial framing (COBS, SLIP, CRC), OSC, MIDI and MIDI files, SMPTE LTC and MIDI timecode for show sync, DMX lighting over Art-Net and sACN (E1.31), addressable LED strips and matrices with FastLED, LED pixel mapping and power budgets, sensor smoothing (EMA, 1-euro filter, hysteresis), Web Serial and WebMIDI in the browser, and running an installation for weeks (systemd autostart, watchdog, kiosk); testing Arduino firmware and XOD visual patches with no board (simavr); planning Teensy Audio Library patches (128-sample blocks, AudioConnection rules, sizing AudioMemory) in a host simulator that also writes the Arduino sketch; Makey Makey style touch-to-key boards (high-resistance inputs, moving-window averaging, the 18-key map and settings.h thresholds). Use when the user mentions Arduino, Teensy, Teensy Audio, AudioMemory, XOD, Makey Makey, banana piano, conductive touch, sensor, LED strip, NeoPixel, WS2812, DMX, lighting console, Art-Net, sACN, OSC, MIDI controller, serial port, Raspberry Pi installation, show control, timecode, SMPTE LTC, MIDI timecode (MTC), or Korean terms like 피지컬 컴퓨팅, 아두이노, 라즈베리파이, 센서, LED, 조명, DMX, 인터랙티브 설치, OSC, 미디, 타임코드.
 ---
 
 # Physical computing
@@ -89,7 +89,20 @@ gamma table, power budget. Copy it into a project as is.
   signal order (inputs, synths, effects, mixers, outputs); a cord into an earlier object is the way to make a
   feedback loop and costs one block of delay.
 
+- **Makey Makey style touch keys**: `examples/makey_style/makeymodel.py` models the board: 18 high-resistance
+  pull-up inputs, each sampled every loop into a moving window, a key down when the share of low samples goes
+  above bias+offset percent (settings.h defaults 55 and 5, so 60%) and up below bias-offset (50%), the stock
+  keyCodes map (front: arrows, space, click; D5..D0 = w a s d f g; A5..A2 mouse moves, A1/A0 clicks) and a
+  mouse ramp from 4 to 10 px every 35 loops. Use it to pick settings before reflashing (Arduino IDE plus the
+  MaKey MaKey board add-on, keyCodes must keep exactly 18 values), or to test a piece that listens for the
+  keys without the board. In a sketch, a Makey Makey is only a keyboard: listen for key down and key up, not
+  for typed characters, and expect auto-repeat while a key is held.
+
 ## Gotchas
+- Makey Makey: the inputs are high-impedance, so a weak contact (a long wet string, a light fingertip) sits
+  near the threshold and picks up mains hum. In our model a moving window that spans whole mains cycles
+  (40 loops at 1 kHz for 50 Hz) gives one clean press, while a 32-loop window chatters 25 times and no
+  window 98 times. Raise SWITCH_THRESHOLD_OFFSET_PERC for noisy rooms, and keep the loop to the board's ground short and dry.
 - Teensy Audio: an input takes one cord, so a second `AudioConnection` into the same input silently replaces
   the first; join signals with a mixer. A cord to an earlier-created object arrives one block (128 samples)
   late, so creation order is latency: the same 3-cord chain measured 0, 128 or 384 samples in the simulator.
@@ -124,7 +137,7 @@ gamma table, power budget. Copy it into a project as is.
 - references/installation-ops.md: autostart, watchdog, kiosk, fail-safe, logging.
 - examples/: `osc_loopback.py`, `dmx_packets.py`, `serial_framing.py`, `midi_file.py`, `led_mapping.py`,
   `sensor_smoothing.py`, `serial_reader.py`, `arduino_framing_check.py`, `puck_adverts.py`,
-  `phidgets_to_osc.py`, `gpiod_button_led.py`, `gpiozero_mock_rig.py`, `timecode_sync.py`, `teensy_audio/teensy_audio_sim.py`
+  `phidgets_to_osc.py`, `gpiod_button_led.py`, `gpiozero_mock_rig.py`, `timecode_sync.py`, `teensy_audio/teensy_audio_sim.py`, `makey_style/makeymodel.py`
   (with `timecode/ltc_ref.c`, a small libltc wrapper compiled on the fly).
 - puck/: `sensor_beacon.js` (Espruino script for Puck.js).
 - arduino/: `sensor_to_serial/`, `serial_to_leds/` sketches and `host_test.cpp`; `sim/` runs a sketch on a
@@ -207,6 +220,14 @@ Verified headlessly by `scripts/verify.sh` (no hardware attached):
   `g++ -fsyntax-only` against a stand-in header; the demo renders the same twice, and three separate runs gave
   the same PNG. Render: `gallery/physical-computing/teensy_audio_patch.png`. The object maths (mixer, amp,
   envelope, delay storage) and the reference counting are this file's own model, not PJRC's code.
+- Makey Makey style model (2026-12-18), 14 checks in `makey_style/makeymodel.py --selftest`: the keymap has
+  18 entries with the documented defaults, 17 or 19 values are rejected, bias 0/100 and offset 0/50 are
+  rejected, default thresholds are 60%/50%, untouched noisy lines give no events in 2 s, a 1 s banana touch
+  gives one SPACE press and one release with the press within 40 ms, a weak 15 Mohm contact chatters 98
+  times with no window and 25 times with a 32-loop window but presses once with the 40-loop window, a higher
+  bias presses later and releases earlier, MOUSE_RIGHT ramps 4 to 10 px per update, a w+d chord both press,
+  and the render is the same twice. Render: `gallery/physical-computing/makey_touch_keys.png`. The window
+  length, pull-up value, noise and ramp formula are our reading, not the firmware's source.
 
 Untested: the .ino sketches on real boards (uploading, real ADC noise, USB-serial timing), `serial_to_leds.ino`
 (FastLED is not packaged in apt here, so it was not compiled), FastLED output, real serial
@@ -216,4 +237,5 @@ sound card or console (analog level, cable, sample clock drift), MTC jitter on a
 non-drop LTC against libltc (only 25 and 29.97 DF were cross-checked), user bits and dates, MIDI Show Control
 and MMC, the generated Teensy Audio sketch compiled against the real Audio library or run on a Teensy (no
 Teensy core or board here), the real library's object behaviour (envelope stages, delay memory use, mixer
-rounding) and its exact sample rate, and the Audio System Design Tool's export.
+rounding) and its exact sample rate, the Audio System Design Tool's export, and a real Makey Makey (its
+firmware's own buffer length and filter, real skin and fruit resistance, the HID timing on a computer).

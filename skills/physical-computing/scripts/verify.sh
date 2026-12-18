@@ -44,6 +44,9 @@ echo "== timecode_sync (SMPTE LTC encode/decode, drop-frame, MTC quarter frames;
 python3 examples/timecode_sync.py --out "$OUT/timecode_sync.png"; python3 "$ROOT/scripts/check_image.py" "$OUT/timecode_sync.png"
 echo "== teensy_audio_sim (Teensy Audio Library style 128-sample block engine: cords, fan-out/fan-in, AudioMemory sizing, sketch export)"
 python3 examples/teensy_audio/teensy_audio_sim.py --selftest --out "$OUT/teensy_audio_patch.png"; python3 "$ROOT/scripts/check_image.py" "$OUT/teensy_audio_patch.png"
+echo "== makey_style (Makey Makey style high-resistance inputs: moving-window average, settings.h thresholds, 18-key map, mouse ramp)"
+python3 examples/makey_style/makeymodel.py --selftest --out "$OUT/makey_touch_keys.png" | tee /tmp/pc_makey.log
+grep -q '^14/14 checks passed' /tmp/pc_makey.log; python3 "$ROOT/scripts/check_image.py" "$OUT/makey_touch_keys.png"
 echo "SKIPPED Puck.js, Phidgets and BeagleBone hardware runs (no BLE adapter, Phidget or GPIO chip here)"
 echo "== sensor_to_serial.ino on a simulated Uno (avr-gcc + Arduino core + simavr; frames checked)"
 if command -v avr-gcc >/dev/null && [ -f /usr/share/arduino/Arduino.mk ] && [ -f /usr/include/simavr/sim_avr.h ]; then

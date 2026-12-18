@@ -147,7 +147,8 @@ with onsets checked against the schedule (`lcl-sound.mjs`; its own samples and b
 | Raspberry Pi | physical-computing | partial (systemd unit, serial reader self-test; gpiozero devices run on its MockFactory with pulse, button bounce/hold, HC-SR04 source chain and servo duty checked from recorded pin changes; no real Pi, lgpio or pigpio) |
 | Teensy | physical-computing | partial (Teensy Audio Library block scheduling, cord rules and AudioMemory sizing simulated on the host, sketch export syntax-checked; no Teensy core or board) |
 | Puck.js, BeagleBoard, Phidgets | physical-computing | partial (Puck.js beacon run against an Espruino stand-in and decoded; Phidgets and libgpiod examples self-tested without hardware) |
-| Makey Makey, Leap Motion | physical-computing, computer-vision-input | reference |
+| Makey Makey | physical-computing | partial (touch-to-key model: moving-window average with settings.h press/release thresholds, 18-key default map, mouse ramp, 14 checks; the real board and firmware untested) |
+| Leap Motion | physical-computing, computer-vision-input | reference |
 | AxiDraw | plotter-svg | verified (plot-ready SVG checks) |
 | Lightform | projection-mapping | partial (own scan -> projector image -> magic wand -> Canny edge pipeline verified on a simulated rig; Lightform hardware and Creator untested, company closed 2022) |
 | OSC, MIDI files, Art-Net, sACN, COBS, SLIP | physical-computing | verified (loopback and cross-checks) |

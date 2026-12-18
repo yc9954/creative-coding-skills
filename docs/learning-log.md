@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Makey Makey touch-to-key model
+- Added: `skills/physical-computing/examples/makey_style/makeymodel.py` (18 high-resistance pull-up inputs with mains hum and hiss, a moving window per input, press above bias+offset and release below bias-offset as settings.h describes, the stock keyCodes map, mouse ramp every 35 loops); SKILL.md usage, gotcha and verification; `references/hardware.md` row; a step in `scripts/verify.sh`; `gallery/physical-computing/makey_touch_keys.png`.
+- Sources: SparkFun MaKey MaKey Advanced Guide (programming page), the sparkfun/MaKeyMaKey README, Wikipedia on Makey Makey.
+- Checked: `--selftest` 14/14. Defaults give 60%/50% thresholds; a 1 s banana touch is one press and one release within 40 ms; a weak 15 Mohm contact gives 98 presses with no window, 25 with a 32-loop window and 1 with a 40-loop window (two 50 Hz cycles at 1 kHz); a higher bias presses later and releases earlier; the mouse ramps 4 to 10 px. Our reading: the bit-per-sample window, its length, the pull-up value and noise, the ramp formula. A real board untested.
+- Coverage: Makey Makey reference -> partial (Leap Motion stays reference).
+
 ## 2026-12-17: Notch JavaScript node and exposed parameters as a Python model
 - Added: `skills/visual-programming-and-av-tools/examples/notch_style/notchscript.py` (Document / Layer / Node with keyframes and modifiers, a JavaScript-node runtime with Init / Update / OnKeyPress and UpdateContext, SetFloat vs SetEnvelopeValue, an Exposed node with Unique IDs, Read Only, DMX offset and 16-bit channels, CSV export); SKILL.md gotchas, usage and verification; `references/tools.md` row; a step in `scripts/verify.sh`; `gallery/visual-programming-and-av-tools/notch_style_exposed.png`.
 - Sources: Notch manual pages on the anatomy of a JS script, UpdateContext, manipulating the scene with JS, SetEnvelopeValue, Exposed Parameters, Expose To Block and Notch Blocks.

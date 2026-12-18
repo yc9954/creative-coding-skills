@@ -60,3 +60,13 @@ names in hardware.md. Check the datasheet of the exact part.
   allocate (old contents, may return NULL), release every block, NULL input as silence.
 - https://pjrc.com/teensy/td_libs_Audio.html — 16-bit 44.1 kHz audio, the Audio System Design Tool exports
   Arduino code. No library code was read or copied; the simulator is our own.
+- https://learn.sparkfun.com/tutorials/makey-makey-advanced-guide/programming-the-makey-makey — the 18-value
+  keyCodes array and its default map (front arrows, space, click; D5..D0 = w a s d f g; A5..A2 mouse moves,
+  A1/A0 clicks), settings.h (SWITCH_THRESHOLD_OFFSET_PERC 5, SWITCH_THRESHOLD_CENTER_BIAS 55 with what raising
+  or lowering it does, MOUSE_MOTION_UPDATE_INTERVAL 35, PIXELS_PER_MOUSE_STEP 4, MOUSE_RAMP_SCALE 150,
+  MOUSE_MAX_PIXELS 10) and reflashing with the MaKey MaKey Arduino add-on. The full-guide page did not load.
+- https://github.com/sparkfun/MaKeyMaKey — README: high-resistance switching picks up noise, so a moving
+  window averager lowpasses it; ATmega32u4 as USB HID; code described as beerware, hardware CC BY-SA 4.0;
+  archived. No firmware code was read or copied; `examples/makey_style/makeymodel.py` is our own.
+- https://en.wikipedia.org/wiki/Makey_Makey — origin (Jay Silver and Eric Rosenbaum, MIT Media Lab Lifelong
+  Kindergarten), 32U4 with a pull-up resistor array sensing low voltages, keyboard/mouse over USB HID.
