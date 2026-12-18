@@ -138,3 +138,9 @@ Synth source code was read or copied.
   pairing by AP + PD, example tilings and angles, parquet deformations, the rosette transform formula.
 - https://cs.uwaterloo.ca/~csk/other/starpatterns/ -- Kaplan's Islamic star patterns page: template tiling ->
   motifs -> erase the tiling; Taprats no longer developed. No code licence stated; nothing copied.
+- https://arxiv.org/pdf/cond-mat/0301481 -- Meester, Redig and Znamenski, The Abelian sandpile; a
+  mathematical introduction: toppling matrix, abelian property, recurrent configurations, the group
+  Z^V / Delta Z^V of order det(Delta), Dhar's burning test. No code taken.
+- https://www.math.ucdavis.edu/~anne/SQ2014/thematic_tutorials/sandpile.html -- Sage sandpile tutorial:
+  stabilisation, recurrent = stab(c_max + a), burning configuration, sandpile group order = spanning
+  trees, identity is usually not zero. No licence stated on the part read; nothing copied.

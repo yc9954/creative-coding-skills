@@ -178,3 +178,21 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - Large tiles (dodecagons) can be refined with Kaplan's rosette transform,
   r' = r (cos(pi/n) - sin(pi/n) tan(pi (n - 2)/(4n))), or a second inference pass (untested here).
 - Example: `examples/islamic_star.py` (`--selftest`; `--seed` shifts the gold hue).
+
+## Abelian sandpiles (chip-firing)
+
+- Rule: a cell with h >= 4 grains topples, h -= 4 and each of the 4 neighbours gets 1; grains pushed off
+  the grid go to a sink. Repeat until every cell is 0..3. Colour by height (4 colours) for the classic look.
+- Abelian property: the final grid and the odometer (topplings per cell) don't depend on order, so in
+  numpy do `t = h >> 2; h -= 4*t; h[1:] += t[:-1]; ...` until t is all zero. final = start - L @ odometer.
+- One-cell pile: N grains on the centre. The diameter grows like sqrt(N) (2^16 grains: about 190 cells),
+  the result has the grid's fourfold mirror symmetry, and doubling N keeps nested patches.
+- Recurrent configurations are the ones a randomly fed pile keeps visiting; they form the sandpile
+  group, of order det(reduced Laplacian) = number of spanning trees. Burning test: add the number of
+  sink edges per cell (2 at corners, 1 on sides) and stabilise; recurrent iff it comes back, each cell
+  firing once.
+- Identity of an n x m grid: e = stab(6 - stab(6 everywhere)). Inverse of recurrent c: stab(e + Z - c)
+  with Z = 6 - stab(6). The identity images of rectangles are the famous fractal squares.
+- Feeding grains at random gives avalanches of every size (self-organised criticality); on a 48x48 grid
+  56% of grains topple nothing and the largest avalanche ran over 5000 topplings.
+- Example: `examples/sandpile.py` (`--selftest`; `--seed` changes the driven panel).

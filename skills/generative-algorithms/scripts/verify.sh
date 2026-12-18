@@ -43,6 +43,7 @@ JOBS=(
   "harmonograph|harmonograph.py|"
   "string_art|string_art.py|"
   "islamic_star|islamic_star.py|"
+  "sandpile|sandpile.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -118,6 +119,9 @@ echo "--- string art self-test: chords, rasterising, clamped overlap, least squa
 
 echo "--- Islamic star pattern self-test: tilings, star tips, contact angle, Kaplan angles, strands, nodes, symmetry, interlacing, parquet deformation (examples/islamic_star.py --selftest) ---"
 "$PY" "$HERE/examples/islamic_star.py" --selftest || fail=1
+
+echo "--- Abelian sandpile self-test: abelian property, odometer, recurrent count = det, burning test, identity, inverses, symmetry, density, driven pile, burning vector (examples/sandpile.py --selftest) ---"
+"$PY" "$HERE/examples/sandpile.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Abelian sandpiles (chip-firing)
+- Added: `skills/generative-algorithms/examples/sandpile.py` (batch toppling with numpy, odometer, Dhar's burning test, sandpile group identity and inverses, one-cell fractal pile, random driving and avalanches); a Pick-the-job row, gotcha and changelog entry in SKILL.md; a section in references/geometry-and-sampling.md; `gallery/generative-algorithms/sandpile.png`.
+- Sources: Meester, Redig and Znamenski, The Abelian sandpile; a mathematical introduction (arXiv cond-mat/0301481); the Sage sandpile tutorial (math.ucdavis.edu).
+- Checked: `--selftest` 11/11. Three random serial orders give the batch result and odometer; final = start - L @ odometer; recurrent counts 192 (2x2) and 2415 (2x3) equal det of the reduced Laplacian; burning test equals 'reachable from the full pile'; the 20x30 identity acts as zero and 5 inverses check out; one-cell piles are D4 symmetric with diameter ~ N^0.48; a pile of 2^14 keeps every grain at 2.20 per cell inside its outline; a driven 48x48 pile ends recurrent at mean height 2.106 with avalanches up to 5381 topplings.
+- Coverage: new verified row (no mention before). Untested: hexagonal or torus graphs, GPU version.
+
 ## 2026-12-18: Islamic star patterns (Hankin's polygons-in-contact method)
 - Added: `skills/generative-algorithms/examples/islamic_star.py` (four regular tilings, rays at the contact angle from every edge midpoint, Kaplan's greedy pairing, strands, over-under interlacing as a parity problem, parquet deformation); a Pick-the-job row, gotcha and changelog in SKILL.md; a section in `references/geometry-and-sampling.md`; self-test and render in `scripts/verify.sh`.
 - Sources: Kaplan, Islamic star patterns from polygons in contact (GI 2005); Kaplan's star patterns page.
