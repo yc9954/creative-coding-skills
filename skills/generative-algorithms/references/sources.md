@@ -102,3 +102,14 @@ Synth source code was read or copied.
 - https://blog.wolfram.com/2008/05/02/making-photo-mosaics/ -- Wolfram blog, Making Photo Mosaics: nearest
   mean RGB matching, removing used tiles from the pool, fill order by distance from mid-brightness, pair
   swaps, and the optimum of the full assignment problem. Read only; no code copied.
+- https://thecodingtrain.com/challenges/130-drawing-with-fourier-transform-and-epicycles -- The Coding Train
+  challenge #130 page: DFT in JavaScript, amplitude/frequency/phase per circle, epicycles drawn in order of
+  amplitude, a user-drawn path, x/y and complex versions. Outline only; our code is written independently.
+- https://3blue1brown.com/lessons/fourier-series -- 3Blue1Brown, "But what is a Fourier series?": arms
+  e^{n 2 pi i t} for n over negative and positive integers, c_n as the average of f(t) e^{-n 2 pi i t},
+  c_0 as the drawing's centre of mass, 101 arms (n = -50..50) in the example.
+- https://en.wikipedia.org/wiki/Gibbs_phenomenon -- Gibbs phenomenon: overshoot about 9% of the jump that
+  does not shrink as terms are added; Fejér and sigma approximation reduce it. Peak value computed here.
+- https://en.wikipedia.org/wiki/Hypotrochoid -- Hypotrochoid: circle r rolling inside R, pen at d; d = r is
+  a hypocycloid, R = 2r an ellipse; the Spirograph draws these. The formula used is the standard one,
+  checked numerically in the self-test.

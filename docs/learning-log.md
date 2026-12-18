@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Fourier epicycles (drawing with circles) and spirographs
+- Added: `skills/generative-algorithms/examples/fourier_epicycles.py` (naive DFT of a closed path z = x + iy, arms with signed frequency drawn largest first, arc-length resampling of a mouse-like path, square-wave Gibbs ringing with Lanczos sigma, x/y real DFTs vs one complex DFT, spirographs as two arms); a Pick-the-job row, gotcha and changelog in SKILL.md; a section in `references/geometry-and-sampling.md`; self-test and render wired into `scripts/verify.sh`.
+- Sources: The Coding Train challenge #130 page, 3Blue1Brown's Fourier series lesson, Wikipedia on the Gibbs phenomenon and on hypotrochoids.
+- Checked: `--selftest` 12/12. DFT = FFT / N to 2.3e-15; all arms redraw the samples; unsigned frequencies 0.297 off the star between samples vs 0.006 signed; Parseval gap 2.2e-16 and largest-first wins at every K; move/turn/restart/reverse rules exact; x/y DFTs use 254 arms vs 128; arc-length resampling 0.048 -> 0.026 with 16 arms, pen speed spread 3.38 -> 1.17; square-wave peak 1.1790 at 25/100/400 terms = (2/pi) Si(pi), sigma 1.0237; spirographs close after q turns and a 7/3 one has exactly two DFT arms (+3, -4); R = 2r is an ellipse.
+- Coverage: new verified row for Fourier epicycles and spirographs (both had almost no mention before). Untested: a p5.js/canvas version with live mouse input, epitrochoids, harmonographs.
+
 ## 2026-12-18: First-order Ambisonics and VBAP for speaker rings, domes and 360 video
 - Added: `skills/xr-and-spatial/examples/ambisonics.py` (AmbiX ACN/SN3D encoding, FuMa conversion, yaw rotation, basic and max-rE sampling decoders for a horizontal ring, Gerzon rV/rE, 2-D VBAP, a 4-channel 48 kHz WAV round trip and a decoded 8-speaker render); quick start, workflow, core pattern, gotcha and verification in SKILL.md; an Ambisonics section in `references/stereo-360-dome.md`; step 5b in `scripts/verify.sh`; `gallery/xr-and-spatial/ambisonics.png`.
 - Sources: Zotter & Frank, Ambisonics ch. 4; Wikipedia's Ambisonic data exchange formats; YouTube's spatial audio help page; Pulkki's VBAP dissertation.

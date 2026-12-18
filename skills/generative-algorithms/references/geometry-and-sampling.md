@@ -83,3 +83,28 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - Use your own photos by centre-cropping to squares and resizing to the tile size; a pool with few colours
   near the target needs more correction.
 - Example: `examples/photomosaic.py` (`--selftest`, `--target pic.jpg --tiles-dir folder/ --cols 40`).
+
+## Fourier epicycles (drawing with circles) and spirographs
+- A closed path sampled at N points is a list of complex numbers z_n = x_n + i y_n. The DFT
+  c_k = (1/N) sum_n z_n e^{-2 pi i k n / N} gives one arm per k: radius |c_k|, start angle arg c_k, and
+  f_k turns per loop, z(t) = sum_k c_k e^{i f_k t}. Chain the arms tip to tail; the last tip is the pen.
+- Use the signed frequency f_k = k for k <= N/2 and k - N above. Unsigned k still hits every sample but
+  whirls between them (3Blue1Brown indexes the arms ..., -2, -1, 0, 1, 2, ...).
+- c_0 does not turn: it is the drawing's centre of mass. Moving the drawing changes only c_0, turning it
+  multiplies every c_k by e^{i theta}, starting elsewhere multiplies c_k by e^{2 pi i k m / N} (radii
+  stay), and drawing it backwards swaps c_k with c_{-k}.
+- Draw largest arm first (Coding Train #130 sorts by amplitude). Keeping the K largest arms is also the
+  best K-arm fit at the samples: the mean squared error equals the dropped sum of |c_k|^2 (Parseval).
+- Resample a mouse drawing by arc length before the DFT. Each sample counts as equal time, so where the
+  hand slowed the pen would crawl and elsewhere race, and a few arms cut the fast stretches.
+- Corners ring: a jump in the path overshoots by about 9% of the jump whatever K is (Gibbs; the peak of
+  a square wave's partial sums tends to (2/pi) Si(pi) = 1.1790). Multiply arm k by
+  sinc(f_k / (K_max + 1)) (Lanczos sigma) to damp it to ~2%.
+- Separate DFTs of x and y (real signals; the challenge's first version) work too, but their
+  coefficients come in conjugate pairs, so they take 2N arms for what N complex arms draw.
+- Animation: advance t by 2 pi / N per frame and the path is redrawn once every N frames.
+- Spirograph (hypotrochoid: wheel r inside ring R, pen at d from the wheel's centre):
+  z = (R - r) e^{i theta} + d e^{-i (R - r) theta / r}, i.e. exactly two arms. With R/r = p/q in lowest
+  terms it closes after q turns; sampled over that, its DFT has arms only at +q and -(p - q). R = 2r gives
+  an ellipse with semi-axes r + d and r - d; d = r gives a hypocycloid with cusps.
+- Example: `examples/fourier_epicycles.py` (`--selftest`, `--seed` picks the spirograph wheels).

@@ -1,6 +1,6 @@
 ---
 name: generative-algorithms
-description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, Physarum slime-mould transport networks, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, seamless SVG concrete-art pattern tiles (Konstrukt-style CLI), cellular automata (Game of Life, cyclic, elementary), hydraulic erosion of terrain heightmaps, particle life (Clusters, attraction matrix), Chladni figures (sand on vibrating plates, cymatics), hyperbolic tilings (Poincaré disc, {p,q}, Escher Circle Limit style), photomosaics (image mosaics from a tile pool, no-repeat optimal assignment), Lenia continuous cellular automata (smooth Life, gliders/solitons), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), Structure Synth / EisenScript 3D rule grammars, cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 24 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
+description: Algorithm toolbox for generative art in any medium (Python/numpy, p5.js, three.js, canvas, shaders, plotters). Use when asked to make generative or procedural visuals, "generative art", "creative coding", 제너러티브 아트, 알고리즘 아트, or when a request names noise, Perlin/simplex noise, fBm, domain warping, flow fields, particles, boids/flocking, Physarum slime-mould transport networks, L-systems, reaction diffusion (Gray-Scott), DLA, Voronoi/Delaunay, Lloyd relaxation, Poisson-disc sampling, circle packing, Truchet tiles, seamless SVG concrete-art pattern tiles (Konstrukt-style CLI), cellular automata (Game of Life, cyclic, elementary), hydraulic erosion of terrain heightmaps, particle life (Clusters, attraction matrix), Chladni figures (sand on vibrating plates, cymatics), Fourier epicycles (drawing any closed path with rotating circles, DFT of a drawing, Coding Train / 3Blue1Brown style), spirographs (hypotrochoids), hyperbolic tilings (Poincaré disc, {p,q}, Escher Circle Limit style), photomosaics (image mosaics from a tile pool, no-repeat optimal assignment), Lenia continuous cellular automata (smooth Life, gliders/solitons), differential growth, wave function collapse (WFC), space colonization trees, strange attractors (Clifford, De Jong), Structure Synth / EisenScript 3D rule grammars, cosine palettes, OKLab colour, or "make it look good" composition. Gives concise explanations, parameter presets, pitfalls, 25 runnable headless Python examples (numpy + Pillow -> PNG) and tested vanilla JavaScript versions of the core algorithms.
 ---
 
 # Generative algorithms
@@ -48,6 +48,7 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
 | eroded mountains, gullies, alluvial fans on a heightmap | droplet hydraulic erosion (Beyer): bilinear gradient, inertia, capacity = max(-dh, min slope) x speed x water x 8, erode with a radius brush, deposit bilinearly | inertia 0.3, capacity 8, erosion 0.7, deposition 0.3, evaporation 0.02, radius 2-3, ttl 32, ~1 droplet per cell | `hydraulic_erosion.py` |
 | cell-like clusters that chase, orbit, divide ("particle life", Ventrella's Clusters) | typed particles, species x species matrix M (not symmetric), force r/beta - 1 below beta then a tent of height M[a][b] out to rmax, velocity half-life | 4-8 species, M uniform in [-1, 1], beta 0.3, rmax ~0.1 of world, half-life 0.04, dt 0.01, 500-2000 particles | `particle_life.py` |
 | Chladni / cymatics figures, sand on a vibrating plate | nodal lines of a mode: square `cos(n pi x)cos(m pi y) -/+ cos(m pi x)cos(n pi y)`, disc `J_n(z_nk r) cos(n theta)`; grains random-walk with step ~ local amplitude | n != m (n = m is blank), n, m 1-9, sign, 20k-60k grains, 150-300 steps | `chladni.py` |
+| draw any closed shape or signature with rotating circles (epicycles), spirographs | resample the path evenly by arc length, DFT of z = x + iy, arm k: radius \|c_k\|, start angle arg c_k, k turns per loop with signed k (k - N above N/2); chain largest first; a spirograph is two arms (R - r, 1) and (d, -(R - r)/r) | N 128-512 samples, keep 20-100 arms, dt = 2pi/N per frame; spirograph R/r = p/q closes after q turns | `fourier_epicycles.py` |
 | hyperbolic tiling, Escher Circle Limit look, {p,q} in a disc | fold each pixel into one triangle by reflections: two straight mirrors (angles 0 and pi/p) and one geodesic circle orthogonal to the unit circle; count the reflections for colour | p, q with (p-2)(q-2) > 4, Mobius pan | `hyperbolic_tiling.py` |
 | photomosaic, picture made of pictures | signature per tile and per cell (k x k mean colours), cost = squared distance, then nearest (repeats), greedy or optimal no-repeat assignment, then shift-and-scale colour fix | k (1 = mean colour, 3 keeps shape), pool size vs cell count, correction 0.3-0.7 | `photomosaic.py` |
 | brain coral, folded lines | differential growth | R > maxEdge, growth rate, speed clamp | `differential_growth.py` |
@@ -94,6 +95,11 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
   everywhere); let grains walk with step ~ |u| and they find the lines: mean |u| at the grains 0.298 ->
   0.025 in 150 steps. Low-amplitude areas that are not lines (disc centre for n >= 1, near the rim) also
   collect grains slowly, as in real plates. (n, m) = (m, n) up to sign, and n = m is blank.
+- Fourier epicycles: use the signed frequency (k - N for k > N/2). With k = 0..N-1 the arms still hit
+  every sample but whirl in between (0.297 vs 0.006 off a unit star at the midpoints). Resample the
+  mouse path by arc length first: with 16 arms the bunched raw samples miss the drawn line by 0.048 vs
+  0.026, and the pen's speed varies 3.4x vs 1.2x. Corners ring at 8.9% of the jump however many arms you
+  keep (Gibbs); Lanczos sigma factors bring it to ~2%. Separate x and y DFTs need twice the arms.
 - Hyperbolic tilings: {p,q} needs (p-2)(q-2) > 4 ({4,4}, {6,3} are flat, {5,3} is spherical). Build tiles per pixel by folding into the fundamental triangle, not by drawing polygons outward: the tile count grows exponentially (each {7,3} layer is about 2.6x the last). Anti-alias edges by the distance to the mirror times the conformal factor (1-|z|^2)/2, or the rim turns to noise. Colour by the fold's inversion count is decorative, not a proper tile colouring: one tile can show two colours.
 - Photomosaics: mean-colour nearest matching collapses onto a few tiles (394 of 432 cells were repeats in the self-test), giving flat bands; forbid repeats and solve the assignment (Hungarian), not greedy, which cost 36% more here. A no-repeat mosaic needs more tiles than cells, and a pool whose colours miss the target's needs colour correction; full correction turns every tile into a tinted copy, so stop around 0.5-0.7.
 - Noise ranges differ between libraries ([0,1] in p5 `noise()`, ~[-1,1] here); check before mapping.
@@ -102,7 +108,7 @@ Requirements: python3, numpy, Pillow (no scipy). Node (optional) for `scripts/te
 - `references/noise-and-fields.md` -- noise types, fBm, domain warping, flow fields, curl noise, hydraulic erosion of terrain, Chladni figures.
 - `references/agents-and-growth.md` -- particles/forces, particle life (Clusters), boids, Physarum, DLA, differential growth, space colonization, L-systems.
 - `references/grids-and-patterns.md` -- reaction-diffusion presets table, CA rules, Lenia, Truchet/tilings, seamless pattern tiles (Konstrukt), WFC.
-- `references/geometry-and-sampling.md` -- Poisson-disc, Voronoi/Delaunay/Lloyd, circle packing, attractor sets, hyperbolic {p,q} tilings, photomosaics.
+- `references/geometry-and-sampling.md` -- Poisson-disc, Voronoi/Delaunay/Lloyd, circle packing, attractor sets, hyperbolic {p,q} tilings, photomosaics, Fourier epicycles and spirographs.
 - `references/color-and-composition.md` -- cosine palettes, OKLab, curated palettes, composition heuristics.
 - `references/grammars.md` -- EisenScript / Structure Synth rule grammar: syntax, semantics, recipes, OBJ export.
 - `references/js-snippets.md` -- vanilla JS for all core algorithms (p5.js / three.js / canvas / Node).
@@ -184,6 +190,20 @@ Run here (Linux, Python 3.13, numpy 2.5, Pillow 13, Node 22) on 2026-12-12:
   with more steps; seeds repeat. The 12-tile render takes about 9 s and is identical on two runs; `--n 3
   --m 7 --sign +` was run. A real plate obeys the biharmonic equation; this is the membrane model.
   Untested: biharmonic (true plate) modes, free circular plates, audio-driven or GPU versions.
+- 2026-12-18: `examples/fourier_epicycles.py` (drawing with circles: DFT of a closed path, arms by signed
+  frequency drawn largest first, arc-length resampling, Gibbs ringing with Lanczos sigma, spirographs as
+  two arms; written from the Coding Train #130 outline and 3Blue1Brown's Fourier series lesson) added;
+  `--selftest` passes 12 checks in about 2 s: the naive DFT equals numpy's FFT / N (2.3e-15); all N arms
+  redraw the samples and t = 2pi closes the loop; unsigned frequencies also hit every sample but stray
+  0.297 between them vs 0.006 signed; c_0 is the centroid, the truncation error equals the dropped energy
+  (Parseval, 2.2e-16) and largest-first beats lowest-frequency-first for every K; moving the drawing
+  changes only c_0, turning it rotates every phase, a new start point is a phase ramp and reversing maps
+  k to -k; separate x/y DFTs redraw the path with conjugate pairs (254 vs 128 arms); arc-length
+  resampling 0.048 -> 0.026 off the drawn line with 16 arms; the square-wave peak stays 1.1790 = (2/pi)
+  Si(pi) at 25/100/400 terms, the first peak sits at pi/(M + 1), sigma 1.0237; spirographs 5/3, 7/2, 8/3
+  equal two arms and close after q turns, the DFT of a sampled 7/3 one finds exactly +3 and -4, and
+  R = 2r is an ellipse r + d by r - d. The 3-panel render is identical on two runs. Untested: a p5.js or
+  canvas version, live mouse input, epitrochoids (wheel outside the ring), harmonographs.
 - 2026-12-17: `examples/hyperbolic_tiling.py` (regular {p,q} tilings in the Poincaré disc by folding
   into the fundamental triangle, written from the hypertiling paper's disc model and edge-reflection
   constant) added; `--selftest` passes 10 checks in about 0.5 s: only (p-2)(q-2) > 4 is accepted; the

@@ -38,6 +38,7 @@ JOBS=(
   "chladni|chladni.py|"
   "hyperbolic_tiling|hyperbolic_tiling.py|"
   "photomosaic|photomosaic.py|"
+  "fourier_epicycles|fourier_epicycles.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -98,6 +99,9 @@ echo "--- hyperbolic tiling self-test: {p,q} condition, mirror circle, vertex an
 
 echo "--- photomosaic self-test: cost, signatures, optimal assignment vs brute force, no-repeat matching, swap stability, shape signature, shift-and-scale colour, correction, likeness, render (examples/photomosaic.py --selftest) ---"
 "$PY" "$HERE/examples/photomosaic.py" --selftest || fail=1
+
+echo "--- Fourier epicycles self-test: DFT vs FFT, redraw, signed frequency, Parseval, moves, x/y DFTs, arc-length resampling, Gibbs, spirographs (examples/fourier_epicycles.py --selftest) ---"
+"$PY" "$HERE/examples/fourier_epicycles.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"
