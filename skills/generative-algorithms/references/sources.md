@@ -113,3 +113,11 @@ Synth source code was read or copied.
 - https://en.wikipedia.org/wiki/Hypotrochoid -- Hypotrochoid: circle r rolling inside R, pen at d; d = r is
   a hypocycloid, R = 2r an ellipse; the Spirograph draws these. The formula used is the standard one,
   checked numerically in the self-test.
+- https://paulbourke.net/geometry/supershape/ -- Paul Bourke, Supershapes (Superformula): the formula (from
+  his Eval code), the 3D spherical product, parameter families (pinched, bloated, starfish, polygons), and
+  rational m closing (m = 7/6 needs 0..12pi). No licence stated for the code; ours is written independently.
+- https://en.wikipedia.org/wiki/Superformula -- Superformula: Gielis 2003 (Am. J. Botany 90(3)), a
+  generalisation of the superellipse, and the 3D spherical product with latitude/longitude ranges.
+- https://en.wikipedia.org/wiki/Superellipse -- Superellipse: |x/a|^n + |y/b|^n = 1, n = 1 rhombus, n = 2/3
+  astroid, n = 4 squircle, Piet Hein's n = 2.5 with a/b = 6/5. The gamma-function area is checked here by
+  integration.

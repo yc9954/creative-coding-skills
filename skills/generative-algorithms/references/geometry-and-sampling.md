@@ -108,3 +108,21 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
   terms it closes after q turns; sampled over that, its DFT has arms only at +q and -(p - q). R = 2r gives
   an ellipse with semi-axes r + d and r - d; d = r gives a hypocycloid with cusps.
 - Example: `examples/fourier_epicycles.py` (`--selftest`, `--seed` picks the spirograph wheels).
+
+## Superformula (Gielis supershapes)
+- r(phi) = (|cos(m phi / 4) / a|^n2 + |sin(m phi / 4) / b|^n3)^(-1 / n1), x = r cos phi, y = r sin phi
+  (Gielis, American Journal of Botany 2003, a generalisation of Lamé's superellipse).
+- m = 0 is a circle; m = 4 with n1 = n2 = n3 = n is the superellipse |x/a|^n + |y/b|^n = 1 (n = 1
+  diamond, 2/3 astroid, 2 ellipse, 2.5 Piet Hein's Sergels Torg, 4 squircle, large n a rectangle).
+  Its area is 4ab Gamma(1 + 1/n)^2 / Gamma(1 + 2/n).
+- Families from Paul Bourke's page: n1 = n2 = n3 = 1 basic m-fold forms; 0.3 pinched; n1 = 40, n2 = n3 =
+  10 bloated; m = 5, n2 = n3 = 1.7 with n1 from 0.5 down to 0.02 starfish; n in the hundreds polygons.
+- Symmetry: r repeats every 2pi/m only when n2 = n3 and a = b, otherwise every 4pi/m. Run phi over
+  enough turns for the curve to close (odd m with n2 != n3: two turns; rational m = p/q: up to 2q
+  turns, Bourke's 7/6 example needs 12pi).
+- Keep the abs(); a negative base to a fractional power is NaN. For n in the thousands compute
+  exp(-logsumexp(n2 log|cos|, n3 log|sin|) / n1) instead, or the corners overflow to infinity.
+- 3D: x = r1(theta) cos theta r2(phi) cos phi, y = r1(theta) sin theta r2(phi) cos phi,
+  z = r2(phi) sin phi, theta in [-pi, pi] (longitude), phi in [-pi/2, pi/2] (latitude). Two circles
+  give the sphere, two near-squares a cube.
+- Example: `examples/superformula.py` (`--selftest`; `--seed` varies three of the nine 2D shapes).

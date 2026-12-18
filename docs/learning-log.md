@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Gielis superformula (2D and 3D supershapes)
+- Added: `skills/generative-algorithms/examples/superformula.py` (the superformula, a log-space form for huge exponents, closing length for integer and rational m, the 3D supershape as a spherical product with a painter's-algorithm render); a Pick-the-job row, gotcha and changelog in SKILL.md; a section in `references/geometry-and-sampling.md`; self-test and render in `scripts/verify.sh`.
+- Sources: Paul Bourke's Supershapes page, Wikipedia on the superformula and on the superellipse.
+- Checked: `--selftest` 12/12. Circles exact; m = 4, n1 = n2 = n3 = n equals |x/a|^n + |y/b|^n = 1 to 3e-15; polar area = gamma formula (Piet Hein 4.057122); m-fold symmetry holds only with n2 = n3 (else period 4pi/m: m = 5 closes after 2 turns, m = 6 looks 3-fold); m = 7/6 closes after 6 vs 12 turns; 60% NaN without abs; n = 4000 gives 988 infinite samples directly, none in log space; starfish arms 1.23 -> 181; sphere and cube volumes 4.1869 / 7.995.
+- Coverage: new verified row (no mention before). Correction to a common claim: Bourke's 2pi/m sectors and 12pi for m = 7/6 assume n2 = n3 and a = b. Untested: mesh export, toroidal variant, shader version.
+
 ## 2026-12-18: Fourier epicycles (drawing with circles) and spirographs
 - Added: `skills/generative-algorithms/examples/fourier_epicycles.py` (naive DFT of a closed path z = x + iy, arms with signed frequency drawn largest first, arc-length resampling of a mouse-like path, square-wave Gibbs ringing with Lanczos sigma, x/y real DFTs vs one complex DFT, spirographs as two arms); a Pick-the-job row, gotcha and changelog in SKILL.md; a section in `references/geometry-and-sampling.md`; self-test and render wired into `scripts/verify.sh`.
 - Sources: The Coding Train challenge #130 page, 3Blue1Brown's Fourier series lesson, Wikipedia on the Gibbs phenomenon and on hypotrochoids.

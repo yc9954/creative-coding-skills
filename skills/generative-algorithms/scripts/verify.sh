@@ -39,6 +39,7 @@ JOBS=(
   "hyperbolic_tiling|hyperbolic_tiling.py|"
   "photomosaic|photomosaic.py|"
   "fourier_epicycles|fourier_epicycles.py|"
+  "superformula|superformula.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -102,6 +103,9 @@ echo "--- photomosaic self-test: cost, signatures, optimal assignment vs brute f
 
 echo "--- Fourier epicycles self-test: DFT vs FFT, redraw, signed frequency, Parseval, moves, x/y DFTs, arc-length resampling, Gibbs, spirographs (examples/fourier_epicycles.py --selftest) ---"
 "$PY" "$HERE/examples/fourier_epicycles.py" --selftest || fail=1
+
+echo "--- superformula self-test: circles, superellipse identity, gamma area, symmetry and closing, abs, log space, starfish, sphere, cube, 3D mesh (examples/superformula.py --selftest) ---"
+"$PY" "$HERE/examples/superformula.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"
