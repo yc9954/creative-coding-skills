@@ -60,6 +60,26 @@ B' = B + (dB * lap(B) + A*B^2 - (k + f)*B) * dt
   the stepping. Draw the cropped coloured region with nearest-neighbour upscaling.
 - Example: `examples/langtons_ant.py` (`--rule LLRR --steps 20000` for one big panel, `--selftest`).
 
+## Mirror curves: kolam, sona and Celtic knots
+- **Model**: an a x b grid of cells, a dot in each. A ray runs at 45 degrees from one edge midpoint to the
+  next, round the dots. The border reflects it. An inner edge is crossed straight unless a two-sided
+  mirror sits on its midpoint, placed along the edge (like the border) or across it. Each of the 4ab
+  diagonal steps is used exactly once, so the closed curves together are a complete line drawing.
+- **gcd rule (Gerdes)**: with no inner mirrors you get gcd(a, b) curves; 6 x 4 gives 2, 5 x 7 gives 1.
+- **Joining**: a mirror where two different curves cross joins them into one; at a curve's crossing with
+  itself it keeps the count or splits it. So gcd(a, b) - 1 well-placed mirrors give one line, and there
+  are 2ab - a - b inner edges to choose from.
+- **Styles**: round the path (Chaikin corner cutting) and draw white around the dots for a sikku kolam;
+  trace it plain for a Chokwe sona; give it width and alternate over/under for a Celtic knot. A rule
+  that works: on horizontal edges the strand going up-right is over, on vertical edges it is under; it
+  alternates along every curve, mirrors or not (our rule, checked on 437 curves).
+- **Symmetric kolams**: kolams are drawn with rotational symmetry. Put mirrors in orbits of the 4
+  quarter turns and search (change an orbit, keep it if the curve count does not rise): odd n x n grids
+  reached one line every time (n = 5, 7, 9, 4 seeds each), even grids stopped at 2, and orbits of all 8
+  symmetries never went below n (our measurement).
+- Example: `examples/mirror_curves.py` (`--size 9 --svg kolam.svg` writes a one-line kolam as a single
+  closed SVG path plus the dots, `--selftest`).
+
 ## Lenia (continuous cellular automata, Bert Chan)
 - State in [0, 1]; each step `U = K * A`, `A = clip(A + G(U) / T, 0, 1)`. Convolve with an FFT
   (precompute `fft2(ifftshift(K))`), so a big kernel costs the same as a small one.

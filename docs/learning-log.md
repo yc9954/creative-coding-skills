@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Mirror curves (kolam, sona, Celtic knots)
+- Added: `skills/generative-algorithms/examples/mirror_curves.py` (ray tracing between edge midpoints of a dot grid with two-sided mirrors, gcd rule, mirrors that join curves, a one-line kolam with 4-fold turn symmetry, Celtic over/under weave, Chaikin rounding, single-path SVG); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`; gallery `generative-algorithms/mirror_curves.png`.
+- Sources: Jablan, Radovic, Sazdanovic and Zekovic, arXiv:1106.3784; Visual Mathematics mirror-curves pages (mi.sanu.ac.rs); Wikipedia, Kolam.
+- Checked: 11 self-test checks (gcd count on 144 grids, steps used once, join/split rule, one line after gcd - 1 mirrors, 2ab - a - b sites, over/under alternation on 437 curves, rounded line clearance 0.356 cell, 9 x 9 kolam invariant under a quarter turn, deterministic render). Our measurement: orbits of the quarter turns give one line on odd n x n grids (12 of 12 runs), even grids stop at 2, full 8-fold symmetry stays at n. Untested: pulli kolams, non-square grids for kolams, plotting the SVG.
+- Coverage: new row "Mirror curves".
+
 ## 2026-12-18: Maurer roses, rose curves and times-table circles
 - Added: `skills/generative-algorithms/examples/maurer_rose.py` (rose curves for integer and rational k, Maurer roses in integer degrees, times-table chords and their envelope, a single-path SVG for plotters); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`.
 - Sources: Wikipedia, Maurer rose; Rose (mathematics); Cardioid.

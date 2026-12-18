@@ -50,6 +50,7 @@ JOBS=(
   "marching_squares|marching_squares.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
+  "mirror_curves|mirror_curves.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -142,6 +143,8 @@ echo "--- Langton's ant self-test: first steps, highway onset and period, revers
 "$PY" "$HERE/examples/langtons_ant.py" --selftest || fail=1
 echo "--- Maurer rose self-test: rose petals, closing ranges and area, Maurer walk, vertex count, mirror, times-table envelope and cusps, SVG (examples/maurer_rose.py --selftest) ---"
 "$PY" "$HERE/examples/maurer_rose.py" --selftest || fail=1
+echo "--- Mirror curves self-test: gcd rule, steps used once, mirror join/split, joining to one line, weave, rounded kolam, 4-fold kolam, SVG (examples/mirror_curves.py --selftest) ---"
+"$PY" "$HERE/examples/mirror_curves.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

@@ -185,3 +185,11 @@ Synth source code was read or copied.
   ranges, petal area pi a^2 / 4k, irrational k filling the disc (nothing copied).
 - https://en.wikipedia.org/wiki/Cardioid -- Cremona's construction: chords to a point moving at double
   speed envelope a cardioid (nothing copied; the general m - 1 cusp formula is our derivation).
+- https://arxiv.org/pdf/1106.3784 -- Jablan, Radovic, Sazdanovic and Zekovic, "Mirror-curves and knot
+  mosaics": the grid of dots, two-sided mirrors on edge midpoints, the gcd count with no mirrors, mirror
+  curves as Celtic knots, kolams and sona (no licence shown; nothing copied).
+- https://www.mi.sanu.ac.rs/vismath/mir/mir.htm -- Visual Mathematics, mirror-curves pages: a mirror at
+  a crossing of two curves joins them, at a self-crossing it keeps or splits (nothing copied).
+- https://en.wikipedia.org/wiki/Kolam -- sikku (line) kolams around a grid of dots, one closed loop,
+  symmetric designs drawn on the ground in rice flour (nothing copied). The 4-fold-turn and odd-size
+  result for one-line kolams is our measurement.
