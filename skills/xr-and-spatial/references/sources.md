@@ -35,3 +35,7 @@
 - https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Web_audio_spatialization_basics - PannerNode options, cones, AudioListener, browser differences.
 - https://developer.mozilla.org/docs/Web/API/PannerNode/distanceModel - linear / inverse / exponential formulas.
 - https://chromium.googlesource.com/external/w3c/web-platform-tests.git/+/HEAD/webaudio/resources/panner-formulas.js - equal-power gain and azimuth computation used by the conformance tests.
+- https://link.springer.com/chapter/10.1007/978-3-030-17207-7_4 - Zotter & Frank, Ambisonics ch. 4: circular harmonics, sampling decoder, max-rE a_m = cos(pi m/(2N+2)), rE and width, L >= 2N+1 / 2N+2, ACN, SN3D.
+- https://en.wikipedia.org/wiki/Ambisonic_data_exchange_formats - FuMa WXYZ with W -3 dB, ACN WYZX, SN3D vs N3D first-order factors, azimuth counter-clockwise, no Condon-Shortley phase.
+- https://support.google.com/youtube/answer/6395969?hl=en - YouTube spatial audio: FOA AmbiX (ACN, SN3D) W Y Z X 48 kHz, optional head-locked L R, one track, metadata, codecs.
+- https://core.ac.uk/download/80701351.pdf - Pulkki 2001 dissertation: VBAP as barycentric gains g = L^-1 p in a pair/triangle, loudness scaling, spread varies with direction.

@@ -38,6 +38,11 @@ node "$EX/test_spatial_math.mjs" "$WORK/pan.json"
 python3 "$EX/pan_law_plot.py" "$WORK/pan.json" "$OUT"
 judge "$OUT/pan_report.json" 'r["js_vs_numpy_max_abs_diff"] < 1e-12 and abs(r["equal_power_power_range"][0]-1) < 1e-12 and abs(r["linear_pan_centre_power_db"]+3.0103) < 1e-3' "pan law"
 
+echo "== 5b. first-order Ambisonics (AmbiX ACN/SN3D, FuMa, rotation, ring decoders, rE/rV) vs 2-D VBAP"
+python3 "$EX/ambisonics.py" --selftest | tee "$WORK/amb.txt" | sed 's/^/  /'
+grep -q '^12/12 checks passed' "$WORK/amb.txt"
+python3 "$EX/ambisonics.py" --render "$OUT/ambisonics.png" >/dev/null
+
 echo "== 6. syntax of browser examples (not executed: no WebXR device / camera / browser here)"
 node --check "$EX/spatial_math.js"
 python3 - "$EX" "$WORK" <<'EOF'

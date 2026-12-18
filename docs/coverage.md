@@ -221,7 +221,7 @@ categories and points to React Bits' own CLI for the real components.
 | GPU compute | webgpu-wgsl | verified |
 | Blender / DCC scripting | web-3d-engines-and-dcc | verified when a bpy venv is present |
 | Creative ML | creative-ml | partial |
-| XR, 360 and dome content, spatial audio | xr-and-spatial | partial (image math verified, WebXR pages syntax only) |
+| XR, 360 and dome content, spatial audio | xr-and-spatial | partial (image math verified; first-order Ambisonics (AmbiX/FuMa, rotation, ring decoders with rE/rV) and 2-D VBAP verified, 12 checks; WebXR pages syntax only, real speakers and binaural untested) |
 | Physical computing and show control | physical-computing | partial (show timecode LTC/MTC verified against libltc; real hardware untested) |
 
 ## Gap queue

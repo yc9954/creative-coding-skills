@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: First-order Ambisonics and VBAP for speaker rings, domes and 360 video
+- Added: `skills/xr-and-spatial/examples/ambisonics.py` (AmbiX ACN/SN3D encoding, FuMa conversion, yaw rotation, basic and max-rE sampling decoders for a horizontal ring, Gerzon rV/rE, 2-D VBAP, a 4-channel 48 kHz WAV round trip and a decoded 8-speaker render); quick start, workflow, core pattern, gotcha and verification in SKILL.md; an Ambisonics section in `references/stereo-360-dome.md`; step 5b in `scripts/verify.sh`; `gallery/xr-and-spatial/ambisonics.png`.
+- Sources: Zotter & Frank, Ambisonics ch. 4; Wikipedia's Ambisonic data exchange formats; YouTube's spatial audio help page; Pulkki's VBAP dissertation.
+- Checked: `--selftest` 12/12. Encoding gains exact; FuMa W ratio 1.4142; yaw rotation = re-encode; basic decoder |rV| = 1 aimed at the source; |rE| 2/3 basic and 1/sqrt 2 max-rE at every azimuth (48.2 / 45 deg); rear lobe -0.298 vs -0.133; 3 speakers keep loudness but |rE| varies by 0.50, 4 and 8 keep both (the book's 2N+1 vs 2N+2); VBAP 1.000 on a speaker vs 0.924 midway; WAV channels read back in ACN order; decoded feeds peak as the source passes (worst 9 deg). Our reading: the SN3D form of the ring decoder. Real speakers, binaural and YouTube's injector untested.
+- Coverage: the spatial audio row lists Ambisonics and VBAP. textmode.js looked at and skipped again: 0.19.0 needs WebGL2, which headless-gl lacks.
+
 ## 2026-12-18: Gesture-over-time recognition with N-dimensional DTW (Wekinator DTW mode / GRT)
 - Added: `skills/creative-ml/examples/dtw_gestures.py` (ND-DTW with path-length normalisation and a Sakoe-Chiba band, a classifier that picks each gesture's template and rejection threshold from its takes, min-max or z-normalisation, moving-average downsampling, a sliding-window stream with a hold-off); Quick start, core pattern, gotcha and verification in SKILL.md; a DTW section in `references/techniques.md`; step 4b in `scripts/verify.sh`; `gallery/creative-ml/dtw_gestures.png`.
 - Sources: Gillian, Knapp & O'Modhrain, NIME 2011 (ND-DTW paper) and the GRT DTW wiki page.

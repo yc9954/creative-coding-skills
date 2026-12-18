@@ -1,6 +1,6 @@
 ---
 name: xr-and-spatial
-description: Builds immersive and spatial art - WebXR VR/AR in the browser with three.js and A-Frame (immersive-vr / immersive-ar sessions, hit-test placement, anchors, hand tracking and pinch), image and marker AR with MindAR and AR.js, "view in your room" with Google model-viewer, pointers to 8th Wall, Unity, visionOS and Quest, plus the format math these projects need - equirectangular 360 <-> cubemap, fisheye domemaster for planetariums and fulldome, stereo pairs from depth, red/cyan anaglyph (Dubois), VR180 side-by-side, and Web Audio spatial sound (HRTF PannerNode, equal-power panning, distance models). Use when the user says "WebXR", "VR", "AR", "XR", "mixed reality", "hit test", "hand tracking", "A-Frame", "MindAR", "AR.js", "image tracking", "marker AR", "model-viewer", "360 video", "equirectangular", "cubemap", "skybox", "fulldome", "domemaster", "planetarium", "VR180", "stereoscopic", "anaglyph", "spatial audio", "binaural", "웹XR", "증강현실", "가상현실", "360 영상", "돔 영상", "입체 영상".
+description: Builds immersive and spatial art - WebXR VR/AR in the browser with three.js and A-Frame (immersive-vr / immersive-ar sessions, hit-test placement, anchors, hand tracking and pinch), image and marker AR with MindAR and AR.js, "view in your room" with Google model-viewer, pointers to 8th Wall, Unity, visionOS and Quest, plus the format math these projects need - equirectangular 360 <-> cubemap, fisheye domemaster for planetariums and fulldome, stereo pairs from depth, red/cyan anaglyph (Dubois), VR180 side-by-side, and Web Audio spatial sound and first-order Ambisonics / VBAP for speaker rings (HRTF PannerNode, equal-power panning, distance models). Use when the user says "WebXR", "VR", "AR", "XR", "mixed reality", "hit test", "hand tracking", "A-Frame", "MindAR", "AR.js", "image tracking", "marker AR", "model-viewer", "360 video", "equirectangular", "cubemap", "skybox", "fulldome", "domemaster", "planetarium", "VR180", "stereoscopic", "anaglyph", "spatial audio", "binaural", "ambisonics", "AmbiX", "VBAP", "웹XR", "증강현실", "가상현실", "360 영상", "돔 영상", "입체 영상".
 ---
 
 # XR and spatial media
@@ -28,6 +28,8 @@ python3 -m http.server 8000   # http://localhost:8000/examples/webxr-vr-360.html
 `webxr-ar-hittest.html` (three.js, tap to place + anchors), `aframe-ar-hit-test.html`, `aframe-vr-hands.html`
 (pinch to spawn), `mindar-image.html` (needs your `targets.mind`), `arjs-marker.html` (Hiro marker),
 `model-viewer.html` (glb + usdz), `spatial-audio.html` (HRTF orbit, click to start).
+Speaker rings, domes and 360 video sound: `python3 examples/ambisonics.py --selftest` (AmbiX encode, FuMa,
+rotation, ring decoders, VBAP) and `--render out.png`.
 
 ## Workflow
 1. **Pick the delivery**: link/QR for anyone -> model-viewer or image-target AR (MindAR / AR.js, camera
@@ -42,7 +44,8 @@ python3 -m http.server 8000   # http://localhost:8000/examples/webxr-vr-360.html
 4. **Render loop**: three.js `renderer.setAnimationLoop`, never `requestAnimationFrame`, inside XR.
 5. **For 360 / dome / stereo output**, render a cubemap or equirect per frame, then convert
    (`references/stereo-360-dome.md`); confirm orientation with the coloured axis markers before a full render.
-6. **Sound**: one PannerNode (`HRTF`) per source, listener follows the head pose; test on headphones.
+6. **Sound**: one PannerNode (`HRTF`) per source, listener follows the head pose; test on headphones. For a
+   speaker ring/dome or a 360 video soundtrack, work in Ambisonics (AmbiX) and decode at the venue.
 7. **Test on the target devices** at the venue: lighting for AR tracking, marker print size, dome orientation,
    headset comfort (no forced camera motion, stable horizon, frame rate first).
 
@@ -63,6 +66,10 @@ Format math (`examples/spherical.py`): ray per output pixel -> sample the source
 horizontal wrap). Equirect `lon = 2 pi (u+.5)/W - pi`, `lat = pi/2 - pi (v+.5)/H`; front = +z.
 Angular fisheye: `theta = r * fov/2`; outside `r > 1` black.
 Equal-power pan (`examples/spatial_math.js`): `x = (az + 90)/180`, `gL = cos(x pi/2)`, `gR = sin(x pi/2)`.
+Ambisonics (`examples/ambisonics.py`): AmbiX = ACN order W Y Z X, SN3D: `W = s, Y = s sin az cos el, Z = s sin el,
+X = s cos az cos el` (az counter-clockwise from front, left = +90). FuMa = W X Y Z with W / sqrt 2. Yaw turns
+only X/Y. Ring decoder (L speakers at p_l): `g_l = (W + 2 a1 (X cos p_l + Y sin p_l)) / L`, a1 = 1 (basic) or
+cos 45 deg (max-rE). VBAP: the adjacent pair with `g = M^-1 p >= 0`, scaled to `g1^2 + g2^2 = 1`.
 
 ## Gotchas
 - `navigator.xr` is undefined over plain HTTP from another device; `file://` never works. Session requests
@@ -85,6 +92,11 @@ Equal-power pan (`examples/spatial_math.js`): `x = (az + 90)/180`, `gL = cos(x p
 - Web Audio needs a click before `AudioContext` starts; ramp positions with `setTargetAtTime` to avoid zipper
   noise; spatialisation differs slightly between browsers.
 - Never ship analytics or camera frames off the device in AR installations without consent signage.
+- Ambisonics: FuMa vs AmbiX mix-ups swap channels and change W by 3 dB; YouTube wants AmbiX 4 channels (W Y Z X,
+  48 kHz, one audio track) plus spatial-audio metadata. First order is wide (max-rE source width 45 deg) and
+  sends an out-of-phase lobe to the rear speakers (13 % of the peak with max-rE, 30 % basic). A ring needs
+  >= 4 speakers (2N+2) for an even image; 3 keep loudness even but the image pulls toward the speakers.
+  VBAP is sharper on a speaker and wider between them; the image only holds near the centre for both.
 
 ## Where to look next
 - `references/webxr.md` - WebXR sessions, reference spaces, hit test, anchors, hands; three.js and A-Frame
@@ -107,8 +119,14 @@ Equal-power pan (`examples/spatial_math.js`): `x = (az + 90)/180`, `gL = cos(x p
   (0.176 deg per px).
 - Panning: |gL^2 + gR^2 - 1| <= 2e-16, JS vs numpy 1e-16, linear pan centre -3.01 dB; azimuth and the three
   distance models checked in Node.
-- All 8 HTML pages: inline module scripts pass `node --check`; 17 PNGs pass `check_image.py` and were looked at.
+- Ambisonics (`ambisonics.py --selftest`, 12/12): AmbiX front/left/back/up gains exact; FuMa round trip, W ratio
+  1.4142; yaw = re-encode; 8-speaker basic decoder |rV| = 1 at the source; |rE| 2/3 (48.2 deg) basic, 0.7071
+  (45 deg) max-rE at every azimuth; rear lobe -0.298 vs -0.133; 3 speakers: even loudness, |rE| varies by 0.50,
+  4 and 8: constant; VBAP <= 2 speakers, power 1, |rE| 1.000 on a speaker vs 0.924 midway; 4-channel 48 kHz
+  WAV read back in ACN order; decoded feeds peak as a circling noise passes each speaker (worst 9 deg).
+- All 8 HTML pages: inline module scripts pass `node --check`; 18 PNGs pass `check_image.py` and were looked at.
 - **Untested (reference only)**: everything that needs a device or browser - live WebXR VR/AR sessions,
-  hit-test, anchors, hand tracking, MindAR / AR.js tracking, model-viewer AR, HRTF listening, real dome or
+  hit-test, anchors, hand tracking, MindAR / AR.js tracking, model-viewer AR, HRTF listening, Ambisonics on real
+  speakers or binaural, YouTube's metadata injector, real dome or
   headset playback, YouTube/Vimeo metadata injection, 8th Wall, Unity / visionOS / Quest. No browser was run
   (headless Chromium is not available here).

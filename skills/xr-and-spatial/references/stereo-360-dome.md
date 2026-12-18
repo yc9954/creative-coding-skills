@@ -57,3 +57,18 @@ your engine and compare before trusting orientation.
   (default), exponential `(max(d, ref)/ref)^-rolloff`. Spatialisation sounds a bit different per browser.
 - In WebXR scenes, attach a PannerNode per sound source and copy the XR camera pose into the listener each frame
   (`examples/spatial-audio.html` shows the plain Web Audio version).
+
+## Ambisonics and VBAP for speaker rings, domes and 360 video (`examples/ambisonics.py`)
+- AmbiX (ACN order, SN3D) is the exchange format; YouTube's 360/VR spatial audio takes first-order AmbiX as one
+  4-channel track W, Y, Z, X at 48 kHz (6 channels with head-locked stereo L, R) and needs the spatial-audio
+  metadata. FuMa (older B-format) orders W, X, Y, Z and carries W at -3 dB (1/sqrt 2).
+- First-order encoding (SN3D): W = s, Y = s sin(az) cos(el), Z = s sin(el), X = s cos(az) cos(el); azimuth 0 is
+  front and grows counter-clockwise, elevation positive up. Turning the scene by yaw mixes only X and Y.
+- Ring decoding (Zotter & Frank, ch. 4): sampling decoder `sqrt(2 pi / L) Y^T diag(a) y`; in SN3D terms for
+  first order `g_l = (W + 2 a1 (X cos p_l + Y sin p_l)) / L`. Max-rE weights `a_m = cos(pi m / (2(N+1)))`
+  (cos 45 deg for N = 1). Energy vector `rE = sum g^2 u / sum g^2`, width `arccos |rE|`: 48.2 deg basic, 45 deg
+  max-rE. Loudness is even with L >= 2N+1, direction and width only with L >= 2N+2 regular speakers.
+- VBAP (Pulkki): use the pair (2-D) or triangle (3-D) around the source, `g = L^-1 p`, all gains >= 0, scaled to
+  constant power; 1 to 3 speakers play, sharp on a speaker and spread between (|rE| = cos 22.5 deg midway on 8).
+- Measured here: see SKILL.md Verification. Real rooms, irregular layouts (AllRAD, EPAD), higher orders and
+  binaural decoding are not covered by the example.
