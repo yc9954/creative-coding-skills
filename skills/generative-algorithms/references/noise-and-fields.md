@@ -96,3 +96,25 @@ lines, where the plate stays still.
   stop where |u| is small. Sample |u| once on a grid and look it up bilinearly; it makes the walk cheap
   for any field. For animation, blend two modes or step (n, m) and keep walking the same grains (not tried here).
 - Example: `examples/chladni.py` (`--selftest`, `--n 3 --m 7 --sign +` for one large plate).
+
+## Marching squares (contour lines of any field)
+
+- Sample the field on a grid. Each 2x2 cell gets a 4-bit index from the corners above the level
+  (top-left 8, top-right 4, bottom-right 2, bottom-left 1). 0 and 15 draw nothing, 5 and 10 are saddles
+  with two segments, the other 12 draw one segment.
+- You don't need the lookup table: an edge is crossed when its two corners lie on different sides, so a
+  cell crosses 2 edges (one segment) or 4 (a saddle). Put the end at t = (level - a) / (b - a) along
+  the edge. Midpoints give the blocky look and up to half a cell of error.
+- Saddles: average the four corners to guess the centre. Index 5 (top-right and bottom-left above)
+  with the centre above cuts off the two below-level corners, so it joins left-top and right-bottom
+  ends; with the centre below it cuts off the above-level corners and joins top-right and bottom-left.
+  Index 10 mirrors this. On terrain the guess matched the true centre in 84 of 129 saddle cells, more
+  than either fixed choice (our measurement).
+- Join segments into polylines by the grid edge each end lies on (an id like ('h', i, j)), not by
+  comparing float coordinates: neighbouring cells compute the same point, and each crossed edge is used
+  by exactly two segments. Pad the field with a border below the level so every contour closes.
+- Uses: topographic maps (hypsometric fill between levels, a bold index line every 5th level),
+  metaball outlines (sum of r^2 / d^2, level 1; two equal balls of radius r join when their centres
+  are closer than 2 sqrt(2) r), vector outlines of a threshold mask, plotter-ready contour hatching.
+- Example: `examples/marching_squares.py` (`--selftest`). The shader version of metaballs is in
+  `glsl-shaders` (`examples/metaballs.frag`).

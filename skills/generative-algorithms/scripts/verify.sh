@@ -47,6 +47,7 @@ JOBS=(
   "penrose_pentagrid|penrose_pentagrid.py|"
   "dragon_curve|dragon_curve.py|"
   "space_filling_curves|space_filling_curves.py|"
+  "marching_squares|marching_squares.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -133,6 +134,8 @@ echo "--- dragon curve self-test: three turn rules agree, runs, no repeated edge
 "$PY" "$HERE/examples/dragon_curve.py" --selftest || fail=1
 echo "--- space-filling curve self-test: Hilbert, Peano and Moore cover the grid, Z-order jumps, locality, block runs, curve-order dithering, Gosper steps, scale and turn (examples/space_filling_curves.py --selftest) ---"
 "$PY" "$HERE/examples/space_filling_curves.py" --selftest || fail=1
+echo "--- marching squares self-test: case table, interpolated circle, closed loops, fill vs threshold, nested levels, metaball merge, saddle rule, edge joining, speed (examples/marching_squares.py --selftest) ---"
+"$PY" "$HERE/examples/marching_squares.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

@@ -167,3 +167,9 @@ Synth source code was read or copied.
 - https://iscimath-583-fractals.readthedocs.io/en/latest/FractalsChaosPowerLaws/Lsystems.html --
   Michael McNeil Forbes, L-systems course notes: Gosper curve axiom, productions and angle (no licence
   shown; only the two production strings used, checked by the self-test). Nothing else copied.
+- https://en.wikipedia.org/wiki/Marching_squares -- the 4-bit cell index, linear interpolation of
+  edge crossings, the two saddle cases and the centre-average rule (CC BY-SA text; code written here,
+  nothing copied).
+- https://jamie-wong.com/2014/08/19/metaballs-and-marching-squares -- Jamie Wong, Metaballs and
+  Marching Squares: the r^2 / d^2 field summed over balls, threshold 1, interpolated cell edges (no code
+  licence stated; nothing copied).

@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Marching squares (contour lines, topographic maps, metaball outlines)
+- Added: `skills/generative-algorithms/examples/marching_squares.py` (cell index, interpolated edge crossings, saddle rules, joining segments by grid-edge id, padded closed loops, topographic map with hypsometric bands and index contours, metaball levels, midpoint vs interpolated comparison); a Pick-the-job row, a gotcha and a section in `references/noise-and-fields.md`.
+- Sources: Wikipedia, Marching squares; Jamie Wong, Metaballs and Marching Squares.
+- Checked: `--selftest` 11/11. 16-case table 0111121111211110; radius-13 circle max error 0.0078 cells (midpoints 0.498), area 555.07 vs 555.72, length 83.54 vs 83.57 (midpoints 87.84); every loop closed on a padded terrain, segments = crossed edges; even-odd fill vs bilinear threshold IoU 0.980; levels 0.50 and 0.52 share no point; metaball outline f = 1 +- 0.0085, two balls merge between gaps 24 and 20 (theory 22.6); the corner-average saddle rule matched the true centre in 84 of 129 terrain saddles (fixed choices 62 and 67, our measurement); 9 levels of 601^2 in 0.3 s; render stddev 51.7.
+- Coverage: new verified row (only a GLSL metaball shader before). Untested: marching cubes (3D), smooth shader isolines, plotter output.
+
 ## 2026-12-18: TSP art (a picture as one continuous plotter line)
 - Added: `skills/plotter-svg/examples/tsp_art.py` (weighted Voronoi stippling with jump flooding, Hilbert-order start, 2-opt with neighbour lists, closed cubic B-spline version, `--image` for your own picture); a `tsp_art` job and self-test in the skill's verify.sh; example, gotcha and verification lines in SKILL.md; a TSP art section in references/techniques.md; `gallery/plotter-svg/tsp_art.svg` and `.png`.
 - Sources: Kaplan and Bosch, TSP Art (Bridges 2005); Evil Mad Scientist wiki, TSP art; Wikipedia, 2-opt.
