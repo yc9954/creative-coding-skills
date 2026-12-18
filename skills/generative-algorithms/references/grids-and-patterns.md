@@ -42,6 +42,24 @@ B' = B + (dB * lap(B) + A*B^2 - (k + f)*B) * dt
 - Render cells with nearest-neighbour upscaling (crisp) or blur + threshold for organic blobs.
 - Use toroidal wrap (`np.roll`) to avoid edge artefacts. Example: `examples/cellular_automata.py`.
 
+## Langton's ant, multi-colour ants and turmites
+- **Langton's ant (RL)**: on white turn right, on black turn left; flip the colour; step forward. From a
+  blank grid: a few hundred steps of simple shapes, a pseudo-random blob until step 9977, then a highway
+  that repeats every 104 steps (2 cells diagonally per period, our measurement) for ever.
+- **Rule strings (Turk and Propp)**: one letter per colour; on colour c turn by letter c, then write
+  c + 1 mod k. So every cell's colour is its visit count mod k. RLR grows chaotically; LLRR and RLLR
+  (pairs of equal letters, read cyclically) turn symmetric again and again; LRRRRRLLR fills a square;
+  RRLLLRLLLRRR builds a filled triangle that starts moving after about 15,900 steps; LLRRRLRLRLLR makes a
+  convoluted highway.
+- **Turmites**: add an internal state; a table (state, colour) -> (write, turn, next state) with relative
+  turns N, R, U, L. Relative turmites are isotropic (start facing right and the drawing turns 90
+  degrees). Langton's ant is the one-state case.
+- The ant is reversible: step back, restore colour c - 1, undo the turn for that colour. Handy for
+  animations that rewind, and a good test of the stepping code.
+- Speed: a plain Python loop over a flat bytearray ran 1M steps in about 0.2 s here; no numpy needed for
+  the stepping. Draw the cropped coloured region with nearest-neighbour upscaling.
+- Example: `examples/langtons_ant.py` (`--rule LLRR --steps 20000` for one big panel, `--selftest`).
+
 ## Lenia (continuous cellular automata, Bert Chan)
 - State in [0, 1]; each step `U = K * A`, `A = clip(A + G(U) / T, 0, 1)`. Convolve with an FFT
   (precompute `fft2(ifftshift(K))`), so a big kernel costs the same as a small one.

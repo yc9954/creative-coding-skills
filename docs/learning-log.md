@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Langton's ant, multi-colour ants and turmites
+- Added: `skills/generative-algorithms/examples/langtons_ant.py` (rule-string ants and relative turmites on a flat bytearray, reverse stepping, highway detection from the turn sequence, symmetry test, 4-panel render, `--rule` for one ant); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`.
+- Sources: Wikipedia, Langton's ant; Wikipedia, Turmite.
+- Checked: `--selftest` 11/11. 4 steps draw a 2x2 square; the RL turn sequence is periodic from step 9977 with smallest period 104 and shift (-2, 2); 11000 steps undone to a blank grid; 10 random 41x41 starts all got 60 cells away within 48750 steps; symmetric moments in steps 1001..3000: LLRR 103, RLLR 76, RL 0, RLR 0; LRRRRRLLR after 200000 steps a 180 x 180 square, 97.1% coloured; colour = visits mod 12 for RRLLLRLLLRRR; 5 random 2-state turmites rotate with their start direction (46 tables tried); 1M steps in 0.22 s; render stddev 58.6. Shift, escapes, symmetry counts and the square are our measurements.
+- Coverage: new verified row (no mention before). Untested: hexagonal-grid ants, absolute turmites, several ants on one grid.
+
 ## 2026-12-18: Marching squares (contour lines, topographic maps, metaball outlines)
 - Added: `skills/generative-algorithms/examples/marching_squares.py` (cell index, interpolated edge crossings, saddle rules, joining segments by grid-edge id, padded closed loops, topographic map with hypsometric bands and index contours, metaball levels, midpoint vs interpolated comparison); a Pick-the-job row, a gotcha and a section in `references/noise-and-fields.md`.
 - Sources: Wikipedia, Marching squares; Jamie Wong, Metaballs and Marching Squares.

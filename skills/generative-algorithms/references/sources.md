@@ -173,3 +173,8 @@ Synth source code was read or copied.
 - https://jamie-wong.com/2014/08/19/metaballs-and-marching-squares -- Jamie Wong, Metaballs and
   Marching Squares: the r^2 / d^2 field summed over balls, threshold 1, interpolated cell edges (no code
   licence stated; nothing copied).
+- https://en.wikipedia.org/wiki/Langton%27s_ant -- the RL rule, the 9,977-step blob and the 104-step
+  highway, Turk-Propp rule strings (RLR, LLRR, RLLR, LRRRRRLLR, RRLLLRLLLRRR, LLRRRLRLRLLR) and what
+  each draws, the paired-letter symmetry condition, the Cohen-Kong theorem (CC BY-SA text; nothing copied).
+- https://en.wikipedia.org/wiki/Turmite -- turmites as 2D Turing machines, the (state, colour) table,
+  relative turns N / R / U / L and isotropy of relative turmites (nothing copied).
