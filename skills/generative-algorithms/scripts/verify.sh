@@ -41,6 +41,7 @@ JOBS=(
   "fourier_epicycles|fourier_epicycles.py|"
   "superformula|superformula.py|"
   "harmonograph|harmonograph.py|"
+  "string_art|string_art.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -110,6 +111,9 @@ echo "--- superformula self-test: circles, superellipse identity, gamma area, sy
 
 echo "--- harmonograph self-test: ellipse area, closing, damping, detuning, wasted points, rotary vs lateral, pendulum periods, envelope (examples/harmonograph.py --selftest) ---"
 "$PY" "$HERE/examples/harmonograph.py" --selftest || fail=1
+
+echo "--- string art self-test: chords, rasterising, clamped overlap, least squares, super-sampling, greedy stop, opacity, darkest-line, importance map, one thread (examples/string_art.py --selftest) ---"
+"$PY" "$HERE/examples/string_art.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

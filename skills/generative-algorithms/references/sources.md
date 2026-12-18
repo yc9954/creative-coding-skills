@@ -126,3 +126,10 @@ Synth source code was read or copied.
 - https://www.bit-101.com/2017/2022/11/coding-curves-05-harmonographs/ -- Keith Peters, Coding Curves 05:
   x = A sin(a t + p1) exp(-d1 t), the two-pendulum sum, near-integer frequencies with small detuning
   (2 vs 2.01), 5.7/3.2 looking chaotic, t step 0.01. No code licence stated; ideas only, code ours.
+- https://www.cg.tuwien.ac.at/research/publications/2018/Birsak2018-SA/Birsak2018-SA-preprint.pdf -- Birsak
+  et al., String Art: Towards Computational Fabrication of String Images (2018): binary chords, clamp
+  min(1, u), super-sampling with box filter, greedy add/remove, importance map, Euler path with wrap
+  sides, 256 pins, robot winding times.
+- https://archive.bridgesmathart.org/2022/bridges2022-63.pdf -- Demoussel, Larboulette and Dattatreya,
+  A Greedy Algorithm for Generative String Art (Bridges 2022): candidate pools, error vs darkest-line
+  scoring, 30% opacity, 1/4-pixel threads, stopping rules, timings and RMS tables. No code taken.

@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Computational string art (thread portraits)
+- Added: `skills/generative-algorithms/examples/string_art.py` (pins on a ring, super-sampled canvas with clamped overlap, error-driven greedy that winds one continuous thread, darkest-line shortcut, importance map); a Pick-the-job row, gotcha and changelog in SKILL.md; a section in `references/geometry-and-sampling.md`; self-test and render in `scripts/verify.sh`.
+- Sources: Birsak et al. 2018 (TU Wien preprint), Demoussel, Larboulette and Dattatreya, Bridges 2022.
+- Checked: `--selftest` 11/11. 2016 chords for 64 pins; gap-free chords; opaque overlap idempotent, 30% stacks then clamps; least squares puts 48% of 496 weights outside [0, 1]; ss = 1/2/4 give 2/5/16 greys and RMS 0.351/0.238/0.204; greedy monotone, stops at 61 chords; 30% thread 173 chords, RMS 0.166; pale image: greedy stops at 12 chords (0.116), darkest-line 0.682 at 400 but 0.115 cut at 12; eye weight 20 halves eye RMS; one thread, 2 odd pins.
+- Coverage: new verified row (only a passing mention before). Untested: real photos, Birsak's remove step and wrap sides, colour, winding by machine.
+
 ## 2026-12-18: Harmonographs (damped pendulum drawings)
 - Added: `skills/generative-algorithms/examples/harmonograph.py` (lateral harmonographs with one or two pendulums per axis, an optional rotary term, additive-ink rendering, an RK4 pendulum for period checks); a Pick-the-job row, gotcha and changelog in SKILL.md; a section in `references/geometry-and-sampling.md`; self-test and render in `scripts/verify.sh`.
 - Sources: Wikipedia on the harmonograph, Keith Peters' Coding Curves 05 (harmonographs).

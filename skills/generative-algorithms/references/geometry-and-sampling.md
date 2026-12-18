@@ -143,3 +143,20 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - Building one: angular frequency sqrt(g/L), so 3:2 needs lengths 4:9; big swings run slow (30 degrees:
   1.7%), which shifts the ratio as the swing dies down.
 - Example: `examples/harmonograph.py` (`--selftest`; `--seed` varies the fourth design).
+
+## Computational string art (thread portraits)
+- Pins sit evenly on a ring; each chord between two pins is a candidate thread. Birsak et al. (2018) use
+  256 pins on a 630 mm bicycle rim with 0.15 mm thread; Demoussel et al. (Bridges 2022) use up to 1000.
+- Make one thread one sub-pixel wide on a canvas several times the target size, then box-filter down:
+  a k x k block shows k^2 + 1 greys although each thread is all-or-nothing.
+- Overlap saturates: c <- min(1, c + alpha). That makes the fit non-linear (binary least squares is
+  NP-hard); the unclamped least-squares answer has weights below 0 and above 1, so it can't be built.
+- Greedy: add the chord that lowers the squared error most, stop when nothing helps. Birsak alternates
+  adding and removing chords over all pin pairs and joins them into one thread with an Euler path
+  (each pin wrapped clockwise or anticlockwise, 4 edges per pin pair). Picking only chords from the
+  current pin gives one thread directly. Bridges 2022 scores a random pool of 5000 chords and keeps 30.
+- Partly transparent thread (30%) needs about 2.5x more chords and fits better (Bridges 2022: RMS
+  0.218 -> 0.158 on one image); an importance map weights eyes and mouth.
+- The popular 'darkest line' rule (pick the chord over the darkest residual, then lighten it there)
+  matches the error-driven rule early on but has no stopping point.
+- Example: `examples/string_art.py` (`--selftest`; `--seed` picks the start pin). Synthetic target only.
