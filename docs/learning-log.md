@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Islamic star patterns (Hankin's polygons-in-contact method)
+- Added: `skills/generative-algorithms/examples/islamic_star.py` (four regular tilings, rays at the contact angle from every edge midpoint, Kaplan's greedy pairing, strands, over-under interlacing as a parity problem, parquet deformation); a Pick-the-job row, gotcha and changelog in SKILL.md; a section in `references/geometry-and-sampling.md`; self-test and render in `scripts/verify.sh`.
+- Sources: Kaplan, Islamic star patterns from polygons in contact (GI 2005); Kaplan's star patterns page.
+- Checked: `--selftest` 11/11. Tilings fill each lattice cell exactly; star tips match d = (a - s sin theta)/cos phi to 5.5e-7; theta near 0 / 90 gives vertex / centre; all of Kaplan's example angles pair every ray inside its tile; 58 straight strands from 600 segments; nodes are tips or 4-way X's; 8-fold octagon motif; 0 interlacing conflicts on all four tilings; no crossings inside tiles at 7 angles; a 4.8.8 theta ramp drifts 22.8 -> 67.2 degrees with all rays paired, while squares leave 10 unpaired.
+- Coverage: new verified row (no mention before). Untested: rosette transform, second pass, girih/Altair tilings, SVG output.
+
 ## 2026-12-18: Computational string art (thread portraits)
 - Added: `skills/generative-algorithms/examples/string_art.py` (pins on a ring, super-sampled canvas with clamped overlap, error-driven greedy that winds one continuous thread, darkest-line shortcut, importance map); a Pick-the-job row, gotcha and changelog in SKILL.md; a section in `references/geometry-and-sampling.md`; self-test and render in `scripts/verify.sh`.
 - Sources: Birsak et al. 2018 (TU Wien preprint), Demoussel, Larboulette and Dattatreya, Bridges 2022.

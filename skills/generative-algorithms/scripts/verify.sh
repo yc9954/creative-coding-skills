@@ -42,6 +42,7 @@ JOBS=(
   "superformula|superformula.py|"
   "harmonograph|harmonograph.py|"
   "string_art|string_art.py|"
+  "islamic_star|islamic_star.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -114,6 +115,9 @@ echo "--- harmonograph self-test: ellipse area, closing, damping, detuning, wast
 
 echo "--- string art self-test: chords, rasterising, clamped overlap, least squares, super-sampling, greedy stop, opacity, darkest-line, importance map, one thread (examples/string_art.py --selftest) ---"
 "$PY" "$HERE/examples/string_art.py" --selftest || fail=1
+
+echo "--- Islamic star pattern self-test: tilings, star tips, contact angle, Kaplan angles, strands, nodes, symmetry, interlacing, parquet deformation (examples/islamic_star.py --selftest) ---"
+"$PY" "$HERE/examples/islamic_star.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

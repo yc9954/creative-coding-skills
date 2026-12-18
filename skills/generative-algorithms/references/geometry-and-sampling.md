@@ -160,3 +160,21 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - The popular 'darkest line' rule (pick the chord over the darkest residual, then lighten it there)
   matches the error-driven rule early on but has no stopping point.
 - Example: `examples/string_art.py` (`--selftest`; `--seed` picks the start pin). Synthetic target only.
+
+## Islamic star patterns (Hankin's polygons in contact)
+- Start from an edge-to-edge tiling. At each edge midpoint (contact point) draw two lines crossing the
+  edge as an X, each at the contact angle theta to the edge. Inside each tile, pair the rays: Kaplan
+  (Graphics Interface 2005) scores every pair by AP + PD (rays AB, CD meeting at P; collinear facing
+  pair: AD), accepts cheapest first, each ray once, and cuts rays at the meeting point. Erase the tiling.
+- Regular n-gon, inradius a, phi = pi/n: neighbouring rays meet on the vertex line at
+  d = (a - s sin theta)/cos phi with s = a sin phi / cos(theta - phi). theta -> 0 puts the tips on the
+  vertices; theta -> 90 degrees pulls them into the centre.
+- Kaplan's example angles: 4.8.8 at 22.5/45/67.5, 4.6.12 at 45/60/75, 3.12.12 and 3.4.3.12 at
+  35/60/75. The delta option (two rays starting apart) gives 'two-point' patterns, usually at 45.
+- Strands: continue straight through contact points, take the other segment at a star tip. Interlace by
+  giving each strand a start parity so crossings alternate; solve the parities by graph search.
+- Parquet deformation: make theta a function of the contact point's position (Kaplan ramps 22.5 -> 67.5
+  or 36 -> 72). Both tiles at an edge see the same theta, so the X stays straight.
+- Large tiles (dodecagons) can be refined with Kaplan's rosette transform,
+  r' = r (cos(pi/n) - sin(pi/n) tan(pi (n - 2)/(4n))), or a second inference pass (untested here).
+- Example: `examples/islamic_star.py` (`--selftest`; `--seed` shifts the gold hue).

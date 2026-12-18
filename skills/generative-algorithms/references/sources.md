@@ -133,3 +133,8 @@ Synth source code was read or copied.
 - https://archive.bridgesmathart.org/2022/bridges2022-63.pdf -- Demoussel, Larboulette and Dattatreya,
   A Greedy Algorithm for Generative String Art (Bridges 2022): candidate pools, error vs darkest-line
   scoring, 30% opacity, 1/4-pixel threads, stopping rules, timings and RMS tables. No code taken.
+- https://cs.uwaterloo.ca/~csk/publications/Papers/kaplan_2005.pdf -- Craig S. Kaplan, Islamic star
+  patterns from polygons in contact (Graphics Interface 2005): Hankin's contact angle and delta, greedy ray
+  pairing by AP + PD, example tilings and angles, parquet deformations, the rosette transform formula.
+- https://cs.uwaterloo.ca/~csk/other/starpatterns/ -- Kaplan's Islamic star patterns page: template tiling ->
+  motifs -> erase the tiling; Taprats no longer developed. No code licence stated; nothing copied.
