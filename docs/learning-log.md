@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-18: Space-filling curves (Hilbert, Moore, Peano, Z-order, Gosper)
+- Added: `skills/generative-algorithms/examples/space_filling_curves.py` (Hilbert and Peano by copying and mirroring numpy arrays, Moore and Gosper L-systems, Z-order bit interleaving, error diffusion along the Hilbert order); a Pick-the-job row, gotcha and changelog entry in SKILL.md; a section in references/geometry-and-sampling.md; `gallery/generative-algorithms/space_filling_curves.png`. Before this the repo had only a JS turtle Hilbert in web-2d-and-cad and one passing mention.
+- Sources: Wikipedia, Hilbert curve; Moore curve; Z-order curve; Gosper curve; Forbes, L-systems course notes (Gosper productions).
+- Checked: `--selftest` 11/11. Hilbert orders 1..8 and Peano 1..5 cover their grids once with unit steps; Moore k = 1..6 covers 4..128 grids and closes; Z-order matches bit interleaving, 8191 of 16383 steps jump, longest 127; sliding-window boxes Hilbert 1.43-1.46x vs Z-order 2.66-2.79x (our measurement); aligned 8x8 blocks are single index runs in Hilbert and Z-order but not row-major; Hilbert-order error diffusion keeps every 8x8 block within 0.956 px vs 3.249 for row-major (our measurement); Gosper orders 1..5 have 7^n steps and no repeated point, end at sqrt(7)^n, turn 19.107 degrees per order = atan(sqrt(3)/5) (our measurement).
+- Coverage: new verified row. Untested: 3D Hilbert, Hilbert order for non-square rectangles, plotter output.
+
 ## 2026-12-18: Dragon curves (paper folding)
 - Added: `skills/generative-algorithms/examples/dragon_curve.py` (Heighway dragon from the paperfolding sequence in numpy, four dragons around a point, twindragon and terdragon L-systems); a Pick-the-job row, gotcha and changelog entry in SKILL.md; a section in references/geometry-and-sampling.md; `gallery/generative-algorithms/dragon_curve.png`.
 - Sources: Wikipedia, Dragon curve; Wikipedia, Regular paperfolding sequence.

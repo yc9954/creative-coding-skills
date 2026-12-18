@@ -227,3 +227,27 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - Relatives: twindragon (90 degrees, axiom FX+FX+, X -> X+YF, Y -> FX-Y) is a closed loop; terdragon
   (120 degrees, F -> F+F-F) has 3^n steps.
 - Example: `examples/dragon_curve.py` (`--selftest`; `--seed` shifts the colour ramp).
+
+## Space-filling curves (Hilbert, Moore, Peano, Z-order, Gosper)
+
+- Hilbert by array copying, no recursion on points: start from [(0, 0)]; for each order with half-side
+  s, stack four copies: (y, x), (x, y + s), (x + s, y + s), (2s - 1 - y, s - 1 - x). Order n runs from
+  (0, 0) to (2^n - 1, 0) with 4^n unit steps. Invert with `grid[y, x] = arange(len(P))`.
+- Moore curve: the loop version of Hilbert (four Hilbert pieces joined end to end). L-system axiom
+  LFL+F+LFL, L -> -RF+LFL+FR-, R -> +LF-RFR-FL+, 90 degrees; k rewrites fill a 2^(k+1) grid and the
+  last point is one step from the first, so it suits closed plotter paths and seamless loops.
+- Peano: nine copies of the previous order in a 3x3 serpentine (columns up, down, up); in block (i, j)
+  mirror x when j is odd and y when i is odd. It runs corner to corner of a 3^n grid.
+- Z-order (Morton code): interleave the bits of x and y. Same quadtree blocks as Hilbert, but about
+  half the steps jump (mean step 1.66, longest 127 on a 128 grid). Good for texture tiling and
+  database keys; Hilbert is better at keeping nearby indices nearby (window boxes 1.46x vs 2.79x the
+  window size, our measurement).
+- Gosper flowsnake on the hexagonal lattice: axiom A, A -> A-B--B+A++AA+B-, B -> +A-BB--B-A++A+B,
+  60 degrees, A and B both draw. 7^n steps, never revisits a point; seven copies make a copy sqrt(7)
+  larger, so the end point is sqrt(7)^n away and the whole figure turns atan(sqrt(3)/5) = 19.1 degrees
+  per order (our measurement).
+- Creative uses: one-stroke plotter infill, pixel orders for error-diffusion dithering (the idea behind
+  Riemersma dithering: carrying the error along the curve gives no row streaks), glitch pixel sorting
+  along the curve, sweeping reveals, colour ramps along the path.
+- Example: `examples/space_filling_curves.py` (`--selftest`; `--seed` shifts the colours and the dithered
+  test image). A JavaScript turtle Hilbert curve is in `web-2d-and-cad`.

@@ -156,3 +156,14 @@ Synth source code was read or copied.
 - https://en.wikipedia.org/wiki/Regular_paperfolding_sequence -- regular paperfolding sequence: odd part
   mod 4 rule, fold-and-reverse construction, substitution 11->1101 etc., at most three equal symbols in a
   row. Nothing copied.
+- https://en.wikipedia.org/wiki/Hilbert_curve -- Hilbert curve: limit of piecewise linear curves,
+  dimension 2, Riemersma dithering, spatial indexing over Z-order, 3D-printer infill. Nothing copied.
+- https://en.wikipedia.org/wiki/Moore_curve -- Moore curve: loop version of Hilbert, four Hilbert
+  copies, L-system axiom and rules. Nothing copied.
+- https://en.wikipedia.org/wiki/Z-order_curve -- Z-order curve: bit interleaving, quadtree order,
+  textures and databases, Hilbert has better order-preserving behaviour. Nothing copied.
+- https://en.wikipedia.org/wiki/Gosper_curve -- Gosper curve: 60-degree L-system symbols, Gosper
+  island, seven copies scaled by sqrt(7), plane tiling. Nothing copied.
+- https://iscimath-583-fractals.readthedocs.io/en/latest/FractalsChaosPowerLaws/Lsystems.html --
+  Michael McNeil Forbes, L-systems course notes: Gosper curve axiom, productions and angle (no licence
+  shown; only the two production strings used, checked by the self-test). Nothing else copied.
