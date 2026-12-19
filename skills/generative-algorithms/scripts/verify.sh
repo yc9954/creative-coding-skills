@@ -72,6 +72,7 @@ JOBS=(
   "rosettes|rosettes.py|"
   "fractal_dimension|fractal_dimension.py|"
   "percolation|percolation.py|"
+  "hitomezashi|hitomezashi.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -208,6 +209,8 @@ echo "--- Fractal dimension self-test: page values, exact box counts, Menger 3D,
 "$PY" "$HERE/examples/fractal_dimension.py" --selftest || fail=1
 echo "--- Percolation self-test: labelling vs flood fill, square/triangular/honeycomb thresholds, bond crossing, sharpening, order parameter, mass exponent, cluster sizes, sharp thresholds, label sums, render (examples/percolation.py --selftest) ---"
 "$PY" "$HERE/examples/percolation.py" --selftest || fail=1
+echo "--- Hitomezashi self-test: degree 2, loops and paths, odd width and height, length 4 mod 8, area 1 mod 4, unit squares, two-colouring, region density, bit flips, loop sizes, render (examples/hitomezashi.py --selftest) ---"
+"$PY" "$HERE/examples/hitomezashi.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

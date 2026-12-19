@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Hitomezashi (sashiko stitch patterns)
+- Added: `skills/generative-algorithms/examples/hitomezashi.py` (stitches from two bit sequences, loop and path tracing, parity two-colouring, region counting, bits from text, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`; render `gallery/generative-algorithms/hitomezashi.png`.
+- Sources: Colin Defant and Noah Kravitz, "Loops and Regions in Hitomezashi Patterns" (arXiv 2201.03461, read via ar5iv).
+- Checked: 11 self-test checks (degree 2 at every interior point over 60 patterns; 6773 closed loops, paths end on the border; odd widths and heights 1 .. 15+; lengths 4, 12, 20 .. 332 all 4 mod 8; areas 1, 5, 9 .. 401 all 1 mod 4; all-zero bits give 100 unit squares on 20 x 20; 0 colouring conflicts on 40 patterns; regions 0.0738 +- 0.0011 per cell vs 0.0725; bit flips swap a line's stitches; 59 loop sizes up to 29 x 35; render identical twice). Untested: cylindrical patterns, sewing export.
+- Coverage: new row "Hitomezashi".
+
 ## 2026-12-19: Percolation (random clusters and thresholds)
 - Added: `skills/generative-algorithms/examples/percolation.py` (site percolation on square, triangular and honeycomb lattices, bond percolation, vectorised cluster labelling, per-grid spanning thresholds, cluster statistics, 4-panel render with spanning curves); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`; render `gallery/generative-algorithms/percolation.png`.
 - Sources: Wikipedia "Percolation threshold", "Percolation critical exponents".

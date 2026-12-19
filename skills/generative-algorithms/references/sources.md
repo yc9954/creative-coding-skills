@@ -199,6 +199,9 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://ar5iv.labs.arxiv.org/html/2201.03461 -- Colin Defant and Noah Kravitz, "Loops and Regions in Hitomezashi
+  Patterns": the stitch rule from two binary sequences, odd width and height (Pete), length 4 mod 8, area 1 mod 4,
+  the rug-shaped loops, expected regions (pi^2 - 9)/12 m n (first 100000 characters read; nothing copied).
 - https://en.wikipedia.org/wiki/Percolation_threshold -- site and bond thresholds for the square, triangular and
   honeycomb lattices, crossing probability and its value 1/2 at p_c for a square system (first 100000 characters
   read; nothing copied).

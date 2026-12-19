@@ -173,6 +173,23 @@ B' = B + (dB * lap(B) + A*B^2 - (k + f)*B) * dt
   does not contain the spinning hop operation set; it does once shifted a quarter period.
 - Example: `examples/frieze.py` (`--group p2mg --single sidle.png`, `--selftest`).
 
+## Hitomezashi (sashiko stitch patterns)
+
+- Give every vertical line x = i a bit e_i and every horizontal line y = j a bit h_j. Line x = i draws its
+  unit stitch on [j, j + 1] when j + e_i is even, line y = j on [i, i + 1] when i + h_j is even, so stitches
+  alternate along every line. Each interior grid point touches exactly two stitches: the drawing is closed
+  loops plus paths that end on the border, and the regions colour with two colours (Colin Defant and Noah
+  Kravitz, "Loops and Regions in Hitomezashi Patterns", arXiv 2201.03461).
+- The paper's theorems, all held on 6773 loops from 60 random 40 x 40 patterns: every loop has odd width and
+  odd height (Theorem 1.1, first proved by Pete via corner percolation), length 4 mod 8 (Theorem 1.2) and
+  area 1 mod 4 (Theorem 1.3). With random bits the expected number of regions is about (pi^2 - 9)/12 m n
+  (Theorem 1.6): 0.0738 +- 0.0011 per cell at 400 x 400 vs 0.0725 (our measurement; smaller patterns run
+  high because the border splits regions).
+- Colour by parity: walk across the grid and flip the colour each time a stitch is crossed (0 conflicts on
+  40 patterns). All-zero bits give a field of unit squares; bits taken from text (8 per byte) give a
+  pattern that spells a word.
+- Example: `examples/hitomezashi.py` (`--text "creative coding" --single stitch.png`, `--selftest`).
+
 ## Percolation (random clusters and their threshold)
 
 - Switch each cell on with probability p and group neighbouring cells into clusters. Below a threshold
