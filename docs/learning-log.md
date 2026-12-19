@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Weaving drafts (twill, satin, houndstooth)
+- Added: `skills/generative-algorithms/examples/weaving.py` (draft to drawdown, plain / twill / satin structures, colour-and-weave, point threading for diamonds, fabric analysis from drawdown back to draft, draft diagram and shaded cloth render); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`; render `gallery/generative-algorithms/weaving.png`.
+- Sources: Wikipedia "Weaving", "Twill", "Satin weave", "Houndstooth"; Handwoven, "Learn to read a simple multi-shaft draft"; University of Arizona "Fabric Analysis" notes.
+- Checked: 11 self-test checks (rising-shed rule reproduces the notes' 1110 row; plain weave on 2 shafts; twills 2/1 .. 4/3 need a + b shafts; faces 0.75 / 0.25 / 0.50; Z, S and back directions (1, -1, -1); 5HS and 8HS floats 4 and 7 with non-touching interlacings; regular satin moves for n = 4..10 found by weaving every move, none for 4 or 6; houndstooth 32 solid + 32 striped blocks with an 8 x 8 repeat; random 8-shaft draft recovered and rewoven identically; diamond twill mirror-symmetric; render identical twice, stddev 73.6). Untested: Jacquard, double weave, overshot, loom limits.
+- Coverage: new row "Weaving drafts".
+
 ## 2026-12-19: Prime spirals (Ulam, Sacks, Klauber)
 - Added: `skills/generative-algorithms/examples/prime_spirals.py` (Ulam spiral from any start number, Sacks spiral, Klauber's triangle, a prime-richness ratio for any quadratic, a per-diagonal excess test against random dots, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/prime_spirals.png`.
 - Sources: Wikipedia, "Ulam spiral".

@@ -199,6 +199,19 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Weaving -- warp and weft, ends and picks, plain, twill and satin as the basic
+  weaves, harnesses lifted by cams, dobbies or Jacquard heads (nothing copied).
+- https://en.wikipedia.org/wiki/Twill -- a/b notation (up/down), minimum harnesses a + b, stepping one thread
+  per pick, S and Z, warp- and weft-faced, the wale reversing on the back (nothing copied).
+- https://en.wikipedia.org/wiki/Satin_weave -- 4-harness (crowfoot), 5-harness and 8-harness satins and their
+  floats, satin vs sateen (nothing copied).
+- https://en.wikipedia.org/wiki/Houndstooth -- 2:2 twill with four dark and four light threads in warp and weft,
+  solid checks alternating with striped ones (nothing copied).
+- https://handwovenmagazine.com/learn-to-read-a-simple-multi-shaft-draft/ -- the four parts of a draft and
+  their reading directions (nothing copied).
+- https://www2.cs.arizona.edu/patterns/weaving/webdocs/mo/D/FabricAnalysis.pdf -- University of Arizona notes:
+  black = warp up, rising shed, recovering threading, treadling and tie-up from distinct columns and rows
+  (nothing copied).
 - https://en.wikipedia.org/wiki/Ulam_spiral -- construction from any start, 40 consecutive primes from 41
   (1523 to 1601), rays as quadratics with b even or odd, alternate diagonals, Hardy-Littlewood conjecture F
   and A about 6.6 for 4x^2 - 2x + 41, Sacks spiral, Klauber triangle (most formulas did not render; nothing

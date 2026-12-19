@@ -173,6 +173,29 @@ B' = B + (dB * lap(B) + A*B^2 - (k + f)*B) * dt
   does not contain the spinning hop operation set; it does once shifted a quarter period.
 - Example: `examples/frieze.py` (`--group p2mg --single sidle.png`, `--selftest`).
 
+## Weaving drafts (threading, tie-up, treadling, drawdown)
+
+- Warp = lengthwise threads (ends), weft = crosswise (picks) (Wikipedia "Weaving"). A draft has four
+  parts (Handwoven, "Learn to read a simple multi-shaft draft"): threading (which shaft each end is on,
+  read right to left, shaft 1 at the bottom), tie-up (which shafts each treadle lifts), treadling (which
+  treadles each pick uses, read top to bottom) and the drawdown, the picture of the cloth.
+- Drawdown rule (rising shed, University of Arizona "Fabric Analysis"): a cell is black (warp on top) when
+  that end's shaft is tied to a treadle used on that pick. Backwards: each distinct column pattern is a
+  shaft, each distinct row a treadle, and the tie-up is read off the row patterns; the recovered draft
+  weaves the same cloth (checked on a random 8-shaft draft).
+- Structures: plain weave 1/1 (2 shafts). Twill a/b lifts a of every a + b ends and steps one end per pick,
+  so it needs a + b shafts (Wikipedia "Twill"); 3/1 is warp-faced (75% warp on the face), 1/3 weft-faced,
+  2/2 even-sided. Z rises to the right, S to the left; the back of the cloth (mirrored, warp and weft
+  swapped) shows the other direction. Satin (Wikipedia "Satin weave"): 5-harness over 4 under 1,
+  8-harness over 7 under 1, one interlacing per row and column with none touching. That needs a move
+  coprime to n other than +-1 (every move woven out for n = 4..10: 5 -> 2, 3; 8 -> 3, 5; none for 4 or 6, so
+  the page's 4-harness "crowfoot" satin is irregular; our finding).
+- Colour-and-weave: colour each cell by the thread on top. A 2/2 twill with four dark and four light threads
+  in both warp and weft (Wikipedia "Houndstooth") gives solid 4 x 4 checks where both colours agree and
+  diagonally striped ones where they differ (32 + 32 of 64 blocks), repeating every 8 threads.
+- Point threading and treadling (0 1 .. n-1 .. 1 0) mirror the twill into herringbones and diamonds.
+- Example: `examples/weaving.py` (`--structure satin --n 8 --single satin8.png`, `--selftest`).
+
 ## Op art and moiré
 
 - Op art (Wikipedia): black-and-white contrast arranged so figure and ground keep swapping: Vasarely's
