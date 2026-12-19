@@ -105,7 +105,29 @@ B' = B + (dB * lap(B) + A*B^2 - (k + f)*B) * dt
 - Multi-scale Truchet (Carlson): subdivide tiles in a quadtree; tiles at each level must use inverted
   colours/winged versions to stay continuous -- plain arcs at mixed scales break at the seams.
 - Other tilings: diagonal-line tiles (10 PRINT), hex Truchet (3 arcs), Penrose / aperiodic (via
-  substitution rules), Wang tiles (edge colours must match -> this is WFC with one constraint pass).
+  substitution rules), Wang tiles (edge colours must match -> this is WFC with one constraint pass; see below).
+
+## Wang tiles and autotiling
+
+- Wang tiles (Cohen, Shade, Hiller and Deussen, SIGGRAPH 2003): squares with a colour per edge, never
+  rotated; neighbours must match. With hc colours for north/south edges and vc for west/east, give every
+  (north, west) pair two tiles: 2 hc vc tiles (8, 12, 18). Fill in scanline order and pick one of the two
+  matching tiles at random: every step has a choice, so the fill never gets stuck and nothing repeats
+  (best match with any shifted copy 0.141 of tiles against 0.125 by chance; all 8 tiles used 12.4-12.6%;
+  our measurement). Hao Wang's 1961 conjecture that every set that tiles the plane can tile it
+  periodically was refuted by Berger; Culik found a 13-tile aperiodic set. Random fills need no such set.
+- Texture: one square sample per edge colour, centred on the edge; a tile is four triangles, each the
+  half-diamond of one edge's sample. Edges are seamless by construction; the seams sit on the diagonals
+  (the step there was 6.8x an ordinary step; feathering the triangle weights over 12% of the tile cut it
+  to 1.3x; our measurement). Cohen et al. quilt the diamonds and fill tiles with Poisson-disc points by
+  Lloyd relaxation inside a 3 x 3 neighbourhood, because dart throwing leaves the borders thin.
+- Tileset kinds (Boris the Brave): corner tiles (marching squares, each corner on or off, index = sum of
+  2^corner, 16 tiles); edge tiles (each edge one of two values, 16 tiles, the Wang case); blob tiles (edges
+  and corners, a corner may be set only when both of its edges are set: 256 patterns reduce to 47,
+  closed under turns and mirrors). Artists paint cells; each cell's blob tile comes from its 8 neighbours.
+- Corner-tile art that blends the four corner values bilinearly and thresholds them gives coastlines that
+  join across every tile edge.
+- Example: `examples/wang_tiles.py` (`--hc 3 --vc 3 --single texture.png`, `--selftest`).
 
 ## Seamless pattern tiles as SVG (Konstrukt-style)
 [Konstrukt](https://github.com/MarcelMue/konstrukt) (MIT, Go) is a command-line tool that writes

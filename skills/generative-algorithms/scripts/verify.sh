@@ -56,6 +56,7 @@ JOBS=(
   "apollonian|apollonian.py|"
   "guilloche|guilloche.py|"
   "phyllotaxis|phyllotaxis.py|"
+  "wang_tiles|wang_tiles.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -160,6 +161,8 @@ echo "--- Guilloche self-test: band containment, mean radius, 2m crossings, rose
 "$PY" "$HERE/examples/guilloche.py" --selftest || fail=1
 echo "--- Phyllotaxis self-test: golden angle and even spacing, Fibonacci parastichies, angle sensitivity, rational spokes, minimum spacing, encyclic numbers, pineapple and cone hexagons, Fibonacci sphere bands and cap areas (examples/phyllotaxis.py --selftest) ---"
 "$PY" "$HERE/examples/phyllotaxis.py" --selftest || fail=1
+echo "--- Wang tiles self-test: tile sets, valid scanline tilings, even use, no period, seamless edges and diagonal seams, corner tiles, blob 47 set and autotiling (examples/wang_tiles.py --selftest) ---"
+"$PY" "$HERE/examples/wang_tiles.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

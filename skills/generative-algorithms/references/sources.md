@@ -199,6 +199,14 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://data.cgmi.workers.dev/production/Cohen2003WangTilesImage/Cohen2003WangTilesImage.pdf (reached from
+  graphics.uni-konstanz.de's publication link) -- Cohen, Shade, Hiller and Deussen, "Wang Tiles for Image and
+  Texture Generation" (SIGGRAPH 2003): 8/12/18-tile sets with two tiles per north-west pair, random scanline
+  tiling, diamond samples per edge colour, seams on the diagonals, Poisson-disc tiles by Lloyd relaxation,
+  Berger/Culik aperiodic sets (nothing copied).
+- https://www.boristhebrave.com/2021/11/14/classification-of-tilesets/ -- corner (marching squares), edge
+  (Wang) and blob tilesets, the corner-needs-both-edges rule giving 47 blob tiles, index by summing
+  powers of two (no licence stated; nothing copied).
 - https://www.algorithmicbotany.org/papers/abop/abop-ch4.pdf -- Prusinkiewicz and Lindenmayer, The
   Algorithmic Beauty of Plants, ch. 4: Vogel's formula, the 137.3 / 137.5 / 137.6 comparison, Fibonacci
   parastichies on sunflowers, the cylindrical model with equations 4.3-4.13, the (5, 8) window and the

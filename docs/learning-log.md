@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Wang tiles and autotiling
+- Added: `skills/generative-algorithms/examples/wang_tiles.py` (edge Wang tile sets of 8, 12 and 18 tiles with random scanline fills, seamless textures from one diamond sample per edge colour with optional feathering of the diagonal seams, corner tiles for coastlines, the 47-tile blob set and autotiling from 8 neighbours, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`; gallery `gallery/generative-algorithms/wang_tiles.png`.
+- Sources: Cohen, Shade, Hiller and Deussen, "Wang Tiles for Image and Texture Generation" (SIGGRAPH 2003); Boris the Brave, "Classification of Tilesets".
+- Checked: 11 self-test checks (two tiles per north-west pair in all three sets, valid 200 x 200 fills, tile shares 0.124-0.126, best shifted-copy match 0.141, edge steps 0.74x an ordinary step, diagonal seams 6.8x and 1.3x after feathering, corner tiles decode back to the vertex grid with all 16 used, corner art joins across edges, 47 blob tiles closed under the dihedral group, an autotiled 300 x 300 map using all 47 with matching edge bits, deterministic render). Aperiodic tile sets, Poisson-disc tiles and engine import untested.
+- Coverage: new row "Wang tiles and autotiling".
+
 ## 2026-12-18: Phyllotaxis (sunflowers, cones, the Fibonacci sphere)
 - Added: `skills/generative-algorithms/examples/phyllotaxis.py` (Vogel heads at any divergence angle, parastichy detection from nearest-neighbour index differences, the cylindrical model with the hexagonal ends of the (5, 8) window, the Fibonacci sphere lattice with a cap-area comparison, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; gallery `gallery/generative-algorithms/phyllotaxis.png`.
 - Sources: Prusinkiewicz and Lindenmayer, The Algorithmic Beauty of Plants, ch. 4; MathWorld, Vogel Spiral; Gonzalez, arXiv:0912.4540.
