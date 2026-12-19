@@ -61,6 +61,7 @@ JOBS=(
   "random_walks|random_walks.py|"
   "wallpaper|wallpaper.py|"
   "domain_coloring|domain_coloring.py|"
+  "torus_knots|torus_knots.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -175,6 +176,8 @@ echo "--- Wallpaper groups self-test: closure and sizes, crystallographic restri
 "$PY" "$HERE/examples/wallpaper.py" --selftest || fail=1
 echo "--- Domain colouring self-test: lightness rule, root-of-unity hues, argument principle, hue cycles from pixels, modulus bands, Cauchy-Riemann, HSL vs OKLab, 1/f, essential singularity, zeros (examples/domain_coloring.py --selftest) ---"
 "$PY" "$HERE/examples/domain_coloring.py" --selftest || fail=1
+echo "--- Torus knots self-test: on the torus, gcd loops, diagram crossings, (q, p) drawing, alternation, symmetry, double reflection order, twist vs Frenet, closed frame, OBJ (examples/torus_knots.py --selftest) ---"
+"$PY" "$HERE/examples/torus_knots.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

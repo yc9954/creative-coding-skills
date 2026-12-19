@@ -199,6 +199,16 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Torus_knot -- (p, q) definition, knot vs link of gcd(p, q) loops, symmetries,
+  unknot cases, crossing number min((p - 1) q, (q - 1) p), trefoil and cinquefoil (the parametrisation did
+  not render; the standard one was used).
+- https://www.microsoft.com/en-us/research/?p=344486 -- abstract of Wang, Juttler, Zheng and Liu,
+  "Computation of Rotation Minimizing Frames": double reflection, fourth-order global error against
+  second-order projection and rotation methods (the paper PDF did not load; the steps used are the
+  method's standard form).
+- https://legacy.cs.indiana.edu/ftp/techreports/TR407.pdf -- Andrew J. Hanson, "Quaternion Frenet Frames":
+  Frenet frames undefined where curvature vanishes, Bishop's parallel transport frame, spreading the
+  closing rotation of a closed curve evenly (nothing copied).
 - https://en.wikipedia.org/wiki/Domain_coloring -- hue from the argument, lightness from the modulus, the
   HSL scheme and the sixth-roots-of-unity colours, lightness conditions, discontinuous bands, HSL streaks and
   Lab / CIECAM02 alternatives, history (Farris) (formulas did not render).

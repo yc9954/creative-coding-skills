@@ -249,6 +249,24 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
   |1/p - 1/s| folded into the sampling band (checked by FFT on four settings, our measurement).
 - Example: `examples/guilloche.py` (`--svg rosette.svg`, `--selftest`).
 
+## Torus knots and tubes along curves
+
+- Wikipedia "Torus knot": the (p, q) knot winds p times round the torus axis and q times round the tube;
+  coprime p, q give a knot, otherwise a link of gcd(p, q) loops; (p, q) = (q, p); p or q = +-1 is the
+  unknot; (2, 3) trefoil, (2, 5) cinquefoil; crossing number min((p - 1) q, (q - 1) p).
+- Curve: x, y = (R + r cos(q phi)) (cos, sin)(p phi), z = r sin(q phi). Down the z axis it shows (p - 1) q
+  crossings (checked for six knots), the minimum when p < q; (3, 2) drawn the same way shows 4 for the
+  trefoil. It turns onto itself by 360/q degrees about the axis. The (2, q) drawings alternate over and
+  under, (3, 4) and (3, 5) do not (our measurements).
+- Links: the formula with gcd g > 1 retraces one loop g times. On the torus the link is q a - p b = 0
+  mod 2 pi, so draw g copies of the (p/g, q/g) loop with the tube angle shifted by -2 pi k / (g p/g).
+- Tube frames: the Frenet frame is undefined where curvature vanishes and can jump there (Hanson TR407);
+  a rotation-minimising (parallel transport) frame does not twist. Double reflection (Wang et al. 2008)
+  steps it with two reflections and is fourth-order accurate (order 4.07 on a helix with a known exact
+  frame, our measurement). On a closed curve the frame returns turned by a closing angle (64 deg on a
+  (3, 7) knot); spread it evenly along the loop (Hanson) and the tube closes without a seam.
+- Example: `examples/torus_knots.py` (`--p 3 --q 7 --single knot.png`, `--obj knot.obj`, `--selftest`).
+
 ## Superformula (Gielis supershapes)
 - r(phi) = (|cos(m phi / 4) / a|^n2 + |sin(m phi / 4) / b|^n3)^(-1 / n1), x = r cos phi, y = r sin phi
   (Gielis, American Journal of Botany 2003, a generalisation of Lamé's superellipse).

@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Torus knots and tube frames
+- Added: `skills/generative-algorithms/examples/torus_knots.py` ((p, q) torus knots and links, axis-view crossing counts and over/under alternation, double-reflection rotation-minimising frames with the closing angle spread, a painter's-algorithm tube renderer, OBJ export, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; gallery `gallery/generative-algorithms/torus_knots.png`.
+- Sources: Wikipedia, Torus knot; the abstract of Wang et al., "Computation of Rotation Minimizing Frames"; Hanson, "Quaternion Frenet Frames" (Indiana TR407).
+- Checked: 11 self-test checks (torus equation 1e-15 and closure, gcd loops 2/3/2/1 and disjoint, crossings 3/5/7/8/10/14 equal to the formula, (3, 2) shows 4 vs 3, (2, q) alternating and (3, 4)/(3, 5) not, 360/7 symmetry of (3, 7), double reflection order 4.07, twist 5.6e-4 vs 1.6e-2 rad per step, seam mismatch 1.7e-16 deg, OBJ 4200 vertices and quads, deterministic render). Other knot families and GPU tubes untested.
+- Coverage: new row "Torus knots and tubes along curves".
+
 ## 2026-12-19: Domain colouring of complex functions
 - Added: `skills/generative-algorithms/examples/domain_coloring.py` (HSL domain colouring as on Wikipedia, an OKLab variant, modulus and phase bands, winding numbers, a restricted expression parser for --f, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; gallery `gallery/generative-algorithms/domain_coloring.png`.
 - Sources: Wikipedia, Domain coloring; Argument principle.
