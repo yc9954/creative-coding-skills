@@ -33,6 +33,19 @@
 - https://gitee.com/mirrors_kripken/ammo.js — a mirror of the ammo.js README: zlib licence, `new Ammo.btVector3(...)`, `get_m_*`/`set_m_*`, only classes in ammo.idl are bound, 16 MB default heap, examples/hello_world.js.
 - Local: npm packages oimo@1.0.9 (MIT, build/oimo.js) and ammojs-typed@1.1.0 (MIT wrapper; its Readme.md: the default export is an init function, `await Ammo()` returns the API) run in Node 22. Integrator, restitution rule, stack drift and penetration were measured with examples/rigid3d_oimo_ammo.mjs, not taken from a page.
 
+## Magnetic pendulum (2026-12-19)
+- https://arxiv.org/pdf/2504.01580 — Wagemakers et al., "Basins of Attraction: A Dynamical Zoo", Sec. III.G: the
+  equation x'' = -w^2 x - a x' - sum (x - x_i)/D_i^3 with D_i = sqrt(|x - x_i|^2 + d^2), Fig. 7 parameters a = 0.2,
+  w = 0.5, d = 0.3, magnets at (1, 0) and (-1/2, +-sqrt(3)/2), "doubly transient chaos", a slim fractal boundary
+  that is not self-similar at all scales, and the uncertainty-exponent method (first 100000 characters read; the
+  MIT companion code was not opened; nothing copied).
+- https://math.hmc.edu/~dyong/math164/2006/win/finalreport.pdf — HMC Math 164 report: the same model with spring
+  and friction coefficients C and R, d = 0.2, magnets on a circle of radius 2, release from rest, integrate to
+  t = 100 and colour by the nearest magnet.
+- https://gauss.math.yale.edu/public_html/People/frame/Fractals/Labs/MagPendulumLab/MagPendBackground.html — Yale
+  fractal geometry lab: three magnets on an equilateral triangle, basins with fractal boundaries and the Wada
+  property.
+
 ## Double pendulum (2026-12-19)
 - https://en.wikipedia.org/wiki/Double_pendulum — two identical compound pendulums (uniform rods, I = m l^2/12),
   angles from the vertical, only numerical solutions (Runge-Kutta), chaos and Lyapunov exponents, the time-to-flip

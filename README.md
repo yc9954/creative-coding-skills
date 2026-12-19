@@ -31,7 +31,7 @@ Blender(bpy) 예제는 Python 3.13 가상환경에 `pip install bpy`가 있을 �
 
 ## 스킬 / Skills
 
-마지막 전체 검증(2026-12-19): 검사가 있는 스킬 23개 모두 PASS(허브 스킬 creative-coding은 문서만 있음), 갤러리 PNG 302장. 앱·브라우저·장치가 필요한 부분은 SKIPPED로 따로 표시됩니다.
+마지막 전체 검증(2026-12-19): 검사가 있는 스킬 23개 모두 PASS(허브 스킬 creative-coding은 문서만 있음), 갤러리 PNG 303장. 앱·브라우저·장치가 필요한 부분은 SKIPPED로 따로 표시됩니다.
 
 
 | 스킬 | 내용 | 검증 방법 (이 레포에서 실제로 돌린 것) |
@@ -55,7 +55,7 @@ Blender(bpy) 예제는 Python 3.13 가상환경에 `pip install bpy`가 있을 �
 | `web-motion-ui` | 웹사이트 모션 UI: 텍스트 애니메이션, 커서, 스크롤, 배경 셰이더, 컴포넌트 (React Bits 계열을 직접 구현) | 22개 모듈 컴파일, 스프링이 Motion과 3.1e-3 이내, 컴포넌트 15종 SSR, jsdom 인터랙션 13개, 셰이더 10개 렌더 |
 | `data-art` | D3, Observable Plot, Vega-Lite, 지도·지구본, 트리맵·생키·코드 다이어그램, 스티플링 | 레이아웃을 숫자로 검사 (원 912개 겹침 0, 생키 유량 보존 등) |
 | `typography-and-textmode` | opentype.js 글꼴 윤곽, 가변 폰트, 키네틱 타입, ASCII, 디더링, 하프톤, 픽셀 아트, 워드 클라우드 | 디더 평균 밝기 보존, ASCII 상관 0.891, TIC-80 팔레트 제약, 워드 클라우드 검사 11개 |
-| `physics-simulation` | Verlet 로프·천, 소프트바디, 스프링, 유체, n체, matter-js, 이중 진자(카오스) | 에너지 드리프트(Euler/Verlet/RK4 비교), 천 변형률, 유체 발산 ~2e-14, 이중 진자 검사 11개 |
+| `physics-simulation` | Verlet 로프·천, 소프트바디, 스프링, 유체, n체, matter-js, 이중 진자(카오스), 자석 진자(프랙탈 끌림 영역) | 에너지 드리프트(Euler/Verlet/RK4 비교), 천 변형률, 유체 발산 ~2e-14, 이중 진자 검사 11개, 자석 진자 검사 12개 |
 | `creative-ml` | CPPN, 신경 세포 자동자(NCA), 잠재공간 slerp, 오토인코더, TF.js, 오프라인 OCR, DTW 제스처 인식 | NCA 학습·재생 확인, TF.js와 numpy 결과 3e-6 이내, Tesseract.js OCR 정답 대조, DTW 스트림 제스처 6/6 검출 |
 | `xr-and-spatial` | WebXR VR/AR, A-Frame, MindAR, 360·돔 영상 변환, VR180, 공간 음향, 앰비소닉스·VBAP | 등장방형↔큐브맵 왕복 오차 0.42/255, 돔마스터, 스테레오 깊이, 앰비소닉스 rE 폭 45° |
 | `physical-computing` | 아두이노·ESP32·라즈베리파이(gpiozero), XOD 비주얼 패치, 시리얼 프레이밍(COBS/SLIP/CRC), OSC, MIDI 파일, Art-Net·sACN DMX, 쇼 타임코드(SMPTE LTC·MTC), LED 매핑과 전력 계산, 센서 스무딩, Teensy 오디오 패치 설계, Makey Makey식 터치→키 입력 모델 | python-osc·mido와 바이트 비교, COBS 공식 테스트 벡터, g++로 아두이노 코드 호스트 테스트, 우노용 컴파일 후 simavr 시뮬레이션에서 시리얼 프레임 검사, XOD 패치를 C++로 변환해 같은 방식으로 PWM·LED 검사, gpiozero 모의 핀으로 타이밍 검사, LTC 인코더·디코더를 libltc와 비트 단위 교차 검증, Teensy 오디오 블록 엔진으로 AudioMemory 크기 측정, Makey Makey식 이동 창 평균·임계값 14개 검사 |

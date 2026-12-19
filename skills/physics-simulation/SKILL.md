@@ -1,6 +1,6 @@
 ---
 name: physics-simulation
-description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, a chaotic double pendulum (two uniform rods, RK4, Lyapunov exponent, time-to-flip map), Position Based Fluids, fixed-timestep loops, matter-js rigid bodies headless in Node, 3D rigid bodies in Oimo.js, Ammo.js, Rapier and cannon-es, 2D in Box2D (WASM) and Planck.js, and Phaser 4 Arcade Physics drawn by Phaser's own Canvas renderer on jsdom; plus a guide to choosing an engine. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Phaser, Arcade Physics, 페이저, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice.
+description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, a chaotic double pendulum (two uniform rods, RK4, Lyapunov exponent, time-to-flip map), a magnetic pendulum over three magnets (fractal basins of attraction, Wada test, uncertainty exponent), Position Based Fluids, fixed-timestep loops, matter-js rigid bodies headless in Node, 3D rigid bodies in Oimo.js, Ammo.js, Rapier and cannon-es, 2D in Box2D (WASM) and Planck.js, and Phaser 4 Arcade Physics drawn by Phaser's own Canvas renderer on jsdom; plus a guide to choosing an engine. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Phaser, Arcade Physics, 페이저, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice.
 ---
 
 # Physics simulation for creative coding
@@ -39,6 +39,7 @@ Open the PNG and look at it before telling the user it is done.
 | Sprays, sparks, trails | `examples/particles.py` | forces: drag, softened attractors, curl swirl; additive long exposure |
 | Orbits / galaxies | `examples/nbody.py` | leapfrog KDK + softening |
 | Chaos, pendulum art, time-to-flip maps | `examples/double_pendulum.py` | Lagrangian equations of two uniform rods, RK4 at 1-2 ms, twin runs for sensitivity |
+| Fractal basin maps, 'which magnet' pictures | `examples/magnetic_pendulum.py` | x'' = -w^2 x - a x' - sum (x - x_i)/D_i^3; a 0.2, w 0.5, d 0.3, magnets on the unit circle; RK4 dt 0.03 per start, drop a start once it rests within 0.05 of a magnet's rest point |
 | Balls / billiards / gas | `examples/collisions.py` | uniform grid broadphase, impulses, de-overlap |
 | Smoke / ink / marbling | `examples/stable_fluids.py` | Stam's step order, semi-Lagrangian advection, FFT projection |
 | Splashy liquid | `examples/pbf.py` | Position Based Fluids: density constraint + s_corr + XSPH |
@@ -79,6 +80,10 @@ draw(lerp(prev, cur, acc / DT))
   exact spring solution.
 - Long chains stretch: more substeps beat more iterations (rope: 8x10 → 0.2 % vs 1x30 → ~4 %).
 - Pinning cloth at two corners concentrates load there (max strain 12 % even when mean is 0.5 %).
+- Magnetic pendulum: the bob comes to rest a little inside each magnet (radius 0.978, not 1) because the
+  spring pulls it in, so test "settled" against the solved rest points, not the magnets. Stop integrating
+  starts once they settle or a 230 x 230 map takes minutes. The uncertainty exponent wanders 0.72-0.87
+  between random samples of 1500-4000 starts; quote it with its sample.
 - Double pendulum: check a derived equation of motion by energy, not by looks (a sign error still swings
   plausibly); a step-halving test on a chaotic start says nothing about the integrator's order, fit
   several steps on a gentle swing instead.
@@ -140,6 +145,11 @@ draw(lerp(prev, cur, acc / DT))
 
 ## Verification status
 `bash scripts/verify.sh` (run here, all passed; numbers from that run):
+- Magnetic pendulum (2026-12-19): rest points |force| 1.4e-15 and stable (largest real part -0.100), energy
+  drift 1.6e-9 without friction, energy falls by a |v|^2 dt to 3.6e-7 with it, RK4 order 4.02, all 14400
+  starts settle (slowest 40.7 s), basin shares 0.343 / 0.329 / 0.329, 120-degree and mirror symmetry on
+  3000/3000 starts, the stopping rule matches running to 120 s on 400/400, uncertainty exponent 0.870
+  (boundary dimension 1.13, our measurement), third basin found on 79/80 boundary segments within 8 zooms.
 - Double pendulum (2026-12-19): rod kinetic energy formula vs integrating the rods 4.5e-8, energy drift
   4.5e-8 over 20 s, RK4 order 4.00, time reversal 6e-9, exact mirror symmetry, normal modes 2.680 and
   7.189 rad/s found in the spectrum, 1e-9 twins grow 1.8e10 vs 8.3, Lyapunov 1.36 vs 0.076 per s, no flips

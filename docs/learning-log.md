@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Magnetic pendulum (fractal basins of attraction)
+- Added: `skills/physics-simulation/examples/magnetic_pendulum.py` (bob over three magnets with spring and friction, vectorised RK4 that drops starts once they rest, basin and settle-time maps, an automatic zoom into the busiest boundary, released-bob paths, 4-panel render); a Pick-the-job row, a gotcha and a sources section; render `gallery/physics-simulation/magnetic_pendulum.png`.
+- Sources: Wagemakers et al., "Basins of Attraction: A Dynamical Zoo" (arXiv 2504.01580, the equation and Fig. 7 parameters); an HMC Math 164 report on the same model; the Yale fractal geometry lab page (Wada property).
+- Checked: 12 checks run with every render (rest points |force| 1.4e-15 and stable; frictionless energy drift 1.6e-9; with friction the energy only falls, by a |v|^2 dt to 3.6e-7; RK4 order 4.02; all 14400 starts in [-2, 2]^2 settle; basin shares 0.343 / 0.329 / 0.329; 120-degree and mirror symmetry on 3000/3000; stopping rule matches a 120 s run on 400/400; uncertainty exponent 0.870 with R^2 0.998, boundary dimension 1.13; third basin found on 79/80 boundary segments within 8 zooms; raising the bob moves rest points in; render deterministic). The exponent, dimension and Wada counts are our measurement; the exponent wandered 0.72-0.87 between samples.
+- Coverage: new row "Magnetic pendulum".
+
 ## 2026-12-19: Lorenz attractor (a chaotic flow)
 - Added: `skills/generative-algorithms/examples/lorenz.py` (vectorised RK4 for the Lorenz flow and its tangent map, Benettin Lyapunov spectrum, Kaplan-Yorke dimension, Lorenz return map of z maxima, lobe-switch test, rho sweep, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/lorenz.png`.
 - Sources: Paul Bourke's Lorenz page, Wikipedia "Lorenz system" (formulas did not render), a Harvard Math 118r handout and the UFL PHZ4710 Lorenz notes.
