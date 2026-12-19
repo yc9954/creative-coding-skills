@@ -18,6 +18,12 @@ Pages opened while writing this skill (2026-12):
 - Fonts and their licences: https://github.com/google/fonts/tree/main/ofl/spacegrotesk and
   https://github.com/google/fonts/tree/main/ofl/spacemono (files fetched from raw.githubusercontent.com)
 
+## Word clouds (2026-12-19)
+- Jason Davies, "How the Word Cloud Generator Works" (spiral placement, pixel sprites, 32-bit packed board,
+  Wordle comparison) — https://www.jasondavies.com/wordcloud/about
+- d3-cloud README (strategies, defaults, dropped words) — https://cdn.jsdelivr.net/gh/jasondavies/d3-cloud@main/README.md
+  (no code copied; the README states no licence)
+
 ## Python vector environments (2026-12-14)
 - drawbot-skia on PyPI (API subset, exports, missing features, licence) — https://pypi.org/project/drawbot-skia
 - Shoebot, getting started (`sbot file.bot -o out.png`, output formats, `-w`) — https://shoebot.readthedocs.io/en/stable/getstarted.html

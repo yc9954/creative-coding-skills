@@ -111,6 +111,20 @@ average brightness survives (measured: linear mean 0.2856 → FS 0.2848).
 - Clean pixel art avoids orphan pixels and jaggy diagonals; automatic downsampling won't — treat the
   output as a starting sketch.
 
+## 11. Word clouds (tag clouds)
+- Jason Davies' notes on his d3 word cloud (jasondavies.com/wordcloud/about): place the most important
+  word first at a seed position near the middle; while it intersects a placed word, move it one step along
+  an increasing spiral. Glyph shapes come from drawing each word and reading its pixels. Placed words are
+  copied into one board sprite for the whole area, so a candidate is tested once against that board,
+  with 32 one-bit pixels packed into each 32-bit integer (32x fewer tests than per pixel). His quadtree
+  version was slower; Wordle (per Jonathan Feinberg) uses hierarchical bounding boxes and quadtrees.
+- d3-cloud README defaults: Archimedean spiral stretched to the layout's aspect (capped at 64:1),
+  rectangular spiral as an alternative, padding 1, size [256, 256], random seed position and direction;
+  a word that cannot be placed is dropped (`place()` returns null).
+- Our choices in `examples/word_cloud.py`: font size on a square-root scale of the weight (12 to 96 px),
+  a quarter of the words turned 90 degrees, seed within 5% of the centre, the candidate mask dilated by the
+  padding. On 1000 x 600 it placed 79 of 80 words with 22.5% ink coverage; the rectangular spiral placed 80.
+
 ## Related skills
 - p5js for browser sketches with `textToPoints`; glsl-shaders for dithering/ASCII as post-process
   passes; plotter-svg for outlines to pen plotters; export-and-delivery for frames → video/GIF;

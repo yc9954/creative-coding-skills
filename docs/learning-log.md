@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Word clouds (spiral placement, bit-packed collisions)
+- Added: `skills/typography-and-textmode/examples/word_cloud.py` (word sprites from the bundled OFL fonts, square-root size scale, Archimedean and rectangular spirals, a uint32 bit board for collisions, padding, rotation); a row in the examples table, a gotcha and section 11 in `references/techniques.md`; render `gallery/typography-and-textmode/word_cloud.png`.
+- Sources: Jason Davies, "How the Word Cloud Generator Works"; the d3-cloud README.
+- Checked: 11 checks run on every render (79 of 80 words placed, no shared pixels, no touching pixels with padding 1, sizes 96 .. 12 monotone with weight, 2000/2000 packed vs plain collision probes agree, largest word 0.052 from the centre vs median 0.404, spiral x/y extent 1.67 = aspect, rectangular spiral places 80, 300 x 200 canvas drops 65 without overlap, 15 rotated words taller than wide, 22.5% ink, deterministic, stddev 61.2). Untested: d3-cloud in a browser, frequencies counted from real text.
+- Coverage: new row "Word clouds".
+
 ## 2026-12-19: Weaving drafts (twill, satin, houndstooth)
 - Added: `skills/generative-algorithms/examples/weaving.py` (draft to drawdown, plain / twill / satin structures, colour-and-weave, point threading for diamonds, fabric analysis from drawdown back to draft, draft diagram and shaded cloth render); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`; render `gallery/generative-algorithms/weaving.png`.
 - Sources: Wikipedia "Weaving", "Twill", "Satin weave", "Houndstooth"; Handwoven, "Learn to read a simple multi-shaft draft"; University of Arizona "Fabric Analysis" notes.

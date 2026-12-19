@@ -247,6 +247,7 @@ categories and points to React Bits' own CLI for the real components.
 | Export and delivery (MP4, ProRes, GIF, print) | export-and-delivery | verified |
 | Data art and information design | data-art | verified |
 | Typography, ASCII and pixel art | typography-and-textmode | verified |
+| Word clouds (tag clouds, Wordle / d3-cloud layout) | typography-and-textmode | verified (no shared or touching pixels with padding 1, all inside, largest first with monotone sizes, 32-pixel packed collision agrees with a plain test on 2000 probes, largest word near the centre, spiral stretched to the aspect, rectangular spiral works too, words that do not fit are dropped, rotated masks, 22.5% ink; render deterministic; d3-cloud itself (needs a browser canvas) and word lists counted from real text untested) |
 | Physics for art and UI | physics-simulation | verified |
 | 2D vector graphics and parametric CAD | web-2d-and-cad | verified |
 | GPU compute | webgpu-wgsl | verified |

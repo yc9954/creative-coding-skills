@@ -1,6 +1,6 @@
 ---
 name: typography-and-textmode
-description: Generative typography and text/pixel image effects. Turns font outlines into points and paths with opentype.js (also p5 textToPoints), drives variable-font axes, sets text on a path, builds grid-based posters and looping kinetic type frames. Converts images to ASCII art (measured character ramps, edge-aware), textmode/ANSI graphics (textmode.js for the browser), 1-bit dithering (Floyd-Steinberg, Atkinson, ordered Bayer), CMYK halftone dots, pixel sorting, glitch and datamosh, and limited-palette pixel art at TIC-80's 240x136. Use for kinetic typography, type posters, lettering as generative geometry, ASCII or textmode art, retro/1-bit looks, risograph-style halftone, glitch art, or when the user says 타이포그래피, 키네틱 타이포, 아스키 아트, 디더링, 하프톤, 픽셀아트, 글리치, 텍스트 모드, 폰트 아웃라인, DrawBot, shoebot, NodeBox, basil.js. Also DrawBot (drawbot-skia) and shoebot posters to PDF/SVG. Bundles OFL fonts (Space Grotesk variable, Space Mono), 14 examples with numeric self-checks, a kinetic-type template and a verify script.
+description: Generative typography and text/pixel image effects. Turns font outlines into points and paths with opentype.js (also p5 textToPoints), drives variable-font axes, sets text on a path, builds grid-based posters and looping kinetic type frames. Converts images to ASCII art (measured character ramps, edge-aware), textmode/ANSI graphics (textmode.js for the browser), 1-bit dithering (Floyd-Steinberg, Atkinson, ordered Bayer), CMYK halftone dots, pixel sorting, glitch and datamosh, limited-palette pixel art at TIC-80's 240x136, and word clouds (tag clouds, Wordle-style layouts: pixel-exact word sprites on a spiral with bit-packed collision tests, d3-cloud style). Use for kinetic typography, type posters, lettering as generative geometry, ASCII or textmode art, retro/1-bit looks, risograph-style halftone, glitch art, or when the user says 타이포그래피, 키네틱 타이포, 아스키 아트, 디더링, 하프톤, 픽셀아트, 글리치, 워드 클라우드, 텍스트 모드, 폰트 아웃라인, DrawBot, shoebot, NodeBox, basil.js. Also DrawBot (drawbot-skia) and shoebot posters to PDF/SVG. Bundles OFL fonts (Space Grotesk variable, Space Mono), 14 examples with numeric self-checks, a kinetic-type template and a verify script.
 ---
 
 # Typography and textmode
@@ -47,6 +47,7 @@ Python / numpy + Pillow (all use the same synthetic test image from `testimage.p
 | `pixel_art_tic80.py` | 240×136, Sweetie 16 palette, CIELAB + Bayer between nearest pair | 10 colours, all in palette |
 | `ascii_art.py` | ramp measured from the font, aspect-correct cells, Sobel edge chars, `.txt` | tone correlation 0.891 |
 | `textmode_plasma.py` | 80×36 char/colour grid, PNG + ANSI truecolour `.ans` | every ramp char used, no missing glyphs |
+| `word_cloud.py` | word cloud: glyph masks placed largest first along an Archimedean spiral, 32-pixel packed collision board | 79 of 80 words, no shared or touching pixels, 2000/2000 packed vs plain probes agree, 11 checks |
 
 Python vector environments (`examples/python-vector/`, notes in `references/python-vector.md`):
 
@@ -95,6 +96,9 @@ Details, kernels and gotchas: `references/techniques.md`.
 - drawbot-skia: `from drawbot_skia.drawbot import *` brings in a `random` name that shadows the module;
   it has no `textBox`/`FormattedString`/multi-line text, and its SVG keeps `<text>` (font needed to view).
   The first run in a fresh container segfaulted once (likely font cache); later runs were fine.
+- Word clouds: test collisions on the glyph pixels, not bounding boxes, and dilate the candidate by the
+  padding (not the board) so the gap rule holds both ways. An Archimedean step of 0.1 rad moves r x 0.1 px,
+  so far from the centre the steps are coarse; very full canvases need a finer step or a second pass.
 - shoebot 1.4.0 from PyPI needs `libgirepository-2.0-dev`, the Pango gir typelibs and `setuptools<81`.
 
 ## Related skills
