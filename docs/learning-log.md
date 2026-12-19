@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Percolation (random clusters and thresholds)
+- Added: `skills/generative-algorithms/examples/percolation.py` (site percolation on square, triangular and honeycomb lattices, bond percolation, vectorised cluster labelling, per-grid spanning thresholds, cluster statistics, 4-panel render with spanning curves); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`; render `gallery/generative-algorithms/percolation.png`.
+- Sources: Wikipedia "Percolation threshold", "Percolation critical exponents".
+- Checked: 11 self-test checks (12/12 grids match a flood fill; median spanning p 0.5935 square, 0.5002 triangular, 0.7127 honeycomb; bond crossing 0.535 over 600 grids; spanning curve steepens from L 16 to 64; largest-cluster share 0.007 at p 0.45 and 0.985 at 0.75; mass exponent 1.853; cluster-size power law R^2 0.9992 with tau 1.896; 10/10 sharp thresholds; label sizes consistent; render identical twice). The measured exponents sit below the page's 91/48 and 187/91 on these grid sizes. Untested: 3D, invasion and continuum percolation.
+- Coverage: new row "Percolation".
+
 ## 2026-12-19: Fractal dimension by box counting
 - Added: `skills/generative-algorithms/examples/fractal_dimension.py` (Cantor, Koch curve and snowflake, Sierpinski triangle via Pascal mod 2, carpet, Vicsek, Menger sponge, Minkowski sausage; box counting in 1D, 2D and 3D; log-log fits; 4-panel render with the fits plotted); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/fractal_dimension.png`.
 - Sources: Wikipedia "Minkowski-Bouligand dimension", "List of fractals by Hausdorff dimension".

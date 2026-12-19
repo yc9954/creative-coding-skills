@@ -199,6 +199,11 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Percolation_threshold -- site and bond thresholds for the square, triangular and
+  honeycomb lattices, crossing probability and its value 1/2 at p_c for a square system (first 100000 characters
+  read; nothing copied).
+- https://en.wikipedia.org/wiki/Percolation_critical_exponents -- 2D values d_f = 91/48, beta 5/36, gamma 43/18,
+  nu 4/3, tau 187/91, sigma 36/91 (table headers did not render; columns matched by comparison; nothing copied).
 - https://en.wikipedia.org/wiki/Minkowski%E2%80%93Bouligand_dimension -- box counting, upper and lower box
   dimension, equality with Hausdorff dimension under the open set condition, countable-set pitfalls (the
   formulas did not render; nothing copied).

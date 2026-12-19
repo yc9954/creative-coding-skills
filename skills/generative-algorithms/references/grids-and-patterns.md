@@ -173,6 +173,25 @@ B' = B + (dB * lap(B) + A*B^2 - (k + f)*B) * dt
   does not contain the spinning hop operation set; it does once shifted a quarter period.
 - Example: `examples/frieze.py` (`--group p2mg --single sidle.png`, `--selftest`).
 
+## Percolation (random clusters and their threshold)
+
+- Switch each cell on with probability p and group neighbouring cells into clusters. Below a threshold
+  p_c clusters stay small; above it one spans the grid (Wikipedia "Percolation threshold"): site percolation
+  on the square lattice 0.59274605079210, triangular 1/2, honeycomb 0.697040230; bond percolation on the
+  square lattice exactly 1/2, where a square system crosses with probability 1/2 by symmetry. In 2D the
+  critical cluster has fractal dimension 91/48 and cluster sizes follow n(s) ~ s^-tau with tau = 187/91
+  (Wikipedia "Percolation critical exponents", 2D column read by comparison with the other columns).
+- Labelling: give every cell its index, repeatedly take the minimum over open neighbour pairs, and jump
+  pointers (label = label[label]) a few times per pass; this matched a flood fill on 12 random grids over
+  all three lattices. Triangular = square plus one diagonal; honeycomb = a brick wall (vertical links on
+  alternate cells).
+- Measured here: median spanning p over 200 grids of 64 x 64 was 0.5935 (square), 0.5002 (triangular),
+  0.7127 (honeycomb); bond crossing at p = 1/2 0.535 over 600 grids; largest cluster at p_c ~ L^1.853
+  (91/48 = 1.896); tau 1.896 on 256 x 256 (below 2.055: edges and small-size corrections).
+- For art, keep one random field u and threshold it at different p: the clusters grow smoothly and one
+  sweep shows the whole transition.
+- Example: `examples/percolation.py` (`--single clusters.png --p 0.5927 --size 512`, `--selftest`).
+
 ## Rosette groups and kaleidoscopes (mandala symmetry)
 
 - Symmetry about a fixed centre is one of two kinds (Wikipedia "Point groups in two dimensions", "rosette
