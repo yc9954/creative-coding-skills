@@ -267,6 +267,31 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
   (3, 7) knot); spread it evenly along the loop (Hanson) and the tube closes without a seam.
 - Example: `examples/torus_knots.py` (`--p 3 --q 7 --single knot.png`, `--obj knot.obj`, `--selftest`).
 
+## Lissajous knots and knot polynomials
+
+- x = cos(nx t + px), y = cos(ny t + py), z = cos(nz t + pz). With nx, ny, nz pairwise coprime and generic
+  phases the curve never meets itself and is a knot; one phase can be set to 0 (Wikipedia "Lissajous
+  knot"; the formulas did not render, this is the usual form). Frequencies sharing a factor make it cross
+  itself ((2, 4, 3): closest approach 0).
+- Symmetry: all frequencies odd gives r(t + pi) = -r(t) (point reflection); one even frequency gives a
+  180-degree turn about that axis. The top view is a Lissajous figure with 2 nx ny - nx - ny crossings
+  (our count for 5 triples).
+- Which knot: the phases matter, not only the frequencies ((3, 5, 7) with phases 0.7, 0.2, 0.1 is the
+  unknot, with 0.3, 0.9, 0.1 its Alexander polynomial is (2 - 3t + 2t^2)^2). The page's tests: all odd ->
+  Alexander polynomial a perfect square (18 of 18 here); one even -> a square mod 2 (5 of 5); Arf invariant
+  0, i.e. |Delta(-1)| = +-1 mod 8 (23 of 23), which is why the trefoil (det 3) and figure-eight (det 5) are
+  never Lissajous. The page also lists the granny knot among Lissajous knots; the polynomial (1 - t + t^2)^2
+  turned up here.
+- Billiard knots: swap cos for a triangle wave with the same peaks and the curve bounces in a cube; same
+  Alexander polynomial for (3, 2, 5) and (3, 2, 7) here, as the page says (isotopic).
+- Alexander polynomial from any sampled closed curve: find the top-view crossings (over = higher z, sign
+  from the 2D cross product of the two directions), cut the curve into arcs at each under-pass, and for a
+  crossing with over arc k, incoming under arc i, outgoing under arc j put 1 - t at k and t at i, -1 at j
+  (or -1 at i, t at j for the other sign). Delete one row and column, take the determinant exactly at
+  several integer t and interpolate; divide out +-t^k. This reproduced 1, the trefoil, the figure-eight,
+  the (2, 5) and (3, 4) torus knots (standard values) before use.
+- Example: `examples/lissajous_knots.py` (`--freq 3 2 7 --single k.png`, `--alexander`, `--selftest`).
+
 ## Superformula (Gielis supershapes)
 - r(phi) = (|cos(m phi / 4) / a|^n2 + |sin(m phi / 4) / b|^n3)^(-1 / n1), x = r cos phi, y = r sin phi
   (Gielis, American Journal of Botany 2003, a generalisation of Lamé's superellipse).

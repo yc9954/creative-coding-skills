@@ -199,6 +199,10 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Lissajous_knot -- pairwise coprime frequencies, one phase can be 0, odd and
+  even symmetry cases, Alexander polynomial square / square mod 2, Arf invariant 0 (so no trefoil,
+  figure-eight or torus knot), knots on the list including the granny knot, billiard knots in a cube
+  (formulas did not render; nothing copied).
 - https://en.wikipedia.org/wiki/Self-avoiding_walk -- no closed formula for the counts, c_4 = 100, the
   honeycomb connective constant, 3/4 and 4/3 exponents, the pivot algorithm, growing SAWs (trapped after
   about 71 steps, the shortest trap, the straight-walk probability) (most formulas did not render; nothing

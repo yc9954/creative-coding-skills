@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Lissajous knots (and Alexander polynomials of any curve)
+- Added: `skills/generative-algorithms/examples/lissajous_knots.py` (Lissajous knots and triangle-wave billiard knots, top-view crossings with signs, exact Alexander polynomial by Bareiss determinants and interpolation, 4-panel depth-sorted render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/lissajous_knots.png`.
+- Sources: Wikipedia, "Lissajous knot".
+- Checked: 11 self-test checks (Alexander polynomial correct on 5 knots with known polynomials; 6 coprime triples never self-intersect, closest 0.041, while (2, 4, 3) does; odd / even symmetries 9e-15 and 5e-15; crossings 7, 7, 22, 7, 13 = 2 nx ny - nx - ny; 5 even-case polynomials symmetric with Delta(1) = 1; 18 all-odd knots (13 non-trivial) all perfect squares; even case squares mod 2; determinants 1, 7, 9, 15, 17, 49, 121, 729 all +-1 mod 8 against 3 and 5 for trefoil and figure-eight; billiard knots match; render identical twice, stddev 16.5). The page's formulas did not render, so the parametrisation is the usual one. Untested: naming knots beyond the polynomial, Lissajous-toric knots, tube meshes.
+- Coverage: new row "Lissajous knots and billiard knots".
+
 ## 2026-12-19: Self-avoiding walks (pivot algorithm, growing walks)
 - Added: `skills/generative-algorithms/examples/self_avoiding.py` (exact enumeration of square-lattice SAWs, shortest trapping walk, growing walks, pivot-algorithm sampling, 4-panel render with all 100 four-step walks, a trapped growing walk, a 3000-step pivot walk and a random walk); a Pick-the-job row, a gotcha and a section in `references/agents-and-growth.md`; render `gallery/generative-algorithms/self_avoiding.png`.
 - Sources: Wikipedia, "Self-avoiding walk".
