@@ -254,6 +254,7 @@ categories and points to React Bits' own CLI for the real components.
 | Typography, ASCII and pixel art | typography-and-textmode | verified |
 | Word clouds (tag clouds, Wordle / d3-cloud layout) | typography-and-textmode | verified (no shared or touching pixels with padding 1, all inside, largest first with monotone sizes, 32-pixel packed collision agrees with a plain test on 2000 probes, largest word near the centre, spiral stretched to the aspect, rectangular spiral works too, words that do not fit are dropped, rotated masks, 22.5% ink; render deterministic; d3-cloud itself (needs a browser canvas) and word lists counted from real text untested) |
 | Physics for art and UI | physics-simulation | verified |
+| Double pendulum (chaos, Lyapunov exponent, time-to-flip map) | physics-simulation | verified (rod kinetic energy against direct integration, energy drift 4.5e-8, RK4 order 4.00, time reversal, mirror symmetry, normal modes 2.680 / 7.189 rad/s, 1e-9 twins grow 1.8e10 vs 8.3, Lyapunov 1.36 vs 0.076 /s, no flips inside the derived energy bound and 99% flips far outside, point-symmetric flip map; render deterministic; point-mass and 3D variants untested) |
 | 2D vector graphics and parametric CAD | web-2d-and-cad | verified |
 | GPU compute | webgpu-wgsl | verified |
 | Blender / DCC scripting | web-3d-engines-and-dcc | verified when a bpy venv is present |

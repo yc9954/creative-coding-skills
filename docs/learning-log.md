@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Double pendulum (chaos and the time-to-flip map)
+- Added: `skills/physics-simulation/examples/double_pendulum.py` (two uniform rods from the Lagrangian, vectorised RK4, twin-run sensitivity, renormalised Lyapunov estimate, time-to-flip map over all starting angles, 4-panel render); a Pick-the-job row, a gotcha, a verification line and a sources entry in the physics-simulation skill; render `gallery/physics-simulation/double_pendulum.png`.
+- Sources: Wikipedia "Double pendulum" (its equations did not render, so the equations of motion, normal modes and the no-flip bound 3 cos t1 + cos t2 > 2 are our derivation).
+- Checked: 11 checks run with every render (kinetic energy vs integrating the rods 4.5e-8; energy drift 4.5e-8 over 20 s; RK4 order 4.00; time reversal 6.1e-9; exact mirror symmetry; normal modes 2.680 and 7.189 rad/s in the spectrum; twins grow 1.8e10 vs 8.3; Lyapunov 1.36 vs 0.076 per second; 0 flips among 3179 starts inside the bound, 99% flip far outside; flip map point-symmetric; render deterministic). Untested: point-mass pendulum, 3D motion.
+- Coverage: new row "Double pendulum".
+
 ## 2026-12-19: Hitomezashi (sashiko stitch patterns)
 - Added: `skills/generative-algorithms/examples/hitomezashi.py` (stitches from two bit sequences, loop and path tracing, parity two-colouring, region counting, bits from text, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`; render `gallery/generative-algorithms/hitomezashi.png`.
 - Sources: Colin Defant and Noah Kravitz, "Loops and Regions in Hitomezashi Patterns" (arXiv 2201.03461, read via ar5iv).

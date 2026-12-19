@@ -33,6 +33,13 @@
 - https://gitee.com/mirrors_kripken/ammo.js — a mirror of the ammo.js README: zlib licence, `new Ammo.btVector3(...)`, `get_m_*`/`set_m_*`, only classes in ammo.idl are bound, 16 MB default heap, examples/hello_world.js.
 - Local: npm packages oimo@1.0.9 (MIT, build/oimo.js) and ammojs-typed@1.1.0 (MIT wrapper; its Readme.md: the default export is an init function, `await Ammo()` returns the API) run in Node 22. Integrator, restitution rule, stack drift and penetration were measured with examples/rigid3d_oimo_ammo.mjs, not taken from a page.
 
+## Double pendulum (2026-12-19)
+- https://en.wikipedia.org/wiki/Double_pendulum — two identical compound pendulums (uniform rods, I = m l^2/12),
+  angles from the vertical, only numerical solutions (Runge-Kutta), chaos and Lyapunov exponents, the time-to-flip
+  map over -3.14 .. 3.14 from rest with an energetically forbidden white region. The page's equations did not
+  render; the Lagrangian, equations of motion, normal modes and the no-flip bound in examples/double_pendulum.py
+  are our derivation, checked by energy conservation.
+
 ## Rapier and cannon-es run (2026-12-16)
 - https://rapier.rs/docs/user_guides/javascript/colliders — restitution and friction combine rules (default Average; `setRestitutionCombineRule`), default density 1, friction 0.5 in the example.
 - https://rapier.rs/javascript2d/enums/CoefficientCombineRule.html — enum members Average, Min, Multiply, Max.

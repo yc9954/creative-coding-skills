@@ -1,6 +1,6 @@
 ---
 name: physics-simulation
-description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, Position Based Fluids, fixed-timestep loops, matter-js rigid bodies headless in Node, 3D rigid bodies in Oimo.js, Ammo.js, Rapier and cannon-es, 2D in Box2D (WASM) and Planck.js, and Phaser 4 Arcade Physics drawn by Phaser's own Canvas renderer on jsdom; plus a guide to choosing an engine. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Phaser, Arcade Physics, 페이저, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice.
+description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, a chaotic double pendulum (two uniform rods, RK4, Lyapunov exponent, time-to-flip map), Position Based Fluids, fixed-timestep loops, matter-js rigid bodies headless in Node, 3D rigid bodies in Oimo.js, Ammo.js, Rapier and cannon-es, 2D in Box2D (WASM) and Planck.js, and Phaser 4 Arcade Physics drawn by Phaser's own Canvas renderer on jsdom; plus a guide to choosing an engine. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Phaser, Arcade Physics, 페이저, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice.
 ---
 
 # Physics simulation for creative coding
@@ -38,6 +38,7 @@ Open the PNG and look at it before telling the user it is done.
 | Jelly / blobs | `examples/soft_body.py` | mass-spring lattice + pressure ring (P·A = const) |
 | Sprays, sparks, trails | `examples/particles.py` | forces: drag, softened attractors, curl swirl; additive long exposure |
 | Orbits / galaxies | `examples/nbody.py` | leapfrog KDK + softening |
+| Chaos, pendulum art, time-to-flip maps | `examples/double_pendulum.py` | Lagrangian equations of two uniform rods, RK4 at 1-2 ms, twin runs for sensitivity |
 | Balls / billiards / gas | `examples/collisions.py` | uniform grid broadphase, impulses, de-overlap |
 | Smoke / ink / marbling | `examples/stable_fluids.py` | Stam's step order, semi-Lagrangian advection, FFT projection |
 | Splashy liquid | `examples/pbf.py` | Position Based Fluids: density constraint + s_corr + XSPH |
@@ -78,6 +79,9 @@ draw(lerp(prev, cur, acc / DT))
   exact spring solution.
 - Long chains stretch: more substeps beat more iterations (rope: 8x10 → 0.2 % vs 1x30 → ~4 %).
 - Pinning cloth at two corners concentrates load there (max strain 12 % even when mean is 0.5 %).
+- Double pendulum: check a derived equation of motion by energy, not by looks (a sign error still swings
+  plausibly); a step-halving test on a chaotic start says nothing about the integrator's order, fit
+  several steps on a gentle swing instead.
 - Stam's Gauss-Seidel projection on a collocated grid does not drive central-difference divergence
   to zero (checkerboard modes); it only looks incompressible. FFT projection is exact on periodic grids.
 - PBF without the CFM epsilon explodes at the free surface; without s_corr particles clump.
@@ -136,6 +140,10 @@ draw(lerp(prev, cur, acc / DT))
 
 ## Verification status
 `bash scripts/verify.sh` (run here, all passed; numbers from that run):
+- Double pendulum (2026-12-19): rod kinetic energy formula vs integrating the rods 4.5e-8, energy drift
+  4.5e-8 over 20 s, RK4 order 4.00, time reversal 6e-9, exact mirror symmetry, normal modes 2.680 and
+  7.189 rad/s found in the spectrum, 1e-9 twins grow 1.8e10 vs 8.3, Lyapunov 1.36 vs 0.076 per s, no flips
+  in the 3179 starts with 3 cos t1 + cos t2 > 2, 99% flip where it is below 0, flip map point-symmetric.
 - Integrators: pendulum dt 0.05, 200 s: |dE|/E0 Euler 3.2e1, symplectic Euler 6.7e-2, Verlet 4.7e-3,
   RK4 4.3e-4; Kepler e = 0.6, 20 orbits: Euler 0.85, Verlet 7.4e-4, RK4 4.9e-7.
 - Fixed step: 60 Hz, 144 Hz and jittery render clocks give bit-identical final state; dt = frame
