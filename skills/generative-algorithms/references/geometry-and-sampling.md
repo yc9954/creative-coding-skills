@@ -267,6 +267,27 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
   (3, 7) knot); spread it evenly along the loop (Hanson) and the tube closes without a seam.
 - Example: `examples/torus_knots.py` (`--p 3 --q 7 --single knot.png`, `--obj knot.obj`, `--selftest`).
 
+## Prime spirals (Ulam, Sacks, Klauber)
+
+- Ulam spiral: write 1, 2, 3 ... in a square spiral and mark the primes; they gather on diagonal,
+  horizontal and vertical lines (Ulam 1963, Gardner 1964; Wikipedia "Ulam spiral"). Any start works:
+  from 41 one diagonal holds 40 consecutive primes, 1523 south-west through 41 to 1601 north-east (our
+  layout: right, then turning left), the values of Euler's x^2 - x + 41 for x = 1..40.
+- Every ray from the centre holds a quadratic 4x^2 + bx + c (second difference 8): b even on 45-degree
+  rays, odd on horizontal and vertical ones. Primes other than 2 sit on one colour of the checkerboard
+  (x + y even when 1 is at the centre), so only alternate diagonals can light up.
+- How rich a line is: count primes among f(1..X) and divide by sum 1 / ln f(x). For 4x^2 - 2x + 41 this
+  gave 6.66 at X = 60000, the page's Hardy-Littlewood A "approximately 6.6" (the page's product formula did
+  not render); 4x^2 + 1 gave 2.75. Against random odd dots of the same density, the per-diagonal excess
+  (obs - exp)^2 / exp averaged 7.0 for primes and 0.79 for random dots (our measurement), which is the
+  visible difference.
+- Sacks spiral (1994): n at radius sqrt n and angle 2 pi sqrt n, one perfect square per turn, all on the
+  positive x-axis. Euler's polynomial becomes one curve that flattens to the line y = -pi x 40.75 = -128.02
+  on the left (our derivation from (x - 1/2)^2 + 40.75; the page only says it approaches a horizontal line).
+- Klauber's triangle (1932): row n holds (n - 1)^2 + 1 .. n^2 centred under the row above; vertical lines are
+  k^2 - k + M, so column M = 41 is Euler's.
+- Example: `examples/prime_spirals.py` (`--single ulam.png --start 41`, `--selftest`).
+
 ## Lissajous knots and knot polynomials
 
 - x = cos(nx t + px), y = cos(ny t + py), z = cos(nz t + pz). With nx, ny, nz pairwise coprime and generic

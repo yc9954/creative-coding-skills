@@ -199,6 +199,10 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Ulam_spiral -- construction from any start, 40 consecutive primes from 41
+  (1523 to 1601), rays as quadratics with b even or odd, alternate diagonals, Hardy-Littlewood conjecture F
+  and A about 6.6 for 4x^2 - 2x + 41, Sacks spiral, Klauber triangle (most formulas did not render; nothing
+  copied).
 - https://en.wikipedia.org/wiki/Lissajous_knot -- pairwise coprime frequencies, one phase can be 0, odd and
   even symmetry cases, Alexander polynomial square / square mod 2, Arf invariant 0 (so no trefoil,
   figure-eight or torus knot), knots on the list including the granny knot, billiard knots in a cube

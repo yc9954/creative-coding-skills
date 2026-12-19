@@ -66,6 +66,7 @@ JOBS=(
   "frieze|frieze.py|"
   "self_avoiding|self_avoiding.py|"
   "lissajous_knots|lissajous_knots.py|"
+  "prime_spirals|prime_spirals.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -190,6 +191,8 @@ echo "--- Self-avoiding walks self-test: SAW counts, symmetry shortcut, growth r
 "$PY" "$HERE/examples/self_avoiding.py" --selftest || fail=1
 echo "--- Lissajous knots self-test: Alexander polynomial on known knots, coprime embedding, symmetries, crossing count, squares, mod-2 squares, Arf, billiard knots, render (examples/lissajous_knots.py --selftest) ---"
 "$PY" "$HERE/examples/lissajous_knots.py" --selftest || fail=1
+echo "--- Prime spirals self-test: spiral layout, Euler diagonal from 41, ray quadratics, checkerboard, prime richness, diagonal excess, Sacks, Klauber, render (examples/prime_spirals.py --selftest) ---"
+"$PY" "$HERE/examples/prime_spirals.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

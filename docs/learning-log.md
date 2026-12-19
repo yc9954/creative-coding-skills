@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Prime spirals (Ulam, Sacks, Klauber)
+- Added: `skills/generative-algorithms/examples/prime_spirals.py` (Ulam spiral from any start number, Sacks spiral, Klauber's triangle, a prime-richness ratio for any quadratic, a per-diagonal excess test against random dots, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/prime_spirals.png`.
+- Sources: Wikipedia, "Ulam spiral".
+- Checked: 11 self-test checks (10000-cell spiral with unit steps and odd squares on a diagonal; from 41 the diagonal 1523 .. 41 .. 1601 is 40 primes equal to x^2 - x + 41; Euler fails at 41^2; 8 rays with second difference 8 and the page's b parity; 17983 odd primes all on x + y even; 4x^2 - 2x + 41 ratio 6.66 (page about 6.6) vs 2.75 for 4x^2 + 1; diagonal excess 7.0 vs 0.79; Sacks squares on the axis and Euler's y -127.998 vs -128.020; Klauber rows and columns; render identical twice). Untested: hexagonal and triangular number spirals.
+- Coverage: new row "Prime spirals".
+
 ## 2026-12-19: Lissajous knots (and Alexander polynomials of any curve)
 - Added: `skills/generative-algorithms/examples/lissajous_knots.py` (Lissajous knots and triangle-wave billiard knots, top-view crossings with signs, exact Alexander polynomial by Bareiss determinants and interpolation, 4-panel depth-sorted render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/lissajous_knots.png`.
 - Sources: Wikipedia, "Lissajous knot".
