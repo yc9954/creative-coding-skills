@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Droste effect (Escher's Print Gallery twist)
+- Added: `skills/generative-algorithms/examples/droste.py` (a procedural self-containing picture, straight Droste, the log view with both periods and the new diagonal, the twisted spiral by pulling pixels back through log and exp, a zoomed-and-turned copy, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/droste.png`.
+- Sources: B. de Smit, "Escher and the Droste effect" (Bridges 2005) and the Leiden project's symmetry page.
+- Checked: 11 self-test checks (picture(s z) = picture(z) to 5e-15; double period over exp to 9e-15; twisted self-similarity for s = 4 to 7e-15; s = 256 gives zoom 22.58 and 157.6 degrees; s = 227 gives 22.4 and 153.8 degrees vs the paper's about 22 and 154; seam 5.9e-9 vs 1.36 with a wrong twist; Cauchy-Riemann 8.1e-10; spiral pitch atan(ln s / 2 pi); undoing the twist is the identity; the rendered spiral matches itself zoomed 3.75x and turned 16.7 degrees (4.4/255, 40.4 turned the wrong way); render deterministic). The twist formulas and the 22.58 / 157.6 figures are our derivation.
+- Coverage: new row "Droste effect".
+
 ## 2026-12-19: Integer sequences as pictures (Recaman, Thue-Morse, Collatz)
 - Added: `skills/generative-algorithms/examples/integer_sequences.py` (Recaman terms and arc diagram, Thue-Morse by three definitions and as a Koch-curve turtle, Collatz orbits, memoised stopping times, an orbit "coral" and a stopping-time scatter, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/integer_sequences.png`.
 - Sources: OEIS A005132 (Recaman), Wikipedia "Thue-Morse sequence" and "Collatz conjecture".

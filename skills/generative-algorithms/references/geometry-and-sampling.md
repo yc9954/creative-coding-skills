@@ -75,6 +75,24 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - Not every random (a, b, c, d) is chaotic: reject parameter sets whose histogram covers too few pixels
   (fixed point / cycle) and retry. Example: `examples/strange_attractor.py --kind clifford|dejong`.
 
+## Droste effect (straight and twisted, Escher's Print Gallery)
+- A Droste picture contains itself at a scaling factor s: picture(s z) = picture(z). Pulled back over the
+  complex exponential (look at picture(exp(w))) it becomes doubly periodic: ln s across (one zoom) and 2 pi
+  up (one turn); the Leiden project says the horizontal period is exactly the natural log of the scaling
+  factor, and that Escher's four straight sketches for Print Gallery give s = 256.
+- Twist: make the diagonal period ln s + 2 pi i the new "one turn" and roll the strip back up. Per output
+  pixel: w = log z_out, w_in = w (ln s + 2 pi i)/(2 pi i), colour = picture(exp(w_in)) (our derivation). The
+  map is conformal, has no seam on the branch cut, and turns source rays into log spirals at
+  atan(ln s / 2 pi) to the radius (41.4 degrees for s = 256).
+- The twisted picture repeats under a zoom exp(4 pi^2 L/(L^2 + 4 pi^2)) combined with a turn
+  2 pi L^2/(L^2 + 4 pi^2), L = ln s (our derivation): s = 256 gives 22.58 and 157.6 degrees; s = 227 gives 22.4
+  and 153.8 degrees, against the paper's "rotation of 154 degrees and a scaling of about 22" for its
+  twisted cruise ship.
+- Source: either a procedural picture built from frac(log_s max(|x|, |y|)) and the angle (exactly
+  self-containing, as here), or a photo with a frame: reduce Re(w_in) into [ln r0, ln r0 + ln s) and sample
+  the photo's ring between radii r0 and s r0. Escher left the centre blank; the mathematics fills it.
+- Example: `examples/droste.py` (`--single spiral.png --s 256`, `--selftest`).
+
 ## Integer sequences as pictures (Recaman, Thue-Morse, Collatz)
 - Recaman (OEIS A005132): a(0) = 0; a(n) = a(n-1) - n if that is non-negative and not yet used, else
   a(n-1) + n: 0, 1, 3, 6, 2, 7, 13, 20, 12, 21, 11, ... It is not a permutation (42 = a(20) = a(24)), and

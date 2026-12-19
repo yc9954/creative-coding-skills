@@ -76,6 +76,7 @@ JOBS=(
   "lorenz|lorenz.py|"
   "circle_inversion|circle_inversion.py|"
   "integer_sequences|integer_sequences.py|"
+  "droste|droste.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -220,6 +221,8 @@ echo "--- Circle inversion self-test: involution, circle images, lines, orthogon
 "$PY" "$HERE/examples/circle_inversion.py" --selftest || fail=1
 echo "--- Integer sequences self-test: Recaman terms and first repeat, missing numbers, Thue-Morse definitions, overlap-free, square at bit 16, Prouhet-Tarry-Escott, Koch growth, Collatz 27, stopping-time records, render (examples/integer_sequences.py --selftest) ---"
 "$PY" "$HERE/examples/integer_sequences.py" --selftest || fail=1
+echo "--- Droste self-test: self-containing picture, double period over exp, twisted self-similarity, Escher 256 and cruise-ship numbers, no seam, conformal, spiral pitch, identity, rendered self-match, render (examples/droste.py --selftest) ---"
+"$PY" "$HERE/examples/droste.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

@@ -199,6 +199,13 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://pub.math.leidenuniv.nl/~smitbde/papers/bridges-2005-desmit.pdf -- B. de Smit, "Escher and the Droste
+  effect" (Bridges 2005): scaling factor 256 from Escher's four straight sketches, the pull-back over exp to a
+  doubly periodic picture with horizontal period ln(scaling factor) and vertical period 2 pi, choosing a new
+  period and rolling up, the twisted cruise ship at about 154 degrees and about 22 (nothing copied).
+- https://pub.math.leidenuniv.nl/~smitbde/escherdroste/page_menu=symmetry.html -- the project's symmetry page:
+  the exponential map relating the tiled pictures, a rotation of about 41 degrees with a scaling of about
+  75% between them.
 - https://oeis.org/A005132 -- Recaman's sequence: the definition, the first terms, the first repeat 42 = a(20)
   = a(24), Sloane's conjecture and its 2017 doubt, 852655 the smallest missing number (still after 10^612
   terms), the "listen" feature and sonifications (nothing copied).
