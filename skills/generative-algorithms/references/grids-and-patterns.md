@@ -152,6 +152,27 @@ B' = B + (dB * lap(B) + A*B^2 - (k + f)*B) * dt
   it half that (Conway's rule, checked here for all 17).
 - Example: `examples/wallpaper.py` (`--group p6m --single p6m.png`, `--selftest`).
 
+## Frieze groups (7 border symmetries)
+
+- A border or ribbon repeats along one direction; it may also have a horizontal mirror (along the strip),
+  vertical mirrors (across it), glide reflections and half-turns. There are exactly 7 combinations
+  (Wikipedia "Frieze group"), named by Conway after footprints. IUC (orbifold, nickname): p1 (oo oo, hop),
+  p11g (oo x, step), p1m1 (*oo oo, sidle), p2 (22oo, spinning hop), p2mg (2*oo, spinning sidle),
+  p11m (oo*, jump), p2mm (*22oo, spinning jump).
+- Recipe: the wallpaper recipe in one dimension. Operations (x, y) -> A (x, y) + (t, 0) with A one of
+  identity, flip y, flip x or the half-turn, and t a fraction of the period; close the generators with t mod
+  1 (sizes 1, 2, 2, 2, 4, 2, 4 per period). Generators: step = flip y + half period, sidle = flip x,
+  spinning hop = half-turn, spinning sidle = flip x and step, jump = flip y, spinning jump = flip y and flip x.
+- Two ways to draw one: place an asymmetric motif (a footprint) at every image of one copy, so each period
+  shows as many footprints as the group has operations; or average a random function that is periodic in x
+  and decays in y over the operations, which gives the group's symmetry and no more (tested against every
+  operation that occurs in any frieze group, 0 mismatches; our measurement).
+- Glides: jump and spinning jump also count as having a glide (mirror plus a whole period) in Wikipedia's
+  table; step is the one with a half-period glide and no mirror.
+- Spinning sidle's half-turn centres sit halfway between its vertical mirrors, so with the origin fixed it
+  does not contain the spinning hop operation set; it does once shifted a quarter period.
+- Example: `examples/frieze.py` (`--group p2mg --single sidle.png`, `--selftest`).
+
 ## Op art and moiré
 
 - Op art (Wikipedia): black-and-white contrast arranged so figure and ground keep swapping: Vasarely's

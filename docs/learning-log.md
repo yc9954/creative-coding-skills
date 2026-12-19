@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Frieze groups (7 border symmetries)
+- Added: `skills/generative-algorithms/examples/frieze.py` (the 7 frieze groups as operation sets with Conway's names, footprint friezes and symmetrised strip functions, 7-row render); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`; render `gallery/generative-algorithms/frieze.png`.
+- Sources: Wikipedia, "Frieze group".
+- Checked: 9 self-test checks (operations per period 1, 2, 2, 2, 4, 2, 4; all 7 rows of Wikipedia's mirror, glide and half-turn table match; invariance error 1.3e-14 over 600 points; no extra symmetry across 6 candidate operations x 7 groups; 7 distinct sets; subgroup inclusions, with spinning sidle's mirrors at x = 0 + k/2 and half-turn centres at 1/4 + k/2; footprint rasters exactly symmetric under every operation and one period; footprints per period = group size; render identical on two runs, stddev 51.5). Untested: colour-swapping friezes, friezes bent round a circle (rosettes).
+- Coverage: new row "Frieze groups"; the wallpaper row no longer lists frieze groups as untested.
+
 ## 2026-12-19: Evolutionary art (genetic algorithms, Sims expressions)
 - Added: `skills/generative-algorithms/examples/evolution.py` (the Nature of Code phrase GA, Sims-style expression images with six mutation kinds, subtree crossover, Lisp text in and out, automatic selection or breeding from a favourite, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/agents-and-growth.md`; gallery `gallery/generative-algorithms/evolution.png`.
 - Sources: Karl Sims, "Artificial Evolution for Computer Graphics" (SIGGRAPH 1991); Daniel Shiffman, The Nature of Code ch. 9.

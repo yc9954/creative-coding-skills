@@ -63,6 +63,7 @@ JOBS=(
   "domain_coloring|domain_coloring.py|"
   "torus_knots|torus_knots.py|"
   "evolution|evolution.py|"
+  "frieze|frieze.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -181,6 +182,8 @@ echo "--- Torus knots self-test: on the torus, gcd loops, diagram crossings, (q,
 "$PY" "$HERE/examples/torus_knots.py" --selftest || fail=1
 echo "--- Evolutionary art self-test: string GA, mutation rates, exponential fitness, roulette selection, expressions and Lisp text, six mutations, rate per size, simplification bias, crossover, selection progress (examples/evolution.py --selftest) ---"
 "$PY" "$HERE/examples/evolution.py" --selftest || fail=1
+echo "--- Frieze groups self-test: operations per period, Wikipedia symmetry table, invariance, no extra symmetry, distinct sets, subgroups, pixel-exact footprints, footprint count (examples/frieze.py --selftest) ---"
+"$PY" "$HERE/examples/frieze.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

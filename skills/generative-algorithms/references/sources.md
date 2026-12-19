@@ -199,6 +199,8 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Frieze_group -- the 7 groups with IUC, orbifold and Conway's footprint
+  names, the table of horizontal mirror, vertical mirrors, glide and half-turn (nothing copied).
 - https://www.karlsims.com/papers/SimsSiggraph91.pdf -- Karl Sims, "Artificial Evolution for Computer
   Graphics" (SIGGRAPH 1991): Lisp expression genotypes, function and terminal sets, the mutation kinds, the
   bias toward simplification, rate scaled by expression length, structural and subtree mating, interactive
