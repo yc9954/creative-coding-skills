@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Fractal dimension by box counting
+- Added: `skills/generative-algorithms/examples/fractal_dimension.py` (Cantor, Koch curve and snowflake, Sierpinski triangle via Pascal mod 2, carpet, Vicsek, Menger sponge, Minkowski sausage; box counting in 1D, 2D and 3D; log-log fits; 4-panel render with the fits plotted); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/fractal_dimension.png`.
+- Sources: Wikipedia "Minkowski-Bouligand dimension", "List of fractals by Hausdorff dimension".
+- Checked: 11 self-test checks (7 dimensions from log N / log s within 1e-4 of the page; exact box counts for Cantor, carpet, Vicsek; Menger 20^k and slope 2.7268; circle 0.991, disc 1.981; drawn Koch 1.2737; pixel-scale fit 1.083; misaligned carpet 1.8646; Pascal mod 2 equals Lucas' rule with 3^m odd entries; Koch length ratio 4/3 and snowflake area 1.59959 of the triangle; Minkowski sausage 1.5019 aligned vs 1.4714 and 1.4223; render identical twice). Untested: Hausdorff dimension proper, dragon boundary 1.5236, random fractals.
+- Coverage: new row "Fractal dimension by box counting".
+
 ## 2026-12-19: Rosette groups and kaleidoscopes (mandala symmetry)
 - Added: `skills/generative-algorithms/examples/rosettes.py` (C_n and D_n rosettes from symmetrised polar fields, two-mirror kaleidoscope folding, mirror orbits, three-mirror triangle folding, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`; render `gallery/generative-algorithms/rosettes.png`.
 - Sources: Wikipedia "Point groups in two dimensions", "Kaleidoscope".

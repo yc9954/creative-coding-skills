@@ -199,6 +199,12 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Minkowski%E2%80%93Bouligand_dimension -- box counting, upper and lower box
+  dimension, equality with Hausdorff dimension under the open set condition, countable-set pitfalls (the
+  formulas did not render; nothing copied).
+- https://en.wikipedia.org/wiki/List_of_fractals_by_Hausdorff_dimension -- approximate dimensions of the Cantor
+  set, Koch curve, Sierpinski triangle and carpet, Vicsek fractal, Menger sponge, quadratic Koch curves, Pascal's
+  triangle mod 2 note (nothing copied).
 - https://en.wikipedia.org/wiki/Point_groups_in_two_dimensions -- rosette groups C_n (order n) and D_n (order
   2n), mirrors at k pi / n, orbifold n. and *n., D_1 vs C_2, the crystallographic restriction (matrices did not
   render; nothing copied).

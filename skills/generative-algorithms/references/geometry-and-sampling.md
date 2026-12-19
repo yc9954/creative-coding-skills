@@ -267,6 +267,26 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
   (3, 7) knot); spread it evenly along the loop (Hanson) and the tube closes without a seam.
 - Example: `examples/torus_knots.py` (`--p 3 --q 7 --single knot.png`, `--obj knot.obj`, `--selftest`).
 
+## Fractal dimension by box counting
+
+- Box counting (Wikipedia "Minkowski-Bouligand dimension"): cover the set with a grid of boxes of side e,
+  count the boxes N(e) it touches; the dimension is the limit of log N / log(1/e). Smooth curves give 1,
+  regions 2 (measured: circle 0.991, disc 1.981). For sets satisfying the open set condition it equals the
+  Hausdorff dimension; adding countably many points can change it.
+- Self-similar sets made of N copies scaled by 1/s have dimension log N / log s; this reproduces the page's
+  list (Wikipedia "List of fractals by Hausdorff dimension"): Cantor 0.6309, Koch 1.2619, Sierpinski triangle
+  1.5850 (also Pascal's triangle mod 2), carpet 1.8928, Vicsek 1.4649 (log 5/log 3 = 1.46497, truncated),
+  Menger sponge 2.7268, quadratic Koch type 2 (Minkowski sausage) 1.5000.
+- Practice (the page gives only the limit; the fit is our step): fit the slope of log N against log(1/e).
+  With boxes aligned to the construction the counts are exact powers (carpet 8^k, Vicsek 5^k, Menger 20^k
+  in 3D). A drawn Koch curve measured 1.2737 with boxes 3 to 81 px on 6561 px, but 1.083 at 1 to 3 px (the
+  pixels look like a plain curve). Powers of 2 on a base-3 carpet gave 1.8646. The Minkowski sausage needs
+  its own grid origin and boxes a few times its finest segment: 1.5019 aligned vs 1.4714 fitted to the
+  bounding box (our measurements).
+- Koch snowflake: each step multiplies the length by 4/3 while the area approaches 8/5 of the starting
+  triangle (1.59959 after 9 steps; our derivation, the snowflake page was not opened).
+- Example: `examples/fractal_dimension.py` (`--koch 6 --single koch.png`, `--selftest`).
+
 ## Isometric projection, 2:1 pixel art and voxel scenes
 
 - True isometric (Wikipedia "Isometric projection"): turn 45 degrees about the vertical, then tilt by

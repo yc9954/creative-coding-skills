@@ -70,6 +70,7 @@ JOBS=(
   "weaving|weaving.py|"
   "isometric|isometric.py|"
   "rosettes|rosettes.py|"
+  "fractal_dimension|fractal_dimension.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -202,6 +203,8 @@ echo "--- Isometric self-test: true iso axes, tilt angle, 2:1 angles, pixel line
 "$PY" "$HERE/examples/isometric.py" --selftest || fail=1
 echo "--- Rosettes and kaleidoscopes self-test: group orders, mirror angles, invariance, no extra symmetry, D1 vs C2, fold, Brewster angles, 50 degrees, three-mirror triangles, crystallographic n, render (examples/rosettes.py --selftest) ---"
 "$PY" "$HERE/examples/rosettes.py" --selftest || fail=1
+echo "--- Fractal dimension self-test: page values, exact box counts, Menger 3D, curve and disc, drawn Koch, pixel-scale pitfall, misaligned grid, Pascal mod 2, Koch length and area, Minkowski sausage, render (examples/fractal_dimension.py --selftest) ---"
+"$PY" "$HERE/examples/fractal_dimension.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"
