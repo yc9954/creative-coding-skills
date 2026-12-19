@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Rosette groups and kaleidoscopes (mandala symmetry)
+- Added: `skills/generative-algorithms/examples/rosettes.py` (C_n and D_n rosettes from symmetrised polar fields, two-mirror kaleidoscope folding, mirror orbits, three-mirror triangle folding, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`; render `gallery/generative-algorithms/rosettes.png`.
+- Sources: Wikipedia "Point groups in two dimensions", "Kaleidoscope".
+- Checked: 11 self-test checks (C_n and D_n orders for n = 1..8; D6 mirrors at 0, 30 .. 150 degrees; invariance 6.1e-15 over 12 groups; 0 extra symmetries in 20 tests; D_1 vs C_2 differ (turn 5.11, mirror 2.36); fold invariant to 8.9e-16; Brewster's 45/36/30/22.5/20/18 degrees -> 8/10/12/16/18/20 images; 50 degrees -> 36 images; three-mirror triangles order-independent to 6e-15 vs 0.87 for 70-60-50; crystallographic n = 1, 2, 3, 4, 6; render identical twice, stddev 45.6). Untested: shader version, four-mirror kaleidoscopes.
+- Coverage: new row "Rosette groups and kaleidoscopes".
+
 ## 2026-12-19: Isometric graphics (projection, 2:1 pixel art, voxels)
 - Added: `skills/generative-algorithms/examples/isometric.py` (true isometric and 2:1 projections, pixel line rasterising, diamond tile picking, voxel terrain with the painter's algorithm and a ray-cast reference, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/isometric.png`.
 - Sources: Wikipedia "Isometric projection", "Isometric video game graphics".

@@ -69,6 +69,7 @@ JOBS=(
   "prime_spirals|prime_spirals.py|"
   "weaving|weaving.py|"
   "isometric|isometric.py|"
+  "rosettes|rosettes.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -199,6 +200,8 @@ echo "--- Weaving drafts self-test: drawdown rule, plain weave, twill shafts, fa
 "$PY" "$HERE/examples/weaving.py" --selftest || fail=1
 echo "--- Isometric self-test: true iso axes, tilt angle, 2:1 angles, pixel line steps, screen-to-tile, tile cover, depth kernel, painter vs ray cast, face culling, occlusion order, render (examples/isometric.py --selftest) ---"
 "$PY" "$HERE/examples/isometric.py" --selftest || fail=1
+echo "--- Rosettes and kaleidoscopes self-test: group orders, mirror angles, invariance, no extra symmetry, D1 vs C2, fold, Brewster angles, 50 degrees, three-mirror triangles, crystallographic n, render (examples/rosettes.py --selftest) ---"
+"$PY" "$HERE/examples/rosettes.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

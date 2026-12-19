@@ -173,6 +173,23 @@ B' = B + (dB * lap(B) + A*B^2 - (k + f)*B) * dt
   does not contain the spinning hop operation set; it does once shifted a quarter period.
 - Example: `examples/frieze.py` (`--group p2mg --single sidle.png`, `--selftest`).
 
+## Rosette groups and kaleidoscopes (mandala symmetry)
+
+- Symmetry about a fixed centre is one of two kinds (Wikipedia "Point groups in two dimensions", "rosette
+  groups"): C_n, n rotations (orbifold n.), or D_n, n rotations plus n mirrors at angles k pi / n (orbifold
+  *n.). D_1 (one mirror) and C_2 (a half-turn) both have 2 elements but look different. Only n = 1, 2, 3,
+  4, 6 fit a lattice (the wallpaper groups).
+- Recipe: average any polar field over the group's elements (12 groups tested: change under the group
+  6e-15, and no unexpected mirror or 2n-fold turn in 20 tests).
+- Two-mirror kaleidoscope: fold the angle into the wedge [0, pi/n] (mod 2 pi/n, then reflect the upper
+  half); the result has D_n symmetry and 2n images. Brewster's treatise used 45, 36 and 30 degrees (8, 10,
+  12 images) and his patent called 18, 20 and 22.5 degrees the most pleasing (16 to 20 images; Wikipedia
+  "Kaleidoscope", image counts our derivation). A 50-degree pair gives 36 overlapping images.
+- Three-mirror kaleidoscopes 60-60-60, 90-45-45 and 90-60-30 (Brewster, via the page) fill the plane:
+  reflecting a point back into the triangle gives the same answer whatever order the edges are used in
+  (to 6e-15); a 70-60-50 triangle does not (0.87 apart). Every angle must be 180/k.
+- Example: `examples/rosettes.py` (`--group D --n 8 --single mandala.png`, `--selftest`).
+
 ## Weaving drafts (threading, tie-up, treadling, drawdown)
 
 - Warp = lengthwise threads (ends), weft = crosswise (picks) (Wikipedia "Weaving"). A draft has four

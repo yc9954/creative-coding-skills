@@ -199,6 +199,12 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Point_groups_in_two_dimensions -- rosette groups C_n (order n) and D_n (order
+  2n), mirrors at k pi / n, orbifold n. and *n., D_1 vs C_2, the crystallographic restriction (matrices did not
+  render; nothing copied).
+- https://en.wikipedia.org/wiki/Kaleidoscope -- Brewster's mirror angles (45, 36, 30; 18, 20, 22.5 degrees),
+  three-mirror 60-60-60, 90-45-45 and 90-60-30 patterns, the 1817 patent, the telescopic kaleidoscope
+  (nothing copied).
 - https://en.wikipedia.org/wiki/Isometric_projection -- 45 deg and arcsin(tan 30 deg) rotations, axes 120 deg
   apart, depth ambiguity and the Penrose stairs, 2:1 dimetric as the pixel-art choice (matrices did not
   render; nothing copied).
