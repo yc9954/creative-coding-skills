@@ -199,6 +199,13 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Loop-erased_random_walk -- loop erasure in chronological order, Wilson's
+  algorithm and its uniform output whatever the root, 2D paths of Hausdorff dimension 5/4.
+- https://en.wikipedia.org/wiki/L%C3%A9vy_flight -- heavy-tailed (stable / Pareto) step lengths, isotropic
+  directions, infinite variance unless alpha = 2, generalized central limit theorem, foraging studies (the
+  tail formula did not render).
+- https://natureofcode.com/random/ -- Daniel Shiffman, The Nature of Code ch. 0: random walkers, nonuniform
+  choices, accept-reject, Lévy-flight exercise, Gaussian steps, Perlin walker (no code copied).
 - https://en.wikipedia.org/wiki/Moir%C3%A9_pattern -- additive averaging of two layers, beat as half the
   difference of the frequencies, rotated gratings: rhombus side p / sin a, pale lines at a/2 to the
   normals (most formulas did not render; the fringe spacing was derived from the stated geometry).

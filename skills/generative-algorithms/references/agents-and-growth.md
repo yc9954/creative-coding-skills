@@ -33,6 +33,26 @@ Agents walk on a trail map that diffuses and decays; each one follows the trail 
 - Agent density matters as much as the angles: a few hundred agents on 200 x 200 leave broken strands, a
   few thousand give a closed mesh. On a GPU each agent is one thread and the map is a ping-pong texture.
 
+## Random walks, Lévy flights and Wilson's maze
+
+- The Nature of Code, ch. 0: a random walk is a path of random steps; bias the choices, draw Gaussian
+  step sizes, or use accept-reject (draw x and r, keep x when r < f(x) / max f) so longer steps are rarer.
+  Accept-reject for f(x) = x^2 kept 1/3 of the tries and matched the density 3x^2 (our measurement).
+- Brownian: mean square distance = n (lattice) or 2 sigma^2 n (Gaussian); median distance grew as
+  n^0.492 (our measurement).
+- Lévy flight (Wikipedia): isotropic directions, heavy-tailed (Pareto) step lengths; variance infinite
+  for alpha < 2. With P(U > u) = u^-alpha the median distance grew as n^0.661 for alpha = 1.5 (1/alpha =
+  0.667), and for the same path length it visited 1.3x as many distinct cells as a Brownian walk (our
+  measurements; the page's foraging studies describe predators switching to Lévy-like moves).
+- Loop-erased random walk (Wikipedia): erase loops in the order they were made; the result is
+  self-avoiding, and in 2D its length grows like distance^(5/4) (measured exponent 1.261 over radii 8-64).
+- Wilson's algorithm: start a tree with one cell; from each cell not yet in the tree, run a loop-erased
+  walk until it hits the tree and add that path. The tree is uniform over all spanning trees, whatever the
+  root and the order: on a 3 x 3 grid all 192 trees (Kirchhoff's count) came up equally often in 48000
+  draws (chi-square 191 for 191 degrees of freedom). As a maze it has 28% dead-end cells against 10% for
+  a recursive-backtracker maze (our measurement).
+- Example: `examples/random_walks.py` (`--maze maze.png --size 60`, `--selftest`).
+
 ## Diffusion-limited aggregation (DLA)
 Random walkers stick when they touch the cluster -> Brownian trees (fractal dimension ~1.7 in 2D).
 - Spawn walkers on a circle just outside the current cluster radius; respawn walkers that wander

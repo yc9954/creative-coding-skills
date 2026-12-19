@@ -58,6 +58,7 @@ JOBS=(
   "phyllotaxis|phyllotaxis.py|"
   "wang_tiles|wang_tiles.py|"
   "op_art|op_art.py|"
+  "random_walks|random_walks.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -166,6 +167,8 @@ echo "--- Wang tiles self-test: tile sets, valid scanline tilings, even use, no 
 "$PY" "$HERE/examples/wang_tiles.py" --selftest || fail=1
 echo "--- Op art and moire self-test: pitch beat, rotation beat and direction, product vs average, fringe speed, ring hyperbolas, compressed checker, radial lens, wavy-line spacing, balance, SVG (examples/op_art.py --selftest) ---"
 "$PY" "$HERE/examples/op_art.py" --selftest || fail=1
+echo "--- Random walks self-test: mean square distance, growth exponents, Pareto tail, accept-reject, loop erasure, Wilson spanning tree and uniformity, LERW dimension, dead ends, coverage (examples/random_walks.py --selftest) ---"
+"$PY" "$HERE/examples/random_walks.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

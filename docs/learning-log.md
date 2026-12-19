@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Random walks, Lévy flights and Wilson's maze
+- Added: `skills/generative-algorithms/examples/random_walks.py` (lattice, Gaussian and Lévy walks, accept-reject sampling, loop erasure, Wilson's uniform spanning tree with a maze renderer, a Kirchhoff tree count, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/agents-and-growth.md`; gallery `gallery/generative-algorithms/random_walks.png`.
+- Sources: Wikipedia, Loop-erased random walk; Lévy flight; Daniel Shiffman, The Nature of Code ch. 0.
+- Checked: 11 self-test checks (mean square distance ratios 0.989-1.017, growth exponents 0.492 and 0.661, Hill tail 1.516, accept-reject KS 0.004 and rate 0.332, 200 loop erasures self-avoiding and in order, a 40 x 40 spanning tree, 192 trees of a 3 x 3 grid hit evenly with chi-square 191, LERW exponent 1.261 against 5/4, 28.2% vs 10.2% dead ends, Lévy coverage 1.30x, deterministic render). Self-avoiding walk growth and 3D walks untested.
+- Coverage: new row "Random walks".
+
 ## 2026-12-19: Op art and moiré
 - Added: `skills/generative-algorithms/examples/op_art.py` (a checkerboard compressed toward a fold, a checkerboard under a radial lens, a wavy line field with a crossing-free spacing rule, moiré of parallel, rotated and ring gratings with fringe speed, SVG export, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`; gallery `gallery/generative-algorithms/op_art.png`.
 - Sources: Wikipedia, Moiré pattern; Line moiré; Op art.
