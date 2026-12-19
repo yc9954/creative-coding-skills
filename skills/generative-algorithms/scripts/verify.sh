@@ -73,6 +73,7 @@ JOBS=(
   "fractal_dimension|fractal_dimension.py|"
   "percolation|percolation.py|"
   "hitomezashi|hitomezashi.py|"
+  "lorenz|lorenz.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -211,6 +212,8 @@ echo "--- Percolation self-test: labelling vs flood fill, square/triangular/hone
 "$PY" "$HERE/examples/percolation.py" --selftest || fail=1
 echo "--- Hitomezashi self-test: degree 2, loops and paths, odd width and height, length 4 mod 8, area 1 mod 4, unit squares, two-colouring, region density, bit flips, loop sizes, render (examples/hitomezashi.py --selftest) ---"
 "$PY" "$HERE/examples/hitomezashi.py" --selftest || fail=1
+echo "--- Lorenz self-test: equilibria, Hopf at 470/19, volume contraction, symmetry, RK4 order, Lyapunov spectrum, Kaplan-Yorke 2.06, twin separation, Lorenz map, lobe switching, low-rho limits, render (examples/lorenz.py --selftest) ---"
+"$PY" "$HERE/examples/lorenz.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

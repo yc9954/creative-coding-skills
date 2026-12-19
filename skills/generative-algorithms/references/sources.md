@@ -199,6 +199,16 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://paulbourke.net/fractals/lorenz -- Lorenz equations, parameter sets (10, 28, 8/3) and (28, 46.92, 4),
+  sample code with forward Euler h = 0.01 skipping 100 steps, sensitivity to initial conditions (no licence
+  stated; nothing copied).
+- https://en.wikipedia.org/wiki/Lorenz_system -- Lorenz's parameters, pitchfork at rho = 1, subcritical Hopf,
+  Lyapunov dimension 2.06 +- 0.01 and correlation dimension 2.05 +- 0.01, Lorenz's plot of successive z maxima
+  resembling the tent map and the lobe-switching cut-off (its formulas did not render; nothing copied).
+- https://abel.math.harvard.edu/archive/118r_spring_05/handouts/lorentz.pdf -- Hopf at
+  r* = sigma (sigma + b + 3)/(sigma - b - 1) = 470/19, div F = -1 - sigma - b, the symmetry (-x, -y, z).
+- https://cmp.phys.ufl.edu/PHZ4710/files/unit5/Lorenz-system.html -- equilibria
+  (+-sqrt(beta (rho - 1)), +-sqrt(beta (rho - 1)), rho - 1), rho_H = 24.737 (nothing copied).
 - https://ar5iv.labs.arxiv.org/html/2201.03461 -- Colin Defant and Noah Kravitz, "Loops and Regions in Hitomezashi
   Patterns": the stitch rule from two binary sequences, odd width and height (Pete), length 4 mod 8, area 1 mod 4,
   the rug-shaped loops, expected regions (pi^2 - 9)/12 m n (first 100000 characters read; nothing copied).

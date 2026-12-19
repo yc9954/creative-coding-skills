@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Lorenz attractor (a chaotic flow)
+- Added: `skills/generative-algorithms/examples/lorenz.py` (vectorised RK4 for the Lorenz flow and its tangent map, Benettin Lyapunov spectrum, Kaplan-Yorke dimension, Lorenz return map of z maxima, lobe-switch test, rho sweep, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/lorenz.png`.
+- Sources: Paul Bourke's Lorenz page, Wikipedia "Lorenz system" (formulas did not render), a Harvard Math 118r handout and the UFL PHZ4710 Lorenz notes.
+- Checked: 12 self-test checks (equilibria residual 1.4e-14; Hopf at 24.7368421053 = 470/19; tangent-map determinant matches exp(-41/3) to 1e-7; symmetry bit for bit; RK4 order 4.03; Lyapunov 0.910, -0.001, -14.58 summing to -13.6666; Kaplan-Yorke 2.062 vs 2.06 +- 0.01; twins 1e-8 apart separate at 17.1 s vs ln(1e8)/l1 = 20.2 s; Lorenz map slopes 1.38 and -1.40 with cusp 38.55; cusp cut-off predicts 99.9% of lobe switches; rho 0.5 and 15 settle on equilibria; render deterministic). The Lyapunov values, map slopes and lobe-switch rate are our measurement.
+- Coverage: new row "Lorenz attractor".
+
 ## 2026-12-19: Double pendulum (chaos and the time-to-flip map)
 - Added: `skills/physics-simulation/examples/double_pendulum.py` (two uniform rods from the Lagrangian, vectorised RK4, twin-run sensitivity, renormalised Lyapunov estimate, time-to-flip map over all starting angles, 4-panel render); a Pick-the-job row, a gotcha, a verification line and a sources entry in the physics-simulation skill; render `gallery/physics-simulation/double_pendulum.png`.
 - Sources: Wikipedia "Double pendulum" (its equations did not render, so the equations of motion, normal modes and the no-flip bound 3 cos t1 + cos t2 > 2 are our derivation).

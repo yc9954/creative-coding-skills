@@ -75,6 +75,31 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - Not every random (a, b, c, d) is chaotic: reject parameter sets whose histogram covers too few pixels
   (fixed point / cycle) and retry. Example: `examples/strange_attractor.py --kind clifford|dejong`.
 
+## Lorenz attractor (a chaotic flow, not a map)
+- `dx/dt = sigma (y - x)`, `dy/dt = x (rho - z) - y`, `dz/dt = x y - beta z`; Lorenz's sigma 10, rho 28,
+  beta 8/3 (Bourke also lists 28, 46.92, 4). Bourke's sample code steps with forward Euler at h = 0.01 and
+  skips the first 100 steps; RK4 at dt 0.005-0.01 costs four field calls and is far more accurate
+  (measured order 4.03 from a point on the attractor; Euler is order 1).
+- Equilibria: the origin, and for rho > 1 C+- = (+-sqrt(beta (rho - 1)), +-sqrt(beta (rho - 1)), rho - 1).
+  C+- lose stability in a subcritical Hopf bifurcation at rho_H = sigma (sigma + beta + 3)/(sigma - beta - 1)
+  = 470/19 = 24.74 (Harvard and UFL notes; an eigenvalue bisection gives the same to 1e-9). Below rho = 1
+  everything falls to the origin; at rho = 15 starts settle on C+ or C-.
+- The divergence is -(sigma + 1 + beta) = -41/3 everywhere, so volumes shrink as exp(-41 t / 3): the
+  determinant of the 1 s tangent map matches to 1e-7. (x, y, z) -> (-x, -y, z) maps solutions to solutions,
+  bit for bit in floating point.
+- Lyapunov spectrum by Benettin's method (three tangent vectors, QR every step, 300 s): 0.910, -0.001,
+  -14.58 per second, summing to -41/3 (our measurement). Kaplan-Yorke dimension 2 + l1/|l3| = 2.062,
+  matching Wikipedia's 2.06 +- 0.01. Starts 1e-8 apart separate by 1 after about 17 s (ln(1e8)/l1 = 20 s).
+- Lorenz map: plot each maximum of z against the previous one; the points lie on a thin tent-like curve
+  with a cusp at z = 38.55 and slopes 1.38 and -1.40 (our measurement), so it stretches like the tent map.
+  A maximum above the cusp predicts a switch to the other lobe next time in 99.9% of 1320 cases (our
+  measurement of Lorenz's cut-off remark).
+- Drawing: integrate thousands of starts in parallel (vectorised RK4), discard 3 s, splat the x-z
+  projection into a histogram and scale by the 99.5th percentile; a rho sweep of z maxima / rho from 20 to
+  240 shows chaotic bands broken by periodic windows and period-doubling branches (seen in the render,
+  window positions not measured).
+- Example: `examples/lorenz.py` (`--single butterfly.png --rho 28`, `--selftest`).
+
 ## Iterated function systems, the chaos game and fractal flames
 - **IFS**: a few contracting maps; the attractor is the shape equal to the union of its images. Chaos
   game: start anywhere, apply map i with probability p_i, plot, repeat; drop the first ~20 points.
