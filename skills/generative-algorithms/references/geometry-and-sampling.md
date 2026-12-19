@@ -101,6 +101,24 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
   search seeds and keep those that light 12-55% of the frame.
 - Example: `examples/ifs_flames.py` (`--flame-seed 7 --flame flame.png --size 1200`, `--selftest`).
 
+## Domain colouring (complex functions)
+
+- Wikipedia "Domain coloring" (term coined by Frank Farris): colour each z by w = f(z), hue from arg w and
+  lightness from |w|. The page's HSL scheme at full saturation: 0 black, infinity white, 1 green,
+  -1 magenta, sixth roots of unity green, cyan, blue, magenta, red, yellow (hue = arg + 120 deg). The
+  lightness should be continuous and increasing with 1/f as light as f is dark; (2/pi) atan |w| does it
+  (L(1/w) = 1 - L(w)), which is reading the height on the Riemann sphere.
+- Bands: lightness repeating every doubling of |w| (log2 |w| mod 1) and every 1/n turn of the phase. For
+  analytic f the two families of level lines cross at right angles with equal spacing (Cauchy-Riemann;
+  checked to 1e-9).
+- Argument principle (Wikipedia): the winding of f round a closed curve is zeros minus poles inside, so the
+  hue runs k times round a zero of order k and backwards round a pole (read back from pixels: +1, +2, +3,
+  -1, -2). Near a zero of order k the modulus bands come k times as often.
+- Essential singularities such as exp(1/z) take every hue and lightness in any small disc (our measurement).
+- HSL is not perceptually even; the page suggests Lab-type spaces. An OKLab circle at fixed lightness and
+  chroma keeps luminance within 0.137-0.166 against 0.072-0.928 for HSL (our measurement).
+- Example: `examples/domain_coloring.py` (`--f "(z**3 - 1) / (z**2 + 1j)" --single f.png --scheme oklab`).
+
 ## Escape-time fractals: Mandelbrot, Julia, Burning Ship, Newton
 
 - Escape time: per pixel iterate z -> z^2 + c (Mandelbrot: z0 = 0, c = pixel; Julia: z0 = pixel, c fixed)

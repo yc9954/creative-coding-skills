@@ -199,6 +199,11 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Domain_coloring -- hue from the argument, lightness from the modulus, the
+  HSL scheme and the sixth-roots-of-unity colours, lightness conditions, discontinuous bands, HSL streaks and
+  Lab / CIECAM02 alternatives, history (Farris) (formulas did not render).
+- https://en.wikipedia.org/wiki/Argument_principle -- zeros minus poles equals the winding number of f(C)
+  round 0 (formulas did not render; the standard statement was used).
 - https://en.wikipedia.org/wiki/Wallpaper_group -- the 17 groups with IUC and orbifold names, lattice
   types, rotation orders, mirrors and glides, the crystallographic restriction (nothing copied; the orbifold
   cost rule was not read there).

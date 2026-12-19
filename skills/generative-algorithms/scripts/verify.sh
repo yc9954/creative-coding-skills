@@ -60,6 +60,7 @@ JOBS=(
   "op_art|op_art.py|"
   "random_walks|random_walks.py|"
   "wallpaper|wallpaper.py|"
+  "domain_coloring|domain_coloring.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -172,6 +173,8 @@ echo "--- Random walks self-test: mean square distance, growth exponents, Pareto
 "$PY" "$HERE/examples/random_walks.py" --selftest || fail=1
 echo "--- Wallpaper groups self-test: closure and sizes, crystallographic restriction, invariance, no extra symmetry, 17 distinct, mirrors and glides, p3m1 vs p31m, rotation orders, orbifold cost, seamless tiles (examples/wallpaper.py --selftest) ---"
 "$PY" "$HERE/examples/wallpaper.py" --selftest || fail=1
+echo "--- Domain colouring self-test: lightness rule, root-of-unity hues, argument principle, hue cycles from pixels, modulus bands, Cauchy-Riemann, HSL vs OKLab, 1/f, essential singularity, zeros (examples/domain_coloring.py --selftest) ---"
+"$PY" "$HERE/examples/domain_coloring.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

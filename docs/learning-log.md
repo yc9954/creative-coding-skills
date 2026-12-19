@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Domain colouring of complex functions
+- Added: `skills/generative-algorithms/examples/domain_coloring.py` (HSL domain colouring as on Wikipedia, an OKLab variant, modulus and phase bands, winding numbers, a restricted expression parser for --f, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; gallery `gallery/generative-algorithms/domain_coloring.png`.
+- Sources: Wikipedia, Domain coloring; Argument principle.
+- Checked: 11 self-test checks (lightness symmetry 2.5e-16, sixth-root hues green/cyan/blue/magenta/red/yellow, windings 2, 1, -3, 0, 3, pixel hue cycles +1/+2/+3/-1/-2, band counts 5/11/16, Cauchy-Riemann to 1e-9, luminance range HSL 0.07-0.93 vs OKLab 0.14-0.17, 1/f inverts lightness within 0.5/255, exp(1/z) hits every hue and lightness bin, zeros black, deterministic render). Riemann sphere 3D views and animation untested.
+- Coverage: new row "Domain colouring".
+
 ## 2026-12-19: The 17 wallpaper groups
 - Added: `skills/generative-algorithms/examples/wallpaper.py` (all 17 wallpaper groups as operation sets in lattice coordinates, patterns made by averaging random waves over each group, a 17-swatch gallery, single-group output); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`; gallery `gallery/generative-algorithms/wallpaper.png`.
 - Sources: Wikipedia, Wallpaper group.
