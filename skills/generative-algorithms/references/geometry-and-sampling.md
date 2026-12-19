@@ -75,6 +75,26 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - Not every random (a, b, c, d) is chaotic: reject parameter sets whose histogram covers too few pixels
   (fixed point / cycle) and retry. Example: `examples/strange_attractor.py --kind clifford|dejong`.
 
+## Integer sequences as pictures (Recaman, Thue-Morse, Collatz)
+- Recaman (OEIS A005132): a(0) = 0; a(n) = a(n-1) - n if that is non-negative and not yet used, else
+  a(n-1) + n: 0, 1, 3, 6, 2, 7, 13, 20, 12, 21, 11, ... It is not a permutation (42 = a(20) = a(24)), and
+  OEIS reports 852655 still missing after 10^612 terms (after 10^6 terms the smallest missing number is
+  1355, our measurement). Draw jump n as a semicircle over the number line, alternating above and below;
+  Sloane calls it his favourite sequence to listen to, so it also makes a melody (one note per term).
+- Thue-Morse: t(n) = parity of the 1 bits of n; also "append the complement" and the morphism 0 -> 01,
+  1 -> 10; t(2n) = t(n), t(2n+1) = 1 - t(n). It has no cube www and no overlap x w x w x; the square
+  010 010 first starts at bit 16. Split 0..2^(k+1)-1 by t and the two halves have equal sums of j-th
+  powers for every j <= k (Prouhet-Tarry-Escott: 0 + 3 + 5 + 6 = 1 + 2 + 4 + 7). As turtle commands
+  (0 step, 1 turn 60 degrees) it draws a curve converging to the Koch curve: after 4^j symbols the end
+  point is (3^(j-1) - 3)/2 steps away, so 4x the symbols reach 3x as far (our measurement).
+- Collatz (3n + 1): n -> n/2 if even, 3n + 1 if odd. 27 takes 111 steps (41 odd) and peaks at 9232; the
+  record stopping times below 10^1..10^6 sit at 9, 97, 871, 6171, 77031, 837799 (19, 118, 178, 261, 350,
+  524 steps). Memoise on values below the start to get all of 1..10^6 in about 10 s of Python.
+- The "coral" or seaweed: walk each orbit from 1 out to n and bend by a small angle that depends on the
+  parity of each value (+0.13 rad even, -0.26 rad odd here, our choice); orbits share their tails, so
+  log-accumulating the drawn pixels makes thick trunks and thin fronds.
+- Example: `examples/integer_sequences.py` (`--single recaman.png --kind recaman --terms 120`, `--kind coral`).
+
 ## Circle inversion, Steiner chains and the Pappus chain
 - Inversion in the circle (c, k): p -> c + k^2 (p - c)/|p - c|^2. It is its own inverse, swaps inside and
   outside, keeps angle sizes but flips their sign (the complex form is z -> 1/conj(z) for the unit circle,

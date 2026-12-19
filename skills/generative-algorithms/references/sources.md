@@ -199,6 +199,15 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://oeis.org/A005132 -- Recaman's sequence: the definition, the first terms, the first repeat 42 = a(20)
+  = a(24), Sloane's conjecture and its 2017 doubt, 852655 the smallest missing number (still after 10^612
+  terms), the "listen" feature and sonifications (nothing copied).
+- https://en.wikipedia.org/wiki/Thue%E2%80%93Morse_sequence -- the definitions (bit parity, complement
+  doubling, the 0 -> 01, 1 -> 10 morphism), cube-free and overlap-free, the square 010010 at bit 16,
+  Prouhet-Tarry-Escott, the turtle rules giving the Koch curve (recurrence formulas did not render).
+- https://en.wikipedia.org/wiki/Collatz_conjecture -- the map, 27 taking 111 steps (41 odd) and peaking at
+  9232, the table of longest stopping times below 10^k, the trivial cycle, the inverse tree and the
+  directed-graph figure of the first 1000 orbits.
 - https://en.wikipedia.org/wiki/Inversive_geometry -- circle inversion as an involution, lines and circles
   through or missing the centre, orthogonal circles fixed, angles kept with orientation reversed, the
   complex form 1/conj(z), cross ratio invariance, two concentric inversions give a dilation (formulas did

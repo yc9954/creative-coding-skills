@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Integer sequences as pictures (Recaman, Thue-Morse, Collatz)
+- Added: `skills/generative-algorithms/examples/integer_sequences.py` (Recaman terms and arc diagram, Thue-Morse by three definitions and as a Koch-curve turtle, Collatz orbits, memoised stopping times, an orbit "coral" and a stopping-time scatter, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/integer_sequences.png`.
+- Sources: OEIS A005132 (Recaman), Wikipedia "Thue-Morse sequence" and "Collatz conjecture".
+- Checked: 12 self-test checks (first 40 Recaman terms; first repeat 42 at a(20), a(24); 852655 absent and the smallest missing number 1355 after 10^6 terms; Thue-Morse definitions and recurrences agree on 16384 terms; no overlap in 1024 terms; 010010 at bit 16; Prouhet-Tarry-Escott for k = 1..5; turtle end-point distance (3^(j-1) - 3)/2 for j = 3..9; Collatz 27 = 111 steps, 41 odd, peak 9232; record stopping times below 10..10^6 at 9, 97, 871, 6171, 77031, 837799; every start below 10^6 reaches 1; render deterministic). A float heading drifted 1.4e-4 over 4^9 turtle symbols, fixed with an integer turn count.
+- Coverage: new row "Integer sequences as pictures".
+
 ## 2026-12-19: Circle inversion (Steiner and Pappus chains)
 - Added: `skills/generative-algorithms/examples/circle_inversion.py` (inversion of points and circles, equal-circle rings and their inverted Steiner chains, the Pappus chain built by inversion at A, a checkerboard pulled back through an inversion, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/circle_inversion.png`.
 - Sources: Wikipedia "Inversive geometry", "Steiner chain" and "Pappus chain" (their formulas did not render, so the circle image formula, the ring closure ratio and the Pappus construction are our derivation, checked numerically).
