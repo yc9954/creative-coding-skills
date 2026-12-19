@@ -53,6 +53,28 @@ Agents walk on a trail map that diffuses and decays; each one follows the trail 
   a recursive-backtracker maze (our measurement).
 - Example: `examples/random_walks.py` (`--maze maze.png --size 60`, `--selftest`).
 
+## Self-avoiding walks (pivot algorithm, growing walks)
+
+- A self-avoiding walk (SAW) on a lattice never visits a site twice. There is no formula for the number
+  c_n of n-step SAWs (Wikipedia "Self-avoiding walk"); counting them all by depth-first search gives
+  1, 4, 12, 36, 100, 284, 780, 2172, 5916, 16268, 44100 for n = 0..10 on the square lattice (c_4 = 100 is on
+  the page; the rest are our count). Each step multiplies the count by about 2.7 (sqrt(c_10 / c_8) = 2.730,
+  our measurement), the connective constant; on the honeycomb lattice it is exactly sqrt(2 + sqrt 2).
+- Growing walk: step to a random free neighbour until none is free. On the square lattice it is trapped
+  after about 71 steps (page; we measured 69.6 +- 0.8 over 4000 walks). The shortest trap is the page's move
+  list up, right, right, down, down, left, up: seven moves, though the page calls it six steps. It is not a
+  uniform sample of SAWs: a straight 4-step growing walk has probability 1/27 (measured 0.036; the page
+  writes 1/81), against 4 of 100 = 0.04 for uniform SAWs.
+- Pivot algorithm: pick a site, apply one of the 7 non-identity lattice symmetries (rotations and
+  reflections) to the part after it, keep the new walk only if it still avoids itself. The proposal is
+  symmetric, so the chain samples n-step SAWs uniformly (chi-square 81.5 on 99 degrees of freedom over
+  the 100 four-step walks, every 5th state; our measurement). Start from a straight line and run 2n to 20n
+  attempts.
+- Size: SAWs spread like n^(3/4) in 2D (the page gives the 3/4 power for the radius of gyration; fractal
+  dimension 4/3); fitted 0.758 from pivot samples at n = 50..400, against 1/2 for a random walk. A 400-step
+  SAW has a mean squared radius of gyration about 9x a random walk's.
+- Example: `examples/self_avoiding.py` (`--single saw.png --steps 4000`, `--selftest`).
+
 ## Evolutionary art (genetic algorithms, Sims expressions)
 
 - Genetic algorithm (The Nature of Code ch. 9): population with DNA, fitness, parents picked in
