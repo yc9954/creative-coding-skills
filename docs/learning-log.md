@@ -15,7 +15,7 @@ Each entry:
 <!-- entries below -->
 
 ## 2026-12-19: Self-avoiding walks (pivot algorithm, growing walks)
-- Added: `skills/generative-algorithms/examples/self_avoiding.py` (exact enumeration of square-lattice SAWs, shortest trapping walk, growing walks, pivot-algorithm sampling, 4-panel render with all 100 four-step walks, a trapped growing walk, a 3000-step pivot walk and a random walk); a Pick-the-job row, a gotcha and a section in `references/agents-and-growth.md`; render `gallery/generative-algorithms/self-avoiding.png`.
+- Added: `skills/generative-algorithms/examples/self_avoiding.py` (exact enumeration of square-lattice SAWs, shortest trapping walk, growing walks, pivot-algorithm sampling, 4-panel render with all 100 four-step walks, a trapped growing walk, a 3000-step pivot walk and a random walk); a Pick-the-job row, a gotcha and a section in `references/agents-and-growth.md`; render `gallery/generative-algorithms/self_avoiding.png`.
 - Sources: Wikipedia, "Self-avoiding walk".
 - Checked: 11 self-test checks (c_0..c_10 = 1 ... 44100 with c_4 = 100 as on the page; symmetry count equals a full listing for n = 6; growth ratio 2.730; shortest trap 7 moves, the page's own move list; growing walks trapped after 69.6 +- 0.8 steps vs the page's 71; straight 4-step walk 0.040 uniform and 0.036 growing vs 1/27; pivot acceptance 0.31 and walks stay self-avoiding; uniformity chi-square 81.5 on 99 df; exponent 0.758; radius of gyration 621 vs 69; render identical twice, stddev 26.5). Two places where our numbers differ from the page: it calls the shortest trap six steps while listing seven moves, and gives 1/81 where its own 1/3 x 1/3 x 1/3 is 1/27. Untested: 3D and other lattices, Rosenbluth / PERM sampling.
 - Coverage: new row "Self-avoiding walks".
