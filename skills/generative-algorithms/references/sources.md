@@ -199,6 +199,9 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Wallpaper_group -- the 17 groups with IUC and orbifold names, lattice
+  types, rotation orders, mirrors and glides, the crystallographic restriction (nothing copied; the orbifold
+  cost rule was not read there).
 - https://en.wikipedia.org/wiki/Loop-erased_random_walk -- loop erasure in chronological order, Wilson's
   algorithm and its uniform output whatever the root, 2D paths of Hausdorff dimension 5/4.
 - https://en.wikipedia.org/wiki/L%C3%A9vy_flight -- heavy-tailed (stable / Pareto) step lengths, isotropic

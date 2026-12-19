@@ -129,6 +129,29 @@ B' = B + (dB * lap(B) + A*B^2 - (k + f)*B) * dt
   join across every tile edge.
 - Example: `examples/wang_tiles.py` (`--hc 3 --vc 3 --single texture.png`, `--selftest`).
 
+## Wallpaper groups (17 plane symmetries)
+
+- A pattern that repeats along a lattice can also have rotations (only 2, 3, 4 or 6-fold: the
+  crystallographic restriction), mirrors and glide reflections; there are exactly 17 combinations
+  (Wikipedia "Wallpaper group"). IUC name (orbifold): oblique p1 (o), p2 (2222); rectangular pm (**),
+  pg (xx), pmm (*2222), pmg (22*), pgg (22x); rhombic / centred cm (*x), cmm (2*22); square p4 (442),
+  p4m (*442), p4g (4*2); hexagonal p3 (333), p3m1 (*333), p31m (3*3), p6 (632), p6m (*632).
+- Recipe: write each operation in lattice (fractional) coordinates as u -> A u + t with an integer
+  matrix A and a fractional t; close the generators under composition with t taken mod 1 (sizes per
+  cell: 1, 2, 2, 2, 4, 4, 4, 4, 8, 4, 8, 8, 3, 6, 6, 6, 12). Average any lattice-periodic function over
+  the operations: F(u) = mean_g f(A_g u + t_g). With f a random sum of waves exp(2 pi i k . u) (integer
+  k), F has the group's symmetry exactly and no more: tested against every operation of its lattice
+  family, 170 pairs, 0 mismatches (our measurement). Draw through the basis x = B u; the hexagonal
+  basis is a1 = (1, 0), a2 = (1/2, sqrt 3 / 2) and its 60-degree turn is the integer matrix [[0, -1], [1, 1]].
+- Why only 2, 3, 4, 6: a rotation that maps the lattice to itself is an integer matrix, so its trace
+  2 cos(2 pi / k) must be an integer.
+- Mirror or glide: a reflection u -> A u + s is a mirror when its slide along the mirror, (s + A s) / 2, is
+  0 for some lattice shift, and an essential glide when that slide is not a lattice step. p3m1 has mirrors
+  through every 3-fold centre, p31m through one kind only.
+- Each orbifold signature costs 2 when o = 2, * or x = 1, a digit n before the * = (n - 1)/n and after
+  it half that (Conway's rule, checked here for all 17).
+- Example: `examples/wallpaper.py` (`--group p6m --single p6m.png`, `--selftest`).
+
 ## Op art and moiré
 
 - Op art (Wikipedia): black-and-white contrast arranged so figure and ground keep swapping: Vasarely's

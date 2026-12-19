@@ -59,6 +59,7 @@ JOBS=(
   "wang_tiles|wang_tiles.py|"
   "op_art|op_art.py|"
   "random_walks|random_walks.py|"
+  "wallpaper|wallpaper.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -169,6 +170,8 @@ echo "--- Op art and moire self-test: pitch beat, rotation beat and direction, p
 "$PY" "$HERE/examples/op_art.py" --selftest || fail=1
 echo "--- Random walks self-test: mean square distance, growth exponents, Pareto tail, accept-reject, loop erasure, Wilson spanning tree and uniformity, LERW dimension, dead ends, coverage (examples/random_walks.py --selftest) ---"
 "$PY" "$HERE/examples/random_walks.py" --selftest || fail=1
+echo "--- Wallpaper groups self-test: closure and sizes, crystallographic restriction, invariance, no extra symmetry, 17 distinct, mirrors and glides, p3m1 vs p31m, rotation orders, orbifold cost, seamless tiles (examples/wallpaper.py --selftest) ---"
+"$PY" "$HERE/examples/wallpaper.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

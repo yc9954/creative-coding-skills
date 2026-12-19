@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: The 17 wallpaper groups
+- Added: `skills/generative-algorithms/examples/wallpaper.py` (all 17 wallpaper groups as operation sets in lattice coordinates, patterns made by averaging random waves over each group, a 17-swatch gallery, single-group output); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`; gallery `gallery/generative-algorithms/wallpaper.png`.
+- Sources: Wikipedia, Wallpaper group.
+- Checked: 11 self-test checks (group sizes 1-12 per cell, rotation orders exactly {1, 2, 3, 4, 6}, invariance error 8e-15, no extra symmetry in 170 group-operation pairs, 17 distinct sets, mirrors and glides as tabulated, p3m1 mirrors through all three 3-fold centre classes and p31m through one, p2/p3/p4/p6 turn by 360/k and not by half, orbifold costs all 2, seamless repeat, deterministic render). Frieze groups, colour groups and motif tiling untested.
+- Coverage: new row "Wallpaper groups".
+
 ## 2026-12-19: Random walks, Lévy flights and Wilson's maze
 - Added: `skills/generative-algorithms/examples/random_walks.py` (lattice, Gaussian and Lévy walks, accept-reject sampling, loop erasure, Wilson's uniform spanning tree with a maze renderer, a Kirchhoff tree count, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/agents-and-growth.md`; gallery `gallery/generative-algorithms/random_walks.png`.
 - Sources: Wikipedia, Loop-erased random walk; Lévy flight; Daniel Shiffman, The Nature of Code ch. 0.
