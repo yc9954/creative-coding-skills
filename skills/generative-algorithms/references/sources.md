@@ -199,6 +199,13 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://www.karlsims.com/papers/SimsSiggraph91.pdf -- Karl Sims, "Artificial Evolution for Computer
+  Graphics" (SIGGRAPH 1991): Lisp expression genotypes, function and terminal sets, the mutation kinds, the
+  bias toward simplification, rate scaled by expression length, structural and subtree mating, interactive
+  selection with 20-40 images (nothing copied).
+- https://natureofcode.com/genetic-algorithms/ -- Daniel Shiffman, The Nature of Code ch. 9: population,
+  fitness, mating pool / accept-reject / relay-race selection, midpoint crossover, 1% mutation, the
+  "to be or not to be" demo numbers, exponential fitness, interactive selection (no code copied).
 - https://en.wikipedia.org/wiki/Torus_knot -- (p, q) definition, knot vs link of gcd(p, q) loops, symmetries,
   unknot cases, crossing number min((p - 1) q, (q - 1) p), trefoil and cinquefoil (the parametrisation did
   not render; the standard one was used).

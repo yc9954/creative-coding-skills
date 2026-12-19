@@ -53,6 +53,25 @@ Agents walk on a trail map that diffuses and decays; each one follows the trail 
   a recursive-backtracker maze (our measurement).
 - Example: `examples/random_walks.py` (`--maze maze.png --size 60`, `--selftest`).
 
+## Evolutionary art (genetic algorithms, Sims expressions)
+
+- Genetic algorithm (The Nature of Code ch. 9): population with DNA, fitness, parents picked in
+  proportion to fitness (mating pool, accept-reject or a "relay race" walk over normalised fitness),
+  crossover at a random midpoint, mutation per gene. The chapter's phrase demo ("to be or not to be",
+  150 members, 1% mutation) took about 1089 generations in one run and 71 with 1000 members; our runs took
+  66-1088 (median 158) and 36-41. 0% and 10% mutation failed in 1500 generations on all 6 seeds; scoring
+  with 2^correct halved the median to 78 (our measurements).
+- Evolved images (Karl Sims, SIGGRAPH 1991): genotype = Lisp expression of X and Y with functions like
+  + - * / mod min max abs sin cos atan, noise, hsv-to-rgb; scalars and colour vectors as leaves. Mutations:
+  replace a node with a random expression, nudge a constant, change a function, wrap a node in a new
+  function, lift an argument over its parent, copy a sub-expression from elsewhere; simplify a little more
+  often; scale the per-node rate by 1 / size (mutated nodes 2.10 for size 4-10, 1.83 for size 30+, our
+  measurement). Mating swaps a random subtree. Population 20-40, a person picks one or two parents.
+- Headless stand-in for the person: reward colour spread and a moderate edge density, penalise clipped
+  flat areas; keeping the two best each round makes the best score rise monotonically.
+- Example: `examples/evolution.py` (`--evolve 15 --single best.png`, `--favourite "(sin (+ X (* Y Y)))"
+  --single kids.png`, `--phrase "to be or not to be"`, `--selftest`).
+
 ## Diffusion-limited aggregation (DLA)
 Random walkers stick when they touch the cluster -> Brownian trees (fractal dimension ~1.7 in 2D).
 - Spawn walkers on a circle just outside the current cluster radius; respawn walkers that wander

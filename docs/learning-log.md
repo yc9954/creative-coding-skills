@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Evolutionary art (genetic algorithms, Sims expressions)
+- Added: `skills/generative-algorithms/examples/evolution.py` (the Nature of Code phrase GA, Sims-style expression images with six mutation kinds, subtree crossover, Lisp text in and out, automatic selection or breeding from a favourite, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/agents-and-growth.md`; gallery `gallery/generative-algorithms/evolution.png`.
+- Sources: Karl Sims, "Artificial Evolution for Computer Graphics" (SIGGRAPH 1991); Daniel Shiffman, The Nature of Code ch. 9.
+- Checked: 11 self-test checks (phrase found in 66-1088 generations with 150 members and 36-41 with 1000, 0% and 10% mutation stall on 6/6 seeds, exponential fitness median 78 vs 158, roulette chi-square 1.7, 60 expressions valid and round-tripped, 1200 mutations valid, mutated nodes 2.10 vs 1.83 by size, size drift -0.36, 134/200 crossovers mix parents, best score 0.281 to 0.457 over 8 generations, deterministic render). Interactive clicking UI and animated genotypes untested.
+- Coverage: new row "Evolutionary art".
+
 ## 2026-12-19: Torus knots and tube frames
 - Added: `skills/generative-algorithms/examples/torus_knots.py` ((p, q) torus knots and links, axis-view crossing counts and over/under alternation, double-reflection rotation-minimising frames with the closing angle spread, a painter's-algorithm tube renderer, OBJ export, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; gallery `gallery/generative-algorithms/torus_knots.png`.
 - Sources: Wikipedia, Torus knot; the abstract of Wang et al., "Computation of Rotation Minimizing Frames"; Hanson, "Quaternion Frenet Frames" (Indiana TR407).
