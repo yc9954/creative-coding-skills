@@ -199,6 +199,12 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Isometric_projection -- 45 deg and arcsin(tan 30 deg) rotations, axes 120 deg
+  apart, depth ambiguity and the Penrose stairs, 2:1 dimetric as the pixel-art choice (matrices did not
+  render; nothing copied).
+- https://en.wikipedia.org/wiki/Isometric_video_game_graphics -- 2:1 ratio and arctan(1/2) = 26.565 deg, axis
+  angles 116.565 / 116.565 / 126.870, why 30-degree lines look bad in pixels, screen-to-tile picking (its
+  code was not used), history from Zaxxon to Diablo (nothing copied).
 - https://en.wikipedia.org/wiki/Weaving -- warp and weft, ends and picks, plain, twill and satin as the basic
   weaves, harnesses lifted by cams, dobbies or Jacquard heads (nothing copied).
 - https://en.wikipedia.org/wiki/Twill -- a/b notation (up/down), minimum harnesses a + b, stepping one thread

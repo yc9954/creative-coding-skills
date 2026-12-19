@@ -267,6 +267,26 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
   (3, 7) knot); spread it evenly along the loop (Hanson) and the tube closes without a seam.
 - Example: `examples/torus_knots.py` (`--p 3 --q 7 --single knot.png`, `--obj knot.obj`, `--selftest`).
 
+## Isometric projection, 2:1 pixel art and voxel scenes
+
+- True isometric (Wikipedia "Isometric projection"): turn 45 degrees about the vertical, then tilt by
+  arcsin(tan 30 deg) = arctan(1/sqrt 2) = 35.264 deg; the axes are equally foreshortened (by sqrt(2/3) =
+  0.8165, our derivation) and 120 degrees apart. The page's matrices did not render; ours reproduce both
+  properties to 1e-12.
+- Games and pixel art use 2:1 dimetric (Wikipedia "Isometric video game graphics"): ground axes at
+  arctan(1/2) = 26.565 deg, axis angles 116.565 / 116.565 / 126.870, because a 30-degree line has no neat
+  pixel pattern. Rasterised, a 2:1 line steps exactly 2 pixels per row; a 30-degree line mixes 1 and 2
+  (mean 1.737, our measurement).
+- Screen u = (x - y) TW/2, v = (x + y) TW/4 - z TW/2 (TW = tile width). On the ground (z = 0) this inverts
+  to x = (a + b)/2, y = (b - a)/2 with a = u / (TW/2), b = v / (TW/4); floor gives the tile under the mouse.
+  Tiles of TW x TW/2 then cover the screen exactly once (area TW^2/4 each). The page also shows a
+  "virtual grid" version of the same idea (not used here).
+- Depth: both views send (1, 1, 1) to a point, so (x, y, z) and (x + 1, y + 1, z + 1) overlap exactly
+  (the page: depth "cannot be determined locally", the Penrose stairs). Painter's algorithm: draw cubes in
+  order of x + y + z, each with its top, +x and +y faces, skipping faces against a neighbour; against a
+  per-pixel ray cast all differences were edge pixels.
+- Example: `examples/isometric.py` (`--single voxels.png --seed 4`, `--selftest`).
+
 ## Prime spirals (Ulam, Sacks, Klauber)
 
 - Ulam spiral: write 1, 2, 3 ... in a square spiral and mark the primes; they gather on diagonal,

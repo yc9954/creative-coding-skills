@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Isometric graphics (projection, 2:1 pixel art, voxels)
+- Added: `skills/generative-algorithms/examples/isometric.py` (true isometric and 2:1 projections, pixel line rasterising, diamond tile picking, voxel terrain with the painter's algorithm and a ray-cast reference, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/isometric.png`.
+- Sources: Wikipedia "Isometric projection", "Isometric video game graphics".
+- Checked: 11 self-test checks (axis lengths 0.816497 and angles 120.000000; tilt 35.264390 deg three ways; 2:1 slope 26.565 and angles 116.565 / 116.565 / 126.870; 2:1 runs all 2, 30-degree runs 1 and 2 with mean 1.737; screen-to-tile error 3.6e-15 and 400 exact centres; tiles cover the screen once, 256 px each; (1, 1, 1) kernel in both views; painter vs ray cast 94.68% identical with all 962 differences on edges; 93 faces drawn + 183 culled = 3 x 92; occlusion order; render identical twice). Untested: staggered maps, tall sprites, game engines.
+- Coverage: new row "Isometric graphics".
+
 ## 2026-12-19: Word clouds (spiral placement, bit-packed collisions)
 - Added: `skills/typography-and-textmode/examples/word_cloud.py` (word sprites from the bundled OFL fonts, square-root size scale, Archimedean and rectangular spirals, a uint32 bit board for collisions, padding, rotation); a row in the examples table, a gotcha and section 11 in `references/techniques.md`; render `gallery/typography-and-textmode/word_cloud.png`.
 - Sources: Jason Davies, "How the Word Cloud Generator Works"; the d3-cloud README.

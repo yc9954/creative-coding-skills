@@ -68,6 +68,7 @@ JOBS=(
   "lissajous_knots|lissajous_knots.py|"
   "prime_spirals|prime_spirals.py|"
   "weaving|weaving.py|"
+  "isometric|isometric.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -196,6 +197,8 @@ echo "--- Prime spirals self-test: spiral layout, Euler diagonal from 41, ray qu
 "$PY" "$HERE/examples/prime_spirals.py" --selftest || fail=1
 echo "--- Weaving drafts self-test: drawdown rule, plain weave, twill shafts, faces, S/Z and back, satins, satin moves, houndstooth, fabric analysis, diamond twill, render (examples/weaving.py --selftest) ---"
 "$PY" "$HERE/examples/weaving.py" --selftest || fail=1
+echo "--- Isometric self-test: true iso axes, tilt angle, 2:1 angles, pixel line steps, screen-to-tile, tile cover, depth kernel, painter vs ray cast, face culling, occlusion order, render (examples/isometric.py --selftest) ---"
+"$PY" "$HERE/examples/isometric.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"
