@@ -199,6 +199,14 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Moir%C3%A9_pattern -- additive averaging of two layers, beat as half the
+  difference of the frequencies, rotated gratings: rhombus side p / sin a, pale lines at a/2 to the
+  normals (most formulas did not render; the fringe spacing was derived from the stated geometry).
+- https://en.wikipedia.org/wiki/Line_moir%C3%A9 -- moiré period from base and revealing layer periods,
+  magnification grows as the periods approach, fringes move faster than the revealing layer and reverse
+  when p_r > p_b (formulas did not render; derived from the text).
+- https://en.wikipedia.org/wiki/OpArt -- Vasarely's Zebras, Riley's Current, black-and-white figure-ground
+  effects, shimmer and warp, afterimages (no images or code used).
 - https://data.cgmi.workers.dev/production/Cohen2003WangTilesImage/Cohen2003WangTilesImage.pdf (reached from
   graphics.uni-konstanz.de's publication link) -- Cohen, Shade, Hiller and Deussen, "Wang Tiles for Image and
   Texture Generation" (SIGGRAPH 2003): 8/12/18-tile sets with two tiles per north-west pair, random scanline

@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Op art and moiré
+- Added: `skills/generative-algorithms/examples/op_art.py` (a checkerboard compressed toward a fold, a checkerboard under a radial lens, a wavy line field with a crossing-free spacing rule, moiré of parallel, rotated and ring gratings with fringe speed, SVG export, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`; gallery `gallery/generative-algorithms/op_art.png`.
+- Sources: Wikipedia, Moiré pattern; Line moiré; Op art.
+- Checked: 11 self-test checks (pitch beats 128, 64, 102.4 px exact, rotation spacing 85.3/48.8/28.4 vs 86.0/49.1/28.7 px with the beat across the bisector, product beat 51 vs 8e-6 for the average, fringes moved 7.50 px for a 0.5 px shift as predicted, ring overlay correlation 0.999 with 48 fringes on a circle, columns 54.9 to 8.6 px, lens increasing with no rim seam, closest wavy-line gap equal to the phasor bound, 50% white everywhere, SVG, deterministic render). Colour op art and animated moiré untested.
+- Coverage: new row "Op art and moiré".
+
 ## 2026-12-19: Wang tiles and autotiling
 - Added: `skills/generative-algorithms/examples/wang_tiles.py` (edge Wang tile sets of 8, 12 and 18 tiles with random scanline fills, seamless textures from one diamond sample per edge colour with optional feathering of the diagonal seams, corner tiles for coastlines, the 47-tile blob set and autotiling from 8 neighbours, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/grids-and-patterns.md`; gallery `gallery/generative-algorithms/wang_tiles.png`.
 - Sources: Cohen, Shade, Hiller and Deussen, "Wang Tiles for Image and Texture Generation" (SIGGRAPH 2003); Boris the Brave, "Classification of Tilesets".

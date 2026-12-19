@@ -129,6 +129,29 @@ B' = B + (dB * lap(B) + A*B^2 - (k + f)*B) * dt
   join across every tile edge.
 - Example: `examples/wang_tiles.py` (`--hc 3 --vc 3 --single texture.png`, `--selftest`).
 
+## Op art and moiré
+
+- Op art (Wikipedia): black-and-white contrast arranged so figure and ground keep swapping: Vasarely's
+  curved stripes with no outlines (Zebras, 1938), Riley's close wavy lines (Current, 1964), shimmer, swell
+  and warp. All three constructions here are coordinate warps of a plain pattern, so black and white stay
+  at 50% each (measured 0.500 on every panel):
+  - compressed checkerboard: column widths shrink smoothly towards a fold (here 54.9 px down to 8.6 px);
+  - radial lens: sample the flat board at r (1 - s (1 - (r/R)^2)) inside R, identity outside; it is
+    one-to-one for any s < 1 (slope 1 - s + 3 s r^2 / R^2 > 0), magnifies the centre 1/(1 - s) and
+    meets the flat board at R with no gap (the slope jumps to 1 + 2s there, a visible crease; our derivation);
+  - wavy lines y_k = k d + A_k sin(2 pi x / L + phi_k): neighbours come closest at
+    d - |A_{k+1} e^(i phi_{k+1}) - A_k e^(i phi_k)|, so keep that above 0 and the lines never cross.
+- Moiré (Wikipedia "Moiré pattern", "Line moiré"): overlay two fine patterns (multiply transmittances) and
+  blur. Parallel gratings p1, p2 beat every p1 p2 / |p1 - p2|. Equal gratings at angle a: the page's rhombus
+  side d = p / sin a and long diagonal 2D = 2 d cos(a / 2) give fringes every p / (2 sin(a/2)), at a/2 to each
+  grating's normal (measured within 1.2% at 4, 7 and 12 deg). Shifting the top layer by s moves the fringes
+  by s p_m / p_r (15x for 8 vs 8.53 px). Two ring sets d apart give hyperbolic fringes where r1 - r2 is
+  constant; the blurred overlay matched cos(2 pi (r1 - r2) / p) with correlation 0.999 (our measurement).
+- The page averages the layers (additive); a linear blur of an average has no beat (8e-6 against 51 for
+  the product, our measurement), so for a visible moiré multiply, or threshold/print the sum.
+- Example: `examples/op_art.py` (`--svg waves.svg` for a plotter, `--selftest`). Shader one-liners for
+  rings and lines are in `glsl-shaders/references/patterns.md`.
+
 ## Seamless pattern tiles as SVG (Konstrukt-style)
 [Konstrukt](https://github.com/MarcelMue/konstrukt) (MIT, Go) is a command-line tool that writes
 "configurable reusable design, concrete art" patterns as scalable SVGs: `konstrukt gen <pattern>`
