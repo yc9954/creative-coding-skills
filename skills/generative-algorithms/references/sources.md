@@ -199,6 +199,15 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Inversive_geometry -- circle inversion as an involution, lines and circles
+  through or missing the centre, orthogonal circles fixed, angles kept with orientation reversed, the
+  complex form 1/conj(z), cross ratio invariance, two concentric inversions give a dilation (formulas did
+  not render; nothing copied).
+- https://en.wikipedia.org/wiki/Steiner_chain -- definition, Steiner's porism, the annular case R = r + 2 rho
+  with theta = 180/n degrees, multi-turn chains, inversion to concentric circles, centres on an ellipse
+  with distance sum r_alpha + r_beta, touching points on one circle (closure formula did not render).
+- https://en.wikipedia.org/wiki/Pappus_chain -- the chain in the arbelos, the theorem h_n = n d_n and its
+  proof by inversion at A into parallel lines (formulas for centres and radii did not render).
 - https://paulbourke.net/fractals/lorenz -- Lorenz equations, parameter sets (10, 28, 8/3) and (28, 46.92, 4),
   sample code with forward Euler h = 0.01 skipping 100 steps, sensitivity to initial conditions (no licence
   stated; nothing copied).

@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-19: Circle inversion (Steiner and Pappus chains)
+- Added: `skills/generative-algorithms/examples/circle_inversion.py` (inversion of points and circles, equal-circle rings and their inverted Steiner chains, the Pappus chain built by inversion at A, a checkerboard pulled back through an inversion, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/circle_inversion.png`.
+- Sources: Wikipedia "Inversive geometry", "Steiner chain" and "Pappus chain" (their formulas did not render, so the circle image formula, the ring closure ratio and the Pappus construction are our derivation, checked numerically).
+- Checked: 13 self-test checks (round trip 1.8e-15; circle images to 1.2e-14; circles through the centre become lines at k^2/(2 rho); orthogonal circles fixed; angle sums 1.3e-6 rad by finite differences and the cross ratio goes to its conjugate; concentric inversions dilate by (r2/r1)^2; ring closure for five (n, m) pairs to 8.9e-15; inverted 9-chains close from 20 starts to 1.1e-15; centres on an ellipse with sum r_alpha + r_beta; 180 touching points on one circle; Pappus tangencies 1.7e-16 and h_n = n d_n to 3.9e-15 for AC/AB 0.3, 0.5, 0.62, 0.8; render deterministic).
+- Coverage: new row "Circle inversion".
+
 ## 2026-12-19: Magnetic pendulum (fractal basins of attraction)
 - Added: `skills/physics-simulation/examples/magnetic_pendulum.py` (bob over three magnets with spring and friction, vectorised RK4 that drops starts once they rest, basin and settle-time maps, an automatic zoom into the busiest boundary, released-bob paths, 4-panel render); a Pick-the-job row, a gotcha and a sources section; render `gallery/physics-simulation/magnetic_pendulum.png`.
 - Sources: Wagemakers et al., "Basins of Attraction: A Dynamical Zoo" (arXiv 2504.01580, the equation and Fig. 7 parameters); an HMC Math 164 report on the same model; the Yale fractal geometry lab page (Wada property).

@@ -75,6 +75,28 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - Not every random (a, b, c, d) is chaotic: reject parameter sets whose histogram covers too few pixels
   (fixed point / cycle) and retry. Example: `examples/strange_attractor.py --kind clifford|dejong`.
 
+## Circle inversion, Steiner chains and the Pappus chain
+- Inversion in the circle (c, k): p -> c + k^2 (p - c)/|p - c|^2. It is its own inverse, swaps inside and
+  outside, keeps angle sizes but flips their sign (the complex form is z -> 1/conj(z) for the unit circle,
+  which sends the cross ratio to its conjugate), and two inversions in concentric circles r1, r2 make a
+  dilation by (r2/r1)^2.
+- Lines and circles: a circle through c goes to a line parallel to its tangent at c (at distance k^2/(2 rho)
+  along its axis); a circle missing c goes to a circle with centre c + s (o - c) and radius |s| rho,
+  s = k^2/(|o - c|^2 - rho^2) (our derivation; the page's formula did not render). A circle crossing the
+  inversion circle at right angles maps onto itself.
+- Steiner chain: n equal circles between radii a and R close up in m turns when
+  R/a = (1 + sin(pi m/n))/(1 - sin(pi m/n)) (our derivation from the page's R = r + 2 rho and the sine of
+  theta = 180/n degrees; 9 circles need R/a = 2.0396). Invert the ring in a circle centred inside the inner
+  circle to get a chain between two non-concentric circles. Steiner's porism: it then closes from any start.
+  The centres lie on an ellipse with foci at the two given centres and distance sum r_alpha + r_beta, and the
+  touching points of neighbours lie on one circle (all to 1e-15 here).
+- Pappus chain: arbelos A = (0, 0), B = (1, 0), C = (r, 0). Inversion at A turns the AB and AC circles into
+  the lines x = k^2 and x = k^2/r; the chain is equal circles of diameter k^2 (1/r - 1) stacked on the
+  midline, the CB circle being the one on the axis. Invert back: the n-th centre is n diameters above AB.
+- Raster art: for each pixel q look up the picture at invert(q) (pull back, never push forward, or the
+  image tears); tiles shrink toward c and straight grid lines become circles through c.
+- Example: `examples/circle_inversion.py` (`--single steiner.png --n 7 --turns 2`, `--selftest`).
+
 ## Lorenz attractor (a chaotic flow, not a map)
 - `dx/dt = sigma (y - x)`, `dy/dt = x (rho - z) - y`, `dz/dt = x y - beta z`; Lorenz's sigma 10, rho 28,
   beta 8/3 (Bourke also lists 28, 46.92, 4). Bourke's sample code steps with forward Euler at h = 0.01 and

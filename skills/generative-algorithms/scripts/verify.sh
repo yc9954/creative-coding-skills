@@ -74,6 +74,7 @@ JOBS=(
   "percolation|percolation.py|"
   "hitomezashi|hitomezashi.py|"
   "lorenz|lorenz.py|"
+  "circle_inversion|circle_inversion.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -214,6 +215,8 @@ echo "--- Hitomezashi self-test: degree 2, loops and paths, odd width and height
 "$PY" "$HERE/examples/hitomezashi.py" --selftest || fail=1
 echo "--- Lorenz self-test: equilibria, Hopf at 470/19, volume contraction, symmetry, RK4 order, Lyapunov spectrum, Kaplan-Yorke 2.06, twin separation, Lorenz map, lobe switching, low-rho limits, render (examples/lorenz.py --selftest) ---"
 "$PY" "$HERE/examples/lorenz.py" --selftest || fail=1
+echo "--- Circle inversion self-test: involution, circle images, lines, orthogonal circles, angles and cross ratio, dilation, ring closure, Steiner porism, ellipse of centres, circle of touching points, Pappus tangency and heights, render (examples/circle_inversion.py --selftest) ---"
+"$PY" "$HERE/examples/circle_inversion.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"
