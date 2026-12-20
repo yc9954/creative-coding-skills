@@ -31,6 +31,16 @@ Only pages and files actually opened while writing this skill (2026-12). Web pag
 - examples/jsm/misc/GPUComputationRenderer.js (API and usage comment)
 - examples/jsm/utils/BufferGeometryUtils.js (`mergeGeometries`)
 
+## Curves, tubes and fat lines (read locally, 2026-12-20)
+
+- three 0.162.0 and 0.187.0 npm sources: `src/extras/curves/CatmullRomCurve3.js` (centripetal default, chordal,
+  catmullrom with tension 0.5), `src/extras/core/Curve.js` (`arcLengthDivisions = 200`, `getPointAt` via
+  `getUtoTmapping`, `getSpacedPoints`, `computeFrenetFrames`), `src/geometries/TubeGeometry.js` (rings from
+  `getPointAt(i / tubularSegments)`), `examples/jsm/lines/LineMaterial.js` and `LineSegments2.js` (pixel
+  `linewidth` over `resolution`; r187's `onBeforeRender` sets resolution from the viewport, r162 has none),
+  `src/materials/LineBasicMaterial.js` in r187 (doc: WebGL renders line primitives 1 px wide) and the
+  `state.setLineWidth` calls in both builds.
+
 ## Libraries used by the verification harness
 
 - headless-gl (`gl` 8.x on npm): WebGL 1 only; no OES_texture_half_float, handled by a shim in scripts/render.mjs

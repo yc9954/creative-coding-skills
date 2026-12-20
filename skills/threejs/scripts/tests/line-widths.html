@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8" /><title>Line widths (test scene for check_curves.mjs)</title></head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { Line2 } from 'three/addons/lines/Line2.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
+
+// Orthographic camera with 1 unit = 1 CSS pixel. Top: Line2 linewidth 9. Middle: LineBasicMaterial linewidth 9.
+// Bottom: Line2 linewidth 4. Right half: a TubeGeometry of radius 12 (24 px across).
+export function sketch({ renderer, width, height }) {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x000000);
+  const camera = new THREE.OrthographicCamera(-width / 2, width / 2, height / 2, -height / 2, -100, 100);
+  const fat = (y, w) => {
+    const g = new LineGeometry();
+    g.setPositions([-150, y, 0, -20, y, 0]);
+    const m = new LineMaterial({ color: 0xffffff, linewidth: w });
+    m.resolution.set(width, height);              // r162 needs this; r163+ Line2 sets it in onBeforeRender
+    return new Line2(g, m);
+  };
+  scene.add(fat(80, 9), fat(-80, 4));
+  const thin = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-150, 0, 0), new THREE.Vector3(-20, 0, 0)]),
+    new THREE.LineBasicMaterial({ color: 0xffffff, linewidth: 9 }));
+  scene.add(thin);
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(40, 0, 0), new THREE.Vector3(150, 0, 0)), 4, 12, 64),
+    new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  scene.add(tube);
+  return { camera, render() { renderer.render(scene, camera); } };
+}
+</script>
+</body></html>

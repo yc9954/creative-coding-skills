@@ -98,7 +98,7 @@ Status words used below:
 
 | Entry | Skill | Status |
 |---|---|---|
-| three.js | threejs | verified (headless WebGL render) |
+| three.js | threejs | verified (headless WebGL render; curves, tubes, Line2 pixel widths and raycasting checked by check_curves.mjs) |
 | regl | web-3d-engines-and-dcc | verified |
 | stack.gl | web-3d-engines-and-dcc | verified (glslify + gl-shader + gl-fbo 3-pass render on headless-gl) |
 | Paper.js | web-2d-and-cad | verified (boolean areas checked) |

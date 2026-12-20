@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Curves, tubes and fat lines</title>
+  <style>html, body { margin: 0; height: 100%; background: #0b0c12; overflow: hidden; } canvas { display: block; }</style>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { Line2 } from 'three/addons/lines/Line2.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
+
+// A closed centripetal Catmull-Rom knot through seeded points, swept into a tube with a colour gradient,
+// wrapped by fat Line2 strands that wind around it along the Frenet frames. Lines have a width in pixels.
+const SEED = Number(new URLSearchParams(globalThis.location?.search ?? '').get('seed') ?? 7);
+function rng(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+export function sketch({ renderer, width, height }) {
+  const rand = rng(SEED);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0b0c12);
+  const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
+  camera.position.set(0, 1.5, 12.5);
+  camera.lookAt(0, 0, 0);
+  scene.add(new THREE.HemisphereLight(0xbcd0ff, 0x201418, 0.8));
+  const key = new THREE.DirectionalLight(0xffffff, 2.6);
+  key.position.set(4, 6, 8);
+  scene.add(key);
+
+  // (3, 2) torus-knot-like loop with seeded jitter; 'centripetal' avoids cusps and overshoot
+  const P = [], n = 14;
+  for (let i = 0; i < n; i++) {
+    const u = (i / n) * Math.PI * 2, r = 2.6 + 1.1 * Math.cos(3 * u);
+    P.push(new THREE.Vector3(r * Math.cos(2 * u), r * Math.sin(2 * u), 1.4 * Math.sin(3 * u)).addScalar((rand() - 0.5) * 0.5));
+  }
+  const curve = new THREE.CatmullRomCurve3(P, true, 'centripetal');
+  curve.arcLengthDivisions = 2000;
+
+  const TS = 600, RS = 32, R = 0.34;
+  const tubeGeo = new THREE.TubeGeometry(curve, TS, R, RS, true);
+  const hue = rand();
+  const cols = new Float32Array(tubeGeo.attributes.position.count * 3);
+  const c = new THREE.Color();
+  for (let i = 0; i <= TS; i++) for (let j = 0; j <= RS; j++) {
+    c.setHSL((hue + 0.35 * Math.sin((i / TS) * Math.PI * 2 * 3)) % 1 + (hue > 0.65 ? -0.3 : 0), 0.65, 0.5);
+    c.toArray(cols, (i * (RS + 1) + j) * 3);
+  }
+  tubeGeo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+  const tube = new THREE.Mesh(tubeGeo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.35, metalness: 0.1 }));
+  const group = new THREE.Group();
+  group.add(tube);
+  scene.add(group);
+
+  // strands: points offset from the curve along the Frenet normal/binormal, turning k times per loop
+  const frames = curve.computeFrenetFrames(TS, true);
+  const strands = [];
+  const STR = 6;
+  for (let s = 0; s < STR; s++) {
+    const geo = new LineGeometry();
+    const mat = new LineMaterial({ vertexColors: true, linewidth: 2.5 + 2 * (s % 2), transparent: true, opacity: 0.95 });
+    mat.resolution.set(width, height);   // CSS px, like r163+ Line2 sets it from the viewport each render; r162 needs it by hand
+    const line = new Line2(geo, mat);
+    strands.push({ line, geo, phase: (s / STR) * Math.PI * 2, turns: 7 + 2 * (s % 3), rad: R + 0.12 + 0.05 * (s % 2) });
+    group.add(line);
+  }
+  function wind(t) {
+    for (const st of strands) {
+      const pos = [], col = [];
+      for (let i = 0; i <= TS; i++) {
+        const u = i / TS, a = st.phase + st.turns * u * Math.PI * 2 + t * 1.5;
+        const p = curve.getPointAt(u);
+        p.addScaledVector(frames.normals[i], st.rad * Math.cos(a)).addScaledVector(frames.binormals[i], st.rad * Math.sin(a));
+        pos.push(p.x, p.y, p.z);
+        c.setHSL((hue + 0.5 + 0.15 * Math.sin(u * Math.PI * 4 + st.phase)) % 1, 0.8, 0.72);
+        col.push(c.r, c.g, c.b);
+      }
+      st.geo.setPositions(pos);
+      st.geo.setColors(col);
+    }
+  }
+
+  return {
+    camera,
+    render(t) {
+      wind(t);
+      group.rotation.set(0.35 + 0.1 * Math.sin(t * 0.4), t * 0.25, 0);
+      renderer.render(scene, camera);
+    },
+    resize(w, h) {
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+      for (const st of strands) st.line.material.resolution.set(w, h);
+    },
+  };
+}
+
+function start() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  document.body.appendChild(renderer.domElement);
+  const app = sketch({ renderer, width: window.innerWidth, height: window.innerHeight });
+  const controls = new OrbitControls(app.camera, renderer.domElement);
+  controls.enableDamping = true;
+  window.addEventListener('resize', () => {
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    app.resize(window.innerWidth, window.innerHeight);
+  });
+  renderer.setAnimationLoop((ms) => { controls.update(); app.render(ms / 1000); });
+}
+if (!globalThis.HEADLESS) start();
+</script>
+</body>
+</html>

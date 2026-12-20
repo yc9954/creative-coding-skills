@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: three.js curves, tubes, fat lines and raycasting
+- Added: `skills/threejs/examples/curves-lines.html` (seeded centripetal Catmull-Rom knot, TubeGeometry with vertex colours, six Line2 strands wound along the Frenet frames), `scripts/check_curves.mjs` (6 checks) with `scripts/tests/line-widths.html`, verify.sh step.
+- Sources: three 0.162.0 / 0.187.0 npm sources (CatmullRomCurve3, Curve arc length and Frenet frames, TubeGeometry, LineMaterial / LineSegments2, LineBasicMaterial docs, setLineWidth calls).
+- Checked: curves through every control point; bulge 2.25 uniform vs 2.034 centripetal vs 2.004 chordal; spacing 94% vs 0.91% (0.82% at 20000 divisions); tube radius 2e-7 and orthonormal frames; raycast 1 hit FrontSide, 2 hits at 9 and 11 DoubleSide; Line2 9 and 4 px exactly, tube 24 px; LineBasicMaterial 9 px here because three calls gl.lineWidth and headless-gl allows 1-255 (three documents 1 px for WebGL). r162 Line2 needs `material.resolution` set by hand; r187 sets it in onBeforeRender.
+- Coverage: row "three.js".
+
 ## 2026-12-20: p5.js framebuffers, GPU simulation and filter shaders (headless)
 - Added: `skills/p5js/examples/webgl/reaction-diffusion.js` (Gray-Scott with FLOAT framebuffer ping-pong and a palette shader), 3 more pixel checks in `scripts/check_webgl.py`; `render-webgl.mjs` now turns texture uploads whose source is the WEBGL canvas itself into read-back pixels (filter() samples the canvas as tex0) and flushes stdout before exit.
 - Sources: the p5@2.4.0 npm package source (createFramebuffer, filter(), createFilterShader reference, base filter shader and webgl2Compatibility). Diffusion rates and feed/kill values are our choice.

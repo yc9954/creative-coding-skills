@@ -13,6 +13,9 @@ fail=0; imgs=()
 echo "== API check (THREE.* names and addon imports exist in three 0.187.0 and 0.162.0; syntax; importmap pin)"
 node "$here/check_api.mjs" "$skill"/templates/index.html "$skill"/examples/*.html || fail=1
 
+echo "== curves, tubes, Line2 widths, raycasting (check_curves.mjs, pixels via render.mjs)"
+xvfb-run -a node "$here/check_curves.mjs" || fail=1
+
 render() { # name src args...
   local n="$1" src="$2"; shift 2
   if node "$here/render.mjs" "$src" --out "$out/$n.png" "$@"; then imgs+=("$out/$n.png")

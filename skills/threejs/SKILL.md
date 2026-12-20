@@ -58,6 +58,14 @@ if (!globalThis.HEADLESS) start();
   (last; does tone mapping + sRGB). Make glowing things bright instead of raising strength.
 - Feedback: HalfFloat render targets, ping-pong `rtRead`/`rtWrite`, decay `0.9-0.99`.
 - GPGPU: `GPUComputationRenderer` float textures, one texel per particle; Points read positions in the vertex shader.
+- Curves: `CatmullRomCurve3(points, closed, 'centripetal')` (default type; 'catmullrom' with tension 0.5 bulges
+  between close points), `getSpacedPoints(n)`/`getPointAt(u)` for even spacing (raise `arcLengthDivisions` from 200
+  and call `updateArcLengths()` for long curves), `TubeGeometry(curve, tubular, radius, radial, closed)` sweeps a
+  circle along `computeFrenetFrames`.
+- Thick lines: `Line2` + `LineGeometry.setPositions/setColors` + `LineMaterial({ linewidth })` in pixels; set
+  `material.resolution` to the canvas CSS size yourself in r162 (r163+ Line2 does it in `onBeforeRender`).
+- Picking: `Raycaster.intersectObject` returns hits near to far with `distance`, `point`, `face`, `uv`; it honours
+  `material.side`, so a FrontSide tube gives only the near wall.
 
 ## Gotchas
 - One version in both importmap entries, or addons load a second copy of three.
@@ -68,7 +76,9 @@ if (!globalThis.HEADLESS) start();
 - Bloom blurs in buffer pixels: tune it at the export resolution.
 - Without `OutputPass` (or the two includes) the image is linear and too dark; with both it is washed out.
 - Moving vertices on the GPU or from a texture: `frustumCulled = false` or the object pops out.
-- `LineBasicMaterial.linewidth` is ignored: lines are 1 px (use `Line2` or tubes).
+- `LineBasicMaterial.linewidth` is passed to `gl.lineWidth`, so the width depends on the implementation's
+  `ALIASED_LINE_WIDTH_RANGE`: headless-gl allows 1-255 and draws 9 px for 9, while three documents WebGL lines as 1 px.
+  Use `Line2` or tubes for widths that hold everywhere.
 - `antialias: true` does not reach composer targets (use `samples`, SMAA or FXAA).
 - Simulations/feedback must step with fixed `dt` from t=0 to be reproducible (`stateful: true`).
 - Dispose geometries/materials/textures/targets you replace.
@@ -83,8 +93,10 @@ if (!globalThis.HEADLESS) start();
 - `references/sources.md`: everything consulted.
 - Examples: `instanced-grid` (3,600 boxes, one draw call), `shader-blob` (noise displacement + iridescence),
   `particles-bloom` (60k-point galaxy + UnrealBloom), `feedback-trails` (ping-pong render targets),
-  `fullscreen-shader` (ShaderToy port with iResolution/iMouse), `gpgpu-flow` (65k GPU-simulated particles).
-- Scripts: `render.mjs` (headless renderer), `check_api.mjs` (static API check), `verify.sh`.
+  `fullscreen-shader` (ShaderToy port with iResolution/iMouse), `gpgpu-flow` (65k GPU-simulated particles),
+  `curves-lines` (centripetal Catmull-Rom knot as a tube, wound with Line2 strands along Frenet frames).
+- Scripts: `render.mjs` (headless renderer), `check_api.mjs` (static API check), `check_curves.mjs` (curve,
+  tube, raycast and line-width checks; `tests/line-widths.html`), `verify.sh`.
 
 ## Verification status
 Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run), 2026-12-12:
@@ -103,4 +115,11 @@ Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run), 2026-12-12:
 - Not run at all: the r187/WebGL2 code path, the browser-only `start()` functions (OrbitControls, resize,
   "s" to save, MediaRecorder notes), `AfterimagePass`, SMAA/FXAA/MSAA targets, selective bloom and
   `BatchedMesh`. No real browser or GPU was available.
+- Curves and lines (added 2026-12-20), `check_curves.mjs` 6/6: Catmull-Rom (3 types, open/closed) through
+  every point (1e-16); bulge between close points y 2.2500 uniform vs 2.0344 centripetal vs 2.0037 chordal;
+  spacing spread 94% by parameter vs 0.91% by arc length (0.82% with 20000 divisions); TubeGeometry 3025 vertices,
+  radius error 2e-7, radial unit normals, orthonormal Frenet frames; raycast 1 hit (FrontSide) / 2 hits at 9 and
+  11 (DoubleSide); pixels: Line2 9 and 4 px, tube 24 px, LineBasicMaterial 9 px under headless-gl's 1-255 range.
+  `curves-lines` renders and passes the API check. Untested: Line2 dashes and worldUnits, r187's automatic
+  resolution, LineSegments2 raycasting.
 - Rendered once outside verify.sh: the `onBeforeCompile` and `ShaderPass` vignette snippets (both worked with r162).
