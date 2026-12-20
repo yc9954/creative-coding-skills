@@ -91,6 +91,16 @@ Read only; no code copied. Our examples use their models with our own parser, sy
 - https://strudel.cc/learn/mini-notation - Strudel's offset text ("controls the starting position"), `?` 50% removal, `|` random choice.
 - https://hackage.haskell.org/package/tidal-core - versions (1.10.2 latest) and the package page; tarball tidal-core-1.10.2 (GPL-3) read locally: tidal-core.cabal dependencies, Sound/Tidal/*.hs (scale signature, iter/rotL).
 
+## Antialiasing: PolyBLEP and ADAA (2026-12-20)
+- https://mac.kaist.ac.kr/pubs/ValimakiPeknenNam-jasa2012.pdf - V. Valimaki, J. Pekonen and J. Nam, "Perceptually
+  informed synthesis of bandlimited classical waveforms using integrated polynomial interpolation" (JASA 131(1),
+  2012): two-sample PolyBLEP from the integrated linear interpolator, d = p(n) / (f0/fs), step-height scaling,
+  higher Lagrange and B-spline orders, alias-free limits (about 2.1 kHz for two samples at 44.1 kHz).
+- https://dafx.de/paper-archive/details/vem_XXF5qBbfiWOH2RVVAA - J. D. Parker, V. Zavalishin and E. Le Bivic,
+  "Reducing the Aliasing of Nonlinear Waveshaping Using Continuous-Time Convolution" (DAFx 2016): abstract only.
+- https://ccrma.stanford.edu/~jatin/Notebooks/adaa.html - J. Chowdhury's ADAA notebook: first- and second-order
+  formulas, the close-input fallback, hard-clip and tanh antiderivatives, half-sample delay.
+
 ## State-variable filter (2026-12-20)
 - https://arxiv.org/pdf/2111.05592.pdf - V. Lazzarini and J. Timoney, "Improving the Chamberlin Digital State
   Variable Filter": analog hp/bp/lp transfer functions, Chamberlin denominator with K = 2 sin(pi f/fs), a stability

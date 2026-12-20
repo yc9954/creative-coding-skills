@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: Antialiasing (PolyBLEP oscillators and ADAA waveshaping)
+- Added: `skills/sound-and-livecoding/examples/antialiasing.py` (two-sample PolyBLEP saw and square, exact-bin alias measurement, hard-clip and tanh antiderivatives, first- and second-order ADAA with close-input fallbacks, ideal FFT oversampling for comparison, a 4-panel picture), verify step 25.
+- Sources: Valimaki, Pekonen and Nam (JASA 2012), the Parker, Zavalishin and Le Bivic DAFx 2016 abstract, Jatin Chowdhury's CCRMA ADAA notebook.
+- Checked: 11 checks (BLEP residual = integrated triangle minus step; PolyBLEP saw = continuous saw * triangle to 1e-11 with sinc^2 harmonics to 2e-16; aliases under 5 kHz 38-46 dB lower, only 8 dB near Nyquist; square even harmonics 0; antiderivatives by quadrature; ADAA as 2/3-tap averages with 0.5 sample lag; hard clip alias power -40.4 / -47.5 / -53.1 dB for plain / ADAA1 / ADAA2, ADAA1 + ideal 2x -70.2 beats ideal 4x -68.7; tanh -22.2 -> -29.4 dB; WAV; render). The after-jump residual as we read it in the paper's extracted text (d^2/2 + d - 1/2) is 1 at d = 1, so we use -(1 - d)^2/2; the x[n] = x[n-2] ADAA2 fallback is our derivation.
+- Coverage: new row "Antialiasing: PolyBLEP oscillators and ADAA waveshaping".
+
 ## 2026-12-20: State-variable filter (Chamberlin and trapezoidal)
 - Added: `skills/sound-and-livecoding/examples/svf.py` (Chamberlin SVF, the Lazzarini-Timoney trapezoidal SVF, analog reference with bilinear warping, pole-based stability limit, notch/allpass/bandpass mixes, per-sample cutoff sweeps, a 4-panel picture), verify step 24.
 - Sources: Lazzarini and Timoney's arXiv 2111.05592, Julius O. Smith's CCRMA SVF tutorial page.

@@ -207,4 +207,7 @@ python3 "$HERE/../../scripts/check_image.py" "$OUT/phase_vocoder.png"
 echo "== 24. state-variable filter: Chamberlin denominator and stability limit, frequency drift, trapezoidal = bilinear SVF, notch/allpass/bandpass, Butterworth Q, cutoff sweep, WAV round trip"
 python3 "$EX/svf.py" --out "$OUT/svf.png"
 python3 "$HERE/../../scripts/check_image.py" "$OUT/svf.png"
+echo "== 25. antialiasing: BLEP residual, PolyBLEP = triangle-filtered saw, sinc^2 harmonics, alias levels, square, ADAA antiderivatives, linear-region delay, hard clip and tanh aliasing, WAV round trip"
+python3 "$EX/antialiasing.py" --out "$OUT/antialiasing.png"
+python3 "$HERE/../../scripts/check_image.py" "$OUT/antialiasing.png"
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi
