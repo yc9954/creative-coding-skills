@@ -30,3 +30,9 @@
 
 ## Onset detection
 - https://dafx.de/paper-archive/details/_kscRgr98aSFW4l-j1YJuA - Dixon, "Onset Detection Revisited", DAFx 2006: spectral flux performs comparably to phase/complex-domain methods.
+
+## Pitch tracking (2026-12-20)
+- https://cagnazzo.wp.imt.fr/files/2013/05/2002_JASA_YIN.pdf - A. de Cheveigne and H. Kawahara, "YIN, a fundamental
+  frequency estimator for speech and music" (JASA 111(4), 2002): ACF, difference function and its ACF identity,
+  cumulative mean normalised difference, absolute threshold 0.1 with global-minimum fallback, parabolic
+  interpolation on the raw difference, best local estimate, Table I gross errors 10.0 -> 0.50%, 25 ms window.

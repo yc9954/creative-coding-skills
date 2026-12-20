@@ -75,4 +75,6 @@ for p in sys.argv[1:]:
     print(f"{'OK   ' if sd >= 3 else 'BLANK'} {p} {im.size[0]}x{im.size[1]} stddev={sd:.1f}"); bad += sd < 3
 sys.exit(1 if bad else 0)
 EOF
+echo "== 8. pitch tracking (YIN): difference identity, d' dips, interpolation accuracy, gross error by step and SNR, missing fundamental, voicing, melody at 30 fps, CSV, WAV"
+python3 "$EX/pitch_yin.py" --out "$OUT/pitch_yin.png"
 echo "ALL CHECKS PASSED -> $OUT"

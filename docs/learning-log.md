@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: Pitch tracking with YIN (audio-reactive)
+- Added: `skills/audio-reactive/examples/pitch_yin.py` (FFT difference function, cumulative mean normalised difference, absolute threshold with the paper's fallback and ours, parabolic refinement on d, the paper's steps 1-4 side by side, voicing from d', a sung-like test melody, per-frame pitch CSV with pitch-class hue, a 4-panel picture with a pitch wheel), audio-reactive verify step 8.
+- Sources: de Cheveigne and Kawahara, "YIN, a fundamental frequency estimator for speech and music" (JASA 2002).
+- Checked: 10 checks (difference identity 5e-13; first dip picks T not 2T; worst error 16.3 cents integer lag, 0.42 on d', 0.134 on d; gross error ACF / difference / d' 22-34% at every SNR, threshold 0.1 0.0 / 0.0 / 14.5% across 25-40 / 15-25 / 5-15 dB with the paper's global-minimum fallback, 0.0 / 0.0 / 0.5% with the first dip within 0.1 of the minimum (our variant); missing fundamental 220.000 Hz; noise d' 0.93-1.00 vs voices under 0.02; melody at 30 fps 0.985 / 1.000 voicing, median 0.9 cents, 98.5% notes; CSV; WAV; render).
+- Coverage: new row "Pitch tracking for visuals (YIN)".
+
 ## 2026-12-20: Antialiasing (PolyBLEP oscillators and ADAA waveshaping)
 - Added: `skills/sound-and-livecoding/examples/antialiasing.py` (two-sample PolyBLEP saw and square, exact-bin alias measurement, hard-clip and tanh antiderivatives, first- and second-order ADAA with close-input fallbacks, ideal FFT oversampling for comparison, a 4-panel picture), verify step 25.
 - Sources: Valimaki, Pekonen and Nam (JASA 2012), the Parker, Zavalishin and Le Bivic DAFx 2016 abstract, Jatin Chowdhury's CCRMA ADAA notebook.

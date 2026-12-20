@@ -268,6 +268,7 @@ categories and points to React Bits' own CLI for the real components.
 | TSP art / continuous-line drawings (weighted Voronoi stippling, travelling-salesman tour, 2-opt, B-spline line) | plotter-svg | verified (Lloyd convergence, jump-flood Voronoi vs brute force, empty highlights, density vs tone, even spacing, tour permutation, 2-opt optimality and no crossings, small-instance optimum, B-spline smoothness, one closed path per pen, 11 checks; Lin-Kernighan, photographs and a physical plot untested) |
 | Projection mapping math | projection-mapping | verified |
 | Audio-reactive visuals | audio-reactive | verified |
+| Pitch tracking for visuals (YIN: f0, voicing, pitch-class hue, per-frame CSV) | audio-reactive | verified offline (difference identity and FFT form, d' dips, parabola on d vs d' accuracy, gross error of the paper's steps 1-4 and our fallback by SNR, missing fundamental, voicing from d', a sung-like melody at 30 fps, CSV and WAV round trips; render inspected; real recordings, polyphony, pYIN and a browser port untested) |
 | Camera input and tracking | computer-vision-input | partial (MediaPipe needs a browser) |
 | Slit-scan, strip photography, time displacement | computer-vision-input | verified on synthetic video with known motion (strip widths and crossing times, delay maps, rolling-shutter lean, ring buffer, OpenCV file round trip); no live webcam |
 | Export and delivery (MP4, ProRes, GIF, print) | export-and-delivery | verified |

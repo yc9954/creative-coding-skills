@@ -1,6 +1,6 @@
 ---
 name: audio-reactive
-description: Makes visuals respond to sound - music visualizers, audio-reactive sketches, VJ loops and rendered music videos. Covers Web Audio AnalyserNode (FFT, fftSize, smoothingTimeConstant, mic via getUserMedia and the user-gesture rule), p5.sound for p5.js 2.x (p5.FFT / p5.Amplitude), band energies (bass/mid/treble, log-spaced bins), RMS, spectral-flux onset and beat detection with adaptive threshold, envelope followers, auto-gain, BPM and beat-phase sync, and an offline WAV -> per-frame feature CSV -> rendered frames -> ffmpeg MP4 pipeline, plus TouchDesigner CHOP pointers. Use when the user says "audio reactive", "music visualizer", "sound reactive", "beat detection", "kick detection", "FFT", "spectrum bars", "react to the mic", "sync visuals to music/BPM", "render a music video", "오디오 반응", "음악 시각화", "비트 감지", "사운드 리액티브".
+description: Makes visuals respond to sound - music visualizers, audio-reactive sketches, VJ loops and rendered music videos. Covers Web Audio AnalyserNode (FFT, fftSize, smoothingTimeConstant, mic via getUserMedia and the user-gesture rule), p5.sound for p5.js 2.x (p5.FFT / p5.Amplitude), band energies (bass/mid/treble, log-spaced bins), RMS, spectral-flux onset and beat detection with adaptive threshold, envelope followers, auto-gain, BPM and beat-phase sync, YIN pitch tracking (f0, voicing, pitch-class hue) for melody-driven visuals, and an offline WAV -> per-frame feature CSV -> rendered frames -> ffmpeg MP4 pipeline, plus TouchDesigner CHOP pointers. Use when the user says "audio reactive", "music visualizer", "sound reactive", "beat detection", "kick detection", "FFT", "spectrum bars", "react to the mic", "sync visuals to music/BPM", "pitch tracking", "pitch detection", "YIN", "follow the melody", "pitch to color", "render a music video", "오디오 반응", "음악 시각화", "비트 감지", "사운드 리액티브".
 ---
 
 # Audio-reactive visuals
@@ -59,6 +59,10 @@ function draw() {
 - **Envelope:** `env += (x-env) * (x>env ? attack : release)`, coefficients `1-exp(-1/(tau*fps))`.
 - **Auto-gain:** divide by a running peak decaying over ~5 s, with a floor above the noise.
 - **Tempo:** autocorrelate flux, search one octave (80-160 BPM), parabolic refine.
+- **Pitch (YIN, `examples/pitch_yin.py`):** difference d(tau) = sum (x_j - x_j+tau)^2 via FFT, normalise
+  d'(tau) = d / mean(d[1..tau]), take the first dip under 0.1 (else the first dip within 0.1 of the global
+  minimum), refine with a parabola on d. f0 = sr / tau; d'(tau) is the aperiodicity (voiced below ~0.25).
+  Map pitch class to hue and octave to height/radius; hold the last colour through unvoiced frames.
 - **p5.js 2.x:** p5.sound 0.4.x `new p5.FFT(1024).analyze()` returns linear 0..1 floats and has **no
   `getEnergy()`**; compute bands yourself (`examples/p5sound-sketch.js`).
 
@@ -74,6 +78,10 @@ function draw() {
   (cost: more latency and blur in time).
 - p5.sound 1.x code (`getEnergy('bass')`, `analyze()` 0..255) breaks on p5.js 2.x with p5.sound 0.4.x.
 - Animation speed must come from frame count / audio time, not wall clock, when rendering.
+- YIN on noisy input: when no dip reaches 0.1, the paper's global-minimum fallback picks a subharmonic (14.5%
+  gross error at 5-15 dB SNR here); take the first dip close to the minimum instead (0.5%). The window must be
+  longer than the longest period (W = 1024 + 735 lags for a 60 Hz floor at 44.1 kHz); plain autocorrelation
+  peaks and plain difference minima land on period multiples (22-34% errors), so normalise.
 - The first ~2 frames of a stream cannot trigger onsets (no history) - pre-roll a few frames of silence.
 
 ## TouchDesigner (pointers, untested here)
@@ -90,6 +98,7 @@ function draw() {
 - `examples/browser-visualizer.html` - mic/file -> canvas. `examples/p5sound-sketch.js` - p5.js 2.x mic sketch.
 - `examples/make_test_wav.py`, `features.py`, `render_from_features.py` - offline pipeline.
 - `examples/test_analysis_node.mjs` - Node test of analysis.js; `examples/flux_band_experiment.py`.
+- `examples/pitch_yin.py` - YIN pitch tracker with steps compared, voicing, per-frame pitch CSV and a pitch wheel.
 
 ## Verification status
 Command run: `bash skills/audio-reactive/scripts/verify.sh gallery/audio-reactive` (Python 3 + numpy 2.5 +
@@ -103,6 +112,15 @@ Pillow, Node 22, ffmpeg 6.1, Linux, no browser/mic). All checks passed:
   -100..-30 dB Uint8 quantisation, `byteToMag`) -> P 1.000, R 0.972.
 - 495 frames rendered, muxed to H.264 + AAC MP4 (16.5 s, both streams checked with ffprobe), frame decoded
   back from the MP4; `timeline.png`, `montage.png`, `mp4_frame.png` non-blank and visually inspected.
+- Pitch tracking (step 8, added 2026-12-20), `pitch_yin.py` 10 checks: difference identity (5e-13) and FFT form
+  (1e-15); d' = 1 at 0 and 3e-15 at the period, first dip picks T not 2T; 200 clean tones worst error 16.3 cents
+  integer lag, 0.42 parabola on d', 0.134 parabola on d; gross error per SNR band 25-40 / 15-25 / 5-15 dB:
+  ACF 23.5 / 29.0 / 33.5, difference 22.5 / 22.0 / 33.5, d' 22.5 / 22.0 / 32.5, threshold 0.1 with the paper's
+  fallback 0.0 / 0.0 / 14.5, with the first-dip-near-minimum fallback 0.0 / 0.0 / 0.5%; missing fundamental
+  220.000 Hz (peak at 880 Hz); white noise d' 0.93-1.00 vs voices 0.009-0.019; a sung-like melody at 30 fps:
+  voiced precision 0.985, recall 1.000, median 0.9 cents, nearest note right on 98.5% of frames; CSV and WAV
+  round trips; `pitch_yin.png` inspected. Untested: real voices and instruments, polyphony, the paper's step 6,
+  pYIN, a browser/AudioWorklet port.
 - Syntax only (`node --check`): `p5sound-sketch.js`, inline module of `browser-visualizer.html`.
 Untested: anything needing a browser or audio device - real `AnalyserNode` output (its exact window
 scaling is simulated, not observed), microphone capture and constraints, `p5.sound` 0.4.x runtime
