@@ -91,6 +91,18 @@ Read only; no code copied. Our examples use their models with our own parser, sy
 - https://strudel.cc/learn/mini-notation - Strudel's offset text ("controls the starting position"), `?` 50% removal, `|` random choice.
 - https://hackage.haskell.org/package/tidal-core - versions (1.10.2 latest) and the package page; tarball tidal-core-1.10.2 (GPL-3) read locally: tidal-core.cabal dependencies, Sound/Tidal/*.hs (scale signature, iter/rotL).
 
+## Modal synthesis (2026-12-20)
+- https://ccrma.stanford.edu/workshops/dsp2008/prc/modal.pdf - Perry R. Cook, "Modal Synthesis" slides: mass-spring-
+  damper modes, excitation driving resonant filters, bar modes 1.0, 2.765, 5.404, 8.933, plates and drums
+  inharmonic (round = Bessel) with centre and edge strikes, residual excitation.
+- https://csound.com/manual/misc/modalfreq/ - Csound manual Table E.1, modal frequency ratios compiled by John Bower
+  (contributed by Scott Lindroth): uniform aluminum and wooden bars, xylophone, vibraphones, tabla, wood plates,
+  Tibetan bowls, wine glass, pot lid and more (ratios used as data).
+- https://en.wikipedia.org/wiki/Vibrations_of_a_circular_membrane - modes as Bessel functions of order m times
+  cos(m theta), frequencies tied to Bessel roots, decomposition into normal modes (formulas did not render).
+- https://en.wikipedia.org/wiki/Euler%E2%80%93Bernoulli_beam_theory - free-free and cantilever beam modes (the
+  equations and roots did not render; the frequency equation used is our own derivation).
+
 ## Channel vocoder (2026-12-20)
 - https://en.wikipedia.org/wiki/Vocoder - band analysis with envelope followers, carrier (noise, sawtooth or a
   synthesizer) through matching filters, pitch discarded, 8 to 20 bands typical, Dudley (Bell Labs from 1928) and

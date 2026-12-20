@@ -198,4 +198,7 @@ python3 "$HERE/../../scripts/check_image.py" "$OUT/reverb.png"
 echo "== 21. channel vocoder: filter bank, envelope follower, pitch from the carrier, band count, noise for s sounds, chord carrier, 6.4 kbit/s envelopes, WAV round trip"
 python3 "$EX/vocoder.py" --out "$OUT/vocoder.png"
 python3 "$HERE/../../scripts/check_image.py" "$OUT/vocoder.png"
+echo "== 22. modal synthesis: free-free bar roots and shapes, Csound and Cook tables, strike position, resonator bank, membrane Bessel modes, centre strike, xylophone, WAV round trip"
+python3 "$EX/modal.py" --out "$OUT/modal.png"
+python3 "$HERE/../../scripts/check_image.py" "$OUT/modal.png"
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi

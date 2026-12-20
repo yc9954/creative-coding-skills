@@ -1,6 +1,6 @@
 ---
 name: sound-and-livecoding
-description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "additive synthesis", "Risset bell", "band-limited oscillator", "Gibbs", "Moog ladder", "resonant filter", "subtractive synthesis", "self-oscillation", "reverb", "Schroeder allpass", "feedback delay network", "FDN", "JCRev", "T60", "vocoder", "channel vocoder", "robot voice", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
+description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "additive synthesis", "Risset bell", "band-limited oscillator", "Gibbs", "Moog ladder", "resonant filter", "subtractive synthesis", "self-oscillation", "reverb", "Schroeder allpass", "feedback delay network", "FDN", "JCRev", "T60", "vocoder", "channel vocoder", "robot voice", "modal synthesis", "struck bar", "drum modes", "xylophone", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
 ---
 
 # Sound and live coding
@@ -158,6 +158,15 @@ x 8 bits is 6.4 kbit/s of envelope data.
 python3 examples/vocoder.py --out vocoder.png --wav vocoder.wav   # 9 checks, synthetic voice, chord, vocoded chord
 ```
 
+Modal synthesis (`examples/modal.py`): a struck object as a sum of decaying sines, one two-pole resonator per mode.
+Free-free bar modes sit at (x_n/x_1)^2 with cos x cosh x = 1 (1, 2.756, 5.404, 8.933, 13.34, 18.64); a circular
+drum's at Bessel roots over 2.4048 (1, 1.594, 2.136, 2.296, ...). Weight each mode by its shape at the strike point:
+the middle of a bar misses modes 2 and 4, the center of a drum rings only the m = 0 modes. Measured tables (the
+Csound manual's xylophone, tabla, bowls, wine glass) drop straight in.
+```bash
+python3 examples/modal.py --out modal.png --wav modal.wav   # 11 checks, 4 s bar-and-drum phrase
+```
+
 ## Gotchas
 - No sound before a user gesture; a page that "works on reload" may just have had a click earlier.
 - Inside Tone callbacks use the `time` argument; `Tone.now()`/`Date.now()` there makes sloppy timing.
@@ -168,6 +177,9 @@ python3 examples/vocoder.py --out vocoder.png --wav vocoder.wav   # 9 checks, sy
 - Karplus-Strong tuning: the allpass coefficient (1 - d)/(1 + d) gives delay d only as f -> 0 (439.76 Hz, about 1 cent flat, at
   440 Hz with N = 49); solve C for the phase delay at the note itself. Measure pitch by maximising the windowed
   DTFT, not by parabolic autocorrelation, which is biased unless the period is near a half sample.
+- Modal ratio tables disagree: Perry Cook's slides give a bar's second mode as 2.765, but cos x cosh x = 1 gives
+  2.7565 (the Csound table's 2.756), and the Csound "uniform aluminum bar" upper modes sit 0.2-0.8% above the
+  ideal beam. Use the computed ratios for an ideal bar and measured tables only for the named instrument.
 - Vocoder carrier: a dark synth (nothing above 3 kHz) turns a voice's s sounds into silence (0% of the
   hiss band, our measurement); 30% noise in the carrier brings it back to 84%. Normalise each carrier band by its
   own envelope or the carrier's spectral tilt fights the voice's.
@@ -273,6 +285,12 @@ without it the render step is reported as SKIPPED. All checks passed:
   rotation table, alternation, polymeter, every/iter, `?` = degradeBy 0.5, time-pure randomness, scales).
   The same 18 patterns in Strudel 1.3.0: 14 identical (Strudel (5,8,6) = Tidal (5,8,2)); Euclid rotation runs the other way in Strudel and the
   random streams differ (recorded in `compare_tidal_strudel.py`). `tidal-vs-strudel.png` inspected.
+- Modal synthesis (step 22, added 2026-12-20), 11 checks: free-free roots 4.7300, 7.8532, 10.9956, 14.1372 and
+  ratios 2.7565 / 5.4039 / 8.9330 / 13.3443 / 18.6379 (Cook's 5.404 and 8.933 match, 2.765 doesn't); Csound
+  aluminum bar 0.23-0.78% above; mode shapes have free ends to 6e-11; a middle strike leaves mode 2 at 1.8e-10;
+  resonator = closed form (4e-13); spectral peaks on the ratios; membrane ratios 1, 1.593, 2.136, 2.295, 2.653,
+  2.917; centre strike leaves m > 0 at 3e-6; Csound xylophone ratios render as listed; WAV round trip.
+  Untested: listening, measured damping per mode, nonlinear (pitch-glide) drums.
 - Vocoder (step 21, added 2026-12-20), 9 checks: 16 resonator bands peak at 1 (1e-14) with 3.22 dB summed
   ripple; follower reads a sine's amplitude 1.000, 63% in 9.8 ms; 98.20% of output power on the 110 Hz carrier's
   harmonics (voice pitch gone); band-level error vs the voice 8.42 / 7.03 / 6.30 / 5.83 dB for 4 / 8 / 16 / 32

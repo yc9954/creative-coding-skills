@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: Modal synthesis (struck bars and drums)
+- Added: `skills/sound-and-livecoding/examples/modal.py` (free-free bar roots and mode shapes, circular membrane modes from Bessel's integral, impulse-invariant two-pole resonators, strike-position weights, Csound measured ratio tables, a bar-and-drum phrase, a 4-panel picture), verify step 22.
+- Sources: Perry Cook's modal synthesis slides, the Csound manual's modal frequency table, Wikipedia's circular membrane and Euler-Bernoulli beam pages (formulas did not render there).
+- Checked: 11 checks (bar roots and ratios, Cook's 2.765 vs 2.7565; Csound aluminum bar 0.23-0.78% above ideal; free ends to 6e-11; middle strike misses mode 2 (1.8e-10); resonator = closed form 4e-13; peaks on ratios; membrane ratios to 1e-3; centre strike m > 0 at 3e-6; xylophone table; WAV round trip; render).
+- Coverage: new row "Modal synthesis".
+
 ## 2026-12-20: Halvorsen and Aizawa (Langford) flows
 - Added: `skills/generative-algorithms/examples/aizawa_halvorsen.py` (Halvorsen, Aizawa and a circulant flow with Jacobians, RK4 tangent-space Lyapunov spectra with QR, vectorised RK4 point clouds, density renders down the symmetry axis and from the side and top, a 4-panel picture), selftest in verify.
 - Sources: MathWorld "Halvorsen System" and "Langford System", Martinuzzi and Kantz arXiv 2603.15155, Rajagopal, Nazarimehr, Jafari and Sprott (IJBC 2025).
