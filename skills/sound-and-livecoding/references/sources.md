@@ -91,6 +91,12 @@ Read only; no code copied. Our examples use their models with our own parser, sy
 - https://strudel.cc/learn/mini-notation - Strudel's offset text ("controls the starting position"), `?` 50% removal, `|` random choice.
 - https://hackage.haskell.org/package/tidal-core - versions (1.10.2 latest) and the package page; tarball tidal-core-1.10.2 (GPL-3) read locally: tidal-core.cabal dependencies, Sound/Tidal/*.hs (scale signature, iter/rotL).
 
+## Channel vocoder (2026-12-20)
+- https://en.wikipedia.org/wiki/Vocoder - band analysis with envelope followers, carrier (noise, sawtooth or a
+  synthesizer) through matching filters, pitch discarded, 8 to 20 bands typical, Dudley (Bell Labs from 1928) and
+  the 10-band voder at the 1939-40 World's Fair, sibilance channel or noise for unvoiced sounds, about 5 kbit/s,
+  amplitude-only vs the phase vocoder.
+
 ## Reverb (2026-12-20)
 - https://ccrma.stanford.edu/realsimple/Reverb/Reverb_2up.pdf - Julius O. Smith, reverb slides: T60, per-line gain
   10^(-3 M T / t60), Householder and Hadamard matrices, lossless prototype, Schroeder allpass and comb (g 0.7),

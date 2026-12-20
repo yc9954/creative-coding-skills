@@ -1,6 +1,6 @@
 ---
 name: sound-and-livecoding
-description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "additive synthesis", "Risset bell", "band-limited oscillator", "Gibbs", "Moog ladder", "resonant filter", "subtractive synthesis", "self-oscillation", "reverb", "Schroeder allpass", "feedback delay network", "FDN", "JCRev", "T60", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
+description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "additive synthesis", "Risset bell", "band-limited oscillator", "Gibbs", "Moog ladder", "resonant filter", "subtractive synthesis", "self-oscillation", "reverb", "Schroeder allpass", "feedback delay network", "FDN", "JCRev", "T60", "vocoder", "channel vocoder", "robot voice", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
 ---
 
 # Sound and live coding
@@ -149,6 +149,15 @@ delays totalling at least 0.15 T60 fs samples, and different output sign pattern
 python3 examples/reverb.py --out reverb.png --wav reverb.wav   # 12 checks, dry clicks, FDN, JCRev
 ```
 
+Channel vocoder (`examples/vocoder.py`): split the voice (modulator) into 8 to 20 bands, follow each band's
+level (rectify + one-pole), run the synth (carrier) through the same bands, normalise each carrier band and scale
+it by the voice's level, then sum. The voice's pitch is gone and the carrier's (a chord, say) takes over; more
+bands track the voice's spectrum better; mix noise into the carrier or the s sounds vanish. 16 bands x 50 frames/s
+x 8 bits is 6.4 kbit/s of envelope data.
+```bash
+python3 examples/vocoder.py --out vocoder.png --wav vocoder.wav   # 9 checks, synthetic voice, chord, vocoded chord
+```
+
 ## Gotchas
 - No sound before a user gesture; a page that "works on reload" may just have had a click earlier.
 - Inside Tone callbacks use the `time` argument; `Tone.now()`/`Date.now()` there makes sloppy timing.
@@ -159,6 +168,9 @@ python3 examples/reverb.py --out reverb.png --wav reverb.wav   # 12 checks, dry 
 - Karplus-Strong tuning: the allpass coefficient (1 - d)/(1 + d) gives delay d only as f -> 0 (439.76 Hz, about 1 cent flat, at
   440 Hz with N = 49); solve C for the phase delay at the note itself. Measure pitch by maximising the windowed
   DTFT, not by parabolic autocorrelation, which is biased unless the period is near a half sample.
+- Vocoder carrier: a dark synth (nothing above 3 kHz) turns a voice's s sounds into silence (0% of the
+  hiss band, our measurement); 30% noise in the carrier brings it back to 84%. Normalise each carrier band by its
+  own envelope or the carrier's spectral tilt fights the voice's.
 - Measuring reverb time per band: a brick-wall FFT band filter rings for seconds and made a 1.8 s FDN read
   5.7 s in 100-500 Hz; use a smooth (Hann over log frequency) band before fitting the energy decay curve.
   JCRev's four combs are feedback combs, though a page writes them as g + z^-N; their gains give one shared
@@ -261,6 +273,11 @@ without it the render step is reported as SKIPPED. All checks passed:
   rotation table, alternation, polymeter, every/iter, `?` = degradeBy 0.5, time-pure randomness, scales).
   The same 18 patterns in Strudel 1.3.0: 14 identical (Strudel (5,8,6) = Tidal (5,8,2)); Euclid rotation runs the other way in Strudel and the
   random streams differ (recorded in `compare_tidal_strudel.py`). `tidal-vs-strudel.png` inspected.
+- Vocoder (step 21, added 2026-12-20), 9 checks: 16 resonator bands peak at 1 (1e-14) with 3.22 dB summed
+  ripple; follower reads a sine's amplitude 1.000, 63% in 9.8 ms; 98.20% of output power on the 110 Hz carrier's
+  harmonics (voice pitch gone); band-level error vs the voice 8.42 / 7.03 / 6.30 / 5.83 dB for 4 / 8 / 16 / 32
+  bands; hiss share 0% -> 84% with noise in a dark carrier; chord carrier peaks all on A, C#, E harmonics;
+  6.4 kbit/s envelopes correlate 0.972; WAV round trip. Untested: a real voice recording, listening, live input.
 - Reverb (step 20, added 2026-12-20), 12 checks: allpass |H| = 1 within 7e-16 and energy 1, taps g then
   (1 - g^2)(-g)^(k-1); allpass = direct/g - ((1 - g^2)/g) comb (one echo apart); comb peak/trough 5.667;
   Householder N = 8 orthogonal with entries 0.75/-0.25, lossless FDN keeps its energy to 1e-12; measured T60

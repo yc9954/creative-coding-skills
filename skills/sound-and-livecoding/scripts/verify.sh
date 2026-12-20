@@ -195,4 +195,7 @@ python3 "$HERE/../../scripts/check_image.py" "$OUT/moog_ladder.png"
 echo "== 20. reverb: Schroeder allpass and comb, Householder FDN tuned by T60, frequency-dependent decay, echo density, JCRev, stereo, WAV round trip"
 python3 "$EX/reverb.py" --out "$OUT/reverb.png"
 python3 "$HERE/../../scripts/check_image.py" "$OUT/reverb.png"
+echo "== 21. channel vocoder: filter bank, envelope follower, pitch from the carrier, band count, noise for s sounds, chord carrier, 6.4 kbit/s envelopes, WAV round trip"
+python3 "$EX/vocoder.py" --out "$OUT/vocoder.png"
+python3 "$HERE/../../scripts/check_image.py" "$OUT/vocoder.png"
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi

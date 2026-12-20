@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: Channel vocoder
+- Added: `skills/sound-and-livecoding/examples/vocoder.py` (a 16-band resonator filter bank run on all bands at once, rectify-and-smooth envelope followers, carrier band normalisation, noise mixing, 8-bit 50 Hz envelope quantisation, a synthetic 'voice' with a gliding pulse train, moving resonances and hiss bursts, an A minor saw chord carrier, a 4-panel picture), verify step 21.
+- Sources: Wikipedia "Vocoder".
+- Checked: 9 checks (bands peak at 1, 3.22 dB ripple; follower 1.000 and 9.8 ms; 98.20% of output on carrier harmonics; band-level error 8.42 -> 5.83 dB from 4 to 32 bands; hiss 0% -> 84% with noise in a dark carrier; chord peaks on A, C#, E; 6.4 kbit/s envelopes correlate 0.972; WAV round trip).
+- Coverage: new row "Channel vocoder".
+
 ## 2026-12-20: Artificial reverb (Schroeder, JCRev, FDN)
 - Added: `skills/sound-and-livecoding/examples/reverb.py` (Schroeder allpass and feedback comb, JCRev from the CCRMA values, an 8-line Householder FDN with per-line T60 gains and one-pole loss filters, energy decay curve fitting, smooth band filters, echo density counting, stereo output taps, a 4-panel picture), verify step 20.
 - Sources: Julius O. Smith's CCRMA reverb slides and his JCRev, Schroeder allpass and Freeverb pages.
