@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: Roessler and Thomas chaotic flows
+- Added: `skills/generative-algorithms/examples/chaotic_flows.py` (Roessler and Thomas flows with vectorised RK4, Benettin Lyapunov spectra, maxima maps, a period-doubling sweep over c, the Hopf points of Thomas by solving b = -cos(x)/2 with b x = sin x, the b = 0 labyrinth walk, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/chaotic_flows.png`.
+- Sources: Brown APMA 34 Roessler notes; Wikipedia "Roessler attractor" and "Thomas' cyclically symmetric attractor"; "Thomas Attractor" (arXiv 2408.09525).
+- Checked: 12 self-test checks (Roessler equilibria 1.2e-14; c = 4 -> 1 and c = 12.8 -> 6 Poincare points with a = b = 0.1, c = 6 -> 2; unimodal maxima map; spectrum 0.0716 / 0.0004 / -5.379 with sum -5.307 vs mean divergence -5.325; Thomas equilibrium counts 1, 1, 3, 3 at b = 1.5, 1.01, 0.5, 0.2; pitchfork at b = 1; Hopf at 0.3290 / 0.1199; bit-exact cyclic symmetry; exponents sum -0.300000 at b = 0.1, largest 0.0586 vs the paper's 0.0763; rms speed 1.216 vs 1.2247 at b = 0; bounded orbits; render deterministic). Wikipedia's Roessler c values hold for a = b = 0.1; with 0.2 / 0.2 c = 4 is not period one.
+- Coverage: new row "Roessler and Thomas chaotic flows".
+
 ## 2026-12-20: Schottky groups and Indra's pearls
 - Added: `skills/generative-algorithms/examples/schottky.py` (Moebius maps, a closed-form circle pairing, isometric circles, depth-first search over reduced words with an eps cut-off, separated and kissing groups, 4-panel render with nested circles, dust limit sets and Indra's necklace); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/schottky.png`.
 - Sources: Wikipedia "Schottky group" and "Indra's Pearls (book)"; a University of Luxembourg student report on Schottky groups (for the book's necklace generators).

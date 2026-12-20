@@ -199,6 +199,18 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://www.cfm.brown.edu/people/dobrush/am34/Mathematica/ch3/rossler.html -- Brown APMA 34 notes: the Roessler
+  equations, parameters 0.2 / 0.2 / 5.7 and 0.1 / 0.1 / 14, the equilibrium formulas, period one at c = 4 and
+  period six at c = 12.8 (Mathematica code not used).
+- https://en.wikipedia.org/wiki/R%C3%B6ssler_attractor -- Roessler's values a = b = 0.2, c = 5.7, the Poincare
+  map with one point at c = 4 and six at c = 12.8, the unimodal map of successive maxima (equations did not
+  render).
+- https://en.wikipedia.org/wiki/Thomas%27_cyclically_symmetric_attractor -- cyclic symmetry, pitchfork, Hopf,
+  period doubling to chaos as dissipation falls, ergodic wandering without dissipation (equations did not
+  render).
+- https://arxiv.org/html/2408.09525v1 -- "Thomas Attractor" (arXiv 2408.09525): x' = sin y - b x and cyclic,
+  equilibria from b x = sin x, new equilibria at b = 1, Hopf at b = 0.329 and 0.1198 with b = -cos(x*)/2,
+  Lyapunov exponents and Kaplan-Yorke dimensions for b = 0.09 .. 0.3, b = 0 mean speed sqrt(3/2).
 - https://en.wikipedia.org/wiki/Schottky_group -- 2g disjoint Jordan curves, maps taking the outside of one onto
   the inside of its partner, free groups, limit set perfect, nowhere dense, measure zero, Hausdorff dimension
   below 2 for classical groups (nothing copied).

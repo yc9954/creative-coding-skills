@@ -75,6 +75,25 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - Not every random (a, b, c, d) is chaotic: reject parameter sets whose histogram covers too few pixels
   (fixed point / cycle) and retry. Example: `examples/strange_attractor.py --kind clifford|dejong`.
 
+## Roessler and Thomas flows (chaos beyond Lorenz)
+- Roessler: x' = -y - z, y' = x + a y, z' = b + z (x - c); Roessler's values a = b = 0.2, c = 5.7, also
+  a = b = 0.1, c = 14 (Brown AM34 notes). Equilibria x = (c +- sqrt(c^2 - 4ab))/2, y = -x/a, z = x/a. One
+  band folds over itself; successive x maxima make a one-humped map (slopes 1.37 / -2.73 here). With
+  a = b = 0.1 the c sweep shows period doubling: one point at c = 4 and a period-six window at c = 12.8
+  (Wikipedia), two points at c = 6 (our run). Spectrum at 0.2 / 0.2 / 5.7: 0.072, 0.000, -5.38 per s (our
+  measurement); their sum equals the mean divergence a + <x> - c.
+- Thomas: x' = sin y - b x, y' = sin z - b y, z' = sin x - b z. Cyclic in x -> y -> z, so equilibria lie on
+  x = y = z with b x = sin x; the origin turns unstable at b = 1 (largest eigenvalue 1 - b), Hopf
+  bifurcations sit at b = 0.329 and 0.1198 (arXiv 2408.09525), where b = -cos(x)/2 meets b x = sin x
+  (0.32899, 0.11991, 0.06937 solved here). The divergence is -3 b, so the exponents sum to -3 b exactly;
+  the paper lists 0.0763 at b = 0.1 (we measured 0.059 over 3000 s). At b = 0 there is no dissipation and
+  the orbit wanders like Brownian motion through the lattice of equilibria (x, y, z in pi Z) with rms
+  speed sqrt(3/2) = 1.2247 (1.216 over 5000 s here): "labyrinth chaos".
+- Drawing: splat thousands of parallel trajectories (after ~30-100 s of transient) into a 2D histogram
+  with a percentile tone map; a period-doubling diagram runs one trajectory per column and plots its
+  coordinate maxima.
+- Example: `examples/chaotic_flows.py` (`--single thomas.png --kind thomas --param 0.19`).
+
 ## Schottky groups and Indra's pearls
 - Moebius maps z -> (alpha z + beta)/(gamma z + delta) send circles to circles. A Schottky group pairs 2g
   disjoint circles with g maps, each taking the outside of one circle onto the inside of its partner

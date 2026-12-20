@@ -78,6 +78,7 @@ JOBS=(
   "integer_sequences|integer_sequences.py|"
   "droste|droste.py|"
   "schottky|schottky.py|"
+  "chaotic_flows|chaotic_flows.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -226,6 +227,8 @@ echo "--- Droste self-test: self-containing picture, double period over exp, twi
 "$PY" "$HERE/examples/droste.py" --selftest || fail=1
 echo "--- Schottky self-test: pairing map, circles to circles, loxodromic generators, word counts, free group, nesting, area to zero, invariant limit set, dimension, kissing commutator trace -2, necklace on the unit circle, render (examples/schottky.py --selftest) ---"
 "$PY" "$HERE/examples/schottky.py" --selftest || fail=1
+echo "--- Chaotic flows self-test: Roessler equilibria, Poincare periods at c = 4 and 12.8, unimodal maxima map, Lyapunov spectrum, Thomas equilibria, pitchfork at b = 1, Hopf at 0.329 and 0.1198, cyclic symmetry, exponents sum to -3b, rms speed sqrt(3/2) at b = 0, boundedness, render (examples/chaotic_flows.py --selftest) ---"
+"$PY" "$HERE/examples/chaotic_flows.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"
