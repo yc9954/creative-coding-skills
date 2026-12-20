@@ -1,6 +1,6 @@
 ---
 name: audio-reactive
-description: Makes visuals respond to sound - music visualizers, audio-reactive sketches, VJ loops and rendered music videos. Covers Web Audio AnalyserNode (FFT, fftSize, smoothingTimeConstant, mic via getUserMedia and the user-gesture rule), p5.sound for p5.js 2.x (p5.FFT / p5.Amplitude), band energies (bass/mid/treble, log-spaced bins), RMS, spectral-flux onset and beat detection with adaptive threshold, envelope followers, auto-gain, BPM and beat-phase sync, YIN pitch tracking (f0, voicing, pitch-class hue) for melody-driven visuals, and an offline WAV -> per-frame feature CSV -> rendered frames -> ffmpeg MP4 pipeline, plus TouchDesigner CHOP pointers. Use when the user says "audio reactive", "music visualizer", "sound reactive", "beat detection", "kick detection", "FFT", "spectrum bars", "react to the mic", "sync visuals to music/BPM", "pitch tracking", "pitch detection", "YIN", "follow the melody", "pitch to color", "render a music video", "오디오 반응", "음악 시각화", "비트 감지", "사운드 리액티브".
+description: Makes visuals respond to sound - music visualizers, audio-reactive sketches, VJ loops and rendered music videos. Covers Web Audio AnalyserNode (FFT, fftSize, smoothingTimeConstant, mic via getUserMedia and the user-gesture rule), p5.sound for p5.js 2.x (p5.FFT / p5.Amplitude), band energies (bass/mid/treble, log-spaced bins), RMS, spectral-flux onset and beat detection with adaptive threshold, envelope followers, auto-gain, BPM and beat-phase sync, YIN pitch tracking (f0, voicing, pitch-class hue) for melody-driven visuals, chromagram, Krumhansl-Schmuckler key finding and chord templates for harmony-driven colour, and an offline WAV -> per-frame feature CSV -> rendered frames -> ffmpeg MP4 pipeline, plus TouchDesigner CHOP pointers. Use when the user says "audio reactive", "music visualizer", "sound reactive", "beat detection", "kick detection", "FFT", "spectrum bars", "react to the mic", "sync visuals to music/BPM", "pitch tracking", "pitch detection", "YIN", "follow the melody", "pitch to color", "chroma", "chromagram", "key detection", "chord detection", "harmony to color", "render a music video", "오디오 반응", "음악 시각화", "비트 감지", "사운드 리액티브".
 ---
 
 # Audio-reactive visuals
@@ -63,6 +63,10 @@ function draw() {
   d'(tau) = d / mean(d[1..tau]), take the first dip under 0.1 (else the first dip within 0.1 of the global
   minimum), refine with a parabola on d. f0 = sr / tau; d'(tau) is the aperiodicity (voiced below ~0.25).
   Map pitch class to hue and octave to height/radius; hold the last colour through unvoiced frames.
+- **Harmony (`examples/chroma_key.py`):** pool |X|^2 into MIDI bands (bin k in pitch p when
+  F(p - 0.5) <= k fs/N < F(p + 0.5)), sum by p mod 12 -> chroma; key = best Pearson correlation with the
+  Krumhansl-Kessler profile rotated to each of 24 keys; chord = best of 24 unit triad templates. For colour, put
+  pitch classes on the circle of fifths and take the chroma's circular mean (hue) and resultant length (saturation).
 - **p5.js 2.x:** p5.sound 0.4.x `new p5.FFT(1024).analyze()` returns linear 0..1 floats and has **no
   `getEnergy()`**; compute bands yourself (`examples/p5sound-sketch.js`).
 
@@ -82,6 +86,9 @@ function draw() {
   gross error at 5-15 dB SNR here); take the first dip close to the minimum instead (0.5%). The window must be
   longer than the longest period (W = 1024 + 735 lags for a 60 Hz floor at 44.1 kHz); plain autocorrelation
   peaks and plain difference minima land on period multiples (22-34% errors), so normalise.
+- Key finding: don't log-compress chroma before summing it (log(1 + 100 c) dropped 69/72 to 55/72 keys here);
+  expect misses to the key a fifth away. Bass notes need a long window: at 22.05 kHz and N = 4096, E2 gets one
+  bin and Eb2 none.
 - The first ~2 frames of a stream cannot trigger onsets (no history) - pre-roll a few frames of silence.
 
 ## TouchDesigner (pointers, untested here)
@@ -99,6 +106,7 @@ function draw() {
 - `examples/make_test_wav.py`, `features.py`, `render_from_features.py` - offline pipeline.
 - `examples/test_analysis_node.mjs` - Node test of analysis.js; `examples/flux_band_experiment.py`.
 - `examples/pitch_yin.py` - YIN pitch tracker with steps compared, voicing, per-frame pitch CSV and a pitch wheel.
+- `examples/chroma_key.py` - chromagram, key finding, chord templates, fifths-wheel colour and a per-frame harmony CSV.
 
 ## Verification status
 Command run: `bash skills/audio-reactive/scripts/verify.sh gallery/audio-reactive` (Python 3 + numpy 2.5 +
@@ -121,6 +129,13 @@ Pillow, Node 22, ffmpeg 6.1, Linux, no browser/mic). All checks passed:
   voiced precision 0.985, recall 1.000, median 0.9 cents, nearest note right on 98.5% of frames; CSV and WAV
   round trips; `pitch_yin.png` inspected. Untested: real voices and instruments, polyphony, the paper's step 6,
   pYIN, a browser/AudioWorklet port.
+- Harmony (step 9, added 2026-12-20), `chroma_key.py` 10 checks: FMP pitch bands P(76) = 119..126 ... P(39)
+  empty; sines land in their pitch class (95.8%+ of energy) in any octave; the Oswego melody ranks F major 0.873,
+  C 0.786, A minor 0.699, D minor 0.602, F minor 0.394 exactly; C major's profile neighbours A minor 0.650, G and F
+  0.591; key of 72 synthetic I-IV-V songs: sines 71/72, 8 harmonics 69/72 (misses a fifth away), log-compressed
+  64 and 55/72; A minor chords 100% of 235 frames; triads on the fifths wheel resultant >= 0.644 vs <= 0.173
+  chromatic; CSV and WAV round trips; `chroma_key.png` inspected. Untested: recorded music, tuning offsets,
+  drums and noise, other key profiles, a browser port.
 - Syntax only (`node --check`): `p5sound-sketch.js`, inline module of `browser-visualizer.html`.
 Untested: anything needing a browser or audio device - real `AnalyserNode` output (its exact window
 scaling is simulated, not observed), microphone capture and constraints, `p5.sound` 0.4.x runtime

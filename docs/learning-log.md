@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: Harmony for visuals (chroma, key, chords)
+- Added: `skills/audio-reactive/examples/chroma_key.py` (FMP-style pitch-band chromagram at 30 fps, Krumhansl-Schmuckler key finding with the Krumhansl-Kessler profiles, 24 triad templates, chroma colour as a circular mean on the circle of fifths, synthetic I-IV-V progressions in all keys, per-frame harmony CSV, a 4-panel picture), audio-reactive verify step 9.
+- Sources: the FMP chromagram notebook, the AMADS key-profile docs and an Oswego course page (profile values cross-checked), Temperley's Bayesian key-finding paper, the Essentia Key reference.
+- Checked: 10 checks (FMP's pitch-band example reproduced; sines 95.8%+ in their class; the course page's worked ranking reproduced to 3 decimals; C major's profile neighbours A minor 0.650, G and F 0.591; keys 71/72 sines and 69/72 harmonic tones, misses a fifth away, log compression 64 and 55/72; A minor chords 100%; triad colour resultant 0.644+ on fifths vs 0.173 chromatic; CSV; WAV; render).
+- Coverage: new row "Harmony for visuals".
+
 ## 2026-12-20: Pitch tracking with YIN (audio-reactive)
 - Added: `skills/audio-reactive/examples/pitch_yin.py` (FFT difference function, cumulative mean normalised difference, absolute threshold with the paper's fallback and ours, parabolic refinement on d, the paper's steps 1-4 side by side, voicing from d', a sung-like test melody, per-frame pitch CSV with pitch-class hue, a 4-panel picture with a pitch wheel), audio-reactive verify step 8.
 - Sources: de Cheveigne and Kawahara, "YIN, a fundamental frequency estimator for speech and music" (JASA 2002).

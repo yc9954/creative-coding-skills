@@ -36,3 +36,15 @@
   frequency estimator for speech and music" (JASA 111(4), 2002): ACF, difference function and its ACF identity,
   cumulative mean normalised difference, absolute threshold 0.1 with global-minimum fallback, parabolic
   interpolation on the raw difference, best local estimate, Table I gross errors 10.0 -> 0.50%, 25 ms window.
+
+## Chroma, key and chords (2026-12-20)
+- https://audiolabs-erlangen.de/resources/MIR/FMP/C3/C3S1_SpecLogFreq-Chromagram.html - FMP notebook (Zalkow and
+  Mueller): F_pitch(p), the bin set P(p), log-frequency spectrogram, chroma by p mod 12, empty low-pitch bands.
+- https://music-computing.github.io/amads/_autosummary/amads.pitch.key.profiles.html - AMADS key-profile docs:
+  Krumhansl-Kessler major/minor values (and Temperley, Aarden profiles), from the tonic.
+- https://www.cs.oswego.edu/~sjenks/COG316/keyKrum/Krumhansl1 - course page: the same profile values and a worked
+  Krumhansl-Schmuckler example (F major 0.873, C major 0.786, A minor 0.699, D minor 0.602, F minor 0.394).
+- https://music.informatics.indiana.edu/courses/I546/pdf/temperley.pdf - D. Temperley, "A Bayesian Key-Finding
+  Model": the Krumhansl-Schmuckler idea (durations per pitch class correlated with key profiles); read, not run.
+- https://essentia.upf.edu/reference/std_Key.html - Essentia Key reference: profile families (krumhansl,
+  temperley, edma, bgate, ...); not used.
