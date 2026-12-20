@@ -5,6 +5,7 @@
   "description": "Headless renderer for p5.js 2.x sketches (jsdom + @napi-rs/canvas). 2D renderer only.",
   "dependencies": {
     "@napi-rs/canvas": "^1.2.1",
+    "gl": "^8.1.6",
     "jsdom": "^31.2.0",
     "p5": "2.4.0"
   }

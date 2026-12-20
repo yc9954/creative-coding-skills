@@ -5,3 +5,9 @@
 - https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/creative/creative-p5js — NousResearch Hermes agent's p5js skill (prior art for agent p5.js skills).
 - npm package p5@2.4.0 (lib/p5.min.js, package.json exports) — verified locally; the headless renderer loads lib/p5.min.js because the package's `exports` hides package.json.
 - Local check: grep of node_modules/p5/lib/p5.js (2.4.0) finds splineVertex, splineProperty, bezierOrder, buildGeometry, fontWidth, strokeShader, imageShader, createFilterShader, baseMaterialShader and keyIsDown; createStringDict is absent (removed).
+- npm package p5@2.4.0, lib/p5.js read locally for WEBGL (2026-12-20): `_initContext` (webgl2 unless
+  `setAttributes({version: 1})`, then webgl / experimental-webgl), the default camera (`defaultEyeZ = 800`,
+  `defaultCameraFOV = 2 * atan(height / 2 / defaultEyeZ)`), the `lighting.glsl` constants (`diffuseFactor = 0.73`,
+  `specularFactor = 2.0`), the phong and normal shader hooks and the `modify()` / `baseMaterialShader()` reference
+  comments (uniforms map, `'Vertex getWorldInputs'`).
+- npm package gl@8.1.6 (headless-gl, stackgl) - WebGL 1 context and the `STACKGL_resize_drawingbuffer` extension.

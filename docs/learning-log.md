@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: p5.js WEBGL mode rendered headless
+- Added: `skills/p5js/scripts/render-webgl.mjs` (jsdom + headless-gl under xvfb, typed arrays copied across realms, drawing buffer kept in step with canvas size), `scripts/check_webgl.py` (6 pixel checks), `examples/webgl/lit-forms.js` (seeded lit primitives, three lights, Phong materials, a `baseMaterialShader().modify()` vertex hook), p5js verify WEBGL section; `gl@8.1.6` added to the skill's package.json.
+- Sources: the p5@2.4.0 npm package source (context creation, default camera, lighting.glsl constants, shader hook docs), the gl@8.1.6 npm package.
+- Checked: WebGL 1 fallback; ortho rect exactly x 50..149, y 50..99 pure red, `get()` reads it; default perspective 1:1 at z = 0; Lambert sphere 0.73 x 255 n_z within 0.26 levels (p5's diffuseFactor); depth test; hook shifts the silhouette 40.00 px; same seed identical; frames differ. First attempt drew nothing: jsdom's typed arrays come from another realm and headless-gl's bufferData rejected them.
+- Coverage: row "p5.js" now lists WEBGL mode.
+
 ## 2026-12-20: Harmony for visuals (chroma, key, chords)
 - Added: `skills/audio-reactive/examples/chroma_key.py` (FMP-style pitch-band chromagram at 30 fps, Krumhansl-Schmuckler key finding with the Krumhansl-Kessler profiles, 24 triad templates, chroma colour as a circular mean on the circle of fifths, synthetic I-IV-V progressions in all keys, per-frame harmony CSV, a 4-panel picture), audio-reactive verify step 9.
 - Sources: the FMP chromagram notebook, the AMADS key-profile docs and an Oswego course page (profile values cross-checked), Temperley's Bayesian key-finding paper, the Essentia Key reference.
