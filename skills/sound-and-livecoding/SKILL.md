@@ -1,6 +1,6 @@
 ---
 name: sound-and-livecoding
-description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프".
+description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
 ---
 
 # Sound and live coding
@@ -83,6 +83,14 @@ by length for even brightness, order strokes to shorten travel and give travel 1
 frame at zero mean, and remember the pitch you hear is the redraw rate (SR / samples per frame).
 ```bash
 python3 examples/oscilloscope_music.py --out osc.png --wav xy.wav   # 10 checks, 4 s demo WAV, phosphor PNG
+```
+
+Shepard tones and the Risset glissando (`examples/shepard_tones.py`): sines an octave apart under a
+raised-cosine envelope over log frequency (zero at both ends). Step the stack up 12 semitones and you are
+back at the start; glide every partial up one octave per few seconds, wrapping at the silent top, and the
+pitch seems to rise forever. Integrate frequency into phase (cumsum) for the glide so nothing clicks.
+```bash
+python3 examples/shepard_tones.py --out shepard.png --wav shepard.wav   # 10 checks, scale + 12 s glissando
 ```
 
 ## Gotchas
@@ -177,6 +185,13 @@ without it the render step is reported as SKIPPED. All checks passed:
   rotation table, alternation, polymeter, every/iter, `?` = degradeBy 0.5, time-pure randomness, scales).
   The same 18 patterns in Strudel 1.3.0: 14 identical (Strudel (5,8,6) = Tidal (5,8,2)); Euclid rotation runs the other way in Strudel and the
   random streams differ (recorded in `compare_tidal_strudel.py`). `tidal-vs-strudel.png` inspected.
+- Shepard tones (step 14, added 2026-12-20), 10 checks: 8 partials exactly an octave apart; step 12 is
+  sample-identical to step 0; partial amplitudes fitted back out of the signal match the raised cosine to
+  3e-15; the spectral centre wobbles 0.03 octave over 24 Shepard steps while a plain 5-harmonic tone
+  climbs 1.00 octave per 12 steps; a tritone pair sits exactly half an octave between partials; the
+  glissando's spectra 6 s apart correlate 1.000 (3 s apart -0.01); tracked partial rate 0.163 octave/s vs
+  1/6; all 9 wraps in 60 s happen at amplitude under 1e-11; 16-bit WAV round trip 0.5 LSB. Untested: how it
+  sounds to listeners (the illusion itself, the tritone paradox) - only numbers were checked.
 - Oscilloscope music (step 13, added 2026-12-16), 10 checks: Lissajous 200/300 Hz puts each frequency in its
   own channel and the figure repeats after 480 samples (1/gcd) and at no shorter shift; a 400-sample frame
   repeated at 48 kHz has every spectral line above -60 dB at a multiple of 120 Hz; step-length spread

@@ -80,6 +80,7 @@ Status words used below:
 | Melrose | sound-and-livecoding | verified (example exported headlessly to .mid with melrose as a Go library, 21 notes checked) |
 | Glicol | visual-programming-and-av-tools | verified (glicol crate 0.13.5 rendered offline in Rust, 23 checks: pitch, lpf, bar-line edit with no click, parse-error fallback, seq timing, choose model, the snippet; browser playback untested) |
 | Tone.js / Web Audio | sound-and-livecoding | verified (offline render) |
+| Shepard tones and the Risset glissando (endless rising pitch) | sound-and-livecoding | verified for the signals (octave-spaced partials, scale step 12 = step 0 sample for sample, raised-cosine amplitudes fitted back to 3e-15, spectral centre flat (0.03 octave) vs a plain scale climbing 1.00 octave per 12 steps, tritone pair halfway between partials, glissando spectra repeat every 6 s (corr 1.000), partials rise 0.163 octave/s vs 1/6, wraps happen in silence, 16-bit WAV round trip; render stddev checked; the perceived illusion and tritone paradox untested, no listening test) |
 | Oscilloscope music (XY audio drawing) | sound-and-livecoding | verified for the signals (Lissajous, text and rotating cube as stereo WAV; redraw rate = pitch, constant beam speed, stroke order, edge routing, AC-coupling drift checked in a phosphor simulation); no real scope or sound card |
 
 ### Web programming libraries

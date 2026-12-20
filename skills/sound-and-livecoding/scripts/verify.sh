@@ -174,4 +174,7 @@ else echo "SKIPPED: ghc or the colour library not installed (apt-get install ghc
 echo "== 13. oscilloscope music: stereo XY signals (Lissajous, text, cube), pitch = redraw rate, constant beam speed, phosphor simulated from the WAV"
 python3 "$EX/oscilloscope_music.py" --out "$OUT/oscilloscope_music.png"
 python3 "$HERE/../../scripts/check_image.py" "$OUT/oscilloscope_music.png"
+echo "== 14. Shepard tones and the Risset glissando: octave stacks under a raised-cosine envelope, circular scale, glide without clicks, WAV round trip"
+python3 "$EX/shepard_tones.py" --out "$OUT/shepard_tones.png"
+python3 "$HERE/../../scripts/check_image.py" "$OUT/shepard_tones.png"
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi

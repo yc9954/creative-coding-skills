@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: Shepard tones and the Risset glissando
+- Added: `skills/sound-and-livecoding/examples/shepard_tones.py` (octave stacks under a raised-cosine envelope, the 12-step Shepard scale, Risset's continuous glissando with phase from the running sum of frequency, a plain scale for comparison, WAV writer and a 4-panel picture: log-frequency spectrograms, the envelope with partials, spectral centre over time); a SKILL.md paragraph, step 14 in `scripts/verify.sh` and a sources section; render `gallery/sound-and-livecoding/shepard_tones.png`.
+- Sources: Wikipedia "Shepard tone".
+- Checked: 10 checks (octave spacing; step 12 identical to step 0; amplitudes fitted back match the envelope to 3.2e-15; spectral centre spread 0.03 octave over 24 Shepard steps vs 1.00 octave per 12 steps for a plain tone; tritone pair exactly half an octave between partials; glissando spectra 6 s apart correlate 1.000, 3 s apart -0.010; tracked rate 0.163 octave/s vs 0.167; 9 wraps in 60 s all at amplitude under 1e-11; WAV round trip 0.5 LSB; render deterministic). Untested: the illusion as heard by people.
+- Coverage: new row "Shepard tones and the Risset glissando".
+
 ## 2026-12-20: Henon attractor and Chirikov standard map
 - Added: `skills/generative-algorithms/examples/chaotic_maps.py` (Henon map and its inverse, fixed points, box-counting and correlation dimensions, QR Lyapunov exponents; standard map and its inverse, colour-per-orbit phase portraits, momentum fencing, diffusion and entropy; 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/chaotic_maps.png`.
 - Sources: Wikipedia "Henon map" and "Standard map"; Chirikov and Shepelyansky, "Chirikov standard map" (Scholarpedia 3(3):3550, PDF on the author's site).
