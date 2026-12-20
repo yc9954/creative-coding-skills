@@ -8,6 +8,7 @@ camera sits at eyeZ = 800 with fov = 2 atan(height / 2 / 800), so the z = 0 plan
 WEBGL origin is the canvas centre; baseMaterialShader().modify({'Vertex getWorldInputs': ...}) edits vertices.
 """
 import argparse
+import json
 import math
 import os
 import re
@@ -105,6 +106,93 @@ function draw(){ background(0); noStroke(); ortho(); %s fill(255); lights(); sph
     shift = cx(moved) - cx(plain)
     check(abs(shift - 40) < 0.5, f"p5.strands hook: baseMaterialShader().modify with 'Vertex getWorldInputs' adding 40 to x moves the lit "
           f"sphere's silhouette by {shift:.2f} px under ortho()")
+
+    fbt = """let fb, g;
+function setup(){ createCanvas(200, 150, WEBGL); noLoop(); fb = createFramebuffer();
+  g = createGraphics(64, 64); g.background(0, 0, 255); g.noStroke(); g.fill(255, 255, 0); g.rect(0, 0, 32, 64); }
+function draw(){ fb.begin(); clear(); background(0); noStroke(); fill(0, 255, 0); ortho(); rect(-20, -20, 40, 40); fb.end();
+  background(30); ortho(); noStroke(); image(fb, -100, -75, 100, 75); texture(g); plane(64, 64);
+  loadPixels(); console.log('PX', [get(50, 37), get(84, 75), get(116, 75)].map(c => c.slice(0, 3).join(',')).join(';')); }"""
+    _, out = render(fbt, d, "fb_texture")
+    px = re.search(r"PX (\S+)", out)
+    check(px and px.group(1) == "0,255,0;255,255,0;0,0,255" and "depth textures" in out,
+          f"createFramebuffer() content drawn with image() and a createGraphics() layer used as texture() read back exactly "
+          f"({px.group(1) if px else None}); headless-gl has no depth textures, so p5 warns and falls back to a framebuffer without depth")
+
+    rd = """const N = 64; let A, B, sim, init;
+const V = `precision highp float; attribute vec3 aPosition; attribute vec2 aTexCoord;
+uniform mat4 uProjectionMatrix; uniform mat4 uModelViewMatrix; varying vec2 vUv;
+void main(){ vUv = aTexCoord; gl_Position = uProjectionMatrix * uModelViewMatrix * vec4(aPosition, 1.0); }`;
+const I = `precision highp float; uniform float uN;
+void main(){ vec2 p = gl_FragCoord.xy - 0.5 * uN; float v = (abs(p.x) < 6.0 && abs(p.y) < 6.0) ? 0.5 : 0.0;
+  gl_FragColor = vec4(1.0 - v, v, 0.0, 1.0); }`;
+const S = `precision highp float; uniform sampler2D uState; uniform float uN;
+vec2 T(vec2 o){ return texture2D(uState, (gl_FragCoord.xy + o) / uN).rg; }
+void main(){ vec2 c = T(vec2(0.0));
+  vec2 lap = T(vec2(1.0, 0.0)) + T(vec2(-1.0, 0.0)) + T(vec2(0.0, 1.0)) + T(vec2(0.0, -1.0)) - 4.0 * c;
+  float uvv = c.r * c.g * c.g;
+  gl_FragColor = vec4(c.r + 0.2097 * lap.r - uvv + 0.037 * (1.0 - c.r), c.g + 0.105 * lap.g + uvv - 0.097 * c.g, 0.0, 1.0); }`;
+function setup(){ createCanvas(N, N, WEBGL); pixelDensity(1); noLoop();
+  const o = { format: %s, density: 1, textureFiltering: NEAREST, depth: false, antialias: false };
+  A = createFramebuffer(o); B = createFramebuffer(o); init = createShader(V, I); sim = createShader(V, S);
+  A.begin(); shader(init); init.setUniform('uN', N); noStroke(); plane(N, N); A.end(); }
+function draw(){ for (let i = 0; i < 100; i++) { B.begin(); shader(sim); sim.setUniform('uState', A); sim.setUniform('uN', N);
+    noStroke(); plane(N, N); B.end(); [A, B] = [B, A]; }
+  A.loadPixels(); const s = %s;
+  console.log('STATE', JSON.stringify(Array.from(A.pixels).filter((_, i) => i %% 4 < 2).map(v => +(v / s).toFixed(7)))); }"""
+
+    def gs_ref(steps):
+        N = 64
+        y, x = np.mgrid[0:N, 0:N]
+        v = np.where((np.abs(x + 0.5 - N / 2) < 6) & (np.abs(y + 0.5 - N / 2) < 6), 0.5, 0.0).astype(np.float32)
+        u = (1 - v).astype(np.float32)
+        f32 = np.float32
+
+        def lap(q):
+            p = np.pad(q, 1, mode="edge")
+            return p[1:-1, 2:] + p[1:-1, :-2] + p[2:, 1:-1] + p[:-2, 1:-1] - 4 * q
+        for _ in range(steps):
+            uvv = u * v * v
+            u, v = u + f32(0.2097) * lap(u) - uvv + f32(0.037) * (1 - u), v + f32(0.105) * lap(v) + uvv - f32(0.097) * v
+        return u, v
+
+    errs = {}
+    for fmt, scale in (("FLOAT", "1"), ("UNSIGNED_BYTE", "255")):
+        _, out = render(rd % (fmt, scale), d, "gs_" + fmt.lower())
+        states = [np.array(json.loads(l[6:]), float).reshape(64, 64, 2) for l in out.splitlines() if l.startswith("STATE")]
+        e = []
+        for k, st in enumerate(states[:2]):
+            u, v = gs_ref(100 * (k + 1))
+            e.append(max(np.abs(st[..., 0] - u).max(), np.abs(st[..., 1] - v).max()))
+        errs[fmt] = (e, float(states[-1][..., 1].max()))
+    u200, v200 = gs_ref(200)
+    check(len(errs["FLOAT"][0]) == 2 and max(errs["FLOAT"][0]) < 1e-5 and errs["UNSIGNED_BYTE"][0][-1] > 0.05,
+          "GPU Gray-Scott by framebuffer ping-pong (64 x 64, 5-point Laplacian, clamped edges) against a NumPy float32 run of the same "
+          f"update: FLOAT framebuffers agree to {errs['FLOAT'][0][0]:.1e} after 100 steps and {errs['FLOAT'][0][1]:.1e} after 200; the default "
+          f"8-bit framebuffers drift by {errs['UNSIGNED_BYTE'][0][-1]:.3f} after 200 steps (peak v {errs['UNSIGNED_BYTE'][1]:.3f} vs {float(v200.max()):.3f}), "
+          "so keep simulation state in FLOAT")
+
+    flt = """function setup(){ createCanvas(120, 80, WEBGL); noLoop(); }
+function draw(){ background(40, 90, 200); noStroke(); fill(250, 10, 0); ortho(); rect(-60, -40, 60, 80);
+  const inv = createFilterShader(`precision highp float; varying vec2 vTexCoord; uniform sampler2D tex0;
+    void main(){ vec4 c = texture2D(tex0, vTexCoord); gl_FragColor = vec4(1.0 - c.rgb, 1.0); }`);
+  const swap = createFilterShader(`precision highp float; varying vec2 vTexCoord; uniform sampler2D tex0;
+    void main(){ vec4 c = texture2D(tex0, vTexCoord); gl_FragColor = vec4(c.g, c.b, c.r, 1.0); }`);
+  filter(inv); loadPixels(); const a = get(30, 40).slice(0, 3).join(','), b = get(90, 40).slice(0, 3).join(',');
+  filter(swap); loadPixels(); console.log('FILT', a + ';' + b + ';' + get(30, 40).slice(0, 3).join(',')); }"""
+    _, out = render(flt, d, "filters")
+    fl = re.search(r"FILT (\S+)", out)
+    builtin = """function setup(){ createCanvas(60, 40, WEBGL); noLoop(); }
+function draw(){ background(200, 0, 0); filter(INVERT); }"""
+    try:
+        render(builtin, d, "filter_builtin")
+        bmsg = "ran"
+    except RuntimeError as e:
+        bmsg = "'outColor' : undeclared identifier" if "'outColor' : undeclared identifier" in str(e) else "other error"
+    check(fl and fl.group(1) == "5,245,255;215,165,55;245,255,5" and bmsg == "'outColor' : undeclared identifier",
+          f"createFilterShader(): an invert shader gives 255 - c exactly and a channel swap then reads tex0 at the same pixel "
+          f"({fl.group(1) if fl else None}). Built-in filter(INVERT) fails on a WebGL 1 context in p5 2.4 ({bmsg}): its base filter "
+          "shader ends with OUT_COLOR.rgb *= outColor.a, and outColor is only declared under WEBGL2")
 
     ex = os.path.join(HERE, "..", "examples", "webgl", "lit-forms.js")
     a1, _ = render(open(ex).read(), d, "det_a", ("--seed", "5"))

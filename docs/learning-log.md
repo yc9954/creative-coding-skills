@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: p5.js framebuffers, GPU simulation and filter shaders (headless)
+- Added: `skills/p5js/examples/webgl/reaction-diffusion.js` (Gray-Scott with FLOAT framebuffer ping-pong and a palette shader), 3 more pixel checks in `scripts/check_webgl.py`; `render-webgl.mjs` now turns texture uploads whose source is the WEBGL canvas itself into read-back pixels (filter() samples the canvas as tex0) and flushes stdout before exit.
+- Sources: the p5@2.4.0 npm package source (createFramebuffer, filter(), createFilterShader reference, base filter shader and webgl2Compatibility). Diffusion rates and feed/kill values are our choice.
+- Checked: framebuffer and createGraphics textures read back exactly; GPU Gray-Scott = NumPy float32 to 3.4e-7 / 5.1e-7 after 100 / 200 steps, 8-bit framebuffers 0.286 off; createFilterShader invert 255 - c exact; built-in filter(INVERT) fails on WebGL 1 in p5 2.4 ('outColor' undeclared in the base filter shader); headless-gl has no depth textures. p5js verify passes.
+- Coverage: row "p5.js" lists framebuffers and filters.
+
 ## 2026-12-20: p5.js WEBGL mode rendered headless
 - Added: `skills/p5js/scripts/render-webgl.mjs` (jsdom + headless-gl under xvfb, typed arrays copied across realms, drawing buffer kept in step with canvas size), `scripts/check_webgl.py` (6 pixel checks), `examples/webgl/lit-forms.js` (seeded lit primitives, three lights, Phong materials, a `baseMaterialShader().modify()` vertex hook), p5js verify WEBGL section; `gl@8.1.6` added to the skill's package.json.
 - Sources: the p5@2.4.0 npm package source (context creation, default camera, lighting.glsl constants, shader hook docs), the gl@8.1.6 npm package.

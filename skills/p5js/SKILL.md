@@ -53,6 +53,7 @@ Then look at the PNG (open the image) before telling the user it is done.
 | examples/orbit-loop.js | seamless 120-frame loop driven by `frameCount` |
 | templates/sketch.js | async-setup starter used by templates/index.html |
 | examples/webgl/lit-forms.js | WEBGL: seeded lit primitives, three lights, Phong materials, a vertex-ripple hook, 120-frame loop |
+| examples/webgl/reaction-diffusion.js | WEBGL: Gray-Scott on the GPU with FLOAT framebuffer ping-pong and a palette shader |
 
 ## WEBGL mode (headless)
 `scripts/render-webgl.mjs` renders `createCanvas(w, h, WEBGL)` sketches on headless-gl under xvfb, same flags as
@@ -61,7 +62,7 @@ WebGL-2-only features cannot be tested here. `scripts/check_webgl.py` measures t
 default camera 1:1 at z = 0, Lambert shading, depth test, a `baseMaterialShader().modify()` vertex hook).
 ```bash
 node scripts/render-webgl.mjs examples/webgl/lit-forms.js --out lit.png --seed 7
-python3 scripts/check_webgl.py           # 6 pixel checks
+python3 scripts/check_webgl.py           # 9 pixel checks
 ```
 - Lights: `ambientLight`, `directionalLight(r, g, b, dx, dy, dz)`, `pointLight`; materials `specularMaterial`,
   `shininess`. Diffuse light is scaled by a fixed 0.73 in p5's shader (a white sphere lit head-on peaks at 186, not 255).
@@ -69,10 +70,19 @@ python3 scripts/check_webgl.py           # 6 pixel checks
   `{'float uTime': () => frameCount / 120}` and a hook key `'Vertex getWorldInputs'` whose value is a GLSL string
   `(Vertex inputs) { ...; return inputs; }`; then `shader(s)` before drawing (see `examples/webgl/lit-forms.js`).
 - Default camera: eyeZ 800, fov = 2 atan(height / 2 / 800), so shapes at z = 0 keep their 2D pixel sizes.
+- GPU simulations: two `createFramebuffer({format: FLOAT, density: 1, textureFiltering: NEAREST, depth: false})`
+  buffers, draw a `plane()` into one with `createShader(vert, frag)` reading the other via `setUniform('uState', fb)`,
+  then swap (`examples/webgl/reaction-diffusion.js`). Use `gl_FragCoord.xy / res` for exact texel lookups.
+- Post effects: `createFilterShader(frag)` gets `tex0`, `texelSize`, `canvasSize`, `vTexCoord`; `filter(s)`.
 
 ## Gotchas
 - `render.mjs` supports **global mode** and the **2D renderer**; use `render-webgl.mjs` for `WEBGL`. DOM/UI
   (`createSlider`, video capture, sound) are browser-only: test those in a browser.
+- Keep simulation state in FLOAT framebuffers: the default 8-bit ones round every step (a Gray-Scott run was 0.29
+  off after 200 steps, against 5e-7 for FLOAT).
+- p5 2.4's built-in `filter(INVERT/BLUR/...)` and `buildFilterShader` fail on a WebGL 1 context (old devices, this
+  harness): the base filter shader writes `OUT_COLOR.rgb *= outColor.a` and `outColor` exists only under WebGL 2.
+  `createFilterShader()` with your own GLSL works on both.
 - Under jsdom the sketch runs in another JS realm: typed arrays it makes are not Node's, and headless-gl rejects
   them (bufferData INVALID_VALUE, nothing drawn). `render-webgl.mjs` copies them across; reuse it rather than a bare
   `gl` context.
@@ -91,5 +101,8 @@ Run here on 2026-12-12 (Linux, Node 22, p5 2.4.0, jsdom 31 + @napi-rs/canvas 1.2
   rect(-50, -25, 100, 50) fills exactly x 50..149, y 50..99 with pure red and `get()` reads it back; default
   perspective covers the same pixels at z = 0; Lambert sphere = 0.73 x 255 n_z (mean error 0.26 levels);
   depth test; a `getWorldInputs` hook adding 40 to x shifts the silhouette 40.00 px; lit-forms same seed identical,
-  other seed different; frames 10/20/30 differ. Untested: WebGL 2 features, textures from images and text in
-  WEBGL, framebuffers, `filter()` shaders, a real GPU/browser.
+  other seed different; frames 10/20/30 differ. Framebuffers (added 2026-12-20, 9/9): a framebuffer and a
+  createGraphics texture read back exactly; GPU Gray-Scott ping-pong = NumPy float32 to 5.1e-7 after 200 steps, 8-bit
+  framebuffers 0.286 off; createFilterShader invert gives 255 - c exactly; built-in filter(INVERT) fails on WebGL 1
+  ('outColor' undeclared); no depth textures in headless-gl (p5 falls back). Untested: WebGL 2 features, textures from loaded images and text in
+  WEBGL, built-in filters on WebGL 2, a real GPU/browser.

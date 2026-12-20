@@ -59,27 +59,61 @@ w.cancelAnimationFrame = () => {};
 // jsdom runs the sketch in its own JS realm, so its Float32Array / Uint16Array are not the Node classes that
 // headless-gl checks with instanceof (bufferData then fails with INVALID_VALUE and nothing is drawn). Copy such
 // views into Node-realm arrays on the way in, and copy readPixels results back out.
+// A texture upload whose source is the WEBGL canvas itself (filter() reads the canvas as tex0) is turned into
+// pixels read back from that canvas's drawing buffer, top row first like a browser's canvas upload.
+function canvasPixels(src) {
+  const sgl = glOf.get(src);
+  const o = origOf.get(sgl);
+  const W = sgl.drawingBufferWidth, H = sgl.drawingBufferHeight;
+  const prev = o.getParameter(sgl.FRAMEBUFFER_BINDING);
+  o.bindFramebuffer(sgl.FRAMEBUFFER, null);
+  const px = new Uint8Array(W * H * 4);
+  o.readPixels(0, 0, W, H, sgl.RGBA, sgl.UNSIGNED_BYTE, px);
+  o.bindFramebuffer(sgl.FRAMEBUFFER, prev);
+  const out = new Uint8Array(W * H * 4);
+  for (let y = 0; y < H; y++) out.set(px.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4);
+  return { W, H, out };
+}
+
+const origOf = new WeakMap();
 function bridgeRealms(gl) {
   const proto = Object.getPrototypeOf(gl);
-  const names = new Set([...Object.getOwnPropertyNames(proto), ...Object.getOwnPropertyNames(Object.getPrototypeOf(proto))]);
+  const names = [...new Set([...Object.getOwnPropertyNames(proto), ...Object.getOwnPropertyNames(Object.getPrototypeOf(proto))])]
+    .filter((k) => k !== 'constructor' && typeof gl[k] === 'function');
+  const o = {};
+  for (const k of names) o[k] = gl[k].bind(gl);
+  origOf.set(gl, o);
   for (const k of names) {
-    if (k === 'constructor' || typeof gl[k] !== 'function') continue;
-    const orig = gl[k].bind(gl);
-    gl[k] = (...a) => {
-      const back = [];
-      const b = a.map((x) => {
-        if (ArrayBuffer.isView(x) && !(x instanceof (globalThis[x.constructor.name] || Object))) {
-          const y = new globalThis[x.constructor.name](x);
-          back.push([x, y]);
-          return y;
+    if (k === 'texImage2D' || k === 'texSubImage2D') {
+      gl[k] = (...a) => {
+        const src = a[a.length - 1];
+        if (src && typeof src === 'object' && glOf.has(src)) {
+          const { W, H, out } = canvasPixels(src);
+          return k === 'texImage2D'
+            ? o[k](a[0], a[1], a[2], W, H, 0, a[3], a[4], out)
+            : o[k](a[0], a[1], a[2], a[3], W, H, a[4], a[5], out);
         }
-        return x;
-      });
-      const r = orig(...b);
-      if (k === 'readPixels') for (const [x, y] of back) x.set(y);
-      return r;
-    };
+        return wrapCall(o[k], k, a);
+      };
+    } else {
+      gl[k] = (...a) => wrapCall(o[k], k, a);
+    }
   }
+}
+
+function wrapCall(orig, k, a) {
+  const back = [];
+  const b = a.map((x) => {
+    if (ArrayBuffer.isView(x) && !(x instanceof (globalThis[x.constructor.name] || Object))) {
+      const y = new globalThis[x.constructor.name](x);
+      back.push([x, y]);
+      return y;
+    }
+    return x;
+  });
+  const r = orig(...b);
+  if (k === 'readPixels') for (const [x, y] of back) x.set(y);
+  return r;
 }
 
 // --- WebGL: hand p5 a headless-gl context for 'webgl', nothing for 'webgl2' ---
@@ -123,7 +157,6 @@ const errors = [];
 w.addEventListener('error', (e) => errors.push(e.error?.stack || e.message));
 dom.virtualConsole.on('jsdomError', (e) => errors.push(String(e.stack || e)));
 dom.virtualConsole.on('error', (...a) => errors.push(a.join(' ')));
-dom.virtualConsole.on('log', (...a) => console.log('[sketch]', ...a));
 
 const add = (code) => { const s = w.document.createElement('script'); s.textContent = code; w.document.body.appendChild(s); };
 add(p5src);
@@ -165,4 +198,5 @@ for (let f = 1; f <= frames; f++) {
   else if (f % every === 0) { save(out.includes('%0') ? fmt(out, f) : out.replace(/\.png$/, `_${String(f).padStart(4, '0')}.png`)); saved++; }
 }
 console.log(`rendered ${saved} image(s) ${gl.drawingBufferWidth}x${gl.drawingBufferHeight} webglVersion=${w.webglVersion} seed=${seed} -> ${out}`);
+await new Promise((r) => process.stdout.write('', r));   // a pipe drops unflushed output on exit (long console.log dumps)
 process.exit(0);

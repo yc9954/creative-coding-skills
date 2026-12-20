@@ -11,3 +11,7 @@
   `specularFactor = 2.0`), the phong and normal shader hooks and the `modify()` / `baseMaterialShader()` reference
   comments (uniforms map, `'Vertex getWorldInputs'`).
 - npm package gl@8.1.6 (headless-gl, stackgl) - WebGL 1 context and the `STACKGL_resize_drawingbuffer` extension.
+- npm package p5@2.4.0, lib/p5.js read locally for framebuffers and filters (2026-12-20): `createFramebuffer`
+  options, the `filter(...args)` implementation (tex0 = the canvas, filter layer framebuffer), the
+  `createFilterShader` reference comment (tex0, texelSize, canvasSize, vTexCoord), the base filter shader
+  (`OUT_COLOR.rgb *= outColor.a`) and `webgl2Compatibility` (outColor declared only under WEBGL2).
