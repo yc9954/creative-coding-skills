@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: 3D scenes to plotter lines with hidden lines removed
+- Added: `skills/plotter-svg/examples/hidden_lines_3d.py` (UV sphere, torus, striped box and gridded floor as meshes; perspective camera to mm; lines chopped into samples and kept when a ray to the eye hits nothing; vectorised Moeller-Trumbore with bounding-sphere culling; a depth-buffer rasteriser for comparison; `--selftest` 6 checks), verify.sh row and self-test step, a techniques.md note.
+- Sources: Fogleman's ln README; a plotter artist's write-up on hiding lines with WebGL.
+- Checked: ray/triangle = scalar reference; sphere 98.63% equal to the analytic front-facing test (all misses within |cos| < 0.051); floor behind a sphere 99.97% equal to analytic ray-sphere; eps = 0 loses 0.17%; depth buffer disagrees 25.5% / 20.5% / 2.5% / 0.8% / 6.7% at biases 0 / 1e-4 / 1e-3 / 1e-2 / 5e-2, matching the write-up's "not reliably"; scene SVG inside margins, pen-up 6798 -> 816 mm.
+- Coverage: new row "3D scenes to plotter lines".
+
 ## 2026-12-20: three.js curves, tubes, fat lines and raycasting
 - Added: `skills/threejs/examples/curves-lines.html` (seeded centripetal Catmull-Rom knot, TubeGeometry with vertex colours, six Line2 strands wound along the Frenet frames), `scripts/check_curves.mjs` (6 checks) with `scripts/tests/line-widths.html`, verify.sh step.
 - Sources: three 0.162.0 / 0.187.0 npm sources (CatmullRomCurve3, Curve arc length and Frenet frames, TubeGeometry, LineMaterial / LineSegments2, LineBasicMaterial docs, setLineWidth calls).

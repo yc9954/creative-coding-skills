@@ -21,6 +21,7 @@ JOBS=(
   "ridgelines|ridgelines.py --seed 2"
   "geometric_grid|geometric_grid.py --seed 4"
   "tsp_art|tsp_art.py --seed 1"
+  "hidden_lines_3d|hidden_lines_3d.py --seed 2"
 )
 
 printf '\n%-16s %6s %7s %10s %12s %12s %7s %s\n' example time paths draw_mm penup_before penup_after saved result
@@ -58,6 +59,10 @@ done
 echo
 echo "== TSP art self-test: Lloyd stippling, jump-flood Voronoi, tone, spacing, tour, 2-opt, crossings, small-instance optimum, B-spline, SVG (examples/tsp_art.py --selftest)"
 (cd "$HERE/examples" && python3 tsp_art.py --selftest) || FAIL=1
+
+echo
+echo "== 3D hidden lines self-test: ray/triangle, sphere vs analytic, floor behind sphere, eps, depth buffer vs ray casting, SVG (examples/hidden_lines_3d.py --selftest)"
+(cd "$HERE/examples" && python3 hidden_lines_3d.py --selftest) || FAIL=1
 
 if [ $FAIL -ne 0 ]; then echo "verify: FAILED"; exit 1; fi
 echo "verify: ALL PASSED -> $OUT"

@@ -1,6 +1,6 @@
 ---
 name: plotter-svg
-description: Produces clean, plot-ready SVG line art for pen plotters, laser cutters and vinyl cutters, and teaches the plotter workflow. Use when the user mentions a pen plotter, plotter art, 플로터, 펜 플로터, AxiDraw, NextDraw, Bantam Tools, vpype, vsketch, "plottable SVG", line art, hatching or cross-hatching, hidden-line removal, single-line output, TSP art / continuous-line drawings (weighted Voronoi stippling plus a travelling-salesman tour),  pen-up travel, path optimisation or ordering, multi-pen or multi-colour layers, mm page sizes (A4/A3/letter), laser-cut SVG, or exporting SVG from p5.js (p5.js-svg, p5.plotSvg), Processing, Paper.js or canvas-sketch. Includes a dependency-light Python library (numpy only) that writes mm-unit SVGs with Inkscape layers, merges and sorts paths, reports draw and pen-up length before and after, hatches polygons and tone fields, and clips; plus seven seeded examples (flow lines, hatched sphere, Truchet arcs, offset rings, ridgelines with hidden lines, geometric grid, TSP art) and a verify script.
+description: Produces clean, plot-ready SVG line art for pen plotters, laser cutters and vinyl cutters, and teaches the plotter workflow. Use when the user mentions a pen plotter, plotter art, 플로터, 펜 플로터, AxiDraw, NextDraw, Bantam Tools, vpype, vsketch, "plottable SVG", line art, hatching or cross-hatching, hidden-line removal, single-line output, TSP art / continuous-line drawings (weighted Voronoi stippling plus a travelling-salesman tour),  pen-up travel, path optimisation or ordering, multi-pen or multi-colour layers, mm page sizes (A4/A3/letter), laser-cut SVG, or exporting SVG from p5.js (p5.js-svg, p5.plotSvg), Processing, Paper.js or canvas-sketch. Includes a dependency-light Python library (numpy only) that writes mm-unit SVGs with Inkscape layers, merges and sorts paths, reports draw and pen-up length before and after, hatches polygons and tone fields, and clips; plus eight seeded examples (flow lines, hatched sphere, Truchet arcs, offset rings, ridgelines with hidden lines, geometric grid, TSP art, a 3D scene of meshes with hidden lines removed by ray casting) and a verify script. Also for "3D to plotter", "3D wireframe without hidden lines", "ln-style line art".
 ---
 
 # Plotter SVG
@@ -76,8 +76,17 @@ Examples (each is self-contained, seeded, and writes `--out x.svg`):
 - `tsp_art.py`: a picture as one closed line (Kaplan and Bosch TSP art): weighted Voronoi stippling
   with jump flooding, a Hilbert-order start, 2-opt, and a B-spline version with no corners. `--image`
   stipples your own picture; `--selftest` runs 11 checks.
+- `hidden_lines_3d.py`: a 3D scene (UV sphere, torus, striped box, gridded floor) as triangle meshes,
+  projected through a perspective camera; every line is chopped into samples and a sample is drawn only
+  if a ray from it to the eye hits no triangle (the approach of Fogleman's ln). `--selftest` runs 6
+  checks, including a depth-buffer comparison.
 
 ## Gotchas
+- **3D hidden lines: cast rays, don't trust a depth buffer.** Against ray casting, a 768 px depth buffer
+  disagreed on 25.5% of samples with no bias (lines on surfaces hide themselves) and 6.7% at bias 0.05
+  (hidden lines show through); the best bias, 0.01, still left 0.8%. Ray casting needs only a tiny offset
+  (1e-6) along the ray for samples that lie on the mesh. Chop lines finely: a run's ends are only as
+  exact as the sample step.
 - **Fills and wide strokes don't plot.** A white fill "hiding" a line on screen still gets drawn.
   Remove hidden geometry; don't cover it.
 - **Units.** An SVG without `mm` on width and height is read as px (96 per inch), so the plot comes out at
@@ -113,6 +122,14 @@ Examples (each is self-contained, seeded, and writes `--out x.svg`):
 - `scripts/plotsvg.py` docstrings, and `scripts/selftest.py` for usage by example.
 
 ## Verification status
+Added 2026-12-20: `examples/hidden_lines_3d.py --selftest` 6/6 (about 40 s): vectorised Moeller-Trumbore
+= scalar reference on 400 pairs; one sphere 98.63% equal to the analytic front-facing test, all
+disagreements within |cos| < 0.051 of the silhouette; a floor grid behind a sphere 99.97% equal to an
+analytic ray-sphere test; eps = 0 loses only 0.17% of front samples; depth buffer vs ray casting as in
+Gotchas; the scene SVG (23421 samples, 54.4% visible, pen-up 6798 -> 816 mm) stays inside the margin.
+`hidden_lines_3d` row in `verify.sh`. Not plotted on paper; CSG, silhouette outlines of smooth
+surfaces and an acceleration grid are not implemented.
+
 Added 2026-12-18: `examples/tsp_art.py --selftest` 11/11 (about 5 s) and the `tsp_art` row in
 `verify.sh` (2 paths, one closed line per pen, stddev 42.5). `--image` ran on a drawn test PNG (600
 points). Not plotted on paper; no photograph was tried.

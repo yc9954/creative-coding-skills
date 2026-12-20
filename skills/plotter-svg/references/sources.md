@@ -38,5 +38,12 @@
 - https://en.wikipedia.org/wiki/2-opt: the 2-opt move (remove two edges, reverse the segment), gain
   from four edges, repeat until no improvement. Nothing copied.
 
+- https://github.com/fogleman/ln (README, 2026-12-20): ln renders 3D scenes to 2D vector paths; shapes
+  supply `Paths()` on their surfaces, paths are chopped at a `step`, each point is tested with a ray
+  towards the camera and drawn only if nothing is hit; meshes from OBJ/STL, CSG; MIT. Nothing copied.
+- https://aka-gabor.xyz/texts/webgl-line-hiding/ (2026-12-20): a plotter artist's notes on hiding
+  lines; a depth-buffer attempt "worked under some circumstances, but not reliably", a colour-mask
+  method on the GPU did; timings for about 37,000 lines. Nothing copied.
+
 Not taken from a source: the library's algorithms (greedy NN sort, endpoint merge, RDP, scanline hatching,
 horizon-buffer occlusion) are standard techniques, implemented here and checked by `scripts/selftest.py`.

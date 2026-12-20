@@ -61,6 +61,11 @@ So the rules for plotter output are:
   keep min(y) per x column; a point is visible only above the horizon. See `examples/ridgelines.py`.
 - **Simple cases:** test points against the nearer shape's analytic inside test. A shadow ellipse
   clipped by the sphere's disc is an example.
+- **3D scenes:** put the lines on the surfaces (mesh edges, stripes), chop them into short samples,
+  and keep a sample when a ray from it towards the eye hits nothing (Fogleman's ln). Start the ray a
+  hair (1e-6) along its direction so the sample's own triangle doesn't count. A depth buffer looks
+  cheaper but needs a bias that is wrong somewhere: too small and lines on a surface hide themselves,
+  too large and hidden lines show (see `examples/hidden_lines_3d.py --selftest`).
 - **Don't leave hidden lines to be painted over.** A white fill covers them on screen and in a cairosvg
   preview, but the plotter still draws them.
 
