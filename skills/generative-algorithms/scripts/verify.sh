@@ -79,6 +79,7 @@ JOBS=(
   "droste|droste.py|"
   "schottky|schottky.py|"
   "chaotic_flows|chaotic_flows.py|"
+  "chaotic_maps|chaotic_maps.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -229,6 +230,8 @@ echo "--- Schottky self-test: pairing map, circles to circles, loxodromic genera
 "$PY" "$HERE/examples/schottky.py" --selftest || fail=1
 echo "--- Chaotic flows self-test: Roessler equilibria, Poincare periods at c = 4 and 12.8, unimodal maxima map, Lyapunov spectrum, Thomas equilibria, pitchfork at b = 1, Hopf at 0.329 and 0.1198, cyclic symmetry, exponents sum to -3b, rms speed sqrt(3/2) at b = 0, boundedness, render (examples/chaotic_flows.py --selftest) ---"
 "$PY" "$HERE/examples/chaotic_flows.py" --selftest || fail=1
+echo "--- Chaotic maps self-test: Henon det -0.3, fixed points, inverse, box and correlation dimension, exponents sum ln 0.3, small-a fixed point, standard map area and reversibility, golden-curve fence, diffusion K^2/2, entropy ln(K/2), render (examples/chaotic_maps.py --selftest) ---"
+"$PY" "$HERE/examples/chaotic_maps.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

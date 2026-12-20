@@ -75,6 +75,23 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - Not every random (a, b, c, d) is chaotic: reject parameter sets whose histogram covers too few pixels
   (fixed point / cycle) and retry. Example: `examples/strange_attractor.py --kind clifford|dejong`.
 
+## Henon attractor and Chirikov's standard map (2D chaotic maps)
+- Henon: x' = 1 - a x^2 + y, y' = b x; classical a = 1.4, b = 0.3. det J = -b everywhere, so areas shrink by
+  0.3 per step; it is invertible (x = y'/b, y = x' - 1 + a x^2). Fixed points solve a x^2 + (1 - b) x - 1 = 0
+  with y = b x (0.6314, 0.1894 and -1.1314, -0.3394). Wikipedia gives box-counting dimension 1.261 +- 0.003
+  and correlation dimension 1.21 +- 0.01; we measured 1.240 (10^7 points, boxes 1/16..1/512) and 1.202. The
+  exponents 0.421 and -1.625 sum to ln 0.3 exactly (our measurement). Small a settles on a fixed point.
+- Standard map (Chirikov and Shepelyansky, Scholarpedia): p' = p + K sin x, x' = x + p' (mod 2 pi). Area-
+  preserving and time-reversible. K = 0 is integrable; invariant (KAM) curves fence momentum until the
+  golden-mean curve (rotation number (sqrt5 - 1)/2) breaks at K_g = 0.971635; beyond that orbits wander
+  (momentum range 4.6 at K = 0.9 vs 30.7 at K = 1.2 over 20000 steps, our measurement). For K > 4 the
+  diffusion rate is about K^2/2 (64.2 vs 67.5 at K = 11.62; it oscillates, 0.65x at K = 10, 1.37x at
+  K = 20) and the entropy about ln(K/2) (1.620 vs 1.609 at K = 10).
+- Drawing: Henon as a density of 10^6-10^7 iterates from many parallel starts; the standard map as a phase
+  portrait, one colour per orbit, x and p both wrapped to [0, 2 pi): islands show as nested closed curves,
+  chaos as speckle.
+- Example: `examples/chaotic_maps.py` (`--single standard.png --kind standard --param 0.97`).
+
 ## Roessler and Thomas flows (chaos beyond Lorenz)
 - Roessler: x' = -y - z, y' = x + a y, z' = b + z (x - c); Roessler's values a = b = 0.2, c = 5.7, also
   a = b = 0.1, c = 14 (Brown AM34 notes). Equilibria x = (c +- sqrt(c^2 - 4ab))/2, y = -x/a, z = x/a. One

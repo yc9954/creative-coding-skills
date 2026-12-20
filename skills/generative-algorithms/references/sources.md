@@ -199,6 +199,15 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/H%C3%A9non_map -- classical a = 1.4, b = 0.3, determinant -0.3 (constant area
+  contraction), fixed-point equations, box-counting dimension 1.261 +- 0.003, correlation dimension
+  1.21 +- 0.01, small a converging to a fixed point (formulas partly did not render).
+- https://en.wikipedia.org/wiki/Standard_map -- area-preserving map of the kicked rotator, islands never
+  visited, Chirikov 1969 (equations did not render).
+- https://www.quantware.ups-tlse.fr/dima/myrefs/myp08v2025update4.pdf -- B. Chirikov and D. Shepelyansky,
+  "Chirikov standard map", Scholarpedia 3(3):3550: p' = p + K sin x, x' = x + p', area preservation, time
+  reversibility, golden curve breaking at K_g = 0.971635 with rotation number (sqrt5 - 1)/2, diffusion about
+  K^2/2 and entropy about ln(K/2) for K > 4 (first 100000 characters read; nothing copied).
 - https://www.cfm.brown.edu/people/dobrush/am34/Mathematica/ch3/rossler.html -- Brown APMA 34 notes: the Roessler
   equations, parameters 0.2 / 0.2 / 5.7 and 0.1 / 0.1 / 14, the equilibrium formulas, period one at c = 4 and
   period six at c = 12.8 (Mathematica code not used).

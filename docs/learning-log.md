@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: Henon attractor and Chirikov standard map
+- Added: `skills/generative-algorithms/examples/chaotic_maps.py` (Henon map and its inverse, fixed points, box-counting and correlation dimensions, QR Lyapunov exponents; standard map and its inverse, colour-per-orbit phase portraits, momentum fencing, diffusion and entropy; 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/chaotic_maps.png`.
+- Sources: Wikipedia "Henon map" and "Standard map"; Chirikov and Shepelyansky, "Chirikov standard map" (Scholarpedia 3(3):3550, PDF on the author's site).
+- Checked: 13 self-test checks (det -0.3; fixed points; inverse round trip 6e-16; box dimension 1.240 vs 1.261 +- 0.003; correlation dimension 1.202 vs 1.21 +- 0.01; exponents 0.4209 / -1.6248 summing to ln 0.3 to 1e-9; a = 0.2 settles; standard-map det 1 to 5e-9; 20-step reversal 2.9e-10 (50 steps drift to 4e-4); momentum range 4.56 at K = 0.9 vs 30.67 at K = 1.2; diffusion 64.2 vs 67.5 at K = 11.62; entropy 1.6195 vs ln 5 = 1.6094; render deterministic). The box dimension came out 0.02 low with 10^7 points.
+- Coverage: new row "Henon attractor and Chirikov standard map".
+
 ## 2026-12-20: Roessler and Thomas chaotic flows
 - Added: `skills/generative-algorithms/examples/chaotic_flows.py` (Roessler and Thomas flows with vectorised RK4, Benettin Lyapunov spectra, maxima maps, a period-doubling sweep over c, the Hopf points of Thomas by solving b = -cos(x)/2 with b x = sin x, the b = 0 labyrinth walk, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/chaotic_flows.png`.
 - Sources: Brown APMA 34 Roessler notes; Wikipedia "Roessler attractor" and "Thomas' cyclically symmetric attractor"; "Thomas Attractor" (arXiv 2408.09525).
