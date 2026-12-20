@@ -91,6 +91,18 @@ Read only; no code copied. Our examples use their models with our own parser, sy
 - https://strudel.cc/learn/mini-notation - Strudel's offset text ("controls the starting position"), `?` 50% removal, `|` random choice.
 - https://hackage.haskell.org/package/tidal-core - versions (1.10.2 latest) and the package page; tarball tidal-core-1.10.2 (GPL-3) read locally: tidal-core.cabal dependencies, Sound/Tidal/*.hs (scale signature, iter/rotL).
 
+## Reverb (2026-12-20)
+- https://ccrma.stanford.edu/realsimple/Reverb/Reverb_2up.pdf - Julius O. Smith, reverb slides: T60, per-line gain
+  10^(-3 M T / t60), Householder and Hadamard matrices, lossless prototype, Schroeder allpass and comb (g 0.7),
+  "one echo" difference, 1000/10,000 echoes per second, M >= 0.15 t60 fs, mutually prime delays, JCRev values,
+  Jot's first-order tonal correction.
+- https://ccrma.stanford.edu/~jos/pasp05/Schroeder_Reverberator_called_JCRev.html - JCRev: three allpasses into
+  four combs (written there as g + z^-N), delays about 100 ms / 3^i, a mixing matrix for decorrelated outputs.
+- https://ccrma.stanford.edu/~jos/pasp/Schroeder_Allpass_Sections.html - typical g 0.7, colourless reverb as an
+  idealisation, diffusion of single reflections.
+- https://ccrma.stanford.edu/%7Ejos/pasp/Freeverb.html - Freeverb (public domain, Jezar): eight filtered-feedback
+  combs and four allpasses per channel, stereospread 23 (values only in a figure, not used).
+
 ## Moog ladder filter (2026-12-20)
 - https://dafx.de/paper-archive/2004/P_061.PDF - Antti Huovilainen, "Non-linear digital implementation of the Moog
   ladder filter" (DAFx 2004): four transistor stages, tanh law, forward Euler, stage y(n) = y(n-1) + g (x(n) -

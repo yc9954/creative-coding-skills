@@ -1,6 +1,6 @@
 ---
 name: sound-and-livecoding
-description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "additive synthesis", "Risset bell", "band-limited oscillator", "Gibbs", "Moog ladder", "resonant filter", "subtractive synthesis", "self-oscillation", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
+description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "additive synthesis", "Risset bell", "band-limited oscillator", "Gibbs", "Moog ladder", "resonant filter", "subtractive synthesis", "self-oscillation", "reverb", "Schroeder allpass", "feedback delay network", "FDN", "JCRev", "T60", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
 ---
 
 # Sound and live coding
@@ -140,6 +140,15 @@ degree loop at Fc); tanh in each stage bounds the oscillation and adds odd harmo
 python3 examples/moog_ladder.py --out ladder.png --wav ladder.wav   # 12 checks, cutoff sweep + self-oscillating note
 ```
 
+Artificial reverb (`examples/reverb.py`): Schroeder allpasses (g + z^-N)/(1 + g z^-N) spread echoes without
+colouring the spectrum; feedback combs set the decay but colour it ((1 + g)/(1 - g) peak to trough). An FDN feeds
+N delay lines back through an orthogonal matrix (Householder I - (2/N) 1 1^T needs only a sum per sample); give
+each line g = 10^(-3M/(fs T60)) for a chosen decay, a one-pole loss filter for brighter-dies-sooner, coprime
+delays totalling at least 0.15 T60 fs samples, and different output sign patterns for a stereo pair.
+```bash
+python3 examples/reverb.py --out reverb.png --wav reverb.wav   # 12 checks, dry clicks, FDN, JCRev
+```
+
 ## Gotchas
 - No sound before a user gesture; a page that "works on reload" may just have had a click earlier.
 - Inside Tone callbacks use the `time` argument; `Tone.now()`/`Date.now()` there makes sloppy timing.
@@ -150,6 +159,10 @@ python3 examples/moog_ladder.py --out ladder.png --wav ladder.wav   # 12 checks,
 - Karplus-Strong tuning: the allpass coefficient (1 - d)/(1 + d) gives delay d only as f -> 0 (439.76 Hz, about 1 cent flat, at
   440 Hz with N = 49); solve C for the phase delay at the note itself. Measure pitch by maximising the windowed
   DTFT, not by parabolic autocorrelation, which is biased unless the period is near a half sample.
+- Measuring reverb time per band: a brick-wall FFT band filter rings for seconds and made a 1.8 s FDN read
+  5.7 s in 100-500 Hz; use a smooth (Hann over log frequency) band before fitting the energy decay curve.
+  JCRev's four combs are feedback combs, though a page writes them as g + z^-N; their gains give one shared
+  T60 (2.52 s at 44.1 kHz, our finding).
 - A digital ladder with g = 1 - exp(-2 pi Fc/Fs) and plain unit-delay feedback resonates sharp: 500 Hz ->
   518 Hz, 2 kHz -> 2321 Hz, 5 kHz -> 7653 Hz at 44.1 kHz (our measurement), and needs k above 4 to oscillate.
   Tune with a table, or oversample. The tanh version also pulls a self-oscillation about 3.5% flat.
@@ -248,6 +261,13 @@ without it the render step is reported as SKIPPED. All checks passed:
   rotation table, alternation, polymeter, every/iter, `?` = degradeBy 0.5, time-pure randomness, scales).
   The same 18 patterns in Strudel 1.3.0: 14 identical (Strudel (5,8,6) = Tidal (5,8,2)); Euclid rotation runs the other way in Strudel and the
   random streams differ (recorded in `compare_tidal_strudel.py`). `tidal-vs-strudel.png` inspected.
+- Reverb (step 20, added 2026-12-20), 12 checks: allpass |H| = 1 within 7e-16 and energy 1, taps g then
+  (1 - g^2)(-g)^(k-1); allpass = direct/g - ((1 - g^2)/g) comb (one echo apart); comb peak/trough 5.667;
+  Householder N = 8 orthogonal with entries 0.75/-0.25, lossless FDN keeps its energy to 1e-12; measured T60
+  0.619/1.493/2.501 s for 0.6/1.5/2.5; loss filters give 1.79 s low and 0.65 s at 9-12 kHz (0.65 predicted);
+  echo density 80 -> 1820 -> 43920 per second; coprime delays meet 0.15 t60 fs; JCRev combs share T60 2.52 s,
+  feedforward reading dies by 0.55 s; stereo taps correlate -0.016; WAV round trip. Untested: Freeverb's exact
+  values (only in a figure), modulated delays, listening.
 - Moog ladder (step 19, added 2026-12-20), 12 checks: Levien-style matrix run (2^10 Euler steps per sample)
   matches the analog response times the hold's sinc within 0.012 dB to Fs/8; -12.05 dB at the cutoff with k = 0;
   -24.24 dB per octave; DC gain 1/(1 + k); impulse shrinks at k = 3.9 and grows at 4.1, ringing at 1006 Hz;

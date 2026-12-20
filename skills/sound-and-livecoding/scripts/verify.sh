@@ -192,4 +192,7 @@ python3 "$HERE/../../scripts/check_image.py" "$OUT/additive.png"
 echo "== 19. Moog ladder: linear response, -12 dB cutoff, -24 dB/oct, k = 4 edge, digital tuning table, tanh self-oscillation, drive, filter sweep, WAV round trip"
 python3 "$EX/moog_ladder.py" --out "$OUT/moog_ladder.png"
 python3 "$HERE/../../scripts/check_image.py" "$OUT/moog_ladder.png"
+echo "== 20. reverb: Schroeder allpass and comb, Householder FDN tuned by T60, frequency-dependent decay, echo density, JCRev, stereo, WAV round trip"
+python3 "$EX/reverb.py" --out "$OUT/reverb.png"
+python3 "$HERE/../../scripts/check_image.py" "$OUT/reverb.png"
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi

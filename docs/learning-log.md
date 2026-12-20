@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: Artificial reverb (Schroeder, JCRev, FDN)
+- Added: `skills/sound-and-livecoding/examples/reverb.py` (Schroeder allpass and feedback comb, JCRev from the CCRMA values, an 8-line Householder FDN with per-line T60 gains and one-pole loss filters, energy decay curve fitting, smooth band filters, echo density counting, stereo output taps, a 4-panel picture), verify step 20.
+- Sources: Julius O. Smith's CCRMA reverb slides and his JCRev, Schroeder allpass and Freeverb pages.
+- Checked: 12 checks (allpass flat and energy-preserving; allpass vs comb one echo apart; comb peak/trough 5.667; lossless FDN energy kept to 1e-12; T60 0.619/1.493/2.501 s for 0.6/1.5/2.5; low 1.79 s vs high 0.65 s with loss filters; echo density 80 -> 43920/s; mode-density rule; JCRev combs all 2.52 s, our finding, and a feedforward reading has no tail; stereo correlation -0.016; WAV round trip).
+- Coverage: new row "Artificial reverb".
+
 ## 2026-12-20: Moog ladder filter and subtractive synthesis
 - Added: `skills/sound-and-livecoding/examples/moog_ladder.py` (linear ladder run with Levien's Euler-matrix method, analog response, Huovilainen's digital stages with unit-delay feedback, loop-phase prediction of the resonance, a solved tuning table, tanh stages for bounded self-oscillation and drive, a band-limited saw through a sweeping resonant cutoff, a 4-panel picture), verify step 19.
 - Sources: Huovilainen's DAFx 2004 paper, Levien's "A matrix approach to the Moog ladder filter".
