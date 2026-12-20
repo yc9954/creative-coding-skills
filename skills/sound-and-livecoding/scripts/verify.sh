@@ -177,4 +177,7 @@ python3 "$HERE/../../scripts/check_image.py" "$OUT/oscilloscope_music.png"
 echo "== 14. Shepard tones and the Risset glissando: octave stacks under a raised-cosine envelope, circular scale, glide without clicks, WAV round trip"
 python3 "$EX/shepard_tones.py" --out "$OUT/shepard_tones.png"
 python3 "$HERE/../../scripts/check_image.py" "$OUT/shepard_tones.png"
+echo "== 15. Karplus-Strong plucked strings: pitch fs/(N + S), per-partial decay, pick position and direction, allpass tuning, WAV round trip"
+python3 "$EX/karplus_strong.py" --out "$OUT/karplus_strong.png"
+python3 "$HERE/../../scripts/check_image.py" "$OUT/karplus_strong.png"
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi

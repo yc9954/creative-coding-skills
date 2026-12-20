@@ -91,6 +91,18 @@ Read only; no code copied. Our examples use their models with our own parser, sy
 - https://strudel.cc/learn/mini-notation - Strudel's offset text ("controls the starting position"), `?` 50% removal, `|` random choice.
 - https://hackage.haskell.org/package/tidal-core - versions (1.10.2 latest) and the package page; tarball tidal-core-1.10.2 (GPL-3) read locally: tidal-core.cabal dependencies, Sound/Tidal/*.hs (scale signature, iter/rotL).
 
+## Karplus-Strong (2026-12-20)
+- https://en.wikipedia.org/wiki/Karplus%E2%80%93Strong_string_synthesis - noise-burst excitation, a two-sample
+  average in the feedback loop with gain below 1, delay D = Fs / F0, fractional delay by interpolation, Jaffe and
+  Smith's extensions (1983), the A2 demo with loop gain 0.98.
+- https://crypto.stanford.edu/~blynn/sound/karplusstrong.html - Ben Lynn: y[n] = (y[n-N] + y[n-N-1])/2 after N
+  random samples, pitch fs / (N + 1/2), H(z) = (1 + z^-1)/2 giving e^{-ia} cos a, loss factor rho, stretch weight
+  S, dynamics filter R, allpass C x[n] + x[n-1] - C y[n-1].
+- https://ccrma.stanford.edu/~jos/pasp06/Extended_Karplus_Strong_Algorithm.html - Julius O. Smith III, Extended
+  Karplus-Strong: pick-direction lowpass (1 - p)/(1 - p z^-1), pick-position comb 1 - z^-floor(beta N + 1/2),
+  damping, stiffness and tuning allpass filters, dynamic-level lowpass. Per-partial decay, stretch delay and the
+  solved allpass coefficient are our derivations; no code copied.
+
 ## Shepard tones (2026-12-20)
 - https://en.wikipedia.org/wiki/Shepard_tone - octave-spaced sines, amplitude a raised cosine of the distance in
   semitones from a peak (any smooth curve fading at both ends works, per Shepard), the 12-step Shepard scale

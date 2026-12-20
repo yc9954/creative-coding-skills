@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: Karplus-Strong plucked strings
+- Added: `skills/sound-and-livecoding/examples/karplus_strong.py` (noise-burst plucks with a block-vectorised delay loop, loss and stretch, pick-position comb and pick-direction lowpass on the burst, an allpass-tuned version solved for the exact note, DTFT pitch measurement, an 8-note WAV and a 4-panel picture: envelope, spectrogram, per-partial decay vs prediction, pick-position spectra); a SKILL.md paragraph, a gotcha, step 15 in `scripts/verify.sh` and a sources section; render `gallery/sound-and-livecoding/karplus_strong.png`.
+- Sources: Wikipedia "Karplus-Strong string synthesis", Ben Lynn's Stanford notes, Julius O. Smith III's Extended Karplus-Strong page (CCRMA).
+- Checked: 11 checks (vectorised = sample loop exactly; pitch within 3e-7 for N = 50, 100, 200; S = 0.2 pitch 220.06 Hz; partial decay 0.9956/0.9837/0.9477 vs 0.9955/0.9839/0.9477; S = 0.2 partial 10 at 0.9654 as predicted; energy never grows, falls 429x in 2 s; pick at 1/4 leaves harmonic 4 at 0.088 of its neighbours; p = 0.6 centroid 4879 -> 3356 Hz; tuned 440.000 Hz vs 445.45 untuned; WAV round trip; render deterministic). Parabolic autocorrelation pitch was biased (220.25 vs 220.06 Hz); the textbook allpass coefficient (1 - d)/(1 + d) left 440 Hz at 439.76.
+- Coverage: new row "Karplus-Strong plucked strings".
+
 ## 2026-12-20: Shepard tones and the Risset glissando
 - Added: `skills/sound-and-livecoding/examples/shepard_tones.py` (octave stacks under a raised-cosine envelope, the 12-step Shepard scale, Risset's continuous glissando with phase from the running sum of frequency, a plain scale for comparison, WAV writer and a 4-panel picture: log-frequency spectrograms, the envelope with partials, spectral centre over time); a SKILL.md paragraph, step 14 in `scripts/verify.sh` and a sources section; render `gallery/sound-and-livecoding/shepard_tones.png`.
 - Sources: Wikipedia "Shepard tone".

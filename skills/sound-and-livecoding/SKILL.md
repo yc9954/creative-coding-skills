@@ -1,6 +1,6 @@
 ---
 name: sound-and-livecoding
-description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
+description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
 ---
 
 # Sound and live coding
@@ -93,6 +93,15 @@ pitch seems to rise forever. Integrate frequency into phase (cumsum) for the gli
 python3 examples/shepard_tones.py --out shepard.png --wav shepard.wav   # 10 checks, scale + 12 s glissando
 ```
 
+Karplus-Strong plucked strings (`examples/karplus_strong.py`): a noise burst of N samples circulating
+through y[n] = rho ((1 - S) y[n-N] + S y[n-N-1]); pitch fs / (N + S), every partial loses rho |(1 - S) + S e^-iw|
+per period so high ones die first. Tune with a first-order allpass, colour the pluck with a pick-position
+comb and a pick-direction lowpass on the burst. Rendered offline, so any pitch works (Web Audio needs an
+AudioWorklet above ~344 Hz).
+```bash
+python3 examples/karplus_strong.py --out ks.png --wav pluck.wav   # 11 checks, tuned 8-note melody
+```
+
 ## Gotchas
 - No sound before a user gesture; a page that "works on reload" may just have had a click earlier.
 - Inside Tone callbacks use the `time` argument; `Tone.now()`/`Date.now()` there makes sloppy timing.
@@ -100,6 +109,9 @@ python3 examples/shepard_tones.py --out shepard.png --wav shepard.wav   # 10 che
 - With p5.sound (p5 2.x) call `Tone.setContext(getAudioContext())` before creating Tone nodes.
 - `exponentialRampToValueAtTime` cannot reach 0; ramp to 0.001 or use `setTargetAtTime`.
 - A DelayNode in a feedback loop is at least 128 frames - no Karplus-Strong above ~344 Hz without an AudioWorklet.
+- Karplus-Strong tuning: the allpass coefficient (1 - d)/(1 + d) gives delay d only as f -> 0 (439.76 Hz, about 1 cent flat, at
+  440 Hz with N = 49); solve C for the phase delay at the note itself. Measure pitch by maximising the windowed
+  DTFT, not by parabolic autocorrelation, which is biased unless the period is near a half sample.
 - Compressor/limiter nodes delay audio (8.7 ms measured here) - keep them out of tight AV sync paths.
 - Strudel: in `@strudel/web` strings are plain JS (use `m("...")` for methods); in Node call `miniAllStrings()`;
   samples load from the network; `.scale()` needs `@strudel/tonal`.
@@ -185,6 +197,12 @@ without it the render step is reported as SKIPPED. All checks passed:
   rotation table, alternation, polymeter, every/iter, `?` = degradeBy 0.5, time-pure randomness, scales).
   The same 18 patterns in Strudel 1.3.0: 14 identical (Strudel (5,8,6) = Tidal (5,8,2)); Euclid rotation runs the other way in Strudel and the
   random streams differ (recorded in `compare_tidal_strudel.py`). `tidal-vs-strudel.png` inspected.
+- Karplus-Strong (step 15, added 2026-12-20), 11 checks: block-vectorised loop equals the per-sample
+  recurrence exactly; pitch fs/(N + 1/2) for N = 50, 100, 200 within 3e-7; stretch S = 0.2 gives fs/(N + 0.2);
+  partials 1, 5, 10 lose 0.9956, 0.9837, 0.9477 per period vs rho cos(pi f / fs) 0.9955, 0.9839, 0.9477; with
+  S = 0.2 the 10th lasts longer (0.9654 = prediction); energy per period never grows; a pick at 1/4 cuts
+  harmonic 4 to 0.088 of its neighbours; p = 0.6 drops the centroid 4879 -> 3356 Hz; the solved allpass hits
+  440.000 Hz (445.45 untuned); 16-bit WAV round trip. Untested: listening quality, the AudioWorklet version.
 - Shepard tones (step 14, added 2026-12-20), 10 checks: 8 partials exactly an octave apart; step 12 is
   sample-identical to step 0; partial amplitudes fitted back out of the signal match the raised cosine to
   3e-15; the spectral centre wobbles 0.03 octave over 24 Shepard steps while a plain 5-harmonic tone
