@@ -91,6 +91,17 @@ Read only; no code copied. Our examples use their models with our own parser, sy
 - https://strudel.cc/learn/mini-notation - Strudel's offset text ("controls the starting position"), `?` 50% removal, `|` random choice.
 - https://hackage.haskell.org/package/tidal-core - versions (1.10.2 latest) and the package page; tarball tidal-core-1.10.2 (GPL-3) read locally: tidal-core.cabal dependencies, Sound/Tidal/*.hs (scale signature, iter/rotL).
 
+## Additive synthesis (2026-12-20)
+- https://en.wikipedia.org/wiki/Additive_synthesis - sum of sines, harmonic and inharmonic partials, slow
+  envelopes, inverse-FFT synthesis of bin-centred partials, McAulay-Quatieri and sinusoidal modelling, history.
+- https://ccrma.stanford.edu/guides/planetccrma/Additive_Synthesis_on.html - Risset bell ratios and amplitudes
+  (11 partials, shorter durations on higher partials); square, sawtooth and triangle harmonic lists (the
+  triangle's 7th, 0.20408, should be 0.020408). Examples there are Scheme for Snd; nothing copied.
+- https://msp.ucsd.edu/techniques/latest/book-html/node71.html - Miller Puckette: the bell as 11 partials with
+  frequency f p + d, quartic attack-decay envelopes and per-partial durations (values only in figures).
+- https://caml.music.mcgill.ca/~gary/307/week8/node3.html - Gary Scavone: Risset at Bell Labs (Risset and
+  Mathews 1969), Grey's line-segment envelopes, STFT analysis, limits of additive synthesis.
+
 ## Granular synthesis (2026-12-20)
 - https://en.wikipedia.org/wiki/Granular_synthesis - grains about 1 to 100 ms; density, pitch, envelope, overlap,
   spatial position; time stretching; Gabor 1947, Xenakis (Analogique A-B, 1959), Roads on a computer 1974, Truax

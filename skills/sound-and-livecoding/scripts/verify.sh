@@ -186,4 +186,7 @@ python3 "$HERE/../../scripts/check_image.py" "$OUT/fm_synthesis.png"
 echo "== 17. granular synthesis: grain bandwidth vs duration and envelope, quasi-sync AM, overlap-add, time stretch and pitch shift, clouds, WAV round trip"
 python3 "$EX/granular.py" --out "$OUT/granular.png"
 python3 "$HERE/../../scripts/check_image.py" "$OUT/granular.png"
+echo "== 18. additive synthesis: Fourier series convergence, Gibbs, aliasing vs band-limited, phases, IFFT synthesis, Risset bell beats and decay, WAV round trip"
+python3 "$EX/additive.py" --out "$OUT/additive.png"
+python3 "$HERE/../../scripts/check_image.py" "$OUT/additive.png"
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi

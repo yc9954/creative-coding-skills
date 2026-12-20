@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: Additive synthesis
+- Added: `skills/sound-and-livecoding/examples/additive.py` (oscillator bank, band-limited square/saw/triangle from their Fourier series, Gibbs constant from Si(pi), aliasing of naive waves, phase vs crest factor, inverse-FFT synthesis, Risset's bell from the CCRMA ratios and amplitudes, beat and centroid measurement, spectral-peak analysis back to partials, a 4-panel picture), verify step 18.
+- Sources: Wikipedia "Additive synthesis", the CCRMA Planet CCRMA additive synthesis guide, Miller Puckette's book section on the bell, Gary Scavone's McGill course notes.
+- Checked: 11 checks (series error N^-0.49/0.50/1.50; square peak 1.1790 vs 1.178980; naive saw 9.33% off-grid vs 1.8e-12; CCRMA triangle 7th harmonic printed 10x too large and without signs; crest 1.96 vs 2.19 with equal spectra; IFFT = bank to 1.6e-13; bell beats 1.49 Hz vs 1.50; centroid 669 -> 317 Hz; 11 partials recovered; WAV round trip).
+- Coverage: new row "Additive synthesis".
+
 ## 2026-12-20: Granular synthesis
 - Added: `skills/sound-and-livecoding/examples/granular.py` (Hann, trapezoid and rectangular grains, quasi-synchronous trains, Poisson grain clouds with a density curve, overlap-add granulation with spray for time stretch and pitch shift, a 4-panel picture: grain spectra by duration, a cloud thickening from 50 to 1850 grains/s, a phrase and its x3 stretch, quasi-sync spectra), verify step 17.
 - Sources: Wikipedia "Granular synthesis", Barry Truax's "Granular Synthesis" page (SFU).

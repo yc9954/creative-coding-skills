@@ -1,6 +1,6 @@
 ---
 name: sound-and-livecoding
-description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
+description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "additive synthesis", "Risset bell", "band-limited oscillator", "Gibbs", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
 ---
 
 # Sound and live coding
@@ -121,6 +121,16 @@ read positions a little ("spray") or the result comes out of tune.
 python3 examples/granular.py --out granular.png --wav cloud.wav   # 12 checks, 6 s cloud + x3 stretched phrase
 ```
 
+Additive synthesis (`examples/additive.py`): sum sine partials, each with its own frequency, amplitude and
+envelope. Square, sawtooth and triangle come from their Fourier series with every harmonic below Nyquist, so
+nothing aliases (a naive 1760 Hz saw at 22.05 kHz puts 9% of its power off the harmonic grid). Phases change
+the wave's shape and peak, not its spectrum. Risset's bell: 11 inharmonic partials (ratios from the CCRMA
+guide), higher ones shorter, and the close pairs .56/.563 and .92/.923 beat at 0.003 f. Bin-centred partials
+can come from one inverse FFT.
+```bash
+python3 examples/additive.py --out additive.png --wav bell.wav   # 11 checks, 3 waves + 3 bells
+```
+
 ## Gotchas
 - No sound before a user gesture; a page that "works on reload" may just have had a click earlier.
 - Inside Tone callbacks use the `time` argument; `Tone.now()`/`Date.now()` there makes sloppy timing.
@@ -131,6 +141,9 @@ python3 examples/granular.py --out granular.png --wav cloud.wav   # 12 checks, 6
 - Karplus-Strong tuning: the allpass coefficient (1 - d)/(1 + d) gives delay d only as f -> 0 (439.76 Hz, about 1 cent flat, at
   440 Hz with N = 49); solve C for the phase delay at the note itself. Measure pitch by maximising the windowed
   DTFT, not by parabolic autocorrelation, which is biased unless the period is near a half sample.
+- Additive tables found online need checking: the CCRMA guide's triangle list gives 0.20408 for harmonic 7
+  (1/49 is 0.020408) and leaves out the alternating signs a triangle needs (all-positive odd harmonics miss
+  by 0.33). A square's partial sum always overshoots 8.95% of the jump (Gibbs); taper with Lanczos sigma.
 - Granular time stretch with grains on a fixed grid and no random offset puts a pure tone on lines at
   f/stretch + m fs/hop (our derivation): 440 Hz stretched x4 with 551-sample hops comes out at 430.15 Hz. Add a
   random read offset of a few periods (spray) per grain, or align grain phases, before trusting the pitch.
@@ -223,6 +236,13 @@ without it the render step is reported as SKIPPED. All checks passed:
   rotation table, alternation, polymeter, every/iter, `?` = degradeBy 0.5, time-pure randomness, scales).
   The same 18 patterns in Strudel 1.3.0: 14 identical (Strudel (5,8,6) = Tidal (5,8,2)); Euclid rotation runs the other way in Strudel and the
   random streams differ (recorded in `compare_tidal_strudel.py`). `tidal-vs-strudel.png` inspected.
+- Additive synthesis (step 18, added 2026-12-20), 11 checks: RMS error of the Fourier series falls as
+  N^-0.49 (saw), N^-0.50 (square), N^-1.50 (triangle); square peak 1.1790 at 1000 odd harmonics vs (2/pi) Si(pi)
+  1.178980; naive 1760 Hz saw 9.33% off-grid power vs 1.8e-12 additive; CCRMA triangle table typo and sign
+  check; random phases keep the 12 magnitudes but move the crest factor 1.96 -> 2.19; a 4096-point IFFT equals
+  the oscillator bank (1.6e-13); bell pairs beat at 1.49 Hz (1.50 predicted); centroid 669 -> 317 Hz; spectral
+  peaks recover all 11 ratios; WAV round trip. Untested: listening, the bell's original durations and detunes
+  (only in figures), McAulay-Quatieri tracking of a real recording.
 - Granular synthesis (step 17, added 2026-12-20), 12 checks: Hann grain -3 dB width x duration 1.441, 1.441,
   1.438, 1.438 for 5 to 40 ms; power outside +-300 Hz grows Hann < 5 ms ramps < 1 ms ramps < rectangle; grains at
   50/s give lines on 50 Hz multiples (0.15 Hz); Hann grains at 50% overlap sum to 1 (4e-16); the naive x4 stretch
