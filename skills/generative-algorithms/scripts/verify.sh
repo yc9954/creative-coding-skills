@@ -81,6 +81,7 @@ JOBS=(
   "chaotic_flows|chaotic_flows.py|"
   "chaotic_maps|chaotic_maps.py|"
   "ikeda|ikeda.py|"
+  "aizawa_halvorsen|aizawa_halvorsen.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -235,6 +236,8 @@ echo "--- Chaotic maps self-test: Henon det -0.3, fixed points, inverse, box and
 "$PY" "$HERE/examples/chaotic_maps.py" --selftest || fail=1
 echo "--- Ikeda map self-test: complex = real form, det J = u_x u_y, u = 0.9 exponents, period doubling, phi = 0.6 vs 6, flip points vs the paper's table, the missing 4 -> 8 doubling, Feigenbaum ratios, Lyapunov plane, bounded disc, render (examples/ikeda.py --selftest) ---"
 "$PY" "$HERE/examples/ikeda.py" --selftest || fail=1
+echo "--- Halvorsen and Aizawa self-test: cyclic symmetry, invariant line, exponents sum -3a, a = 1.3 start, Aizawa polar form, invariant z axis, f breaks rotation, chaos vs torus, mean divergence, circulant flow equilibria, render (examples/aizawa_halvorsen.py --selftest) ---"
+"$PY" "$HERE/examples/aizawa_halvorsen.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

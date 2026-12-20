@@ -199,6 +199,15 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://mathworld.wolfram.com/HalvorsenSystem.html -- Halvorsen equations, cyclic symmetry, invariant line
+  x = y = z with u' = -(a + 8) u - u^2, divergence -3a, a = 1.3 from (-6.4, 0, 0), Sprott's "Elegant Chaos" (nothing copied).
+- https://mathworld.wolfram.com/LangfordSystem.html -- Langford / Aizawa equations, b .7 c .6 d 3.5 e .25 f .1,
+  torus at a = 0.8, chaos at 0.95, start (0.1, 0, 0), r' = (z - b) r and theta' = d, invariant z axis (nothing copied).
+- https://arxiv.org/pdf/2603.15155 -- F. Martinuzzi and H. Kantz, reservoir computers storing several attractors:
+  Aizawa parameters (a = 0.95 ...), Halvorsen a = 1.4, b = 4, lambda_max about 0.696 as a rough proxy.
+- https://sprott.physics.wisc.edu/pubs/paper542.pdf -- K. Rajagopal, F. Nazarimehr, S. Jafari, J. C. Sprott,
+  "Multistability in a 3D circulant chaotic flow", IJBC 35(14) 2540004 (2025): equations, a = -1/18, b = c = -1,
+  Table 1 equilibria and eigenvalues (nothing copied).
 - https://en.wikipedia.org/wiki/Ikeda_map -- Kensuke Ikeda 1979, light in a nonlinear optical resonator; real form
   from the page's MATLAB code (t = 0.4 - 6/(1 + x^2 + y^2), u = 0.9); equations did not render (nothing copied).
 - https://arxiv.org/html/2408.11254v1 -- D. F. M. Oliveira, "Mapping Chaos: Bifurcation Patterns and Shrimp

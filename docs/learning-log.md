@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: Halvorsen and Aizawa (Langford) flows
+- Added: `skills/generative-algorithms/examples/aizawa_halvorsen.py` (Halvorsen, Aizawa and a circulant flow with Jacobians, RK4 tangent-space Lyapunov spectra with QR, vectorised RK4 point clouds, density renders down the symmetry axis and from the side and top, a 4-panel picture), selftest in verify.
+- Sources: MathWorld "Halvorsen System" and "Langford System", Martinuzzi and Kantz arXiv 2603.15155, Rajagopal, Nazarimehr, Jafari and Sprott (IJBC 2025).
+- Checked: 11 checks (cyclic symmetry exact; invariant line and equilibria; Halvorsen exponents 0.685 / -0.008 / -4.877 summing to -3a, near the paper's rough 0.696; a = 1.3 chaotic; Aizawa polar form; invariant z axis settling at 1.943; f term breaks rotation; chaos at 0.95, torus at 0.8; exponent sum = mean divergence -0.2366; circulant equilibrium and eigenvalues to 5e-4; render).
+- Coverage: new row "Halvorsen and Aizawa (Langford) flows".
+
 ## 2026-12-20: Ikeda map
 - Added: `skills/generative-algorithms/examples/ikeda.py` (complex and real forms, analytic Jacobian, QR Lyapunov exponents, attractor density, a parallel bifurcation sweep, a vectorised Lyapunov plane over (u_x, u_y), Newton continuation of periodic orbits with flip-point bisection, a 4-panel picture), selftest in verify.
 - Sources: Wikipedia "Ikeda map", D. F. M. Oliveira's arXiv 2408.11254 (CC BY 4.0).

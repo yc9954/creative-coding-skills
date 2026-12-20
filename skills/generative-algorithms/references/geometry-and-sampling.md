@@ -106,6 +106,21 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
   in parallel; a (u_x, u_y) plane coloured by the largest exponent shows shrimp-shaped periodic windows.
 - Example: `examples/ikeda.py` (`--single ikeda.png --u 0.9`).
 
+## Halvorsen and Aizawa (Langford) flows
+- Halvorsen (MathWorld, Sprott's "Elegant Chaos"): x' = -a x - 4 y - 4 z - y^2 and its two cyclic shifts.
+  Cyclic symmetry makes a three-armed attractor; the line x = y = z is invariant with u' = -(a + 8) u - u^2
+  (equilibria 0 and -(a + 8)); divergence -3a. At a = 1.4 we measured exponents 0.685, -0.008, -4.877
+  (arXiv 2603.15155 gives about 0.696 as a rough proxy), Kaplan-Yorke 2.139; a = 1.3 from (-6.4, 0, 0) works too.
+- Aizawa / Langford (MathWorld "Langford System"; Langford 1984, torus bifurcations): x' = (z - b) x - d y,
+  y' = d x + (z - b) y, z' = c + a z - z^3/3 - (x^2 + y^2)(1 + e z) + f z x^3 with b .7 c .6 d 3.5 e .25 f .1.
+  In polar form r' = (z - b) r, theta' = d; the z axis is invariant (z settles at 1.943 there). a = 0.8 is a
+  torus (two zero exponents), a = 0.95 chaotic (0.091, 0.005, -0.332, our measurement). The f term breaks
+  rotation symmetry; with f = 0 a rotated start gives a rotated orbit.
+- Circulant flows (Rajagopal, Nazarimehr, Jafari, Sprott 2025): x' = a x + b (y + z) y z + c y z cycled, a = -1/18,
+  b = c = -1; the origin is stable (-1/18 x3), equilibrium (0.21307, 0.21307, -1.16540) has eigenvalues -0.3594
+  and 0.0964 +- 0.3785 i, and its cyclic images are equilibria too.
+- Example: `examples/aizawa_halvorsen.py` (`--single aizawa.png --kind aizawa`).
+
 ## Roessler and Thomas flows (chaos beyond Lorenz)
 - Roessler: x' = -y - z, y' = x + a y, z' = b + z (x - c); Roessler's values a = b = 0.2, c = 5.7, also
   a = b = 0.1, c = 14 (Brown AM34 notes). Equilibria x = (c +- sqrt(c^2 - 4ab))/2, y = -x/a, z = x/a. One
