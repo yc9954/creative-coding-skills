@@ -204,4 +204,7 @@ python3 "$HERE/../../scripts/check_image.py" "$OUT/modal.png"
 echo "== 23. phase vocoder: STFT round trip, instantaneous frequency, stretch keeps pitch, phase locking, transient smearing, chirp timing, pitch shift, peak picking, WAV round trip"
 python3 "$EX/phase_vocoder.py" --out "$OUT/phase_vocoder.png"
 python3 "$HERE/../../scripts/check_image.py" "$OUT/phase_vocoder.png"
+echo "== 24. state-variable filter: Chamberlin denominator and stability limit, frequency drift, trapezoidal = bilinear SVF, notch/allpass/bandpass, Butterworth Q, cutoff sweep, WAV round trip"
+python3 "$EX/svf.py" --out "$OUT/svf.png"
+python3 "$HERE/../../scripts/check_image.py" "$OUT/svf.png"
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi

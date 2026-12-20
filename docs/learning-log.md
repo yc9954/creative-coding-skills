@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: State-variable filter (Chamberlin and trapezoidal)
+- Added: `skills/sound-and-livecoding/examples/svf.py` (Chamberlin SVF, the Lazzarini-Timoney trapezoidal SVF, analog reference with bilinear warping, pole-based stability limit, notch/allpass/bandpass mixes, per-sample cutoff sweeps, a 4-panel picture), verify step 24.
+- Sources: Lazzarini and Timoney's arXiv 2111.05592, Julius O. Smith's CCRMA SVF tutorial page.
+- Checked: 10 checks (Chamberlin denominator; stability limit sqrt(q^2 + 4) - q from the poles, while the printed bound as we read it is negative at Q 0.7; drift +0.06% -> +2.00%; trapezoidal = bilinear SVF to 1e-13; exact peaks; notch/allpass/bp; Butterworth needs Q = 1/sqrt 2 with the paper's D; sweep stability; WAV; render).
+- Coverage: new row "State-variable filter".
+
 ## 2026-12-20: Phase vocoder
 - Added: `skills/sound-and-livecoding/examples/phase_vocoder.py` (Hann STFT at 75% overlap, instantaneous-frequency phase propagation, centred frame alignment, Laroche-Dolson peak regions and identity phase locking, pitch shift by stretch plus resampling, a test phrase with a chirp, notes and clicks, a 4-panel picture), verify step 23.
 - Sources: Wikipedia "Phase vocoder", Laroche and Dolson's 1999 peak-based pitch-shifting paper, Prusa and Holighaus's "Phase Vocoder Done Right".

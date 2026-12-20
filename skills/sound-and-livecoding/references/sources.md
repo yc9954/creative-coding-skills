@@ -91,6 +91,14 @@ Read only; no code copied. Our examples use their models with our own parser, sy
 - https://strudel.cc/learn/mini-notation - Strudel's offset text ("controls the starting position"), `?` 50% removal, `|` random choice.
 - https://hackage.haskell.org/package/tidal-core - versions (1.10.2 latest) and the package page; tarball tidal-core-1.10.2 (GPL-3) read locally: tidal-core.cabal dependencies, Sound/Tidal/*.hs (scale signature, iter/rotL).
 
+## State-variable filter (2026-12-20)
+- https://arxiv.org/pdf/2111.05592.pdf - V. Lazzarini and J. Timoney, "Improving the Chamberlin Digital State
+  Variable Filter": analog hp/bp/lp transfer functions, Chamberlin denominator with K = 2 sin(pi f/fs), a stability
+  bound attributed to Dattorro, drift above fs/4, integrators (1 + z^-1)/(1 - z^-1) with K = tan(pi f/fs), the
+  corrected hp equation, notch, allpass and bp/Q outputs, the Butterworth remark.
+- https://ccrma.stanford.edu/~jos/svf - J. O. Smith, "Digital State-Variable Filters" (landing page and contents):
+  trapezoidal SVF credited to Simper, stable and exactly tuned at all corners; Chamberlin as the historical form.
+
 ## Phase vocoder (2026-12-20)
 - https://en.wikipedia.org/wiki/Phase_vocoder - STFT analysis and resynthesis, time-scale modification by moving
   frames, horizontal vs vertical phase coherence, Flanagan and Golden 1966, Griffin and Lim 1984, Laroche and

@@ -1,6 +1,6 @@
 ---
 name: sound-and-livecoding
-description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "additive synthesis", "Risset bell", "band-limited oscillator", "Gibbs", "Moog ladder", "resonant filter", "subtractive synthesis", "self-oscillation", "reverb", "Schroeder allpass", "feedback delay network", "FDN", "JCRev", "T60", "vocoder", "channel vocoder", "robot voice", "modal synthesis", "struck bar", "drum modes", "xylophone", "phase vocoder", "time stretch", "pitch shift", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
+description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "additive synthesis", "Risset bell", "band-limited oscillator", "Gibbs", "Moog ladder", "resonant filter", "subtractive synthesis", "self-oscillation", "reverb", "Schroeder allpass", "feedback delay network", "FDN", "JCRev", "T60", "vocoder", "channel vocoder", "robot voice", "modal synthesis", "struck bar", "drum modes", "xylophone", "phase vocoder", "time stretch", "pitch shift", "state-variable filter", "SVF", "Chamberlin filter", "resonant bandpass sweep", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
 ---
 
 # Sound and live coding
@@ -175,6 +175,15 @@ locking, Laroche-Dolson) to keep partials clean. Pitch shift = stretch by r, the
 python3 examples/phase_vocoder.py --out pv.png --wav stretched.wav   # 10 checks, x2 stretch and +4 semitones
 ```
 
+State-variable filter (`examples/svf.py`): two integrators in a loop give lowpass, bandpass and highpass at once;
+hp + lp is a notch, hp + lp + bp/Q an allpass. Chamberlin's form (lp += K bp; hp = x - lp - bp/Q; bp += K hp,
+K = 2 sin(pi f/fs)) is cheap but drifts sharp up high and goes unstable once K >= sqrt(1/Q^2 + 4) - 1/Q. The
+trapezoidal form (K = tan(pi f/fs), hp = (x - (1/Q + K) s_bp - s_lp) / (1 + K/Q + K^2)) is the bilinear transform
+of the analog SVF: exact peaks, stable at any cutoff, safe to sweep every sample.
+```bash
+python3 examples/svf.py --out svf.png --wav svf.wav   # 10 checks, bandpass noise sweep + lowpass wah
+```
+
 ## Gotchas
 - No sound before a user gesture; a page that "works on reload" may just have had a click earlier.
 - Inside Tone callbacks use the `time` argument; `Tone.now()`/`Date.now()` there makes sloppy timing.
@@ -185,6 +194,9 @@ python3 examples/phase_vocoder.py --out pv.png --wav stretched.wav   # 10 checks
 - Karplus-Strong tuning: the allpass coefficient (1 - d)/(1 + d) gives delay d only as f -> 0 (439.76 Hz, about 1 cent flat, at
   440 Hz with N = 49); solve C for the phase delay at the note itself. Measure pitch by maximising the windowed
   DTFT, not by parabolic autocorrelation, which is biased unless the period is near a half sample.
+- SVF numbers in print need checking: the Chamberlin stability bound as we read it in the Lazzarini-Timoney paper
+  is negative at Q = 0.7, while the poles say K < sqrt(1/Q^2 + 4) - 1/Q (1.029 there); and with
+  D = s^2 + (K/Q) s + K^2 a Butterworth needs Q = 1/sqrt(2), not sqrt(2) (+3 dB at the corner).
 - Phase vocoder timing: centre analysis frame k on input sample k a_a and synthesis frame k on output sample
   k a_s (pad and trim by N/2). Padding the input by a whole frame shifted a stretched chirp 13 Hz flat at x2
   (our measurement). Clicks still smear (0.4 ms -> 23.5 ms at x2); onset handling is a separate fix.
@@ -296,6 +308,12 @@ without it the render step is reported as SKIPPED. All checks passed:
   rotation table, alternation, polymeter, every/iter, `?` = degradeBy 0.5, time-pure randomness, scales).
   The same 18 patterns in Strudel 1.3.0: 14 identical (Strudel (5,8,6) = Tidal (5,8,2)); Euclid rotation runs the other way in Strudel and the
   random streams differ (recorded in `compare_tidal_strudel.py`). `tidal-vs-strudel.png` inspected.
+- State-variable filter (step 24, added 2026-12-20), 10 checks: Chamberlin outputs obey the printed denominator
+  (1e-16); stability limit from the poles 1.029236 / 1.561553 / 1.902498 for Q 0.7 / 2 / 10 = sqrt(q^2 + 4) - q;
+  Chamberlin peaks +0.06% at 500 Hz to +2.00% at 13 kHz (Q 30); trapezoidal = bilinear analog SVF to 1e-13,
+  peaks exact to 18 kHz, stable at 21 kHz with Q 50; notch 0.0003, allpass |H| = 1, bp/Q unity; Butterworth Q;
+  a 200 Hz-20 kHz sweep blows up Chamberlin past 15.2 kHz, not the trapezoidal form; WAV round trip.
+  Untested: listening, nonlinear (saturating) SVFs, Simper's own paper.
 - Phase vocoder (step 23, added 2026-12-20), 10 checks: STFT round trip 1e-15 and x1 stretch 2e-11;
   instantaneous frequency 441.300000 Hz from a 441.43 Hz bin; x0.5 / 1.5 / 2 stretches keep 441.30 Hz with 0.05%
   level ripple; a 5-partial tone x1.5 has spectral error 0.037 classical vs about 1e-4 phase-locked; clicks smear
