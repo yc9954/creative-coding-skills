@@ -1,6 +1,6 @@
 ---
 name: sound-and-livecoding
-description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
+description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
 ---
 
 # Sound and live coding
@@ -111,6 +111,16 @@ riding the amplitude envelope (brighter when louder); feedback FM turns a sine t
 python3 examples/fm_synthesis.py --out fm.png --wav fm.wav   # 10 checks, brass/woodwind/bassoon/clarinet notes
 ```
 
+Granular synthesis (`examples/granular.py`): sound from short enveloped grains, typically 10 to 30 ms at hundreds
+to thousands per second. Shorter grains and steeper envelopes spread wider in frequency; equal grains at a steady
+rate (quasi-synchronous) give amplitude modulation, grains at random times (asynchronous) give clouds whose level
+grows with the square root of density. Granulating a recording stretches time without changing pitch (read
+position advances slower than output) or shifts pitch at the same length (read each grain faster); scatter the
+read positions a little ("spray") or the result comes out of tune.
+```bash
+python3 examples/granular.py --out granular.png --wav cloud.wav   # 12 checks, 6 s cloud + x3 stretched phrase
+```
+
 ## Gotchas
 - No sound before a user gesture; a page that "works on reload" may just have had a click earlier.
 - Inside Tone callbacks use the `time` argument; `Tone.now()`/`Date.now()` there makes sloppy timing.
@@ -121,6 +131,9 @@ python3 examples/fm_synthesis.py --out fm.png --wav fm.wav   # 10 checks, brass/
 - Karplus-Strong tuning: the allpass coefficient (1 - d)/(1 + d) gives delay d only as f -> 0 (439.76 Hz, about 1 cent flat, at
   440 Hz with N = 49); solve C for the phase delay at the note itself. Measure pitch by maximising the windowed
   DTFT, not by parabolic autocorrelation, which is biased unless the period is near a half sample.
+- Granular time stretch with grains on a fixed grid and no random offset puts a pure tone on lines at
+  f/stretch + m fs/hop (our derivation): 440 Hz stretched x4 with 551-sample hops comes out at 430.15 Hz. Add a
+  random read offset of a few periods (spray) per grain, or align grain phases, before trusting the pitch.
 - FM vs PM: driving an oscillator's frequency input integrates the modulator, so a cosine at deviation D is phase
   modulation with index D / fm. Sum the instantaneous frequency at half-sample midpoints, or a plain cumsum is
   off by up to 2 pi D / (2 fs) rad (0.085 at 300 Hz deviation). One-sample feedback FM stays periodic up to
@@ -210,6 +223,12 @@ without it the render step is reported as SKIPPED. All checks passed:
   rotation table, alternation, polymeter, every/iter, `?` = degradeBy 0.5, time-pure randomness, scales).
   The same 18 patterns in Strudel 1.3.0: 14 identical (Strudel (5,8,6) = Tidal (5,8,2)); Euclid rotation runs the other way in Strudel and the
   random streams differ (recorded in `compare_tidal_strudel.py`). `tidal-vs-strudel.png` inspected.
+- Granular synthesis (step 17, added 2026-12-20), 12 checks: Hann grain -3 dB width x duration 1.441, 1.441,
+  1.438, 1.438 for 5 to 40 ms; power outside +-300 Hz grows Hann < 5 ms ramps < 1 ms ramps < rectangle; grains at
+  50/s give lines on 50 Hz multiples (0.15 Hz); Hann grains at 50% overlap sum to 1 (4e-16); the naive x4 stretch
+  lands on 430.14 Hz as derived; with spray x4 stretch centres at 439.64 Hz and x1.5 shift at 661.85 Hz; held notes
+  and 3rd harmonics survive a x3 stretch (0.24%); Poisson onsets and RMS x2.03/x2.01 per x4 density; reversed grain
+  has the same magnitude spectrum; WAV round trip. Untested: listening, real recordings, multichannel spatial grains.
 - FM synthesis (step 16, added 2026-12-20), 10 checks: Bessel's integral matches the CCRMA table (J0..J2 at
   index 1, 2, 3) to 3e-4; least-squares sideband amplitudes equal J_n(I) with J_-n = (-1)^n J_n (error 1e-11);
   fc +- fm (I + 1) holds at least 99.00% of the power for I = 1..10; ratio 1 and 0.25 land on 400 Hz and 100 Hz

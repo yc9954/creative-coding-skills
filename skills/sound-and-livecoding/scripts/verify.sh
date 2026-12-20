@@ -183,4 +183,7 @@ python3 "$HERE/../../scripts/check_image.py" "$OUT/karplus_strong.png"
 echo "== 16. FM synthesis: Bessel sideband amplitudes, Carson bandwidth, ratios, fold-over, FM = PM, feedback FM, brass envelope, WAV round trip"
 python3 "$EX/fm_synthesis.py" --out "$OUT/fm_synthesis.png"
 python3 "$HERE/../../scripts/check_image.py" "$OUT/fm_synthesis.png"
+echo "== 17. granular synthesis: grain bandwidth vs duration and envelope, quasi-sync AM, overlap-add, time stretch and pitch shift, clouds, WAV round trip"
+python3 "$EX/granular.py" --out "$OUT/granular.png"
+python3 "$HERE/../../scripts/check_image.py" "$OUT/granular.png"
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi

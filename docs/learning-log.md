@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: Granular synthesis
+- Added: `skills/sound-and-livecoding/examples/granular.py` (Hann, trapezoid and rectangular grains, quasi-synchronous trains, Poisson grain clouds with a density curve, overlap-add granulation with spray for time stretch and pitch shift, a 4-panel picture: grain spectra by duration, a cloud thickening from 50 to 1850 grains/s, a phrase and its x3 stretch, quasi-sync spectra), verify step 17.
+- Sources: Wikipedia "Granular synthesis", Barry Truax's "Granular Synthesis" page (SFU).
+- Checked: 12 checks (Hann -3 dB width x duration 1.44 for 5 to 40 ms; envelope steepness orders the spread; 50/s grains give lines on 50 Hz multiples; 50% overlap sums to 1; a naive grid stretch of 440 Hz x4 lands on 430.14 Hz, matching our derivation f/s + m fs/hop; with spray 439.64 Hz and the x1.5 shift 661.85 Hz; held notes and harmonics move 0.24% at most under x3; clouds are Poisson and RMS doubles per x4 density; reversed grain keeps its spectrum; WAV round trip).
+- Coverage: new row "Granular synthesis".
+
 ## 2026-12-20: FM synthesis (Chowning)
 - Added: `skills/sound-and-livecoding/examples/fm_synthesis.py` (two-operator FM, Bessel functions from Bessel's integral with no scipy, least-squares sideband measurement, ratio and fold-over demos, FM-vs-PM equivalence, one-sample feedback FM, Chowning's brass with the index on the envelope, four of the CCRMA instrument settings to WAV, a 4-panel picture: index sweep spectrogram, J0..J4 with measured points, three ratios, brass spectrogram), verify step 16.
 - Sources: Wikipedia "Frequency modulation synthesis", Bill Schottstaedt's "An Introduction To FM" (CCRMA).

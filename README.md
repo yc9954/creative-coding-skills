@@ -31,7 +31,7 @@ Blender(bpy) 예제는 Python 3.13 가상환경에 `pip install bpy`가 있을 �
 
 ## 스킬 / Skills
 
-마지막 전체 검증(2026-12-20): 검사가 있는 스킬 23개 모두 PASS(허브 스킬 creative-coding은 문서만 있음), 갤러리 PNG 312장. 앱·브라우저·장치가 필요한 부분은 SKIPPED로 따로 표시됩니다.
+마지막 전체 검증(2026-12-20): 검사가 있는 스킬 23개 모두 PASS(허브 스킬 creative-coding은 문서만 있음), 갤러리 PNG 313장. 앱·브라우저·장치가 필요한 부분은 SKIPPED로 따로 표시됩니다.
 
 
 | 스킬 | 내용 | 검증 방법 (이 레포에서 실제로 돌린 것) |
@@ -47,7 +47,7 @@ Blender(bpy) 예제는 Python 3.13 가상환경에 `pip install bpy`가 있을 �
 | `native-frameworks` | Processing, openFrameworks, nannou, Cinder, NAP, C4 | Processing Java 스케치 11/11, .pde 2개 컴파일·실행(P2D 포함), P3D 7/7, 셰이더 5/5, Cinder식 타임라인 Python 모델 10/10, NAP식 데이터·씬 모델 11/11, C4(iOS)식 도형·애니메이션 모델 11/11, oF·Cinder C++ 컴파일 안 함, nannou 헤드리스 렌더 14/14(첫 빌드가 길어 선택 실행) |
 | `audio-reactive` | FFT 밴드, 온셋, 비트 동기 렌더, 뮤직비디오 | 120BPM 합성음에서 온셋 정밀도 1.000 / 재현율 0.972, MP4 생성 |
 | `computer-vision-input` | 웹캠, MediaPipe/ml5 추적, 배경차분, 옵티컬플로, 호모그래피, 슬릿 스캔·시간 변위, Leap Motion(Ultraleap)식 손 데이터 모델 | 합성 영상 기준 추적 평균 오차 0.18px, 플로 0.003px, 호모그래피 1.59px, 슬릿 스캔 검사 10개, Leap식 손 모델 검사 15개 |
-| `sound-and-livecoding` | Tone.js, Web Audio, Strudel, TidalCycles, Hydra, SuperCollider, Sonic Pi, 오실로스코프 뮤직(스테레오로 그리기), 셰퍼드 음·리세 글리산도(끝없이 올라가는 소리), 카플러스-스트롱 현 합성, FM 합성(초우닝) | Strudel 26/26, Hydra 헤드리스 렌더 7/7, Tone.js 타이밍 3.06ms 이내, Sonic Pi 헤드리스 서버 녹음 측정, Tidal과 Strudel 패턴 비교 18건, 오실로스코프 뮤직 신호 검사 10개, 셰퍼드 음 검사 10개, 카플러스-스트롱 검사 11개, FM 합성 검사 10개 |
+| `sound-and-livecoding` | Tone.js, Web Audio, Strudel, TidalCycles, Hydra, SuperCollider, Sonic Pi, 오실로스코프 뮤직(스테레오로 그리기), 셰퍼드 음·리세 글리산도(끝없이 올라가는 소리), 카플러스-스트롱 현 합성, FM 합성(초우닝), 그래뉼러 합성 | Strudel 26/26, Hydra 헤드리스 렌더 7/7, Tone.js 타이밍 3.06ms 이내, Sonic Pi 헤드리스 서버 녹음 측정, Tidal과 Strudel 패턴 비교 18건, 오실로스코프 뮤직 신호 검사 10개, 셰퍼드 음 검사 10개, 카플러스-스트롱 검사 11개, FM 합성 검사 10개, 그래뉼러 합성 검사 12개 |
 | `export-and-delivery` | 프레임→MP4/WebM/GIF/ProRes, 루프 이음새 검사, 인쇄 해상도 | ffmpeg 인코딩 후 ffprobe로 코덱·프레임 수 확인 |
 | `webgpu-wgsl` | WebGPU 캔버스 설정, WGSL 컴퓨트(파티클, 보이드, 반응확산, 라이프 게임, prefix sum) | Tint로 WGSL 8개 검증(잘못된 4개 거부 확인), Dawn으로 실행해 CPU 결과와 비교 |
 | `web-3d-engines-and-dcc` | OGL, regl, twgl, Babylon.js, PlayCanvas(glTF 불러오기·내보내기), Blender bpy(지오메트리 노드), Unity/Godot 안내 | 헤드리스 렌더, Babylon NullEngine 10개 검사, bpy 지오메트리 노드 + Cycles 렌더, Unity 엔진 규칙 Python 모델 12/12 |

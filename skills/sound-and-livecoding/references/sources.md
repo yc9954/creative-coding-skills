@@ -91,6 +91,15 @@ Read only; no code copied. Our examples use their models with our own parser, sy
 - https://strudel.cc/learn/mini-notation - Strudel's offset text ("controls the starting position"), `?` 50% removal, `|` random choice.
 - https://hackage.haskell.org/package/tidal-core - versions (1.10.2 latest) and the package page; tarball tidal-core-1.10.2 (GPL-3) read locally: tidal-core.cabal dependencies, Sound/Tidal/*.hs (scale signature, iter/rotL).
 
+## Granular synthesis (2026-12-20)
+- https://en.wikipedia.org/wiki/Granular_synthesis - grains about 1 to 100 ms; density, pitch, envelope, overlap,
+  spatial position; time stretching; Gabor 1947, Xenakis (Analogique A-B, 1959), Roads on a computer 1974, Truax
+  real time 1986.
+- https://www.sfu.ca/~truax/gran.html - Barry Truax: grains under 50 ms, typically 10 to 30 ms, several hundred to
+  several thousand per second; short linear attack and decay against clicks, steeper attacks and shorter grains
+  widen bandwidth; quasi-synchronous, asynchronous and pitch-synchronous variants; granulating sampled sound to
+  slow it without changing pitch (PODX, Riverrun).
+
 ## FM synthesis (2026-12-20)
 - https://en.wikipedia.org/wiki/Frequency_modulation_synthesis - Chowning at Stanford from 1967, the 1973 AES
   paper, Yamaha DX7 (1983) using phase modulation; harmonic vs inharmonic ratios; sidebands with Bessel amplitudes.
