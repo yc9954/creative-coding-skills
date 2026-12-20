@@ -91,6 +91,14 @@ Read only; no code copied. Our examples use their models with our own parser, sy
 - https://strudel.cc/learn/mini-notation - Strudel's offset text ("controls the starting position"), `?` 50% removal, `|` random choice.
 - https://hackage.haskell.org/package/tidal-core - versions (1.10.2 latest) and the package page; tarball tidal-core-1.10.2 (GPL-3) read locally: tidal-core.cabal dependencies, Sound/Tidal/*.hs (scale signature, iter/rotL).
 
+## Moog ladder filter (2026-12-20)
+- https://dafx.de/paper-archive/2004/P_061.PDF - Antti Huovilainen, "Non-linear digital implementation of the Moog
+  ladder filter" (DAFx 2004): four transistor stages, tanh law, forward Euler, stage y(n) = y(n-1) + g (x(n) -
+  y(n-1)) with g = 1 - exp(-2 pi Fc/Fs), 45 degrees per analog stage at cutoff, unit-delay phase error, half-sample
+  compensation, tuning table, oversampling, input level as "warmth".
+- https://levien.com/ladder.pdf - Raph Levien, "A matrix approach to the Moog ladder filter" (2013): linear and
+  tanh ODEs, -12 dB at cutoff with k = 0, Euler step matrix raised to 2^N with held input, no tuning tables.
+
 ## Additive synthesis (2026-12-20)
 - https://en.wikipedia.org/wiki/Additive_synthesis - sum of sines, harmonic and inharmonic partials, slow
   envelopes, inverse-FFT synthesis of bin-centred partials, McAulay-Quatieri and sinusoidal modelling, history.

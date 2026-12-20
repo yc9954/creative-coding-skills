@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: Moog ladder filter and subtractive synthesis
+- Added: `skills/sound-and-livecoding/examples/moog_ladder.py` (linear ladder run with Levien's Euler-matrix method, analog response, Huovilainen's digital stages with unit-delay feedback, loop-phase prediction of the resonance, a solved tuning table, tanh stages for bounded self-oscillation and drive, a band-limited saw through a sweeping resonant cutoff, a 4-panel picture), verify step 19.
+- Sources: Huovilainen's DAFx 2004 paper, Levien's "A matrix approach to the Moog ladder filter".
+- Checked: 12 checks (matrix run vs analog x sinc within 0.012 dB; -12.05 dB at cutoff; -24.24 dB/oct; DC gain 1/(1+k), our derivation; k = 4 edge with 1006 Hz ringing; untuned digital ladder rings sharp, 5 kHz -> 7653 Hz, matching our loop-phase prediction to 0.2%; tuning table within 0.18%; tanh settles at 0.185 amplitude, 3.5% flat; drive 3rd harmonic 1e-3 -> 0.25; sweep tracking r 0.999; WAV round trip).
+- Coverage: new row "Moog ladder filter and subtractive synthesis".
+
 ## 2026-12-20: Additive synthesis
 - Added: `skills/sound-and-livecoding/examples/additive.py` (oscillator bank, band-limited square/saw/triangle from their Fourier series, Gibbs constant from Si(pi), aliasing of naive waves, phase vs crest factor, inverse-FFT synthesis, Risset's bell from the CCRMA ratios and amplitudes, beat and centroid measurement, spectral-peak analysis back to partials, a 4-panel picture), verify step 18.
 - Sources: Wikipedia "Additive synthesis", the CCRMA Planet CCRMA additive synthesis guide, Miller Puckette's book section on the bell, Gary Scavone's McGill course notes.

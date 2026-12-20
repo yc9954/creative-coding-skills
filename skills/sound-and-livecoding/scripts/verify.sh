@@ -189,4 +189,7 @@ python3 "$HERE/../../scripts/check_image.py" "$OUT/granular.png"
 echo "== 18. additive synthesis: Fourier series convergence, Gibbs, aliasing vs band-limited, phases, IFFT synthesis, Risset bell beats and decay, WAV round trip"
 python3 "$EX/additive.py" --out "$OUT/additive.png"
 python3 "$HERE/../../scripts/check_image.py" "$OUT/additive.png"
+echo "== 19. Moog ladder: linear response, -12 dB cutoff, -24 dB/oct, k = 4 edge, digital tuning table, tanh self-oscillation, drive, filter sweep, WAV round trip"
+python3 "$EX/moog_ladder.py" --out "$OUT/moog_ladder.png"
+python3 "$HERE/../../scripts/check_image.py" "$OUT/moog_ladder.png"
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi

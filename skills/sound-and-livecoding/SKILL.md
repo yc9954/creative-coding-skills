@@ -1,6 +1,6 @@
 ---
 name: sound-and-livecoding
-description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "additive synthesis", "Risset bell", "band-limited oscillator", "Gibbs", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
+description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "additive synthesis", "Risset bell", "band-limited oscillator", "Gibbs", "Moog ladder", "resonant filter", "subtractive synthesis", "self-oscillation", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
 ---
 
 # Sound and live coding
@@ -131,6 +131,15 @@ can come from one inverse FFT.
 python3 examples/additive.py --out additive.png --wav bell.wav   # 11 checks, 3 waves + 3 bells
 ```
 
+Moog ladder and subtractive synthesis (`examples/moog_ladder.py`): four one-pole low-passes with the output fed
+back by k. Linear model H = G^4 / (1 + k G^4): -12 dB at the cutoff with k = 0, -24 dB/octave above it, a
+resonant peak as k rises, DC gain 1/(1 + k), self-oscillation at k = 4 (our derivation). Digitally, Huovilainen's
+stage y += g (x - y) with a unit-delay feedback rings sharp of Fc, so build a tuning table (solve g for a 180
+degree loop at Fc); tanh in each stage bounds the oscillation and adds odd harmonics with drive.
+```bash
+python3 examples/moog_ladder.py --out ladder.png --wav ladder.wav   # 12 checks, cutoff sweep + self-oscillating note
+```
+
 ## Gotchas
 - No sound before a user gesture; a page that "works on reload" may just have had a click earlier.
 - Inside Tone callbacks use the `time` argument; `Tone.now()`/`Date.now()` there makes sloppy timing.
@@ -141,6 +150,9 @@ python3 examples/additive.py --out additive.png --wav bell.wav   # 11 checks, 3 
 - Karplus-Strong tuning: the allpass coefficient (1 - d)/(1 + d) gives delay d only as f -> 0 (439.76 Hz, about 1 cent flat, at
   440 Hz with N = 49); solve C for the phase delay at the note itself. Measure pitch by maximising the windowed
   DTFT, not by parabolic autocorrelation, which is biased unless the period is near a half sample.
+- A digital ladder with g = 1 - exp(-2 pi Fc/Fs) and plain unit-delay feedback resonates sharp: 500 Hz ->
+  518 Hz, 2 kHz -> 2321 Hz, 5 kHz -> 7653 Hz at 44.1 kHz (our measurement), and needs k above 4 to oscillate.
+  Tune with a table, or oversample. The tanh version also pulls a self-oscillation about 3.5% flat.
 - Additive tables found online need checking: the CCRMA guide's triangle list gives 0.20408 for harmonic 7
   (1/49 is 0.020408) and leaves out the alternating signs a triangle needs (all-positive odd harmonics miss
   by 0.33). A square's partial sum always overshoots 8.95% of the jump (Gibbs); taper with Lanczos sigma.
@@ -236,6 +248,13 @@ without it the render step is reported as SKIPPED. All checks passed:
   rotation table, alternation, polymeter, every/iter, `?` = degradeBy 0.5, time-pure randomness, scales).
   The same 18 patterns in Strudel 1.3.0: 14 identical (Strudel (5,8,6) = Tidal (5,8,2)); Euclid rotation runs the other way in Strudel and the
   random streams differ (recorded in `compare_tidal_strudel.py`). `tidal-vs-strudel.png` inspected.
+- Moog ladder (step 19, added 2026-12-20), 12 checks: Levien-style matrix run (2^10 Euler steps per sample)
+  matches the analog response times the hold's sinc within 0.012 dB to Fs/8; -12.05 dB at the cutoff with k = 0;
+  -24.24 dB per octave; DC gain 1/(1 + k); impulse shrinks at k = 3.9 and grows at 4.1, ringing at 1006 Hz;
+  untuned digital ladder rings sharp as predicted by its loop phase (0.2%); a tuning table puts the ring on Fc
+  within 0.18% from 500 Hz to 8 kHz; linear ladder blows up past the edge while tanh settles at 0.185 amplitude;
+  drive raises the 3rd harmonic from 1e-3 to 0.25; saw brightness tracks the cutoff sweep (r 0.999); WAV round
+  trip. Untested: Huovilainen's half-sample compensation and oversampling, listening, a Web Audio worklet.
 - Additive synthesis (step 18, added 2026-12-20), 11 checks: RMS error of the Fourier series falls as
   N^-0.49 (saw), N^-0.50 (square), N^-1.50 (triangle); square peak 1.1790 at 1000 odd harmonics vs (2/pi) Si(pi)
   1.178980; naive 1760 Hz saw 9.33% off-grid power vs 1.8e-12 additive; CCRMA triangle table typo and sign
