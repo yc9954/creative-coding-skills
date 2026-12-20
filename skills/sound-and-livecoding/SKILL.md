@@ -1,6 +1,6 @@
 ---
 name: sound-and-livecoding
-description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
+description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
 ---
 
 # Sound and live coding
@@ -102,6 +102,15 @@ AudioWorklet above ~344 Hz).
 python3 examples/karplus_strong.py --out ks.png --wav pluck.wav   # 11 checks, tuned 8-note melody
 ```
 
+FM synthesis (Chowning, `examples/fm_synthesis.py`): sin(2 pi fc t + I sin(2 pi fm t)) puts components at
+fc + n fm with amplitude J_n(I) (Bessel functions, computed here from Bessel's integral without scipy). About
+I + 1 sidebands per side matter, so the band is about 2 fm (I + 1); components below 0 Hz fold back with a
+sign flip for sines. fc:fm = 1 gives harmonics, irrational ratios give bells. Brass = 400 Hz, ratio 1, index 5
+riding the amplitude envelope (brighter when louder); feedback FM turns a sine toward a sawtooth.
+```bash
+python3 examples/fm_synthesis.py --out fm.png --wav fm.wav   # 10 checks, brass/woodwind/bassoon/clarinet notes
+```
+
 ## Gotchas
 - No sound before a user gesture; a page that "works on reload" may just have had a click earlier.
 - Inside Tone callbacks use the `time` argument; `Tone.now()`/`Date.now()` there makes sloppy timing.
@@ -112,6 +121,10 @@ python3 examples/karplus_strong.py --out ks.png --wav pluck.wav   # 11 checks, t
 - Karplus-Strong tuning: the allpass coefficient (1 - d)/(1 + d) gives delay d only as f -> 0 (439.76 Hz, about 1 cent flat, at
   440 Hz with N = 49); solve C for the phase delay at the note itself. Measure pitch by maximising the windowed
   DTFT, not by parabolic autocorrelation, which is biased unless the period is near a half sample.
+- FM vs PM: driving an oscillator's frequency input integrates the modulator, so a cosine at deviation D is phase
+  modulation with index D / fm. Sum the instantaneous frequency at half-sample midpoints, or a plain cumsum is
+  off by up to 2 pi D / (2 fs) rad (0.085 at 300 Hz deviation). One-sample feedback FM stays periodic up to
+  index ~2 here and turns noisy by 3 (our measurement); the CCRMA page advises staying below about 1.
 - Compressor/limiter nodes delay audio (8.7 ms measured here) - keep them out of tight AV sync paths.
 - Strudel: in `@strudel/web` strings are plain JS (use `m("...")` for methods); in Node call `miniAllStrings()`;
   samples load from the network; `.scale()` needs `@strudel/tonal`.
@@ -197,6 +210,13 @@ without it the render step is reported as SKIPPED. All checks passed:
   rotation table, alternation, polymeter, every/iter, `?` = degradeBy 0.5, time-pure randomness, scales).
   The same 18 patterns in Strudel 1.3.0: 14 identical (Strudel (5,8,6) = Tidal (5,8,2)); Euclid rotation runs the other way in Strudel and the
   random streams differ (recorded in `compare_tidal_strudel.py`). `tidal-vs-strudel.png` inspected.
+- FM synthesis (step 16, added 2026-12-20), 10 checks: Bessel's integral matches the CCRMA table (J0..J2 at
+  index 1, 2, 3) to 3e-4; least-squares sideband amplitudes equal J_n(I) with J_-n = (-1)^n J_n (error 1e-11);
+  fc +- fm (I + 1) holds at least 99.00% of the power for I = 1..10; ratio 1 and 0.25 land on 400 Hz and 100 Hz
+  grids, 1.1414 on neither; with fc = fm the folded components equal J_(k-1) - (-1)^(k+1) J_(k+1) (our
+  algebra, 2e-16); FM with deviation 300 Hz = PM with index 3 to 1e-4; feedback FM periodic at 0.8, noisy at 3,
+  2nd/1st harmonic 0.496 at 1.5; brass brightness tracks the envelope (r 0.942); WAV round trip.
+  Untested: listening quality, DX7 operator algorithms, a Web Audio version.
 - Karplus-Strong (step 15, added 2026-12-20), 11 checks: block-vectorised loop equals the per-sample
   recurrence exactly; pitch fs/(N + 1/2) for N = 50, 100, 200 within 3e-7; stretch S = 0.2 gives fs/(N + 0.2);
   partials 1, 5, 10 lose 0.9956, 0.9837, 0.9477 per period vs rho cos(pi f / fs) 0.9955, 0.9839, 0.9477; with

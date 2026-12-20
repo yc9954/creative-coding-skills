@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: FM synthesis (Chowning)
+- Added: `skills/sound-and-livecoding/examples/fm_synthesis.py` (two-operator FM, Bessel functions from Bessel's integral with no scipy, least-squares sideband measurement, ratio and fold-over demos, FM-vs-PM equivalence, one-sample feedback FM, Chowning's brass with the index on the envelope, four of the CCRMA instrument settings to WAV, a 4-panel picture: index sweep spectrogram, J0..J4 with measured points, three ratios, brass spectrogram), verify step 16.
+- Sources: Wikipedia "Frequency modulation synthesis", Bill Schottstaedt's "An Introduction To FM" (CCRMA).
+- Checked: 10 checks (Bessel table to 3e-4; sidebands = J_n(I) to 1e-11 with J_-n = (-1)^n J_n; Carson band >= 99.00% for I = 1..10; ratio 1 and 0.25 harmonic, 1.1414 not; folded components = J_(k-1) - (-1)^(k+1) J_(k+1), our algebra, to 2e-16; FM = PM to 1e-4 once frequency is summed at half-sample midpoints (a plain cumsum is off by 0.085); feedback FM periodic at 0.8, noisy at 3, 2nd/1st harmonic 0.496 at 1.5, our measurement; brass centroid vs envelope r 0.942; WAV round trip).
+- Coverage: new row "FM synthesis".
+
 ## 2026-12-20: Karplus-Strong plucked strings
 - Added: `skills/sound-and-livecoding/examples/karplus_strong.py` (noise-burst plucks with a block-vectorised delay loop, loss and stretch, pick-position comb and pick-direction lowpass on the burst, an allpass-tuned version solved for the exact note, DTFT pitch measurement, an 8-note WAV and a 4-panel picture: envelope, spectrogram, per-partial decay vs prediction, pick-position spectra); a SKILL.md paragraph, a gotcha, step 15 in `scripts/verify.sh` and a sources section; render `gallery/sound-and-livecoding/karplus_strong.png`.
 - Sources: Wikipedia "Karplus-Strong string synthesis", Ben Lynn's Stanford notes, Julius O. Smith III's Extended Karplus-Strong page (CCRMA).

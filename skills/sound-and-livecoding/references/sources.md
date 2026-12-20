@@ -91,6 +91,14 @@ Read only; no code copied. Our examples use their models with our own parser, sy
 - https://strudel.cc/learn/mini-notation - Strudel's offset text ("controls the starting position"), `?` 50% removal, `|` random choice.
 - https://hackage.haskell.org/package/tidal-core - versions (1.10.2 latest) and the package page; tarball tidal-core-1.10.2 (GPL-3) read locally: tidal-core.cabal dependencies, Sound/Tidal/*.hs (scale signature, iter/rotL).
 
+## FM synthesis (2026-12-20)
+- https://en.wikipedia.org/wiki/Frequency_modulation_synthesis - Chowning at Stanford from 1967, the 1973 AES
+  paper, Yamaha DX7 (1983) using phase modulation; harmonic vs inharmonic ratios; sidebands with Bessel amplitudes.
+- https://ccrma.stanford.edu/software/snd/snd/fm.html - Bill Schottstaedt, "An Introduction To FM": J_n table at
+  index 1, 2, 3; about index + 1 significant sidebands and bandwidth 2 fm (index + 1); negative-frequency fold
+  (cosines add, sines subtract); ratio examples (1, 0.25, 1.1414); brass, woodwind, bassoon and clarinet settings
+  with envelopes; feedback FM (keep the index below about 1). Examples there are CLM Lisp; nothing copied.
+
 ## Karplus-Strong (2026-12-20)
 - https://en.wikipedia.org/wiki/Karplus%E2%80%93Strong_string_synthesis - noise-burst excitation, a two-sample
   average in the feedback loop with gain below 1, delay D = Fs / F0, fractional delay by interpolation, Jaffe and
