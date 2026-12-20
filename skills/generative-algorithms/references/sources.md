@@ -199,6 +199,15 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Schottky_group -- 2g disjoint Jordan curves, maps taking the outside of one onto
+  the inside of its partner, free groups, limit set perfect, nowhere dense, measure zero, Hausdorff dimension
+  below 2 for classical groups (nothing copied).
+- https://en.wikipedia.org/wiki/Indra%27s_Pearls_(book) -- Mumford, Series and Wright (2002): Schottky groups,
+  limit sets drawn by depth-first search (ch. 5), Indra's necklace from touching circles (ch. 6), the
+  Apollonian gasket as a limit set (ch. 7).
+- https://math.uni.lu/eml/assets/reports/2020/MoesMuharemovic-schottky.pdf -- University of Luxembourg student
+  report on Schottky groups: the Indra's necklace generators [[sqrt2, 1], [1, sqrt2]] and [[sqrt2, i],
+  [-i, sqrt2]] quoted from the book, circles may touch (its code was not used).
 - https://pub.math.leidenuniv.nl/~smitbde/papers/bridges-2005-desmit.pdf -- B. de Smit, "Escher and the Droste
   effect" (Bridges 2005): scaling factor 256 from Escher's four straight sketches, the pull-back over exp to a
   doubly periodic picture with horizontal period ln(scaling factor) and vertical period 2 pi, choosing a new

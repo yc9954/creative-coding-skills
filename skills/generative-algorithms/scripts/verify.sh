@@ -77,6 +77,7 @@ JOBS=(
   "circle_inversion|circle_inversion.py|"
   "integer_sequences|integer_sequences.py|"
   "droste|droste.py|"
+  "schottky|schottky.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -223,6 +224,8 @@ echo "--- Integer sequences self-test: Recaman terms and first repeat, missing n
 "$PY" "$HERE/examples/integer_sequences.py" --selftest || fail=1
 echo "--- Droste self-test: self-containing picture, double period over exp, twisted self-similarity, Escher 256 and cruise-ship numbers, no seam, conformal, spiral pitch, identity, rendered self-match, render (examples/droste.py --selftest) ---"
 "$PY" "$HERE/examples/droste.py" --selftest || fail=1
+echo "--- Schottky self-test: pairing map, circles to circles, loxodromic generators, word counts, free group, nesting, area to zero, invariant limit set, dimension, kissing commutator trace -2, necklace on the unit circle, render (examples/schottky.py --selftest) ---"
+"$PY" "$HERE/examples/schottky.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

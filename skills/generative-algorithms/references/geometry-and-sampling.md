@@ -75,6 +75,24 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - Not every random (a, b, c, d) is chaotic: reject parameter sets whose histogram covers too few pixels
   (fixed point / cycle) and retry. Example: `examples/strange_attractor.py --kind clifford|dejong`.
 
+## Schottky groups and Indra's pearls
+- Moebius maps z -> (alpha z + beta)/(gamma z + delta) send circles to circles. A Schottky group pairs 2g
+  disjoint circles with g maps, each taking the outside of one circle onto the inside of its partner
+  (Wikipedia); the group is free and its limit set is perfect, nowhere dense and of measure zero.
+- A pairing map from circle (P, r) to circle (Q, s): z -> Q + s r e^{it}/(z - P) (our derivation; t twists).
+  For a matrix [[a, b], [c, d]] with det 1, the "isometric circles" |c z + d| = 1 and |c z - a| = 1 are
+  such a pair.
+- Drawing (Indra's Pearls, ch. 5): depth-first search over reduced words (never a next to A); the word
+  x1..xn owns the disc x1..x(n-1)(D[xn]), nested in its parent's; stop and draw when the radius is under
+  eps. There are 4 * 3^(n-1) words of length n, so eps, not a fixed depth, keeps the count sane.
+- Indra's necklace: when neighbouring circles touch and the commutator a b A B has trace -2 (parabolic),
+  the dust closes up into a curve. The pair a = [[sqrt2, 1], [1, sqrt2]], b = [[sqrt2, i], [-i, sqrt2]]
+  (quoted from the book in the Luxembourg report) has kissing isometric circles at +-sqrt2, +-i sqrt2 and
+  keeps the unit disc, so its necklace is the unit circle (our measurement: 2012 discs all on it).
+- Measured here: four circles of radius 0.68 at +-1, +-i give a limit set of box dimension about 0.64
+  (our measurement, crude); disc area falls 1.15 -> 0.02 -> 3e-4 from word length 2 to 6.
+- Example: `examples/schottky.py` (`--single pearls.png --kind kissing`, `--selftest`).
+
 ## Droste effect (straight and twisted, Escher's Print Gallery)
 - A Droste picture contains itself at a scaling factor s: picture(s z) = picture(z). Pulled back over the
   complex exponential (look at picture(exp(w))) it becomes doubly periodic: ln s across (one zoom) and 2 pi

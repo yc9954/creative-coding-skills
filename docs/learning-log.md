@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: Schottky groups and Indra's pearls
+- Added: `skills/generative-algorithms/examples/schottky.py` (Moebius maps, a closed-form circle pairing, isometric circles, depth-first search over reduced words with an eps cut-off, separated and kissing groups, 4-panel render with nested circles, dust limit sets and Indra's necklace); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/schottky.png`.
+- Sources: Wikipedia "Schottky group" and "Indra's Pearls (book)"; a University of Luxembourg student report on Schottky groups (for the book's necklace generators).
+- Checked: 12 self-test checks (pairing map 7.8e-16 and outside to inside; circles to circles 8.3e-12; loxodromic generators with fixed points inside their circles; word counts 4, 12, 36 .. 972; free up to length 6; 108/108 nested discs; disc area 1.15, 0.022, 3e-4, under 1e-4 at lengths 2-8; 648 fixed points and 2592 images inside leaf discs; box dimension 0.636; kissing tangency 0 and trace(abAB) = -2; 2012 necklace discs on |z| = 1; render deterministic). The pairing formula, the dimension and the unit-circle necklace are our derivation or measurement.
+- Coverage: new row "Schottky groups and Indra's pearls".
+
 ## 2026-12-19: Droste effect (Escher's Print Gallery twist)
 - Added: `skills/generative-algorithms/examples/droste.py` (a procedural self-containing picture, straight Droste, the log view with both periods and the new diagonal, the twisted spiral by pulling pixels back through log and exp, a zoomed-and-turned copy, 4-panel render); a Pick-the-job row, a gotcha and a section in `references/geometry-and-sampling.md`; render `gallery/generative-algorithms/droste.png`.
 - Sources: B. de Smit, "Escher and the Droste effect" (Bridges 2005) and the Leiden project's symmetry page.
