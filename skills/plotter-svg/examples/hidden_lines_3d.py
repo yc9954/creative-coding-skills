@@ -7,7 +7,8 @@ python3 hidden_lines_3d.py --seed 2 --out hidden_lines_3d.svg
 python3 hidden_lines_3d.py --selftest
 
 Scene: a UV sphere, a torus and a striped box on a gridded floor, as triangle meshes. Lines are mesh edges and
-surface stripes (they lie on the triangles). Visibility: Moeller-Trumbore ray/triangle tests, vectorised with
+surface stripes (they lie on the triangles), plus the sphere's and torus's mesh contours: edges between a
+front-facing and a back-facing triangle, as defined in Benard and Hertzmann's "Line Drawings from 3D Models". Visibility: Moeller-Trumbore ray/triangle tests, vectorised with
 numpy, with a per-object bounding-sphere test first; the ray starts eps along its direction so a sample does not
 hit its own triangle. The self-test compares the result with analytic visibility and with a depth-buffer method.
 numpy only (+ this skill's plotsvg.py).
@@ -79,6 +80,45 @@ def floor(z, half, n):
     g = np.linspace(-half, half, n)
     lines = [np.array([[x, -half, z], [x, half, z]]) for x in g] + [np.array([[-half, y, z], [half, y, z]]) for y in g]
     return tris, lines
+
+
+# ---------- contours (silhouettes) ----------
+
+def mesh_contours(tris, eye, dec=9):
+    """Mesh edges shared by a front-facing and a back-facing triangle, (c - p) . n > 0 for front (Benard and
+    Hertzmann's definition of the mesh contour generator). Returns 2-point segments."""
+    V = np.round(tris.reshape(-1, 3), dec)
+    keys, inv = np.unique(V, axis=0, return_inverse=True)
+    F = inv.reshape(-1, 3)
+    n = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])
+    front = np.einsum("ij,ij->i", n, eye[None] - tris[:, 0]) > 0
+    e = np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
+    face = np.tile(np.arange(len(F)), 3)
+    e.sort(1)
+    order = np.lexsort((e[:, 1], e[:, 0]))
+    e, face = e[order], face[order]
+    same = np.all(e[1:] == e[:-1], axis=1)
+    i = np.nonzero(same)[0]
+    flip = front[face[i]] != front[face[i + 1]]
+    return [keys[e[k]] for k in i[flip]]
+
+
+def interp_contours(tris, eye, normal_fn):
+    """Zero set of g = n(p) . (c - p) / |c - p| with exact vertex normals, linear inside each triangle
+    (our implementation): one segment per triangle whose vertex signs differ."""
+    P = tris.reshape(-1, 3)
+    d = eye[None] - P
+    g = (np.einsum("ij,ij->i", normal_fn(P), d) / np.linalg.norm(d, axis=1)).reshape(-1, 3)
+    segs = []
+    for t, gv in zip(tris, g):
+        pts = []
+        for a, b in ((0, 1), (1, 2), (2, 0)):
+            if (gv[a] > 0) != (gv[b] > 0):
+                w = gv[a] / (gv[a] - gv[b])
+                pts.append(t[a] + w * (t[b] - t[a]))
+        if len(pts) == 2:
+            segs.append(np.array(pts))
+    return segs
 
 
 # ---------- visibility ----------
@@ -225,7 +265,8 @@ def zbuffer_visible(points, cam, Z, bias):
 
 # ---------- scene ----------
 
-def scene(seed):
+def scene(seed, eye=None):
+    """Meshes plus their surface lines; with an eye position the sphere's and torus's mesh contours are added."""
     rng = np.random.default_rng(seed)
     objs, lines = [], []
     s_t, s_l = uv_sphere(np.array([-0.9, 0.4, 1.0]), 1.0)
@@ -234,6 +275,8 @@ def scene(seed):
     f_t, f_l = floor(0.0, 3.2, 17)
     for t, l in ((s_t, s_l), (t_t, t_l), (b_t, b_l), (f_t, f_l)):
         objs.append(t); lines += l
+    if eye is not None:
+        lines += mesh_contours(s_t, eye) + mesh_contours(t_t, eye)
     return objs, lines
 
 
@@ -241,7 +284,7 @@ def render_svg(out, seed, paper="a4", step=0.02):
     d = ps.Drawing(paper, landscape=True)
     d.layer(1, "ink", "#1b1b1f", 0.3)
     cam = Camera([8.5, -7.0, 5.6], [0.3, 0.0, 0.5], [0, 0, 1], 36, d.width, d.height, 12)
-    objs, lines = scene(seed)
+    objs, lines = scene(seed, cam.eye)
     total = drawn = 0
     for L in lines:
         runs, pts, vis = visible_runs(L, cam, objs, step)
@@ -331,6 +374,37 @@ def selftest():
           + ", ".join(f"bias {b:g} {100 * e:.1f}% ({100 * fv:.1f}% wrongly shown, {100 * fh:.1f}% wrongly hidden)" for b, e, fv, fh in rows)
           + "; no bias removes both errors, which is why ray casting is used here")
 
+    C0, R0, eye3 = np.zeros(3), 1.0, np.array([0.3, -5.0, 1.5])
+    s36, _ = uv_sphere(C0, R0, 36, 18)
+    ms = mesh_contours(s36, eye3)
+    isg = interp_contours(s36, eye3, lambda P: (P - C0) / np.linalg.norm(P - C0, axis=1, keepdims=True))
+    dd = np.linalg.norm(eye3 - C0)
+    uu = (eye3 - C0) / dd
+    gen = lambda segs: np.abs((np.concatenate([chop(q, 0.01) for q in segs]) - C0) @ uu - R0 * R0 / dd).max() / R0  # noqa: E731
+    cam3 = Camera(eye3, C0, [0, 0, 1], 30, 200, 200, 10)
+    ww = np.cross(uu, [0, 0, 1]); ww /= np.linalg.norm(ww); vv = np.cross(uu, ww)
+    rho, cc = math.sqrt(R0 * R0 - (R0 * R0 / dd) ** 2), C0 + uu * R0 * R0 / dd
+    th = np.linspace(0, 2 * np.pi, 721)
+    c2 = cam3.page(cc[None])[0]
+    r2 = np.linalg.norm(cam3.page(cc + rho * (np.outer(np.cos(th), ww) + np.outer(np.sin(th), vv))) - c2, axis=1).mean()
+    dev = lambda segs: np.abs(np.linalg.norm(cam3.page(np.concatenate([chop(q, 0.01) for q in segs])) - c2, axis=1) - r2).max() / r2  # noqa: E731
+    check(len(ms) > 30 and gen(isg) < gen(ms) / 20 and dev(ms) < 0.01 and dev(isg) < 0.01,
+          f"contours of a 36 x 18 sphere seen from {np.round(eye3, 1).tolist()}: the mesh contour ({len(ms)} edges between front and back faces) lies up to "
+          f"{gen(ms):.4f} R off the true contour generator along the view axis, the interpolated contour ({len(isg)} segments, zero set of n . v) "
+          f"{gen(isg):.4f} R; on the page both trace the true apparent circle within {100 * max(dev(ms), dev(isg)):.2f}% of its radius")
+
+    PM = np.concatenate([chop(q, 0.01) for q in ms])
+    PI = np.concatenate([chop(q, 0.01) for q in isg])
+    nI = (PI - C0) / np.linalg.norm(PI - C0, axis=1, keepdims=True)
+    vm = visible(PM, eye3, [s36]).mean()
+    vi = visible(PI, eye3, [s36]).mean()
+    vi2 = visible(PI, eye3, [s36], eps=1e-2).mean()
+    vo = visible(PI + 0.005 * nI, eye3, [s36]).mean()
+    check(vm == 1.0 and vi < 0.7 and vi2 < 0.7 and vo == 1.0,
+          f"contour visibility on the lone sphere (all of it should show): mesh contour edges {100 * vm:.1f}% visible; interpolated contour points "
+          f"lie on facets at grazing angles and only {100 * vi:.1f}% pass the ray test ({100 * vi2:.1f}% with eps 1e-2 along the ray); pushed 0.005 R "
+          f"out along the normal, {100 * vo:.1f}% (our measurement). The scene uses mesh contours")
+
     import tempfile
     tmp = tempfile.mkdtemp()
     out = os.path.join(tmp, "h.svg")
@@ -339,9 +413,15 @@ def selftest():
     allpts = np.concatenate([np.concatenate(p) for p in back.values()])
     inside = (allpts[:, 0] >= 12 - 1e-6).all() and (allpts[:, 0] <= 285 + 1e-6).all() and (allpts[:, 1] >= 12 - 1e-6).all() and (allpts[:, 1] <= 198 + 1e-6).all()
     frac = r["visible_samples"] / r["samples"]
-    check(inside and 0.2 < frac < 0.9 and r["after"]["penup_mm"] <= r["before"]["penup_mm"],
+    _, plain = scene(2)
+    objs2, withc = scene(2, Camera([8.5, -7.0, 5.6], [0.3, 0.0, 0.5], [0, 0, 1], 36, 297, 210, 12).eye)
+    extra = withc[len(plain):]
+    camx = Camera([8.5, -7.0, 5.6], [0.3, 0.0, 0.5], [0, 0, 1], 36, 297, 210, 12)
+    cv = np.concatenate([visible_runs(q, camx, objs2, 0.02)[2] for q in extra])
+    check(inside and 0.2 < frac < 0.9 and r["after"]["penup_mm"] <= r["before"]["penup_mm"] and len(extra) > 50 and 0.2 < cv.mean() < 1.0,
           f"scene to SVG: {r['samples']} samples, {100 * frac:.1f}% visible, {r['after']['paths']} paths, draw {r['after']['draw_mm']:.0f} mm, "
-          f"pen-up {r['before']['penup_mm']:.0f} -> {r['after']['penup_mm']:.0f} mm after merge and sort; read back inside the 12 mm margin of A4 landscape")
+          f"pen-up {r['before']['penup_mm']:.0f} -> {r['after']['penup_mm']:.0f} mm after merge and sort; read back inside the 12 mm margin of A4 landscape; "
+          f"the sphere's and torus's {len(extra)} contour edges add outlines, {100 * cv.mean():.0f}% of their samples visible")
     print(f"{total - bad}/{total} checks passed")
     return bad == 0
 

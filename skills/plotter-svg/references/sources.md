@@ -44,6 +44,10 @@
 - https://aka-gabor.xyz/texts/webgl-line-hiding/ (2026-12-20): a plotter artist's notes on hiding
   lines; a depth-buffer attempt "worked under some circumstances, but not reliably", a colour-mask
   method on the GPU did; timings for about 37,000 lines. Nothing copied.
+- https://ar5iv.labs.arxiv.org/html/1810.01175 (Benard and Hertzmann, "Line Drawings from 3D Models: A
+  Tutorial", 2026-12-20): mesh contours are edges joining front-facing and back-facing faces, with front
+  facing meaning (c - p) . n > 0; only front-facing parts can be visible; interpolated contours as a
+  compromise with few inconsistencies. The interpolated-contour code here is our own. Nothing copied.
 
 Not taken from a source: the library's algorithms (greedy NN sort, endpoint merge, RDP, scanline hatching,
 horizon-buffer occlusion) are standard techniques, implemented here and checked by `scripts/selftest.py`.

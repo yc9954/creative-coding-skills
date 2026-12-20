@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: contour (silhouette) outlines for 3D plotter scenes
+- Added: `mesh_contours` and `interp_contours` in `skills/plotter-svg/examples/hidden_lines_3d.py`; the scene now outlines the sphere and torus; `--selftest` 6 -> 8 checks; SKILL.md gotcha, techniques.md note.
+- Sources: Benard and Hertzmann, "Line Drawings from 3D Models: A Tutorial" (ar5iv).
+- Checked: on a 36 x 18 sphere the mesh contour is up to 0.098 R off the true contour generator, the interpolated one 0.0021 R; both within 0.75% of the apparent circle on the page. Ray-test visibility: mesh contour 100%, interpolated 56% (59% with eps 1e-2), 100% after a 0.005 R push along the normal. Scene: 178 contour edges, 86% of samples visible, pen-up 9224 -> 847 mm.
+- Coverage: row "3D scenes to plotter lines" updated.
+
 ## 2026-12-20: 3D scenes to plotter lines with hidden lines removed
 - Added: `skills/plotter-svg/examples/hidden_lines_3d.py` (UV sphere, torus, striped box and gridded floor as meshes; perspective camera to mm; lines chopped into samples and kept when a ray to the eye hits nothing; vectorised Moeller-Trumbore with bounding-sphere culling; a depth-buffer rasteriser for comparison; `--selftest` 6 checks), verify.sh row and self-test step, a techniques.md note.
 - Sources: Fogleman's ln README; a plotter artist's write-up on hiding lines with WebGL.

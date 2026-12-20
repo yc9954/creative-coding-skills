@@ -66,6 +66,12 @@ So the rules for plotter output are:
   hair (1e-6) along its direction so the sample's own triangle doesn't count. A depth buffer looks
   cheaper but needs a bias that is wrong somewhere: too small and lines on a surface hide themselves,
   too large and hidden lines show (see `examples/hidden_lines_3d.py --selftest`).
+- **Outlines (contours) of smooth meshes.** A smooth object needs its silhouette drawn, which no surface
+  line gives you. The mesh contour is the set of edges between a front-facing and a back-facing triangle
+  ((c - p) . n > 0 is front-facing); it is coarse but lies on edges, so the ray test treats it like any
+  other line. The interpolated contour (where n . v changes sign, n from exact or averaged vertex normals)
+  is much closer to the true one but runs across facets at grazing angles, so the ray test misfires on
+  it unless the points are pushed slightly out along the normal (Benard and Hertzmann's tutorial).
 - **Don't leave hidden lines to be painted over.** A white fill covers them on screen and in a cairosvg
   preview, but the plotter still draws them.
 

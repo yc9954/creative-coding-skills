@@ -265,7 +265,7 @@ categories and points to React Bits' own CLI for the real components.
 |---|---|---|
 | Generative algorithms (noise, flow fields, L-systems, DLA, RD, WFC, packing, Physarum, ...) | generative-algorithms | verified |
 | Plotter and laser line art | plotter-svg | verified |
-| 3D scenes to plotter lines (hidden-line removal by ray casting, ln-style) | plotter-svg | verified (vectorised ray/triangle test = scalar reference, sphere and floor-behind-sphere visibility vs analytic tests, eps self-hit rate, depth-buffer comparison at five biases, scene SVG inside margins with pen-up optimised; CSG and smooth silhouettes untested) |
+| 3D scenes to plotter lines (hidden-line removal by ray casting, ln-style) | plotter-svg | verified (vectorised ray/triangle test = scalar reference, sphere and floor-behind-sphere visibility vs analytic tests, eps self-hit rate, depth-buffer comparison at five biases, scene SVG inside margins with pen-up optimised; mesh and interpolated contours vs the analytic sphere contour and their ray-test visibility; CSG, suggestive contours and creases untested) |
 | TSP art / continuous-line drawings (weighted Voronoi stippling, travelling-salesman tour, 2-opt, B-spline line) | plotter-svg | verified (Lloyd convergence, jump-flood Voronoi vs brute force, empty highlights, density vs tone, even spacing, tour permutation, 2-opt optimality and no crossings, small-instance optimum, B-spline smoothness, one closed path per pen, 11 checks; Lin-Kernighan, photographs and a physical plot untested) |
 | Projection mapping math | projection-mapping | verified |
 | Audio-reactive visuals | audio-reactive | verified |

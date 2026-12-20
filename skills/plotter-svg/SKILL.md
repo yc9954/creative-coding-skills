@@ -78,8 +78,9 @@ Examples (each is self-contained, seeded, and writes `--out x.svg`):
   stipples your own picture; `--selftest` runs 11 checks.
 - `hidden_lines_3d.py`: a 3D scene (UV sphere, torus, striped box, gridded floor) as triangle meshes,
   projected through a perspective camera; every line is chopped into samples and a sample is drawn only
-  if a ray from it to the eye hits no triangle (the approach of Fogleman's ln). `--selftest` runs 6
-  checks, including a depth-buffer comparison.
+  if a ray from it to the eye hits no triangle (the approach of Fogleman's ln). The sphere and torus
+  also get contour (silhouette) outlines: mesh edges between a front-facing and a back-facing triangle.
+  `--selftest` runs 8 checks, including a depth-buffer comparison and two contour checks.
 
 ## Gotchas
 - **3D hidden lines: cast rays, don't trust a depth buffer.** Against ray casting, a 768 px depth buffer
@@ -87,6 +88,12 @@ Examples (each is self-contained, seeded, and writes `--out x.svg`):
   (hidden lines show through); the best bias, 0.01, still left 0.8%. Ray casting needs only a tiny offset
   (1e-6) along the ray for samples that lie on the mesh. Chop lines finely: a run's ends are only as
   exact as the sample step.
+- **Silhouettes of smooth meshes: mesh contours are easy to hide, interpolated ones are accurate.** On a
+  36 x 18 sphere the mesh contour sits up to 0.098 R off the true contour generator along the view axis,
+  the interpolated contour (zero set of n . v from exact vertex normals) 0.0021 R; on the page both trace
+  the apparent circle within 0.75%. But interpolated contour points lie on facets at grazing angles, so
+  only 56% pass the ray test (eps 1e-2 along the ray barely helps); pushing them 0.005 R out along the
+  normal gives 100%. Mesh contour edges were 100% visible with no offset.
 - **Fills and wide strokes don't plot.** A white fill "hiding" a line on screen still gets drawn.
   Remove hidden geometry; don't cover it.
 - **Units.** An SVG without `mm` on width and height is read as px (96 per inch), so the plot comes out at
@@ -122,13 +129,15 @@ Examples (each is self-contained, seeded, and writes `--out x.svg`):
 - `scripts/plotsvg.py` docstrings, and `scripts/selftest.py` for usage by example.
 
 ## Verification status
-Added 2026-12-20: `examples/hidden_lines_3d.py --selftest` 6/6 (about 40 s): vectorised Moeller-Trumbore
+Added 2026-12-20: `examples/hidden_lines_3d.py --selftest` 8/8 (about 45 s): vectorised Moeller-Trumbore
 = scalar reference on 400 pairs; one sphere 98.63% equal to the analytic front-facing test, all
 disagreements within |cos| < 0.051 of the silhouette; a floor grid behind a sphere 99.97% equal to an
 analytic ray-sphere test; eps = 0 loses only 0.17% of front samples; depth buffer vs ray casting as in
 Gotchas; the scene SVG (23421 samples, 54.4% visible, pen-up 6798 -> 816 mm) stays inside the margin.
-`hidden_lines_3d` row in `verify.sh`. Not plotted on paper; CSG, silhouette outlines of smooth
-surfaces and an acceleration grid are not implemented.
+Contours (also 2026-12-20): mesh and interpolated contours of a sphere against the analytic contour
+circle, and their ray-test visibility, as in Gotchas; in the scene the sphere's and torus's 178 contour
+edges are 86% visible. `hidden_lines_3d` row in `verify.sh`. Not plotted on paper; CSG, suggestive
+contours, creases and an acceleration grid are not implemented.
 
 Added 2026-12-18: `examples/tsp_art.py --selftest` 11/11 (about 5 s) and the `tsp_art` row in
 `verify.sh` (2 paths, one closed line per pen, stddev 42.5). `--image` ran on a drawn test PNG (600
