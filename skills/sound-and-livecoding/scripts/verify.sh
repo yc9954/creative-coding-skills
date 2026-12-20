@@ -201,4 +201,7 @@ python3 "$HERE/../../scripts/check_image.py" "$OUT/vocoder.png"
 echo "== 22. modal synthesis: free-free bar roots and shapes, Csound and Cook tables, strike position, resonator bank, membrane Bessel modes, centre strike, xylophone, WAV round trip"
 python3 "$EX/modal.py" --out "$OUT/modal.png"
 python3 "$HERE/../../scripts/check_image.py" "$OUT/modal.png"
+echo "== 23. phase vocoder: STFT round trip, instantaneous frequency, stretch keeps pitch, phase locking, transient smearing, chirp timing, pitch shift, peak picking, WAV round trip"
+python3 "$EX/phase_vocoder.py" --out "$OUT/phase_vocoder.png"
+python3 "$HERE/../../scripts/check_image.py" "$OUT/phase_vocoder.png"
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi

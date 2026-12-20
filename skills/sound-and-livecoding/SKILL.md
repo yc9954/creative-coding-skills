@@ -1,6 +1,6 @@
 ---
 name: sound-and-livecoding
-description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "additive synthesis", "Risset bell", "band-limited oscillator", "Gibbs", "Moog ladder", "resonant filter", "subtractive synthesis", "self-oscillation", "reverb", "Schroeder allpass", "feedback delay network", "FDN", "JCRev", "T60", "vocoder", "channel vocoder", "robot voice", "modal synthesis", "struck bar", "drum modes", "xylophone", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
+description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "additive synthesis", "Risset bell", "band-limited oscillator", "Gibbs", "Moog ladder", "resonant filter", "subtractive synthesis", "self-oscillation", "reverb", "Schroeder allpass", "feedback delay network", "FDN", "JCRev", "T60", "vocoder", "channel vocoder", "robot voice", "modal synthesis", "struck bar", "drum modes", "xylophone", "phase vocoder", "time stretch", "pitch shift", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
 ---
 
 # Sound and live coding
@@ -167,6 +167,14 @@ Csound manual's xylophone, tabla, bowls, wine glass) drop straight in.
 python3 examples/modal.py --out modal.png --wav modal.wav   # 11 checks, 4 s bar-and-drum phrase
 ```
 
+Phase vocoder (`examples/phase_vocoder.py`): read Hann frames every a_a = a_s / alpha samples, write them every
+a_s = N/4, and advance each bin's phase by a_s times its instantaneous frequency (bin centre plus the wrapped
+phase step over a_a). Lock the bins around each spectral peak to the peak's phase rotation (identity phase
+locking, Laroche-Dolson) to keep partials clean. Pitch shift = stretch by r, then resample by r.
+```bash
+python3 examples/phase_vocoder.py --out pv.png --wav stretched.wav   # 10 checks, x2 stretch and +4 semitones
+```
+
 ## Gotchas
 - No sound before a user gesture; a page that "works on reload" may just have had a click earlier.
 - Inside Tone callbacks use the `time` argument; `Tone.now()`/`Date.now()` there makes sloppy timing.
@@ -177,6 +185,9 @@ python3 examples/modal.py --out modal.png --wav modal.wav   # 11 checks, 4 s bar
 - Karplus-Strong tuning: the allpass coefficient (1 - d)/(1 + d) gives delay d only as f -> 0 (439.76 Hz, about 1 cent flat, at
   440 Hz with N = 49); solve C for the phase delay at the note itself. Measure pitch by maximising the windowed
   DTFT, not by parabolic autocorrelation, which is biased unless the period is near a half sample.
+- Phase vocoder timing: centre analysis frame k on input sample k a_a and synthesis frame k on output sample
+  k a_s (pad and trim by N/2). Padding the input by a whole frame shifted a stretched chirp 13 Hz flat at x2
+  (our measurement). Clicks still smear (0.4 ms -> 23.5 ms at x2); onset handling is a separate fix.
 - Modal ratio tables disagree: Perry Cook's slides give a bar's second mode as 2.765, but cos x cosh x = 1 gives
   2.7565 (the Csound table's 2.756), and the Csound "uniform aluminum bar" upper modes sit 0.2-0.8% above the
   ideal beam. Use the computed ratios for an ideal bar and measured tables only for the named instrument.
@@ -285,6 +296,11 @@ without it the render step is reported as SKIPPED. All checks passed:
   rotation table, alternation, polymeter, every/iter, `?` = degradeBy 0.5, time-pure randomness, scales).
   The same 18 patterns in Strudel 1.3.0: 14 identical (Strudel (5,8,6) = Tidal (5,8,2)); Euclid rotation runs the other way in Strudel and the
   random streams differ (recorded in `compare_tidal_strudel.py`). `tidal-vs-strudel.png` inspected.
+- Phase vocoder (step 23, added 2026-12-20), 10 checks: STFT round trip 1e-15 and x1 stretch 2e-11;
+  instantaneous frequency 441.300000 Hz from a 441.43 Hz bin; x0.5 / 1.5 / 2 stretches keep 441.30 Hz with 0.05%
+  level ripple; a 5-partial tone x1.5 has spectral error 0.037 classical vs about 1e-4 phase-locked; clicks smear
+  0.4 -> 23.5 ms; a chirp hits each frequency at twice the time; x1.5 pitch shift lands 661.95 Hz; peak picking
+  finds 5 partials; WAV round trip. Untested: listening, transient handling (Roebel), PGHI phase integration.
 - Modal synthesis (step 22, added 2026-12-20), 11 checks: free-free roots 4.7300, 7.8532, 10.9956, 14.1372 and
   ratios 2.7565 / 5.4039 / 8.9330 / 13.3443 / 18.6379 (Cook's 5.404 and 8.933 match, 2.765 doesn't); Csound
   aluminum bar 0.23-0.78% above; mode shapes have free ends to 6e-11; a middle strike leaves mode 2 at 1.8e-10;

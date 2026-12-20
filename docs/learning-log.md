@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: Phase vocoder
+- Added: `skills/sound-and-livecoding/examples/phase_vocoder.py` (Hann STFT at 75% overlap, instantaneous-frequency phase propagation, centred frame alignment, Laroche-Dolson peak regions and identity phase locking, pitch shift by stretch plus resampling, a test phrase with a chirp, notes and clicks, a 4-panel picture), verify step 23.
+- Sources: Wikipedia "Phase vocoder", Laroche and Dolson's 1999 peak-based pitch-shifting paper, Prusa and Holighaus's "Phase Vocoder Done Right".
+- Checked: 10 checks (round trip 1e-15; instantaneous frequency exact; stretches keep 441.30 Hz with 0.05% ripple; spectral error 0.037 classical vs about 1e-4 locked; click 0.4 -> 23.5 ms; chirp timing; 661.95 Hz shift; 5 peaks; WAV; render). Frame misalignment by N/2 had made a stretched chirp 13 Hz flat.
+- Coverage: new row "Phase vocoder".
+
 ## 2026-12-20: Modal synthesis (struck bars and drums)
 - Added: `skills/sound-and-livecoding/examples/modal.py` (free-free bar roots and mode shapes, circular membrane modes from Bessel's integral, impulse-invariant two-pole resonators, strike-position weights, Csound measured ratio tables, a bar-and-drum phrase, a 4-panel picture), verify step 22.
 - Sources: Perry Cook's modal synthesis slides, the Csound manual's modal frequency table, Wikipedia's circular membrane and Euler-Bernoulli beam pages (formulas did not render there).

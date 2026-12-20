@@ -91,6 +91,17 @@ Read only; no code copied. Our examples use their models with our own parser, sy
 - https://strudel.cc/learn/mini-notation - Strudel's offset text ("controls the starting position"), `?` 50% removal, `|` random choice.
 - https://hackage.haskell.org/package/tidal-core - versions (1.10.2 latest) and the package page; tarball tidal-core-1.10.2 (GPL-3) read locally: tidal-core.cabal dependencies, Sound/Tidal/*.hs (scale signature, iter/rotL).
 
+## Phase vocoder (2026-12-20)
+- https://en.wikipedia.org/wiki/Phase_vocoder - STFT analysis and resynthesis, time-scale modification by moving
+  frames, horizontal vs vertical phase coherence, Flanagan and Golden 1966, Griffin and Lim 1984, Laroche and
+  Dolson 1999, Roebel 2003 for onsets.
+- https://www.ee.columbia.edu/~dpwe/papers/LaroD99-pvoc.pdf - J. Laroche and M. Dolson, peak-based pitch shifting:
+  peaks louder than two neighbours on each side, regions between peaks, identity phase locking, 75% overlap with a
+  Hann window for fractional shifts, pitch shifting as stretch plus resampling.
+- https://ar5iv.arxiv.org/html/2202.07382 - Z. Prusa and N. Holighaus, "Phase Vocoder Done Right": a_a, a_s, alpha,
+  the classical phase update with a wrapped backward difference, phasiness from lost vertical coherence, phase
+  gradient heap integration, Hann, a_s = 1024 at 44.1 kHz (first 100000 characters read).
+
 ## Modal synthesis (2026-12-20)
 - https://ccrma.stanford.edu/workshops/dsp2008/prc/modal.pdf - Perry R. Cook, "Modal Synthesis" slides: mass-spring-
   damper modes, excitation driving resonant filters, bar modes 1.0, 2.765, 5.404, 8.933, plates and drums
