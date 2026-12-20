@@ -80,6 +80,7 @@ JOBS=(
   "schottky|schottky.py|"
   "chaotic_flows|chaotic_flows.py|"
   "chaotic_maps|chaotic_maps.py|"
+  "ikeda|ikeda.py|"
   "eisenscript_tree|eisenscript.py|--script $HERE/examples/eisenscript/branching_tree.es"
   "eisenscript_colour_cube|eisenscript.py|--script $HERE/examples/eisenscript/cube_grid.es"
   "eisenscript_sphere_ring|eisenscript.py|--script $HERE/examples/eisenscript/sphere_ring.es"
@@ -232,6 +233,8 @@ echo "--- Chaotic flows self-test: Roessler equilibria, Poincare periods at c = 
 "$PY" "$HERE/examples/chaotic_flows.py" --selftest || fail=1
 echo "--- Chaotic maps self-test: Henon det -0.3, fixed points, inverse, box and correlation dimension, exponents sum ln 0.3, small-a fixed point, standard map area and reversibility, golden-curve fence, diffusion K^2/2, entropy ln(K/2), render (examples/chaotic_maps.py --selftest) ---"
 "$PY" "$HERE/examples/chaotic_maps.py" --selftest || fail=1
+echo "--- Ikeda map self-test: complex = real form, det J = u_x u_y, u = 0.9 exponents, period doubling, phi = 0.6 vs 6, flip points vs the paper's table, the missing 4 -> 8 doubling, Feigenbaum ratios, Lyapunov plane, bounded disc, render (examples/ikeda.py --selftest) ---"
+"$PY" "$HERE/examples/ikeda.py" --selftest || fail=1
 
 if command -v node >/dev/null 2>&1; then
   echo "--- JavaScript snippets (references/js-snippets.md) ---"

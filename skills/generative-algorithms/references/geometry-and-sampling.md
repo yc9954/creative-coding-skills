@@ -92,6 +92,20 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
   chaos as speckle.
 - Example: `examples/chaotic_maps.py` (`--single standard.png --kind standard --param 0.97`).
 
+## Ikeda map (optical ring cavity)
+- Ikeda (1979) modelled light circulating in a nonlinear optical resonator: z' = 1 + u z exp(i t) with
+  t = 0.4 - 6 / (1 + |z|^2) (Wikipedia's code), i.e. x' = 1 + u_x (x cos t - y sin t), y' = u_y (x sin t + y cos t).
+  Each turn rotates the field by an intensity-dependent angle, loses a fraction (u) and adds the laser input (1).
+- det J = u_x u_y (Oliveira, arXiv 2408.11254), so u_x = u_y = 1 is area-preserving. At u = 0.9 the spiral
+  attractor has exponents 0.5087 and -0.7194, summing to 2 ln 0.9; Kaplan-Yorke dimension 1.707 (our measurement).
+  |z' - 1| = u |z| traps everything in |z - 1| <= u / (1 - u) (our derivation).
+- Cascade at u_y = 0.6 from (0.2, 0.3): flip points (Newton on f^p, multiplier -1) at u_x = 0.32219133,
+  0.58704814, 0.65450919, 0.66935672, 0.67251447, 0.67319265; ratios 3.93, 4.54, 4.70, 4.66 toward 4.669. The
+  paper's Table 1 lists all but 0.654509 and prints phi = 0.6, which gives period 1 throughout; phi = 6 fits.
+- Drawing: densities of ~10^6 iterates from random starts (log tone map); a bifurcation diagram by sweeping u_x
+  in parallel; a (u_x, u_y) plane coloured by the largest exponent shows shrimp-shaped periodic windows.
+- Example: `examples/ikeda.py` (`--single ikeda.png --u 0.9`).
+
 ## Roessler and Thomas flows (chaos beyond Lorenz)
 - Roessler: x' = -y - z, y' = x + a y, z' = b + z (x - c); Roessler's values a = b = 0.2, c = 5.7, also
   a = b = 0.1, c = 14 (Brown AM34 notes). Equilibria x = (c +- sqrt(c^2 - 4ab))/2, y = -x/a, z = x/a. One

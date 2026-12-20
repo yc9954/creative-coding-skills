@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-20: Ikeda map
+- Added: `skills/generative-algorithms/examples/ikeda.py` (complex and real forms, analytic Jacobian, QR Lyapunov exponents, attractor density, a parallel bifurcation sweep, a vectorised Lyapunov plane over (u_x, u_y), Newton continuation of periodic orbits with flip-point bisection, a 4-panel picture), selftest in verify.
+- Sources: Wikipedia "Ikeda map", D. F. M. Oliveira's arXiv 2408.11254 (CC BY 4.0).
+- Checked: 11 checks (forms agree to 1e-15; det J = u_x u_y; u = 0.9 exponents 0.5087 / -0.7194, sum 2 ln 0.9, Kaplan-Yorke 1.707; periods 1, 2, 4 ... 64 along u_x; phi = 0.6 as printed gives period 1 everywhere; flip points match Table 1 to 9e-9, but the table skips the 4 -> 8 doubling at 0.654509, our finding; Feigenbaum ratios 3.93, 4.54, 4.70, 4.66; 65% of the plane chaotic; bounded disc; render).
+- Coverage: new row "Ikeda map".
+
 ## 2026-12-20: Channel vocoder
 - Added: `skills/sound-and-livecoding/examples/vocoder.py` (a 16-band resonator filter bank run on all bands at once, rectify-and-smooth envelope followers, carrier band normalisation, noise mixing, 8-bit 50 Hz envelope quantisation, a synthetic 'voice' with a gliding pulse train, moving resonances and hiss bursts, an A minor saw chord carrier, a 4-panel picture), verify step 21.
 - Sources: Wikipedia "Vocoder".

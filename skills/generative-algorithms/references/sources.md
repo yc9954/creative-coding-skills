@@ -199,6 +199,11 @@ Synth source code was read or copied.
   on a square, discarding the first points (nothing copied).
 - https://en.wikipedia.org/wiki/Fractal_flame -- colour by structure, log-density display, supersampling,
   density estimation, software list (nothing copied).
+- https://en.wikipedia.org/wiki/Ikeda_map -- Kensuke Ikeda 1979, light in a nonlinear optical resonator; real form
+  from the page's MATLAB code (t = 0.4 - 6/(1 + x^2 + y^2), u = 0.9); equations did not render (nothing copied).
+- https://arxiv.org/html/2408.11254v1 -- D. F. M. Oliveira, "Mapping Chaos: Bifurcation Patterns and Shrimp
+  Structures in the Ikeda Map" (CC BY 4.0): u_x, u_y form, det J = u_x u_y, Table 1 of bifurcation points and
+  delta estimates at u_y = 0.6, Lyapunov-coloured parameter planes (first 100000 characters read; nothing copied).
 - https://en.wikipedia.org/wiki/H%C3%A9non_map -- classical a = 1.4, b = 0.3, determinant -0.3 (constant area
   contraction), fixed-point equations, box-counting dimension 1.261 +- 0.003, correlation dimension
   1.21 +- 0.01, small a converging to a fixed point (formulas partly did not render).
