@@ -132,6 +132,10 @@ lines, where the plate stays still.
   V - E + F = 2 - 2g (sphere 2, torus 0, two fused tori -2); area and volume of a sphere converge at
   second order and always come out low.
 - Sharp creases from max()/min() of fields (clipping, CSG) stair-step: vertices stay on grid edges.
-  Dual contouring with gradients places them on the crease (not done here).
+  Dual contouring places them on the crease: per crossed cube, minimise sum (n_i . (x - p_i))^2 over the
+  edge crossings p_i and normals n_i, from the mass point with singular values below 0.1 dropped (else
+  flat patches send vertices thousands of cells away), clamped to the cube. Bisect for the true
+  crossings: an SDF is not linear along an edge near a corner. A corner whose cell has no sign change
+  is lost, and the faces (hence non-manifold spots) are surface nets'. `examples/dual_contouring.py`.
 - Example: `examples/isosurface_mesh.py` (`--selftest`, `--obj`). For three.js, load the OBJ or fill a
   BufferGeometry from the same vertex and face arrays.

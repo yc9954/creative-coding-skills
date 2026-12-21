@@ -174,6 +174,13 @@ Synth source code was read or copied.
   index from the 8 corner signs, interpolation P = P1 + (iso - V1)(P2 - P1)/(V2 - V1), marching tetrahedra with
   6 tetrahedra per cell (the 5-tet split does not line up with neighbours), no marching-cubes ambiguities. No
   licence stated for the page's code; nothing copied, the tables are not used.
+- https://www.cs.wustl.edu/~taoju/research/dualContour.pdf (2026-12-21) -- Ju, Losasso, Schaefer, Warren, Dual
+  Contouring of Hermite Data (SIGGRAPH 2002): QEF E[x] = sum (n_i . (x - p_i))^2 from edge crossings and normals,
+  QR for float stability, SVD pseudo-inverse truncating singular values below 0.1, solution nearest the mass point,
+  SurfaceNets-style quads with no feature detection. Nothing copied.
+- https://www.boristhebrave.com/2018/04/15/dual-contouring-tutorial/ (2026-12-21) -- Boris the Brave, Dual Contouring
+  Tutorial: the minimiser can leave the cell (constrain it, or bias towards the centre), quads per crossed edge,
+  corners kept where marching cubes cuts them. No licence stated for the linked code; nothing copied.
 - https://0fps.net/2012/07/12/smooth-voxel-terrain-part-2/ (2026-12-21) -- Mikola Lysenko, naive surface nets:
   vertex at the centre of mass of a cube's edge crossings, a quad per crossed edge, fewer vertices and faces than
   marching cubes, possible non-manifold vertices. Nothing copied.

@@ -49,6 +49,7 @@ JOBS=(
   "space_filling_curves|space_filling_curves.py|"
   "marching_squares|marching_squares.py|"
   "isosurface_mesh|isosurface_mesh.py|"
+  "dual_contouring|dual_contouring.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
@@ -173,6 +174,8 @@ echo "--- marching squares self-test: case table, interpolated circle, closed lo
 "$PY" "$HERE/examples/marching_squares.py" --selftest || fail=1
 echo "--- isosurface mesh self-test: plane exact, closed and oriented spheres, area/volume convergence, surface nets, counts, genus, metaballs, noise manifold, OBJ, speed (examples/isosurface_mesh.py --selftest) ---"
 "$PY" "$HERE/examples/isosurface_mesh.py" --selftest || fail=1
+echo "--- dual contouring self-test: box corners axis-aligned and rotated, CSG crease, smooth sphere, faces = surface nets, truncation, speed (examples/dual_contouring.py --selftest) ---"
+"$PY" "$HERE/examples/dual_contouring.py" --selftest || fail=1
 echo "--- Langton's ant self-test: first steps, highway onset and period, reversibility, random starts, symmetry, LRRRRRLLR square, visits mod k, turmite isotropy, speed (examples/langtons_ant.py --selftest) ---"
 "$PY" "$HERE/examples/langtons_ant.py" --selftest || fail=1
 echo "--- Maurer rose self-test: rose petals, closing ranges and area, Maurer walk, vertex count, mirror, times-table envelope and cusps, SVG (examples/maurer_rose.py --selftest) ---"

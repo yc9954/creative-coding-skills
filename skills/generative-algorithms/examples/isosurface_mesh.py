@@ -173,6 +173,13 @@ def surface_nets(F, iso=0.0, h=1.0, origin=0.0):
     cell_id[active] = np.arange(active.sum())
     ci = np.argwhere(active)
     verts = (ci + acc[active] / cnt[active][:, None]) * h + origin
+    return verts, dual_faces(F, cell_id)
+
+
+def dual_faces(F, cell_id):
+    """Quads (as triangle pairs) of a dual method: one per crossed grid edge, joining the vertices of the 4
+    cells around it, oriented outwards. `cell_id` maps each cell to its vertex (or -1). F already has iso
+    subtracted. Shared by surface nets and dual contouring."""
     faces = []
     # each grid edge along axis d with a sign change, away from the border, gives a quad of the 4 cells
     for d in range(3):
@@ -206,8 +213,7 @@ def surface_nets(F, iso=0.0, h=1.0, origin=0.0):
         q[flip] = q[flip][:, ::-1]
         faces.append(q[:, [0, 1, 2]])
         faces.append(q[:, [0, 2, 3]])
-    faces = np.concatenate(faces) if faces else np.zeros((0, 3), int)
-    return verts, faces
+    return np.concatenate(faces) if faces else np.zeros((0, 3), int)
 
 
 # ---------------------------------------------------------------- measures
@@ -255,7 +261,7 @@ def read_obj(path):
 
 
 # ---------------------------------------------------------------- render
-def render(path, panels, size=(1500, 540), ss=2):
+def render(path, panels, size=(1500, 540), ss=2, light=(0.35, 0.55, 0.75)):
     """Painter's algorithm with PIL: perspective camera, Lambert shading, triangles drawn far to near.
     The triangles are small, so sorting by centroid depth leaves no visible errors."""
     from PIL import Image, ImageDraw, ImageFont
@@ -263,7 +269,7 @@ def render(path, panels, size=(1500, 540), ss=2):
     img = Image.new("RGB", (W, H), (244, 241, 234))
     dr = ImageDraw.Draw(img)
     pw = W // len(panels)
-    light = np.array([0.35, 0.55, 0.75])
+    light = np.array(light, float)
     light /= np.linalg.norm(light)
     eye = np.array([1.9, -2.4, 1.6])
     fw = -eye / np.linalg.norm(eye)

@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: dual contouring (sharp edges and corners)
+- Added: `skills/generative-algorithms/examples/dual_contouring.py` (QEF vertices on surface-nets faces, batched SVD with 0.1 truncation, bisection for the crossings, box/sphere/cylinder SDFs and CSG; a three-way render on one CSG part; `--selftest` 7 checks), `dual_faces()` split out of `isosurface_mesh.py`, verify.sh row and step, a Pick-the-job row, notes in `references/noise-and-fields.md`.
+- Sources: Ju, Losasso, Schaefer, Warren, "Dual Contouring of Hermite Data" (2002); Boris the Brave, "Dual Contouring Tutorial".
+- Checked: axis-aligned box corners to 3e-8 cells and exact volume (surface nets 0.83, tetrahedra 0.65 cells off); rotated box 4 of 8 corners, 3 lost in cells with no sign change; CSG 99th-percentile distance 0.031 vs 0.210 cells; without truncation vertices fly 29000 cells. Interpolated crossings first missed corners by up to 0.6 cells.
+- Coverage: new row "Dual contouring".
+
 ## 2026-12-21: 3D isosurface meshes (marching tetrahedra, surface nets)
 - Added: `skills/generative-algorithms/examples/isosurface_mesh.py` (both methods vectorised in NumPy, welded and oriented meshes, OBJ export, painter's-algorithm render of metaballs, a gyroid sheet and two fused tori; `--selftest` 10 checks), verify.sh row and step, a Pick-the-job row, a section in `references/noise-and-fields.md`.
 - Sources: Paul Bourke, "Polygonising a scalar field"; Mikola Lysenko (0fps), "Smooth voxel terrain (part 2)".
