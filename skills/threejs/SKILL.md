@@ -82,6 +82,12 @@ if (!globalThis.HEADLESS) start();
 - `antialias: true` does not reach composer targets (use `samples`, SMAA or FXAA).
 - Simulations/feedback must step with fixed `dt` from t=0 to be reproducible (`stateful: true`).
 - Dispose geometries/materials/textures/targets you replace.
+- `MarchingCubes` (metaballs): call `reset()` every frame or the field keeps adding up (volume x2.35 after one
+  missed reset); set `maxPolyCount` for the largest frame, because extra triangles are dropped with only a
+  console warning (68% of a ball lost at resolution 96 with the default 10000). Ball positions are 0..1 of
+  the grid and the mesh spans -1..1, so `scale` the object; keep balls away from the border, which is never
+  meshed; `addPlaneX/Y/Z` add no colour with `enableColors`. Surface radius of one ball:
+  `2 sqrt(strength / (subtract + isolation))` in object space.
 
 ## Where to look next
 - `references/core.md`: importmap, versions, renderer, resize, colour management, cameras, lights, cleanup.
@@ -94,9 +100,11 @@ if (!globalThis.HEADLESS) start();
 - Examples: `instanced-grid` (3,600 boxes, one draw call), `shader-blob` (noise displacement + iridescence),
   `particles-bloom` (60k-point galaxy + UnrealBloom), `feedback-trails` (ping-pong render targets),
   `fullscreen-shader` (ShaderToy port with iResolution/iMouse), `gpgpu-flow` (65k GPU-simulated particles),
-  `curves-lines` (centripetal Catmull-Rom knot as a tube, wound with Line2 strands along Frenet frames).
+  `curves-lines` (centripetal Catmull-Rom knot as a tube, wound with Line2 strands along Frenet frames),
+  `marching-metaballs` (MarchingCubes addon: 9 coloured balls melting into a floor, rebuilt every frame).
 - Scripts: `render.mjs` (headless renderer), `check_api.mjs` (static API check), `check_curves.mjs` (curve,
-  tube, raycast and line-width checks; `tests/line-widths.html`), `verify.sh`.
+  tube, raycast and line-width checks; `tests/line-widths.html`), `check_marching.mjs` (MarchingCubes against
+  closed forms), `verify.sh`.
 
 ## Verification status
 Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run), 2026-12-12:
@@ -122,4 +130,12 @@ Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run), 2026-12-12:
   11 (DoubleSide); pixels: Line2 9 and 4 px, tube 24 px, LineBasicMaterial 9 px under headless-gl's 1-255 range.
   `curves-lines` renders and passes the API check. Untested: Line2 dashes and worldUnits, r187's automatic
   resolution, LineSegments2 raycasting.
+- MarchingCubes (added 2026-12-21), `check_marching.mjs` 6/6 in plain Node (the addon builds its mesh on the CPU):
+  one ball's area and volume against the sphere of radius 2 sqrt(s / (subtract + isolation)), volume -0.34 /
+  -0.07 / -0.01% at resolution 24 / 48 / 96, welded meshes closed with chi 2; normals 0.19 deg mean, 0.38 deg worst
+  from radial, all triangles wound for FrontSide; the default maxPolyCount 10000 keeps 10000 of 31208 triangles at
+  resolution 96 with one console warning; a missed reset() gives x2.354 volume vs 2.353 predicted; two balls fuse at
+  the predicted distance (chi 4 at 1.06x, 2 at 0.94x); resolution 64 with 8 balls in about 15 ms per frame.
+  `marching-metaballs` renders (inspected) and passes the API check. Untested: r187's version of the addon, UVs,
+  `blur()`, the GPU-side alternatives (raymarching the field in a shader, see the glsl-shaders skill).
 - Rendered once outside verify.sh: the `onBeforeCompile` and `ShaderPass` vignette snippets (both worked with r162).

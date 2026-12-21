@@ -76,6 +76,18 @@ scene.add(new THREE.Points(geo, mat));
 `Line2` / `LineMaterial` / `LineGeometry` from `three/addons/lines/`, or tubes (`TubeGeometry` along a
 `CatmullRomCurve3`). Not covered by the verified examples.
 
+## Isosurfaces: MarchingCubes (metaballs)
+`import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js'`; `new MarchingCubes(resolution, material,
+enableUvs, enableColors, maxPolyCount)` is a Mesh whose geometry is rebuilt on the CPU by `update()`. Each frame:
+`reset()`, then `addBall(x, y, z, strength, subtract, color)` with x, y, z in 0..1 of the grid (each adds
+strength / d^2 - subtract where positive), optional `addPlaneX/Y/Z(strength, subtract)`, then `update()`. The
+surface is where the field equals `isolation` (80). One ball's radius in object space (-1..1) is
+`2 sqrt(strength / (subtract + isolation))`; two equal balls touch when `2 (s / (D/2)^2 - subtract) = isolation`.
+Size `maxPolyCount` for the busiest frame (overflow is dropped with only a warning) and scale the object. Cost
+grows with resolution^3: about 15 ms at 64 with 8 balls in Node. For a static mesh with sharp edges, build it
+offline (generative-algorithms: `isosurface_mesh.py`, `dual_contouring.py`, OBJ) and load it.
+Example: `examples/marching-metaballs.html`; checks: `scripts/check_marching.mjs`.
+
 ## Useful built-in geometries
 
 `TorusKnotGeometry`, `IcosahedronGeometry(r, detail)` (high detail = smooth sphere with even vertices, good

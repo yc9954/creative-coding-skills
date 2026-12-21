@@ -41,6 +41,16 @@ Only pages and files actually opened while writing this skill (2026-12). Web pag
   `src/materials/LineBasicMaterial.js` in r187 (doc: WebGL renders line primitives 1 px wide) and the
   `state.setLineWidth` calls in both builds.
 
+## MarchingCubes (2026-12-21)
+- three 0.162.0 npm source `examples/jsm/objects/MarchingCubes.js` (read locally): field on resolution^3, `addBall`
+  adding strength / d^2 - subtract where positive with ball coordinates over `size`, `isolation = 80`, vertices at
+  (x - halfsize) / halfsize, normals from central differences, `posnormtriv` writing past `maxPolyCount` into
+  typed arrays (ignored) with a console warning, `update()` skipping the outer cells. MIT; used as a dependency.
+- https://threejs.org/docs/pages/MarchingCubes.html -- constructor parameters and defaults (`maxPolyCount` 10000),
+  `isolation` 80, `addBall`, `addPlaneX/Y/Z`, `blur`, `reset`, `update`.
+- https://discourse.threejs.org/t/change-the-size-of-marchingcubes-meta-balls-volume/59706 -- a maintainer's note that
+  the example was not designed as a general metaball modeller and slows past about 10 balls.
+
 ## Libraries used by the verification harness
 
 - headless-gl (`gl` 8.x on npm): WebGL 1 only; no OES_texture_half_float, handled by a shim in scripts/render.mjs

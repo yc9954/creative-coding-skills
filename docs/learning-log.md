@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: three.js MarchingCubes (metaballs)
+- Added: `skills/threejs/examples/marching-metaballs.html` (9 coloured balls melting into a floor, rebuilt every frame), `scripts/check_marching.mjs` (6 checks in plain Node, a verify.sh step), a gotcha, a section in `references/geometry-instancing-points.md`.
+- Sources: three 0.162.0 `MarchingCubes.js` (read locally), the three.js docs page for MarchingCubes, a three.js forum thread on its limits.
+- Checked: one ball matches the sphere of radius 2 sqrt(s / (subtract + isolation)), volume -0.01% at resolution 96, closed with chi 2; normals within 0.38 deg; default maxPolyCount keeps 10000 of 31208 triangles with only a warning; a missed reset gives x2.354 volume (2.353 predicted); two balls fuse at the predicted distance. Planes add no vertex colour, so the floor rendered black until the palette got a grey base.
+- Coverage: row "three.js" updated.
+
 ## 2026-12-21: dual contouring (sharp edges and corners)
 - Added: `skills/generative-algorithms/examples/dual_contouring.py` (QEF vertices on surface-nets faces, batched SVD with 0.1 truncation, bisection for the crossings, box/sphere/cylinder SDFs and CSG; a three-way render on one CSG part; `--selftest` 7 checks), `dual_faces()` split out of `isosurface_mesh.py`, verify.sh row and step, a Pick-the-job row, notes in `references/noise-and-fields.md`.
 - Sources: Ju, Losasso, Schaefer, Warren, "Dual Contouring of Hermite Data" (2002); Boris the Brave, "Dual Contouring Tutorial".

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marching cubes metaballs</title>
+  <style>html, body { margin: 0; height: 100%; background: #10131a; overflow: hidden; } canvas { display: block; }</style>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
+
+// Metaballs with three's MarchingCubes addon: every frame the field is cleared (reset), each ball adds
+// strength / d^2 - subtract around it (addBall, positions in 0..1 of the grid), a floor is added with
+// addPlaneY, and update() rebuilds the triangle soup on the CPU. The mesh spans -1..1, so scale the
+// object to size it. Per-ball colours blend through vertex colours (enableColors); planes add none.
+// Budget: maxPolyCount must cover the largest frame; extra triangles are dropped with only a console
+// warning (scripts/check_marching.mjs measures it).
+const RES = 64, BALLS = 9, MAX_TRIS = 120000;
+
+export function sketch({ renderer, width, height }) {
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x10131a);
+  const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 100);
+  camera.position.set(0, 1.6, 6.4);
+  camera.lookAt(0, -0.2, 0);
+  scene.add(new THREE.HemisphereLight(0xc8d8ff, 0x2a1d18, 1.1));
+  const key = new THREE.DirectionalLight(0xffffff, 2.4);
+  key.position.set(3, 5, 4);
+  scene.add(key);
+
+  const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.32, metalness: 0.05 });
+  const blobs = new MarchingCubes(RES, material, false, true, MAX_TRIS);
+  blobs.scale.setScalar(1.9);            // object space is -1..1
+  blobs.isolation = 80;
+  scene.add(blobs);
+
+  const palette = [0xff6b4a, 0xffc04a, 0x4ad6ff, 0x9a6bff, 0x4aff9a].map((c) => new THREE.Color(c));
+
+  function rebuild(t) {
+    blobs.reset();
+    const strength = 1.2 / ((Math.sqrt(BALLS) - 1) / 4 + 1);
+    for (let i = 0; i < BALLS; i++) {
+      // Lissajous-like paths kept inside 0.15..0.85 so the surface never touches the grid border
+      const x = 0.5 + 0.27 * Math.sin(i + 1.26 * t * (1.03 + 0.5 * Math.cos(0.21 * i)));
+      const y = 0.28 + 0.3 * Math.abs(Math.cos(i + 1.12 * t * Math.cos(1.22 + 0.1424 * i)));
+      const z = 0.5 + 0.27 * Math.cos(i + 1.32 * t * 0.1 * Math.sin(0.92 + 0.53 * i));
+      blobs.addBall(x, y, z, strength, 12, palette[i % palette.length]);
+    }
+    blobs.addPlaneY(2, 12);              // a puddle the balls melt into
+    // addPlaneY adds no colour, so give every cell a grey base or the floor comes out black
+    const pal = blobs.palette;
+    for (let i = 0; i < pal.length; i++) pal[i] += 0.14;
+    blobs.update();
+  }
+
+  return {
+    camera,
+    render(t) {
+      rebuild(t);
+      blobs.rotation.y = 0.2 * t;
+      renderer.render(scene, camera);
+    },
+    resize(w, h) { camera.aspect = w / h; camera.updateProjectionMatrix(); },
+  };
+}
+
+function start() {
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  document.body.appendChild(renderer.domElement);
+  const app = sketch({ renderer, width: window.innerWidth, height: window.innerHeight });
+  const controls = new OrbitControls(app.camera, renderer.domElement);
+  controls.enableDamping = true;
+  window.addEventListener('resize', () => {
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    app.resize(window.innerWidth, window.innerHeight);
+  });
+  renderer.setAnimationLoop((ms) => { controls.update(); app.render(ms / 1000); });
+}
+if (!globalThis.HEADLESS) start();
+</script>
+</body>
+</html>

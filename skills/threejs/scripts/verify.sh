@@ -15,6 +15,8 @@ node "$here/check_api.mjs" "$skill"/templates/index.html "$skill"/examples/*.htm
 
 echo "== curves, tubes, Line2 widths, raycasting (check_curves.mjs, pixels via render.mjs)"
 xvfb-run -a node "$here/check_curves.mjs" || fail=1
+echo "== MarchingCubes addon against closed forms (check_marching.mjs, no GL)"
+node "$here/check_marching.mjs" || fail=1
 
 render() { # name src args...
   local n="$1" src="$2"; shift 2
