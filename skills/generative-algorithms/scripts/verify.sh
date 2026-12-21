@@ -50,6 +50,7 @@ JOBS=(
   "marching_squares|marching_squares.py|"
   "isosurface_mesh|isosurface_mesh.py|"
   "dual_contouring|dual_contouring.py|"
+  "marbling|marbling.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
@@ -176,6 +177,8 @@ echo "--- isosurface mesh self-test: plane exact, closed and oriented spheres, a
 "$PY" "$HERE/examples/isosurface_mesh.py" --selftest || fail=1
 echo "--- dual contouring self-test: box corners axis-aligned and rotated, CSG crease, smooth sphere, faces = surface nets, truncation, speed (examples/dual_contouring.py --selftest) ---"
 "$PY" "$HERE/examples/dual_contouring.py" --selftest || fail=1
+echo "--- marbling self-test: inverses, area-preserving Jacobians, concentric drops, paint area, vector vs raster, tines, subdivision, speed (examples/marbling.py --selftest) ---"
+"$PY" "$HERE/examples/marbling.py" --selftest || fail=1
 echo "--- Langton's ant self-test: first steps, highway onset and period, reversibility, random starts, symmetry, LRRRRRLLR square, visits mod k, turmite isotropy, speed (examples/langtons_ant.py --selftest) ---"
 "$PY" "$HERE/examples/langtons_ant.py" --selftest || fail=1
 echo "--- Maurer rose self-test: rose petals, closing ranges and area, Maurer walk, vertex count, mirror, times-table envelope and cusps, SVG (examples/maurer_rose.py --selftest) ---"

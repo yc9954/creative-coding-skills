@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: mathematical paper marbling
+- Added: `skills/generative-algorithms/examples/marbling.py` (drops, straight and circular tines, vortex; raster renderer that pulls pixels back through exact inverses, vector renderer with adaptive subdivision and SVG; 9-check selftest), a row in the SKILL table, a gotcha, verify.sh render and selftest, the gallery pattern.
+- Sources: Aubrey Jaffer's "Dropping Paint" and "Mathematics" marbling pages.
+- Checked: every map inverts to 1e-12 and has Jacobian determinant 1; concentric drops land exactly at sqrt(k) r; 40 overlapping drops plus tines keep each drop's pi r^2 of paint to 0.26%; vector and raster renders agree except on boundaries and sub-pixel filaments. Surprise: combing stretched an outline 2.2x while its area stayed exact, so fixed vertex counts fail long before area does.
+- Coverage: new row "Paper marbling".
+
 ## 2026-12-21: seam carving
 - Added: `skills/computer-vision-input/examples/seam_carving.py` (backward and forward energy, carve, enlarge, object removal with masks, 10-check selftest, panel render), `references/seam-carving.md`, a gotcha, verify.sh step 9e and the gallery panel of the path-traced room.
 - Sources: Avidan and Shamir 2007; Rubinstein, Shamir and Avidan 2008 (MERL report).

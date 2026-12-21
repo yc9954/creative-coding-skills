@@ -437,3 +437,11 @@ Synth source code was read or copied.
 - https://en.wikipedia.org/wiki/Kolam -- sikku (line) kolams around a grid of dots, one closed loop,
   symmetric designs drawn on the ground in rice flour (nothing copied). The 4-fold-turn and odd-size
   result for one-line kolams is our measurement.
+
+## Paper marbling (2026-12-21)
+- https://people.csail.mit.edu/jaffer/Marbling/Dropping-Paint -- Aubrey Jaffer: the ink-drop map, its inverse for
+  raster rendering, why it keeps area (annuli keep their area as they move out). Formulas used, no code copied.
+- https://people.csail.mit.edu/jaffer/Marbling/Mathematics -- straight tines (z u^d along the line), circular tines,
+  vortex as a circular tine with r = 0, z and u as displacement and viscosity, composition of homeomorphisms,
+  rendering by mapping paint boundaries forward. Formulas used, no code copied.
+
