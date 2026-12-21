@@ -51,6 +51,14 @@ Only pages and files actually opened while writing this skill (2026-12). Web pag
 - https://discourse.threejs.org/t/change-the-size-of-marchingcubes-meta-balls-volume/59706 -- a maintainer's note that
   the example was not designed as a general metaball modeller and slows past about 10 balls.
 
+## Progressive accumulation (2026-12-21)
+- https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.24/README.md -- three-gpu-pathtracer's API: `renderSample()`
+  adds one sample, `samples` counts them, `reset()` restarts, tiles, `minSamples` before display, a fade-in.
+  The page does not say how samples are combined. Nothing copied.
+- https://gamedev.net/shaderlab/43-progressive-path-tracer/ -- a Shadertoy-style progressive path tracer: a
+  feedback buffer mixed with weight 1/N, the count kept in one pixel's alpha because the frame counter wraps,
+  seeds from pixel, time and frame. Nothing copied.
+
 ## Libraries used by the verification harness
 
 - headless-gl (`gl` 8.x on npm): WebGL 1 only; no OES_texture_half_float, handled by a shim in scripts/render.mjs

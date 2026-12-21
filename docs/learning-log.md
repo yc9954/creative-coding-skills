@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: progressive accumulation in three.js
+- Added: `skills/threejs/examples/progressive-accumulation.html` (own small path tracer, one sample per frame folded into a running mean in float ping-pong targets, reset on view change), `scripts/check_accum.mjs` (7 checks), a section in `references/render-targets-gpgpu.md`, a gotcha, verify.sh steps and the 1024-spp gallery still.
+- Sources: three-gpu-pathtracer's README (API only), a progressive path tracer write-up on gamedev.net.
+- Checked: running mean = arithmetic mean; error halves per 4x samples; the same seed every frame never converges; reset vs 32/33 ghost. Surprise: an 8-bit running mean does not just freeze, it drifts brighter (+0.34 after 1024 spp) because dark samples stop counting before bright ones; a CPU model shows fp16 doing the same past ~2500 samples, so the reference's old advice "HalfFloat for anything accumulated" now carries that exception.
+- Coverage: new row "Progressive accumulation".
+
 ## 2026-12-21: pYIN (probabilistic YIN with an HMM)
 - Added: `skills/audio-reactive/examples/pitch_pyin.py` (Beta threshold priors, candidate probabilities, 960-state voiced/unvoiced HMM, Viterbi; a render with pitch lines and voicing strips; 8 checks), verify.sh step 10, a gotcha on voicing flicker.
 - Sources: Mauch and Dixon, "pYIN" (ICASSP 2014); Essentia's PitchYinProbabilistic reference page.

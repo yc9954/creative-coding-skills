@@ -88,23 +88,28 @@ if (!globalThis.HEADLESS) start();
   the grid and the mesh spans -1..1, so `scale` the object; keep balls away from the border, which is never
   meshed; `addPlaneX/Y/Z` add no colour with `enableColors`. Surface radius of one ball:
   `2 sqrt(strength / (subtract + isolation))` in object space.
+- Progressive accumulation (path tracing, stochastic AA): accumulate in `FloatType`, put the sample index in
+  the seed, reset the count on every camera/scene/size change. An 8-bit or half-float running mean does not
+  only stall: dark samples stop counting before bright ones, so the image drifts brighter (+0.34 mean bias
+  after 1024 spp in 8 bit). Details in `references/render-targets-gpgpu.md`.
 
 ## Where to look next
 - `references/core.md`: importmap, versions, renderer, resize, colour management, cameras, lights, cleanup.
 - `references/geometry-instancing-points.md`: BufferGeometry, InstancedMesh, Points, lines.
 - `references/shaders.md`: ShaderMaterial vs Raw, built-ins, includes, full-screen ShaderToy port, onBeforeCompile.
 - `references/postprocessing.md`: composer chain, bloom, custom ShaderPass, AA, ready-made passes.
-- `references/render-targets-gpgpu.md`: render to texture, feedback, GPUComputationRenderer.
+- `references/render-targets-gpgpu.md`: render to texture, feedback, progressive accumulation, GPUComputationRenderer.
 - `references/export-performance.md`: PNG/sequence/video export, performance checklist.
 - `references/sources.md`: everything consulted.
 - Examples: `instanced-grid` (3,600 boxes, one draw call), `shader-blob` (noise displacement + iridescence),
   `particles-bloom` (60k-point galaxy + UnrealBloom), `feedback-trails` (ping-pong render targets),
   `fullscreen-shader` (ShaderToy port with iResolution/iMouse), `gpgpu-flow` (65k GPU-simulated particles),
   `curves-lines` (centripetal Catmull-Rom knot as a tube, wound with Line2 strands along Frenet frames),
-  `marching-metaballs` (MarchingCubes addon: 9 coloured balls melting into a floor, rebuilt every frame).
+  `marching-metaballs` (MarchingCubes addon: 9 coloured balls melting into a floor, rebuilt every frame),
+  `progressive-accumulation` (a small path-traced room refined by a running mean in float targets; drag resets).
 - Scripts: `render.mjs` (headless renderer), `check_api.mjs` (static API check), `check_curves.mjs` (curve,
   tube, raycast and line-width checks; `tests/line-widths.html`), `check_marching.mjs` (MarchingCubes against
-  closed forms), `verify.sh`.
+  closed forms), `check_accum.mjs` (running-mean accumulation checks), `verify.sh`.
 
 ## Verification status
 Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run), 2026-12-12:
@@ -138,4 +143,11 @@ Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run), 2026-12-12:
   the predicted distance (chi 4 at 1.06x, 2 at 0.94x); resolution 64 with 8 balls in about 15 ms per frame.
   `marching-metaballs` renders (inspected) and passes the API check. Untested: r187's version of the addon, UVs,
   `blur()`, the GPU-side alternatives (raymarching the field in a shader, see the glsl-shaders skill).
+- Progressive accumulation (added 2026-12-21), `check_accum.mjs` 7/7 in about 8 s at 64x48: running mean =
+  arithmetic mean of 8 separate samples (5e-7); RMS vs a 4096-spp reference 1.315 / 0.651 / 0.334 / 0.164 / 0.084
+  at 1 / 4 / 16 / 64 / 256 spp (1/sqrt(N)); the same seed every frame leaves 64 spp bit-identical to 1 spp; an 8-bit
+  target improves to 256 spp, then drifts up (RMS 0.379 at 1024, bias +0.34); after a view change the image equals a
+  fresh 1-spp render, and without the reset it is the 32/33 + 1/33 blend (to 5e-7); a CPU model of fp16
+  accumulation drifts up past 2458 samples; 0.8 ms per sample at 64x48 on llvmpipe. The 1024-spp gallery still
+  (800x600) renders in about 20 s and was inspected. Untested: real fp16 targets, a browser, WebGL2.
 - Rendered once outside verify.sh: the `onBeforeCompile` and `ShaderPass` vignette snippets (both worked with r162).

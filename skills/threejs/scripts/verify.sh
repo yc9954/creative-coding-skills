@@ -17,6 +17,8 @@ echo "== curves, tubes, Line2 widths, raycasting (check_curves.mjs, pixels via r
 xvfb-run -a node "$here/check_curves.mjs" || fail=1
 echo "== MarchingCubes addon against closed forms (check_marching.mjs, no GL)"
 node "$here/check_marching.mjs" || fail=1
+echo "== progressive accumulation: running mean, 1/sqrt(N), seeds, 8-bit drift, reset, fp16 model (check_accum.mjs)"
+xvfb-run -a node "$here/check_accum.mjs" || fail=1
 
 render() { # name src args...
   local n="$1" src="$2"; shift 2
@@ -31,6 +33,7 @@ for f in "$skill"/examples/*.html; do
     feedback-trails) render "$n" "$f" --size 800x600 --time 3 ;;   # stateful: warms up from t=0 at 30 fps
     fullscreen-shader) render "$n" "$f" --size 640x640 --time 2 ;;
     gpgpu-flow) render "$n" "$f" --size 800x600 --time 4 --ss 2 ;;   # stateful simulation
+    progressive-accumulation) render "$n" "$f" --size 800x600 --time 32 --fps 32 ;;   # 1025 samples, no ss (jitter antialiases)
     *) render "$n" "$f" --size 800x600 --time 2 --ss 2 ;;
   esac
 done

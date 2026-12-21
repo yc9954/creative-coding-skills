@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Progressive accumulation (path tracer running mean)</title>
+  <style>html, body { margin: 0; height: 100%; background: #000; overflow: hidden; } canvas { display: block; }
+    #n { position: fixed; left: 8px; top: 6px; color: #bbb; font: 12px monospace; }</style>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+<div id="n"></div>
+<script type="module">
+import * as THREE from 'three';
+
+// Progressive rendering: every frame traces ONE new path per pixel with a new random seed and folds it
+// into a running mean held in a float render target:   acc_n = acc_(n-1) + (sample_n - acc_(n-1)) / n.
+// Two targets ping-pong (a pass cannot read the texture it writes). Moving the view resets n to 1, so
+// the first frame after a move overwrites the history. The display pass only tone-maps the mean.
+// Scene: a small room lit by a ceiling panel with three diffuse balls (own path tracer, cosine sampling).
+
+const quadVS = /* glsl */`varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+
+const traceFS = /* glsl */`
+precision highp float;
+uniform sampler2D uPrev; uniform float uN; uniform float uSeed; uniform vec2 uRes;
+uniform vec3 uEye; uniform vec3 uTarget; uniform float uSameSeed;
+varying vec2 vUv;
+const float PI = 3.14159265359;
+
+// Wichmann-Hill generator kept in floats (all products stay below 2^24, exact in fp32)
+vec3 rs;
+float rnd(){
+  rs = mod(rs * vec3(171.0, 172.0, 170.0), vec3(30269.0, 30307.0, 30323.0));
+  return fract(dot(rs, vec3(1.0/30269.0, 1.0/30307.0, 1.0/30323.0)));
+}
+float h1(vec3 v){ return fract(sin(dot(v, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
+void seed(vec2 px, float s){
+  // seeds from a sine hash of (pixel, sample): a linear mix of px makes diagonal stripes
+  vec3 v = vec3(px, mod(s, 977.0) + 0.37 * floor(s / 977.0));
+  rs = 1.0 + floor(vec3(h1(v), h1(v.yzx + 7.1), h1(v.zxy + 3.3)) * vec3(30268.0, 30306.0, 30322.0));
+  for (int i = 0; i < 4; i++) rnd();
+}
+
+// scene: room [-2,2]x[0,3]x[-2,2] (open toward +z for the camera), three spheres
+struct Hit { float d; vec3 n; vec3 alb; vec3 emit; };
+void sphere(vec3 ro, vec3 rd, vec3 c, float r, vec3 alb, inout Hit h){
+  vec3 oc = ro - c; float b = dot(oc, rd); float q = dot(oc, oc) - r * r; float disc = b * b - q;
+  if (disc < 0.0) return;
+  float d = -b - sqrt(disc);
+  if (d > 1e-3 && d < h.d) { h.d = d; h.n = normalize(ro + rd * d - c); h.alb = alb; h.emit = vec3(0.0); }
+}
+void wall(vec3 ro, vec3 rd, vec3 n, float off, vec3 alb, inout Hit h){
+  float den = dot(rd, n); if (abs(den) < 1e-6) return;
+  float d = (off - dot(ro, n)) / den;
+  if (d > 1e-3 && d < h.d) {
+    vec3 p = ro + rd * d;
+    if (abs(p.x) <= 2.001 && p.y >= -0.001 && p.y <= 3.001 && p.z >= -2.001 && p.z <= 2.6) {
+      h.d = d; h.n = -sign(den) * n; h.alb = alb; h.emit = vec3(0.0);
+      if (n.y > 0.5 && off > 2.9 && abs(p.x) < 0.7 && abs(p.z) < 0.7) h.emit = vec3(12.0, 10.5, 8.5);
+    }
+  }
+}
+Hit scene(vec3 ro, vec3 rd){
+  Hit h; h.d = 1e9; h.n = vec3(0.0); h.alb = vec3(0.0); h.emit = vec3(0.0);
+  wall(ro, rd, vec3(0,1,0), 0.0, vec3(0.75), h);
+  wall(ro, rd, vec3(0,1,0), 3.0, vec3(0.75), h);
+  wall(ro, rd, vec3(0,0,1), -2.0, vec3(0.75), h);
+  wall(ro, rd, vec3(1,0,0), -2.0, vec3(0.80, 0.18, 0.12), h);
+  wall(ro, rd, vec3(1,0,0), 2.0, vec3(0.15, 0.55, 0.25), h);
+  sphere(ro, rd, vec3(-0.9, 0.6, -0.6), 0.6, vec3(0.85, 0.80, 0.70), h);
+  sphere(ro, rd, vec3(0.9, 0.45, 0.2), 0.45, vec3(0.20, 0.35, 0.85), h);
+  sphere(ro, rd, vec3(0.2, 0.3, -1.2), 0.3, vec3(0.90, 0.65, 0.15), h);
+  return h;
+}
+vec3 cosineDir(vec3 n){
+  float u = rnd(), v = rnd(); float r = sqrt(u), a = 2.0 * PI * v;
+  vec3 t = normalize(abs(n.x) > 0.5 ? cross(n, vec3(0,1,0)) : cross(n, vec3(1,0,0)));
+  vec3 b = cross(n, t);
+  return normalize(t * r * cos(a) + b * r * sin(a) + n * sqrt(max(0.0, 1.0 - u)));
+}
+vec3 trace(vec3 ro, vec3 rd){
+  vec3 L = vec3(0.0), thr = vec3(1.0);
+  for (int k = 0; k < 5; k++) {
+    Hit h = scene(ro, rd);
+    if (h.d > 1e8) break;
+    L += thr * h.emit;
+    if (dot(h.emit, h.emit) > 0.0) break;
+    thr *= h.alb;
+    ro = ro + rd * h.d + h.n * 1e-3;
+    rd = cosineDir(h.n);
+  }
+  return L;
+}
+void main(){
+  vec2 px = floor(vUv * uRes);
+  seed(px, uSameSeed > 0.5 ? 0.0 : uSeed);
+  vec2 jit = vec2(rnd(), rnd());                       // sub-pixel jitter: accumulation also antialiases
+  vec2 uv = ((px + jit) / uRes) * 2.0 - 1.0; uv.x *= uRes.x / uRes.y;
+  vec3 fw = normalize(uTarget - uEye), rt = normalize(cross(fw, vec3(0,1,0))), up = cross(rt, fw);
+  vec3 rd = normalize(fw * 1.6 + rt * uv.x + up * uv.y);
+  vec3 c = trace(uEye, rd);
+  vec3 prev = texture2D(uPrev, vUv).rgb;
+  gl_FragColor = vec4(uN < 1.5 ? c : prev + (c - prev) / uN, 1.0);   // running mean; n = 1 overwrites
+}`;
+
+const displayFS = /* glsl */`
+uniform sampler2D tMap; uniform float uExposure; varying vec2 vUv;
+void main(){
+  vec3 c = texture2D(tMap, vUv).rgb * uExposure;
+  c = c / (1.0 + c);                                   // Reinhard
+  gl_FragColor = vec4(pow(c, vec3(1.0 / 2.2)), 1.0);   // to sRGB-ish for the canvas
+}`;
+
+// opts.type: THREE.FloatType (default), THREE.HalfFloatType or THREE.UnsignedByteType (to see 8-bit stall)
+// opts.sameSeed: true reuses one seed every frame (the classic bug: nothing averages out)
+// opts.noReset: true keeps history when the view moves (ghosting)
+export function sketch({ renderer, width, height }, opts = {}) {
+  const type = opts.type ?? THREE.FloatType;
+  const size = renderer.getDrawingBufferSize(new THREE.Vector2());
+  const mk = () => new THREE.WebGLRenderTarget(size.x, size.y,
+    { type, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false });
+  let rtRead = mk(), rtWrite = mk();
+  const fsCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const fsGeo = new THREE.PlaneGeometry(2, 2);
+  const traceMat = new THREE.ShaderMaterial({
+    uniforms: { uPrev: { value: null }, uN: { value: 1 }, uSeed: { value: 0 }, uRes: { value: new THREE.Vector2(size.x, size.y) },
+      uEye: { value: new THREE.Vector3() }, uTarget: { value: new THREE.Vector3(0, 1.1, -0.6) }, uSameSeed: { value: opts.sameSeed ? 1 : 0 } },
+    vertexShader: quadVS, fragmentShader: traceFS, depthTest: false, depthWrite: false,
+  });
+  const displayMat = new THREE.ShaderMaterial({ uniforms: { tMap: { value: null }, uExposure: { value: 1.0 } },
+    vertexShader: quadVS, fragmentShader: displayFS, depthTest: false, depthWrite: false });
+  const traceScene = new THREE.Scene(); traceScene.add(new THREE.Mesh(fsGeo, traceMat));
+  const displayScene = new THREE.Scene(); displayScene.add(new THREE.Mesh(fsGeo, displayMat));
+  const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 10); // unused by the passes; harness wants one
+
+  let n = 0, seedBase = opts.seedBase ?? 0, view = NaN;
+  const setView = (a) => {
+    if (a === view) return;
+    view = a;
+    traceMat.uniforms.uEye.value.set(4.4 * Math.sin(a), 1.5, -0.6 + 4.4 * Math.cos(a));
+    if (!opts.noReset) n = 0;                          // restart the mean: old samples belong to another view
+  };
+  setView(opts.view ?? 0.0);
+
+  const sample = () => {                               // one path per pixel folded into the mean
+    n += 1;
+    traceMat.uniforms.uN.value = n;
+    traceMat.uniforms.uSeed.value = seedBase + n;     // a new seed every sample
+    traceMat.uniforms.uPrev.value = rtRead.texture;
+    renderer.setRenderTarget(rtWrite); renderer.render(traceScene, fsCam);
+    [rtRead, rtWrite] = [rtWrite, rtRead];
+  };
+  const show = () => { displayMat.uniforms.tMap.value = rtRead.texture; renderer.setRenderTarget(null); renderer.render(displayScene, fsCam); };
+
+  return {
+    camera, stateful: true,
+    render(t) { setView(opts.view ?? 0.0); sample(); show(); },
+    // for checks and UIs
+    sample, show, setView, get samples() { return n; }, get target() { return rtRead; },
+    reset() { n = 0; }, setSeedBase(s) { seedBase = s; },
+    resize() {
+      const s = renderer.getDrawingBufferSize(new THREE.Vector2());
+      rtRead.setSize(s.x, s.y); rtWrite.setSize(s.x, s.y); traceMat.uniforms.uRes.value.set(s.x, s.y); n = 0;
+    },
+  };
+}
+
+function start() {
+  const renderer = new THREE.WebGLRenderer();
+  renderer.setPixelRatio(1);                          // path tracing cost scales with pixels
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  document.body.appendChild(renderer.domElement);
+  const app = sketch({ renderer, width: window.innerWidth, height: window.innerHeight });
+  let angle = 0, drag = null;
+  renderer.domElement.addEventListener('pointerdown', (e) => { drag = e.clientX; });
+  window.addEventListener('pointerup', () => { drag = null; });
+  window.addEventListener('pointermove', (e) => {
+    if (drag === null) return;
+    angle = Math.max(-0.6, Math.min(0.6, angle + (e.clientX - drag) * 0.005)); drag = e.clientX;
+    app.setView(angle);                               // resets the mean
+  });
+  window.addEventListener('resize', () => { renderer.setSize(window.innerWidth, window.innerHeight); app.resize(); });
+  const label = document.getElementById('n');
+  renderer.setAnimationLoop(() => {
+    if (app.samples < 4096) app.sample();             // stop refining once converged enough
+    app.show(); label.textContent = app.samples + ' spp (drag to move: resets)';
+  });
+}
+if (!globalThis.HEADLESS) start();
+</script>
+</body>
+</html>

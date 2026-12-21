@@ -98,7 +98,8 @@ Status words used below:
 
 | Entry | Skill | Status |
 |---|---|---|
-| three.js | threejs | verified (headless WebGL render; curves, tubes, Line2 pixel widths and raycasting checked by check_curves.mjs; MarchingCubes metaballs checked against closed forms by check_marching.mjs) |
+| three.js | threejs | verified (headless WebGL render; curves, tubes, Line2 pixel widths and raycasting checked by check_curves.mjs; MarchingCubes metaballs checked against closed forms by check_marching.mjs; progressive path-traced accumulation checked by check_accum.mjs) |
+| Progressive accumulation (running-mean refinement of a path tracer in float render targets, reset on view change) | threejs | verified (running mean = arithmetic mean, 1/sqrt(N) error, per-frame seeds, 8-bit drift upward, reset vs ghosting; fp16 from a CPU model only; browser and WebGL2 untested) |
 | regl | web-3d-engines-and-dcc | verified |
 | stack.gl | web-3d-engines-and-dcc | verified (glslify + gl-shader + gl-fbo 3-pass render on headless-gl) |
 | Paper.js | web-2d-and-cad | verified (boolean areas checked) |

@@ -11,8 +11,9 @@ renderer.setRenderTarget(null); renderer.render(sceneB, cameraB);   // to the ca
 
 - Size render targets in drawing-buffer pixels and resize them in `resize()` (`rt.setSize(w, h)`; the
   content is lost).
-- `HalfFloatType` for anything accumulated or HDR (feedback, bloom input, simulations). 8-bit targets
-  band and leave ghost trails because small decays round to zero. `FloatType` for simulation state that
+- `HalfFloatType` for decaying feedback and HDR (feedback, bloom input, simulations). 8-bit targets
+  band and leave ghost trails because small decays round to zero. A long running mean (progressive
+  accumulation) needs `FloatType`: see below. `FloatType` for simulation state that
   needs precision (positions); it is what `GPUComputationRenderer` uses by default.
 - Rendering into a target skips tone mapping and the sRGB encode; apply them once in the final pass
   (`#include <tonemapping_fragment>` + `#include <colorspace_fragment>`, or `OutputPass`).
@@ -33,6 +34,30 @@ Recipe (verified: `examples/feedback-trails.html`):
 A feedback sketch depends on every previous frame: animate with a fixed step when exporting and mark it
 `stateful: true` so `scripts/render.mjs` simulates from t=0 instead of jumping to the requested time.
 `AfterimagePass(damp)` in `three/addons/postprocessing/` is a ready-made, simpler version (not exercised here).
+
+## Progressive accumulation (path tracers, stochastic AA, soft shadows)
+
+Recipe (verified: `examples/progressive-accumulation.html`, `scripts/check_accum.mjs`):
+
+1. Each frame draw one new sample per pixel (one path, one jittered sub-pixel position) into `rtWrite` with
+   `mix`-style running mean: `acc = n == 1 ? s : prev + (s - prev) / n` reading `rtRead`; swap.
+2. Feed the sample index into the random seed. With the same seed every frame the mean never moves
+   (64 spp came out bit-identical to 1 spp).
+3. Reset `n` to 1 whenever the camera, the scene or the size changes. Without a reset the image is
+   (n-1)/n old view + 1/n new: after 32 samples the moved view still shows the old one almost unchanged.
+4. Display with tone mapping + gamma in a separate pass; the accumulation target stays linear HDR.
+
+Precision of the accumulation target:
+- `FloatType` (32-bit): the running mean matched the arithmetic mean of 8 separate samples to 5e-7 and the
+  error fell as 1/sqrt(N) (ratios 2.02 / 1.95 / 2.04 / 1.96 per 4x samples up to 256 spp).
+- 8-bit: values clamp at 1 and an update only lands when `|s - mean| / n >= 0.5/255`. Dark samples stop
+  pulling the mean down first while bright HDR samples still push it up, so the mean drifts upward: error
+  0.113 at 256 spp but 0.379 at 1024, mean bias +0.34 (float: 0.043, bias 0.0004).
+- `HalfFloatType` (fp16) has the same failure later: in a CPU model of a 0/3 sample stream (mean 0.3) the zeros
+  stop counting past n = 0.3 * 2^13 = 2458, and the mean sits about 0.39 too high from 16000 samples on.
+  Use `FloatType` for accumulation (WebGL1 needs OES_texture_float, WebGL2 EXT_color_buffer_float to render
+  to it), or keep a sum and divide at display, or stop at a fixed sample count. This harness serves half
+  float as 32-bit float, so the fp16 result is from the model only.
 
 ## GPGPU with GPUComputationRenderer
 
