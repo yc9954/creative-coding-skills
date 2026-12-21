@@ -458,3 +458,12 @@ Synth source code was read or copied.
   far more than for the Mandelbrot set, false colour from three limits (500 blue, 5000 green, 50000 red).
 - https://mrob.com/pub/muency/buddhabrot.html -- Robert Munafo's Mu-Ency entry: named by Lori Gardi, record every z of
   an escaping orbit, random sampling gives snow while grid or staggered grids are smoother, shown sideways.
+
+## Lyapunov fractals (2026-12-21)
+- https://en.wikipedia.org/wiki/Lyapunov_fractal -- a periodic A/B sequence picks the logistic rate per step, start at
+  the critical point x0 = 0.5, drop the first summand, colour stable vs chaotic; the diagonal a = b is the ordinary
+  logistic map; shifting the sequence can change the picture; Mario Markus (late 1980s), Dewdney's 1991 column.
+  (The page's formulas did not come through; the exponent formula used is the standard derivative r(1 - 2x).)
+- https://core.ac.uk/download/62442612.pdf -- Tiago de Oliveira 2009, "Modulated Chaos as a Source of Images for Numbers":
+  Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
+  apparent depth.

@@ -53,6 +53,7 @@ JOBS=(
   "marbling|marbling.py|"
   "image_quilting|image_quilting.py|"
   "buddhabrot|buddhabrot.py|"
+  "lyapunov_fractal|lyapunov_fractal.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
@@ -179,6 +180,8 @@ echo "--- isosurface mesh self-test: plane exact, closed and oriented spheres, a
 "$PY" "$HERE/examples/isosurface_mesh.py" --selftest || fail=1
 echo "--- dual contouring self-test: box corners axis-aligned and rotated, CSG crease, smooth sphere, faces = surface nets, truncation, speed (examples/dual_contouring.py --selftest) ---"
 "$PY" "$HERE/examples/dual_contouring.py" --selftest || fail=1
+echo "--- Lyapunov fractal self-test: ln 2 at r = 4, fixed-point branch, logistic signs, superstable floor, letter swap mirror, convergence, rotation (examples/lyapunov_fractal.py --selftest) ---"
+"$PY" "$HERE/examples/lyapunov_fractal.py" --selftest || fail=1
 echo "--- Buddhabrot self-test: bulb rejection, bookkeeping, nested Nebulabrot channels, limit sensitivity, symmetry convergence, grid vs random, escape (examples/buddhabrot.py --selftest) ---"
 "$PY" "$HERE/examples/buddhabrot.py" --selftest || fail=1
 echo "--- image quilting self-test: DP cut vs brute force, FFT errors, tolerance, seams vs random blocks, colour, distinct blocks, stripes, texture transfer (examples/image_quilting.py --selftest) ---"

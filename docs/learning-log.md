@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: Markus-Lyapunov fractals
+- Added: `skills/generative-algorithms/examples/lyapunov_fractal.py` (forced logistic map, exponent with a clamped log, Markus-style gold/blue colouring, three panels); algorithm-map row, gotcha and verification notes; verify step.
+- Sources: Wikipedia's Lyapunov fractal page, Tiago de Oliveira 2009.
+- Checked: 10 checks. The fixed-point branch matches ln|2 - r| to 1e-13 and swapping A and B mirrors the image bit for bit. Found: starting at x0 = 0.5 with r = 4 exactly lands on the repelling fixed point and reports ln 4 instead of ln 2; rotating AABAB to ABAAB flips 1.8% of pixels.
+- Coverage: new row "Markus-Lyapunov fractals".
+
 ## 2026-12-21: Buddhabrot and Nebulabrot
 - Added: `skills/generative-algorithms/examples/buddhabrot.py` (random c with exact cardioid and period-2 bulb rejection, orbit hit histograms for three limits in one pass, median-floored tone map, Nebulabrot RGB, 90-degree turn); algorithm-map row, gotcha and verification notes; verify step.
 - Sources: Melinda Green's Buddhabrot technique page, Robert Munafo's Mu-Ency entry.
