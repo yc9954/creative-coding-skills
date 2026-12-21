@@ -38,6 +38,12 @@ if node "$here/render.mjs" "$snip/ref-raymarching.frag" --out "$out/ref-raymarch
 echo "== render"
 for f in "$skill"/examples/*.frag; do
   n="$(basename "$f" .frag)"
+  if [ "$n" = kuwahara ]; then   # image filter: before/after of the same region of another gallery picture
+    (printf '#define SPLIT 2\n'; cat "$f") > "$snip/kuwahara-split.frag"
+    if node "$here/render.mjs" "$snip/kuwahara-split.frag" --image "$skill/../../gallery/generative-algorithms/noise_domain_warp.png" \
+         --out "$out/$n.png" --size 800x600; then imgs+=("$out/$n.png"); else echo "RENDER FAIL $n"; fail=1; fi
+    continue
+  fi
   if node "$here/render.mjs" "$f" --out "$out/$n.png" --size 640x640 --time 2; then imgs+=("$out/$n.png")
   else echo "RENDER FAIL $n"; fail=1; fi
 done
@@ -123,6 +129,8 @@ echo "== Mandelbulb (numpy copy of the distance estimate vs escape-time membersh
 python3 "$here/check_mandelbulb.py" || fail=1
 echo "== path tracer (examples/path-tracer.frag against closed forms: furnace, closed emitting sphere, Russian roulette, 1/sqrt(N))"
 python3 "$here/check_path_tracer.py" || fail=1
+echo "== Kuwahara filters (examples/kuwahara.frag via render.mjs --image vs a NumPy reference; edges, lines, stripes)"
+python3 "$here/check_kuwahara.py" || fail=1
 echo "== blank check (grayscale stddev >= 3)"
 python3 - "${imgs[@]}" <<'PY' || fail=1
 import sys

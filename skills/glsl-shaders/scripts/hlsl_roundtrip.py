@@ -68,6 +68,9 @@ def diff(a, b):
 fails, rows, results = 0, {}, {}
 for src in sorted(EX.glob('*.frag')):
     n = src.stem
+    if 'iChannel0' in src.read_text():      # glsl-to-hlsl.mjs leaves textures to hand-binding (Texture2D + SamplerState)
+        print(f"SKIP {n:18s} samples iChannel0: the porter refuses textures, so this example has no HLSL check")
+        continue
     a = render(src, tmp / f'{n}.glsl.png')
     h, b = via_hlsl(src, n)
     mean, p999 = diff(a, b)

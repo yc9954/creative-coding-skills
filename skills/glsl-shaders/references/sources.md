@@ -97,3 +97,12 @@ No Lygia code was copied; `examples/modular/lib/` is written for this repo.
 - https://mathworld.wolfram.com/Mandelbulb.html — definition of the n-th spherical (triplex) power with r, phi = arg(x + iy), theta = arccos(z/r), and the iteration v -> v^n + c from 0.
 - https://blog.hvidtfeldts.net/index.php/2011/09/distance-estimated-3d-fractals-v-the-mandelbulb-different-de-approximations/ — the running scalar derivative dr = n r^(n-1) dr + 1, DE = 0.5 ln(r) r / dr, gradient-based alternatives and their relative cost, and the caveat that all of them are approximations. Read only; no code copied.
 - https://en.wikipedia.org/wiki/Mandelbulb — history (White and Nylander, 2009), power 8 as the usual choice; its formulas did not come through, so MathWorld's are the ones used.
+
+## Kuwahara filters (2026-12-21)
+- https://umsl.edu/~kangh/Papers/kang_cgf09.pdf -- Kyprianidis, Kang, Doellner, "Image and Video Abstraction by
+  Anisotropic Kuwahara Filtering" (2009): classic filter and its instability and blocks, Papari's generalized filter
+  (N sectors, weights 1/(1+s)^q, q = 8), smoothed structure tensor (sigma 2), anisotropy A, ellipse axes with alpha = 1,
+  parameters N = 8, q = 8, alpha = 1. Formulas used, no code copied.
+- https://www.umsl.edu/~kangh/Papers/kang-tpcg2010.pdf -- Kyprianidis, Semmo, Kang, Doellner, "Anisotropic Kuwahara
+  Filtering with Polynomial Weighting Functions" (2010): sector weight ((x + zeta) - eta y^2)^2, zeta = 2/r, eta from
+  the zero-crossing angle, normalisation under a radial Gaussian, blend weights. Formulas used, no code copied.

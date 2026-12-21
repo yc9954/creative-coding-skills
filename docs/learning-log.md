@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: Kuwahara filters (painterly smoothing)
+- Added: `skills/glsl-shaders/examples/kuwahara.frag` (MODE 0 classic, 1 generalized with polynomial sectors, 2 anisotropic with a structure tensor; SPLIT views), `render.mjs --image` (a picture as iChannel0, NEAREST, bit-exact), `scripts/check_kuwahara.py` (8 checks against a NumPy reference and measured properties), `references/image-filters.md`, a gotcha, verify.sh steps, the before/after gallery picture. `hlsl_roundtrip.py` now skips texture-reading examples, which the porter refuses.
+- Sources: Kyprianidis, Kang, Doellner 2009 and Kyprianidis, Semmo, Kang, Doellner 2010 (papers on umsl.edu).
+- Checked: edges stay at 0.8 px while noise drops 7x; the classic filter keeps exactly 7/49 of a 1-px line; the anisotropic ellipse keeps stripes (98% vs 83%). Surprise: the papers' 1/(1+s)^q assumes 0..255 pixels; with 0..1 colours q = 8 hardly selects.
+- Coverage: new row "Kuwahara filters".
+
 ## 2026-12-21: progressive accumulation in three.js
 - Added: `skills/threejs/examples/progressive-accumulation.html` (own small path tracer, one sample per frame folded into a running mean in float ping-pong targets, reset on view change), `scripts/check_accum.mjs` (7 checks), a section in `references/render-targets-gpgpu.md`, a gotcha, verify.sh steps and the 1024-spp gallery still.
 - Sources: three-gpu-pathtracer's README (API only), a progressive path tracer write-up on gamedev.net.

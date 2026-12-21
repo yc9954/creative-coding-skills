@@ -2,11 +2,15 @@
 // Headless ShaderToy-style fragment shader renderer (stack.gl headless-gl = WebGL1 / GLSL ES 1.00).
 // Usage:
 //   node render.mjs shader.frag --out out.png [--size 800x800] [--time 0] [--frames 1] [--fps 30] [--mouse x,y]
-//                  [--bufA bufferA.frag]
+//                  [--bufA bufferA.frag] [--image input.png]
 // --bufA: ShaderToy-style feedback buffer. bufferA.frag reads its own previous frame as iChannel0;
 //   the main shader reads Buffer A's latest output as iChannel0. Buffer A is simulated from frame 0
 //   at --fps up to --time (so the feedback has time to develop) and then once per output frame.
 //   Buffers are RGBA8 (headless-gl has no float render targets), linear filtering, clamp-to-edge.
+// --image: an image file (PNG/JPEG) resized to WxH and bound as iChannel0 of the main shader, with NEAREST
+//   filtering and clamp-to-edge, so texture(iChannel0, (fragCoord + offset) / iResolution.xy) reads whole
+//   texels (image filters: blur, Kuwahara, edge detection). Row 0 of the file is the top of the picture.
+//   Not combined with --bufA.
 // Shaders may sample with texture(iChannel0, uv): under ES 1.00 the renderer adds #define texture texture2D.
 // The shader may define either
 //   void mainImage(out vec4 fragColor, in vec2 fragCoord)   (ShaderToy style, preferred)
@@ -28,7 +32,7 @@ if (process.platform === 'linux' && !process.env.DISPLAY && !process.env.CC_NO_X
 
 const require = createRequire(import.meta.url);
 const createGL = require('gl');
-const { createCanvas } = require('@napi-rs/canvas');
+const { createCanvas, loadImage } = require('@napi-rs/canvas');
 
 const args = process.argv.slice(2);
 if (!args.length || args[0].startsWith('-')) {
@@ -82,6 +86,21 @@ function makeProgram(srcPath, keepAlpha = false) {
 }
 const prog = makeProgram(file);
 const bufAPath = opt('bufA', null);
+const imagePath = opt('image', null);
+if (imagePath && bufAPath) { console.error('--image and --bufA cannot be combined'); process.exit(1); }
+let imageTex = null;
+if (imagePath) {
+  const img = await loadImage(fs.readFileSync(path.resolve(imagePath)));
+  const c = createCanvas(W, H); const cx = c.getContext('2d');
+  cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
+  cx.drawImage(img, 0, 0, W, H);
+  const d = cx.getImageData(0, 0, W, H).data;
+  const flipped = new Uint8Array(W * H * 4);                 // GL row 0 is the bottom
+  for (let y = 0; y < H; y++) flipped.set(d.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4);
+  imageTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, imageTex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, flipped);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+}
 const progA = bufAPath ? makeProgram(path.resolve(bufAPath), true) : null;
 const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
 gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
@@ -123,7 +142,7 @@ const fmt = (p, n) => p.includes('%0') ? p.replace(/%0(\d)d/, (_, d) => String(n
 for (let f = 0; f < frames; f++) {
   const t = t0 + f / fps;
   if (progA) stepBufferA();
-  draw(prog, progA ? simFrame - 1 : f, t, progA ? targets[read].tex : null);
+  draw(prog, progA ? simFrame - 1 : f, t, progA ? targets[read].tex : imageTex);
   gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
   const img = ctx.createImageData(W, H);
   for (let y = 0; y < H; y++) img.data.set(pixels.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4); // flip Y
@@ -132,4 +151,4 @@ for (let f = 0; f < frames; f++) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, canvas.toBuffer('image/png'));
 }
-console.log(`rendered ${frames} frame(s) ${W}x${H} t0=${t0}${progA ? ` (Buffer A: ${simFrame} frames simulated)` : ''} -> ${out}`);
+console.log(`rendered ${frames} frame(s) ${W}x${H} t0=${t0}${progA ? ` (Buffer A: ${simFrame} frames simulated)` : ''}${imagePath ? ` (iChannel0: ${path.basename(imagePath)})` : ''} -> ${out}`);
