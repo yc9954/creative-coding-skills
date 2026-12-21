@@ -15,6 +15,8 @@ description: Builds 3D creative-coding work beyond three.js — the WebGL helper
   glslify, gl-shader, gl-fbo), or a full engine
   with tooling (**Babylon.js**, **PlayCanvas**).
 - Procedural content in **Blender** through Python (bpy), meaning meshes, Geometry Nodes and batch renders.
+- Rendering **3D Gaussian splats** (captured scenes as PLY: projection, depth-sorted alpha blending, the file
+  format): `examples/gaussian_splats/splats.py`, `references/gaussian-splatting.md`.
 - Porting a creative idea into **Unity**, **Godot**, **Houdini**, **Unreal**, **TiXL** or **Notch**.
 - Not for three.js itself (use the `threejs` skill), WebGPU/WGSL compute (`webgpu-wgsl`), or a single 2D
   fragment shader (`glsl-shaders`).
@@ -100,6 +102,10 @@ bash verify.sh                                               # everything -> gal
   The `.gdshader` uses `INSTANCE_ID` for per-instance phase.
 
 ## Gotchas
+- Gaussian splats: sort by depth before compositing (the same formula in the wrong order shows the far splat);
+  splats near the camera are drawn with the local affine projection, 17.8% off the true covariance for a big splat
+  3 units away; a splat thinner than a pixel disappears unless about 0.3 px^2 is added to its screen covariance;
+  trained PLY files store opacity as a logit and scales as logs.
 - **headless-gl is WebGL 1 only** and needs an X server. `scripts/headless.mjs` re-runs the script under
   `xvfb-run -a` and supplies a fake canvas. Libraries that need WebGL2, such as three r163+, can't draw on it.
 - twgl's FBO code does `instanceof WebGLTexture` checks. Without browser globals it throws "unknown attachment type",
@@ -166,6 +172,7 @@ bash verify.sh                                               # everything -> gal
 
 ## Where to look next
 - `references/web-engines.md`: twgl, regl, OGL, Babylon and PlayCanvas patterns, plus how the headless harness works.
+- `references/gaussian-splatting.md`: splat maths, the PLY layout, what the checks measured.
 - `references/dcc-tools.md`: Blender bpy (CLI, Geometry Nodes, Cycles), Unity, Godot, Houdini, Unreal, TiXL and Notch.
 - `references/sources.md`: pages actually opened.
 - Examples:
@@ -189,6 +196,8 @@ bash verify.sh                                               # everything -> gal
   - `examples/godot3/`: Godot 3.5 port of the knot beads (MultiMesh, INSTANCE_ID pulse, instance colour), run under
     xvfb with GLES3 by `check_godot.py`, which measures the renders
   - `examples/unity/*.cs`, `examples/godot/*` (Godot 4): code only
+  - `examples/gaussian_splats/splats.py`: Gaussian splat renderer in NumPy (EWA projection, front-to-back
+    compositing with the 1/255 cut and early stop, PLY read/write; `--selftest`, 10 checks)
   - `examples/unity_style/unitymodel.py`: Unity's Euler order, frame and fixed-step clock, event order and
     SmoothDamp modelled in Python from the manual and scripting reference (`--selftest`, 12 checks)
 - Helpers: `scripts/headless.mjs` (context, fake canvas, PNG writer), `scripts/webgpu-node.mjs` (Dawn device,
@@ -196,6 +205,12 @@ bash verify.sh                                               # everything -> gal
   stand-in that draws nothing) and `scripts/verify.sh`.
 
 ## Verification status
+Added 2026-12-21: `examples/gaussian_splats/splats.py --selftest` 10/10 in a few seconds (quaternions, projection
+exact for an isotropic splat and 0.0% vs 17.8% off a Monte Carlo projection far vs near, compositing order, summed
+alpha within 0.2% of the closed form with the 1/255 cut, early stop bound, sub-pixel dilation, PLY round trip to
+1.2e-7, 12000 splats at 400x300 in about 1 s); the two-view render `gallery/web-3d-engines-and-dcc/gaussian-splats.png`
+inspected. Untested: a trained scene from a real capture, view-dependent colour, GPU viewers.
+
 Run in this repo on Linux (node 22, Mesa llvmpipe, xvfb-run), 2026-12-12. `bash skills/web-3d-engines-and-dcc/scripts/verify.sh` printed `verify: ALL PASSED` in about 6 s:
 - **Rendered headlessly on headless-gl (WebGL1) and inspected visually:**
   - OGL: 576 instances in one draw, WebGL1 fallback, 46.8% coverage

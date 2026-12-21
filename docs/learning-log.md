@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: 3D Gaussian splatting (rendering)
+- Added: `skills/web-3d-engines-and-dcc/examples/gaussian_splats/splats.py` (EWA projection, depth-sorted front-to-back compositing with the 1/255 cut and early stop, optional 0.3 px^2 dilation, PLY read/write with the trainers' logit/log/f_dc conventions, a procedural knot-over-disc scene; 10-check selftest), `references/gaussian-splatting.md`, a gotcha, verify.sh step and the two-view gallery render.
+- Sources: Kerbl et al. 2023 (ar5iv), PlayCanvas's splat PLY page, a Rust loader's notes on stored forms.
+- Checked: projection exact for an isotropic splat and within 0.0% of a Monte Carlo projection far away, but 17.8% off for a big splat close to the camera; compositing order matters exactly as expected; a faint splat's alpha integral matches the closed form once the 1/255 cut is counted (it removes 1/(255 o) of the mass, 7.8% at opacity 0.05). Surprise: without a small dilation a sub-pixel splat vanishes entirely.
+- Coverage: new row "3D Gaussian splatting".
+
 ## 2026-12-21: Rutt-Etra scan lines and squiggle spirals for plotters
 - Added: `skills/plotter-svg/examples/image_lines.py` (`--mode rutt` scan lines lifted by brightness with horizon hidden-line removal; `--mode spiral` one Archimedean squiggle spiral with tone-calibrated amplitude; 9-check selftest), a section in `references/techniques.md`, two gallery SVG/PNGs, verify.sh jobs.
 - Sources: the Vasulkas' archive on the Rutt/Etra scan processor, Wikipedia's entry, DrawingBotV3's path-finder docs.

@@ -69,3 +69,13 @@ the Arch man page, the PyPI page and the local `bpy` 5.3.1 module itself.
 - https://docs.unity3d.com/2022.3/Documentation/Manual/ExecutionOrder.html — Awake, OnEnable, Start, FixedUpdate, Update, yield null, LateUpdate; Awake order across objects not deterministic; Start of objects instantiated mid-frame.
 - https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/mathf/smoothdamp — parameters, smoothTime minimum 0.0001, maxSpeed default infinity, Game Programming Gems 4 ch. 1.10, avoids overshoot, NaN with deltaTime 0.
 - https://docs.unity.com/en-us/engine/current/script-reference/unityengine/mathf/perlinnoise — returns may be slightly below 0 or above 1; same coordinates give the same value.
+
+## Gaussian splatting (2026-12-21)
+- https://ar5iv.labs.arxiv.org/html/2308.04079 -- Kerbl, Kopanas, Leimkuehler, Drettakis, "3D Gaussian Splatting for
+  Real-Time Radiance Field Rendering" (2023): Gaussian primitive, Sigma = R S S^T R^T, Sigma' = J W Sigma W^T J^T, front-to-
+  back alpha blending, activations, 16x16 tile rasterizer with a depth/tile sort and early stop. Formulas used, no code read.
+- https://developer.playcanvas.com/user-manual/gaussian-splatting/formats/ply/ -- the splat PLY property list (x y z,
+  scale_0..2, rot_0..3, opacity, f_dc_0..2, f_rest_0..44) and the SH band layout.
+- https://docs.rs/crate/tang/0.2.0/source/src/splatting/ply.rs -- a loader's notes on the stored forms: opacity as a logit,
+  scales as logs, rot_0 = w. Facts only, no code copied.
+

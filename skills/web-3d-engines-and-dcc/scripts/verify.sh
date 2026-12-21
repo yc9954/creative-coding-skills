@@ -101,6 +101,14 @@ if (cd "$utmp" && python3 "$skill/examples/unity_style/unitymodel.py" --selftest
 else cat "$utmp/st.log"; echo "FAIL unity_style model"; fail=1; fi
 rm -rf "$utmp"
 
+echo "== Gaussian splats (examples/gaussian_splats: projection, compositing, cut-offs, dilation, PLY)"
+gtmp="$(mktemp -d)"
+if (cd "$gtmp" && python3 "$skill/examples/gaussian_splats/splats.py" --selftest && python3 "$skill/examples/gaussian_splats/splats.py" --out "$out/gaussian-splats.png") >"$gtmp/st.log" 2>&1 \
+   && [ "$(grep -c '^PASS' "$gtmp/st.log")" = 10 ]; then
+  echo "gaussian_splats checks passed: 10"; imgs+=("$out/gaussian-splats.png")
+else cat "$gtmp/st.log"; echo "FAIL gaussian_splats"; fail=1; fi
+rm -rf "$gtmp"
+
 echo "== blank check (grayscale stddev >= 3)"
 if [ ${#imgs[@]} -gt 0 ]; then python3 "$repo/scripts/check_image.py" "${imgs[@]}" || fail=1; fi
 echo "SKIPPED Unity C# examples/unity/*.cs (no Unity editor in this environment; examples/unity_style models the engine rules in Python)"
