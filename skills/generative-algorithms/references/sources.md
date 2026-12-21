@@ -467,3 +467,13 @@ Synth source code was read or copied.
 - https://core.ac.uk/download/62442612.pdf -- Tiago de Oliveira 2009, "Modulated Chaos as a Source of Images for Numbers":
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
+
+## Multi-scale Turing patterns (2026-12-21)
+- https://static1.bridgesmathart.org/2010/cdrom/proceedings/93/paper_93.pdf -- Jonathan McCabe, "Cyclic Symmetric
+  Multi-Scale Turing Patterns" (Bridges 2010): one substance, activator = small-area average, inhibitor = larger-area
+  average, step up or down by a small amount, renormalise to [-1, 1], periodic boundaries, random start; the scale
+  with the least variation wins per pixel; cyclic symmetry by averaging with points at k/n turns. No radii or step
+  sizes given.
+- https://rreusser.github.io/notebooks/multiscale-turing-patterns -- Ricky Reusser's notebook: per-scale activator
+  radius, inhibitor/activator ratio (example 2), amount 0.01-0.1, variation |activator - inhibitor|, FFT convolution,
+  colour drifting toward the winning scale. Prose only read; no code copied.

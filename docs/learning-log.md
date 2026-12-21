@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: multi-scale Turing patterns
+- Added: `skills/generative-algorithms/examples/multiscale_turing.py` (disc activator/inhibitor averages by FFT, least-variation scale selection, renormalisation, cyclic n-fold symmetry, colour drifting toward the winning scale); algorithm-map row, gotcha and verification notes; verify step.
+- Sources: McCabe's Bridges 2010 paper, Ricky Reusser's notebook (prose).
+- Checked: 10 checks. One scale gives a wavelength of about 3 activator radii (9.1 px at r = 3, 18.3 at r = 6); with three scales each wins 27-38% of pixels and fine-band power rises from 0.3% to 8.8%; 4-fold symmetry correlates 0.9985 with its turn, 5-fold 0.97. The paper gives no parameters, so the radii and amounts are our own.
+- Coverage: new row "Multi-scale Turing patterns".
+
 ## 2026-12-21: Markus-Lyapunov fractals
 - Added: `skills/generative-algorithms/examples/lyapunov_fractal.py` (forced logistic map, exponent with a clamped log, Markus-style gold/blue colouring, three panels); algorithm-map row, gotcha and verification notes; verify step.
 - Sources: Wikipedia's Lyapunov fractal page, Tiago de Oliveira 2009.
