@@ -451,3 +451,10 @@ Synth source code was read or copied.
   within 0.1 x the best error, minimum error boundary cut E(i, j) = e(i, j) + min of the three above, the two cuts
   meeting for corner blocks; transfer with a correspondence map, alpha-weighted error, 3-5 passes with the block
   reduced by a third and matching against the previous pass. Formulas used, no code copied.
+
+## Buddhabrot (2026-12-21)
+- https://superliminal.com/fractals/bbrot/ -- Melinda Green, "The Buddhabrot Technique": random starting points,
+  discard those that don't escape, re-iterate escaping ones and count hits per pixel, the limit changes the picture
+  far more than for the Mandelbrot set, false colour from three limits (500 blue, 5000 green, 50000 red).
+- https://mrob.com/pub/muency/buddhabrot.html -- Robert Munafo's Mu-Ency entry: named by Lori Gardi, record every z of
+  an escaping orbit, random sampling gives snow while grid or staggered grids are smoother, shown sideways.

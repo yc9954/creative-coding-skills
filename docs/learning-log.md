@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: Buddhabrot and Nebulabrot
+- Added: `skills/generative-algorithms/examples/buddhabrot.py` (random c with exact cardioid and period-2 bulb rejection, orbit hit histograms for three limits in one pass, median-floored tone map, Nebulabrot RGB, 90-degree turn); algorithm-map row, gotcha and verification notes; verify step.
+- Sources: Melinda Green's Buddhabrot technique page, Robert Munafo's Mu-Ency entry.
+- Checked: 10 checks. Bulb rejection skips 13.5% of samples with a bit-identical picture; channels nested per pixel; the limit changes the tone-mapped image by 0.18 on average while it moves 0.18% of Mandelbrot pixels; mirror error 0.50 -> 0.26 at 4x samples; grid sampling L1 0.31 vs random 0.37. Green's 50000-step limits untested (scaled to 20/200/2000).
+- Coverage: new row "Buddhabrot and Nebulabrot".
+
 ## 2026-12-21: image quilting (texture synthesis and transfer)
 - Added: `skills/generative-algorithms/examples/image_quilting.py` (procedural pebble sample, raster block placement with B/6 overlap, tolerance pick, minimum error boundary cut, FFT window errors, texture transfer over 3 passes); algorithm-map row, gotcha and verification notes; verify step.
 - Sources: Efros and Freeman 2001 (the SIGGRAPH paper PDF).
