@@ -19,7 +19,8 @@ description: Writes, validates, renders and ports GLSL fragment shaders for crea
 - Shader code split into `#include` modules (Lygia-style: one function per file, `FNC_` guards, option
   defines): flatten with `scripts/glsl-include.mjs`; see `references/modular-glsl.md` and its license note.
 - Global illumination in one pass: `examples/path-tracer.frag` (Monte Carlo path tracer, Cornell-style room,
-  cosine-weighted diffuse bounces, mirror, Russian roulette); see `references/path-tracing.md`.
+  cosine-weighted diffuse bounces, mirror, Russian roulette, light sampling combined with BSDF sampling by
+  multiple importance sampling); see `references/path-tracing.md`.
 - Not for scene graphs with meshes/cameras/lights — use the threejs skill (it can host these shaders);
   not for CPU canvas drawing — use the p5js skill.
 
@@ -125,7 +126,9 @@ Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 s
   neither a hit epsilon nor an origin offset the furnace test came out 60% too dark; either fix alone made it
   exact. Don't seed the random stream through `sin()` of a large number (a seed of 1e5 times 91 has float32
   steps of 1.0): the example uses Wichmann-Hill, whose products stay exact in float32. Without light sampling a
-  small light means noise: error only halves per 4x samples (measured 1.99 and 1.98).
+  small light means noise: error only halves per 4x samples (measured 1.99 and 1.98). Sample the light too
+  (next event estimation) and weight both strategies with the power heuristic: alone, light sampling breaks
+  down for a big light close to a surface (RMS 175 levels where BSDF sampling gave 2.1).
 - Performance: cost = pixels × per-pixel work. Lower loop counts, octaves and raymarch steps first;
   render at half resolution and upscale for heavy scenes; avoid branches that diverge per pixel.
 
@@ -184,8 +187,13 @@ Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run, glslangValidat
   uniform hemisphere sampling keeps the mean (0.797) but adds 11.6 levels of noise vs the predicted 11.8; with no hit
   epsilon and no origin offset the sphere is 60% too dark; inside a closed emitting sphere 4 bounces give
   E(1-a^4)/(1-a) and Russian roulette gives E/(1-a) = 1.0006 vs 1.0000; RMS error vs a 4096-sample render falls
-  1.99x and 1.98x per 4x samples; same seed, same pixels. Untested: light sampling (next event estimation), glass,
-  textures, progressive accumulation across frames (the renderer's buffers are 8-bit).
+  1.99x and 1.98x per 4x samples; same seed, same pixels. Untested: glass, textures, progressive accumulation across
+  frames (the renderer's buffers are 8-bit).
+  Light sampling and MIS (2026-12-21, 10 checks, about 20 s): a white floor under a 1 x 1 panel matches the closed-form
+  point-to-rectangle form factor (itself checked against brute-force integration to 1e-6) with mean error +0.15 /
+  +0.01 / +0.01 levels for BSDF / light / MIS sampling and RMS 13.8 / 2.1 / 2.0; a 6 x 6 panel 0.1 above the floor
+  flips it: RMS 2.1 / 175 (9% of pixels saturated) / 8.9. In the room at 32 samples RMS falls 17.07 -> 4.23, about
+  16x fewer samples for the same error; image means agree within 0.04 levels. The gallery render now uses MIS.
 - Shader Park (2026-12-14, shader-park-core 0.2.8): `coral-bloom.sp.js` compiles; Shader Park's own GLSL ES 3.00
   output passes glslangValidator; the port (with and without `--bg`) passes `validate.sh`; rendered at t=2
   (`gallery/glsl-shaders/shader-park-coral-bloom.png`, inspected) and t=3.5 (frames differ).

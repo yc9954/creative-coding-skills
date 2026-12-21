@@ -22,6 +22,20 @@ repeat up to MAX_DEPTH:
   or ignore hits with t below an epsilon (1e-3 in Ray Tracing in One Weekend). Without either, the furnace
   sphere lost 60% of its light.
 
+## Light sampling and MIS
+- **Next event estimation**: at each diffuse vertex pick a point q on the light, cast one shadow ray, and add
+  `beta * (albedo/pi) * Le * cos_surface / p_light`, where the area density 1/A becomes a solid-angle density
+  `p_light = d^2 / (cos_light * A)`. A ray that then hits the light by BSDF sampling must not add its emission
+  again (or only with its MIS weight).
+- **MIS**: keep both estimates and weight each by the power heuristic, `w = p_this^2 / (p_this^2 + p_other^2)`
+  (pbrt hard-codes exponent 2). Camera rays and rays after a mirror bounce add emission with weight 1, since
+  light sampling could not have made those paths.
+- Measured (`check_path_tracer.py`): for a small light, light sampling and MIS cut the RMS error 6.6x against
+  BSDF sampling; for a big light 0.1 above the floor, light sampling alone is 80x worse than BSDF sampling and
+  MIS sits between (8.9 vs 2.1 levels). MIS is the safe default when you don't know the scene.
+- Checking it: a diffuse floor lit only by a rectangle has `L = albedo * Le * F`, F the point-to-rectangle form
+  factor (corner formula, superposed for any position).
+
 ## Random numbers in GLSL ES 1.00
 No integers or bit operations, so either hash floats or run small LCGs whose products stay below 2^24
 (exact in float32). The example combines three (Wichmann-Hill). Avoid `fract(sin(big))`: at 1e7 the float32
@@ -35,6 +49,6 @@ step is 1.0, so neighbouring seeds collapse.
 All three are in `scripts/check_path_tracer.py`.
 
 ## Beyond this example
-Light sampling (next event estimation) and multiple importance sampling make small lights cheap; progressive
+Several lights need a light-selection pdf; glossy surfaces are where MIS pays off most; progressive
 accumulation over frames needs a float buffer (`mix(prev, cur, 1/(frame+1))`, see `multipass-feedback.md`);
 the 8-bit buffers of this repo's renderer can't hold it. Glass needs Fresnel and refraction.

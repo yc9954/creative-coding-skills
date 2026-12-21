@@ -83,6 +83,12 @@ No Lygia code was copied; `examples/modular/lib/` is written for this repo.
   vector, the zero-vector edge case, shadow acne and ignoring hits closer than 0.001, gamma 2 output. No code copied;
   `examples/path-tracer.frag` is written for this repo (Wichmann-Hill random numbers are the 1982 published algorithm).
 
+- https://pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/A_Better_Path_Tracer (2026-12-21) — one light
+  sample and one BSDF sample per non-specular vertex, power-heuristic weights for each, emission from a BSDF-sampled
+  ray that hits a light weighted by its MIS weight, emission added unweighted at depth 0 and after a specular bounce.
+- https://pbr-book.org/4ed/Monte_Carlo_Integration/Improving_Efficiency (2026-12-21) — the MIS estimator, the balance
+  heuristic and the power heuristic with exponent 2; Russian roulette never reduces variance, only cost.
+
 ## Mandelbulb (2026-12-17)
 - https://mathworld.wolfram.com/Mandelbulb.html — definition of the n-th spherical (triplex) power with r, phi = arg(x + iy), theta = arccos(z/r), and the iteration v -> v^n + c from 0.
 - https://blog.hvidtfeldts.net/index.php/2011/09/distance-estimated-3d-fractals-v-the-mandelbulb-different-de-approximations/ — the running scalar derivative dr = n r^(n-1) dr + 1, DE = 0.5 ln(r) r / dr, gradient-based alternatives and their relative cost, and the caveat that all of them are approximations. Read only; no code copied.

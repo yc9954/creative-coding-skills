@@ -12,6 +12,11 @@
 //   SPP N, MAX_DEPTH N, RR_START N (set RR_START >= MAX_DEPTH to switch Russian roulette off),
 //   UNIFORM_HEMI 1 (sample the hemisphere uniformly instead of by cosine), SEED_OFFSET x (0..30000), HIT_EPS x, ORIGIN_OFFSET x,
 //   LINEAR_OUT 1 (room as linear radiance / 4 instead of tone-mapped).
+//   MODE 3  direct light only: a white floor under a 1 x 1 light panel at height 1, seen from straight
+//           above with an orthographic camera; linear output * 2. Matches a closed-form form factor.
+//           TEST_LIGHT_Y, TEST_LIGHT_HALF and TEST_LIGHT_LE move, resize and dim the panel.
+//   LIGHT_SAMPLING 0 / 1 / 2: BSDF sampling only / light sampling (next event estimation) only /
+//           both, weighted by the power heuristic (multiple importance sampling; the default).
 #ifndef MODE
 #define MODE 0
 #endif
@@ -26,6 +31,9 @@
 #endif
 #ifndef UNIFORM_HEMI
 #define UNIFORM_HEMI 0
+#endif
+#ifndef LIGHT_SAMPLING
+#define LIGHT_SAMPLING 2         // 0: BSDF sampling only, 1: light sampling (NEE) only, 2: both, MIS power heuristic
 #endif
 #ifndef LINEAR_OUT
 #define LINEAR_OUT 0
@@ -113,6 +121,32 @@ void box(vec3 ro, vec3 rd, vec3 lo, vec3 hi, vec3 alb, vec3 em, inout Hit h) {
   h.dist = t; h.n = n; h.albedo = alb; h.emit = em; h.mirror = 0.0;
 }
 
+// the one area light: a rectangle at height LIGHT_Y over [LIGHT_X] x [LIGHT_Z], facing down
+#if MODE == 3
+#ifndef TEST_LIGHT_Y
+#define TEST_LIGHT_Y 1.0
+#endif
+#ifndef TEST_LIGHT_HALF
+#define TEST_LIGHT_HALF 0.5
+#endif
+#ifndef TEST_LIGHT_LE
+#define TEST_LIGHT_LE 1.0
+#endif
+#define HAS_LIGHT 1
+const float LIGHT_Y = TEST_LIGHT_Y;
+const vec2 LIGHT_X = vec2(-TEST_LIGHT_HALF, TEST_LIGHT_HALF);
+const vec2 LIGHT_Z = vec2(-TEST_LIGHT_HALF, TEST_LIGHT_HALF);
+const vec3 LIGHT_LE = vec3(TEST_LIGHT_LE);
+#elif MODE == 0
+#define HAS_LIGHT 1
+const float LIGHT_Y = 3.98;
+const vec2 LIGHT_X = vec2(-0.8, 0.8);
+const vec2 LIGHT_Z = vec2(-0.8, 0.6);
+const vec3 LIGHT_LE = vec3(14.0, 12.5, 10.5);
+#else
+#define HAS_LIGHT 0
+#endif
+
 // one-sided rectangle in a plane y = const, facing down (the ceiling light)
 void lightPanel(vec3 ro, vec3 rd, float y, vec2 xr, vec2 zr, vec3 em, inout Hit h) {
   if (rd.y <= 0.0) return;
@@ -129,9 +163,12 @@ Hit trace(vec3 ro, vec3 rd) {
   sphere(ro, rd, vec3(0.0), 1.0, vec3(0.8), vec3(0.0), 0.0, h);
 #elif MODE == 2
   sphere(ro, rd, vec3(0.0), 3.0, vec3(0.75), vec3(0.25), 0.0, h);
+#elif MODE == 3
+  lightPanel(ro, rd, LIGHT_Y, LIGHT_X, LIGHT_Z, LIGHT_LE, h);
+  box(ro, rd, vec3(-50.0, -1.0, -50.0), vec3(50.0, 0.0, 50.0), vec3(1.0), vec3(0.0), h);
 #else
   // room: x in [-2,2], y in [0,4], z in [-2,2]; camera looks along -z through the open front
-  lightPanel(ro, rd, 3.98, vec2(-0.8, 0.8), vec2(-0.8, 0.6), vec3(14.0, 12.5, 10.5), h);
+  lightPanel(ro, rd, LIGHT_Y, LIGHT_X, LIGHT_Z, LIGHT_LE, h);
   box(ro, rd, vec3(-2.2, -0.2, -2.2), vec3(-2.0, 4.2, 2.2), vec3(0.75, 0.12, 0.10), vec3(0.0), h); // left, red
   box(ro, rd, vec3(2.0, -0.2, -2.2), vec3(2.2, 4.2, 2.2), vec3(0.12, 0.55, 0.20), vec3(0.0), h);   // right, green
   box(ro, rd, vec3(-2.2, -0.2, -2.2), vec3(2.2, 0.0, 2.2), vec3(0.73), vec3(0.0), h);               // floor
@@ -152,26 +189,80 @@ vec3 sky(vec3 rd) {
 #endif
 }
 
+#if HAS_LIGHT && LIGHT_SAMPLING > 0
+const float LIGHT_AREA = (LIGHT_X.y - LIGHT_X.x) * (LIGHT_Z.y - LIGHT_Z.x);
+// solid-angle density of hitting point q on the light from p (area pdf 1/A turned into solid angle)
+float lightPdf(vec3 p, vec3 q) {
+  vec3 d = q - p;
+  float d2 = dot(d, d), cosL = d.y / sqrt(d2);            // cos at the light: its normal is -y, the ray arrives along -d
+  return cosL > 0.0 ? d2 / (cosL * LIGHT_AREA) : 0.0;
+}
+float bsdfPdf(vec3 n, vec3 wi) {
+#if UNIFORM_HEMI
+  return dot(n, wi) > 0.0 ? 1.0 / (2.0 * PI) : 0.0;
+#else
+  return max(dot(n, wi), 0.0) / PI;
+#endif
+}
+float powerHeuristic(float a, float b) { return a * a / (a * a + b * b); }
+#endif
+
 vec3 radiance(vec3 ro, vec3 rd) {
   vec3 L = vec3(0.0), beta = vec3(1.0);
+  bool lastDiffuse = false;        // was the previous vertex a diffuse bounce (then light sampling saw this light)?
+  float lastPdfB = 0.0;            // solid-angle pdf of the BSDF sample that led here
+  vec3 lastP = ro;
   for (int depth = 0; depth < MAX_DEPTH; depth++) {
     Hit h = trace(ro, rd);
     if (h.dist >= FAR) { L += beta * sky(rd); break; }
+    vec3 p = ro + rd * h.dist;
+#if HAS_LIGHT && LIGHT_SAMPLING == 1
+    if (!lastDiffuse) L += beta * h.emit;                  // camera rays and mirror paths only: NEE covers the rest
+#elif HAS_LIGHT && LIGHT_SAMPLING == 2
+    if (dot(h.emit, h.emit) > 0.0)
+      L += beta * h.emit * (lastDiffuse ? powerHeuristic(lastPdfB, lightPdf(lastP, p)) : 1.0);
+#else
     L += beta * h.emit;
+#endif
     if (dot(h.albedo, h.albedo) == 0.0) break;
-    ro = ro + rd * h.dist + h.n * ORIGIN_OFFSET;   // h.n faces the incoming ray, which is the side every bounce leaves on
+    ro = p + h.n * ORIGIN_OFFSET;  // h.n faces the incoming ray, which is the side every bounce leaves on
     if (h.mirror > 0.5) {
       rd = reflect(rd, h.n);
       beta *= h.albedo;
+      lastDiffuse = false;
     } else {
+#if HAS_LIGHT && LIGHT_SAMPLING > 0
+      // next event estimation: one point on the light, one shadow ray
+      vec3 q = vec3(mix(LIGHT_X.x, LIGHT_X.y, rnd()), LIGHT_Y, mix(LIGHT_Z.x, LIGHT_Z.y, rnd()));
+      vec3 toL = q - ro;
+      float dist = length(toL);
+      vec3 wi = toL / dist;
+      float cosS = dot(h.n, wi), pl = lightPdf(ro, q);
+      if (cosS > 0.0 && pl > 0.0) {
+        Hit s = trace(ro, wi);
+        if (s.dist > dist - 2.0 * EPS) {                   // nothing in front of the light
+#if LIGHT_SAMPLING == 2
+          float wl = powerHeuristic(pl, bsdfPdf(h.n, wi));
+#else
+          float wl = 1.0;
+#endif
+          L += beta * (h.albedo / PI) * LIGHT_LE * cosS / pl * wl;
+        }
+      }
+#endif
       float w;
       rd = diffuseDir(h.n, w);
       beta *= h.albedo * w;
+      lastDiffuse = true;
+#if HAS_LIGHT && LIGHT_SAMPLING > 0
+      lastPdfB = bsdfPdf(h.n, rd);
+#endif
+      lastP = ro;
     }
     if (depth + 1 >= RR_START) {   // Russian roulette: survive with p, divide by p (unbiased)
-      float p = clamp(max(beta.r, max(beta.g, beta.b)), 0.05, 0.95);
-      if (rnd() > p) break;
-      beta /= p;
+      float rr = clamp(max(beta.r, max(beta.g, beta.b)), 0.05, 0.95);
+      if (rnd() > rr) break;
+      beta /= rr;
     }
   }
   return L;
@@ -189,6 +280,9 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 #elif MODE == 2
     vec3 ro = vec3(0.3, -0.4, 0.5);
     vec3 rd = normalize(vec3(uv, -1.0));
+#elif MODE == 3
+    vec3 ro = vec3(uv.x * 4.0, 5.0, -uv.y * 4.0);   // orthographic, straight down: pixel -> floor point (x, z)
+    vec3 rd = vec3(0.0, -1.0, 0.0);
 #else
     vec3 ro = vec3(0.0, 2.0, 9.0);
     vec3 fw = normalize(vec3(0.0, 2.0, 0.0) - ro), rt = normalize(cross(fw, vec3(0, 1, 0))), up = cross(rt, fw);
@@ -202,6 +296,8 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
 #elif MODE == 0
   col = col / (1.0 + col);                 // Reinhard tone map
   col = pow(col, vec3(1.0 / 2.2));         // gamma encode
+#elif MODE == 3
+  col *= 2.0;                              // linear; the brightest floor point is about 0.24
 #else
   col *= 0.4;                              // linear, scaled so the expected values fit in 8 bits
 #endif

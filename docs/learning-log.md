@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: light sampling and multiple importance sampling in the path tracer
+- Added: `LIGHT_SAMPLING` 0 / 1 / 2 in `skills/glsl-shaders/examples/path-tracer.frag` (BSDF only, next event estimation only, both with power-heuristic MIS, now the default), a MODE 3 test scene (white floor under a rectangle, orthographic top view), 3 more checks in `scripts/check_path_tracer.py` (10 in all), a section in `references/path-tracing.md`.
+- Sources: pbrt 4th edition, "A Better Path Tracer" and "Improving Efficiency".
+- Checked: small panel vs the closed-form form factor, RMS 13.8 / 2.1 / 2.0 levels, all unbiased; big panel 0.1 above the floor, RMS 2.1 / 175 / 8.9; room at 32 samples RMS 17.07 / 4.24 / 4.23. A sign error in the light's cosine first made light sampling return black and MIS fall back to BSDF sampling; the closed-form check caught it. `glsl-to-hlsl.mjs` doesn't rewrite `vec2(...)` inside `#define` bodies, so the light is now declared as `const` values.
+- Coverage: row "Path tracing" updated.
+
 ## 2026-12-21: Monte Carlo path tracing in GLSL
 - Added: `skills/glsl-shaders/examples/path-tracer.frag` (Cornell-style room, ceiling light, diffuse and mirror spheres, cosine-weighted bounces, Russian roulette, Wichmann-Hill random numbers, test modes behind #defines), `scripts/check_path_tracer.py` (7 checks) as a verify.sh step, `references/path-tracing.md`.
 - Sources: pbrt 4th edition, "Path Tracing" section; Ray Tracing in One Weekend (Lambertian scatter, shadow acne, gamma).

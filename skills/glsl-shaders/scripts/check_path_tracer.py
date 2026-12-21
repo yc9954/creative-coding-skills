@@ -2,7 +2,7 @@
 """Checks for examples/path-tracer.frag. Each check prepends #defines to the shader, renders it with
 render.mjs (headless-gl, 8-bit output) and compares the pixels with closed-form answers.
 
-  python3 check_path_tracer.py          # 7 checks, about 15 s
+  python3 check_path_tracer.py          # 10 checks, about 30 s
 
 Test scenes (see the shader's header): MODE 1 is a furnace (diffuse sphere, albedo a = 0.8, uniform sky
 of radiance 1), MODE 2 puts the camera inside a closed diffuse sphere that emits E = 0.25 with albedo
@@ -104,7 +104,61 @@ check(1.6 < r1 < 2.4 and 1.5 < r2 < 2.4,
       f"room, linear radiance / 4, RMS error vs a 4096-sample render with another seed: {errs[0]:.2f} / {errs[1]:.2f} / {errs[2]:.2f} levels "
       f"at 8 / 32 / 128 samples; each 4x more samples cuts it by {r1:.2f} and {r2:.2f} (1/sqrt(N) predicts 2)")
 
-# 7. seeds: same seed, same image; another seed, other noise
+# 7-9. light sampling (next event estimation) and multiple importance sampling (power heuristic)
+def form_factor(x, z, half, h):
+    """Point-to-parallel-rectangle form factor: a square [-half, half]^2 at height h above (x, 0, z),
+    by superposing the corner formula over four rectangles."""
+    def corner(a, b):
+        X, Y = a / h, b / h
+        return (X / np.sqrt(1 + X * X) * np.arctan(Y / np.sqrt(1 + X * X))
+                + Y / np.sqrt(1 + Y * Y) * np.arctan(X / np.sqrt(1 + Y * Y))) / (2 * np.pi)
+    G = lambda u, v: np.sign(u) * np.sign(v) * corner(np.abs(u), np.abs(v))  # noqa: E731
+    return G(half - x, half - z) - G(-half - x, half - z) - G(half - x, -half - z) + G(-half - x, -half - z)
+
+
+def floor_reference(size, half, h, le):
+    j, i = np.mgrid[0:size, 0:size]
+    fx, fy = i + 0.5, (size - 1 - j) + 0.5          # gl_FragCoord has y up, PNG row 0 is the top
+    x, z = (fx - size / 2) / size * 4.0, -(fy - size / 2) / size * 4.0
+    return form_factor(x, z, half, h) * le * 2.0 * 255.0   # white floor: L = albedo * Le * F; MODE 3 writes L * 2
+
+
+# the closed form itself against brute-force integration over the panel
+g = (np.arange(800) + 0.5) / 800 - 0.5
+GX, GZ = np.meshgrid(g, g)
+brute = (1.0 / ((GX - 0.7) ** 2 + (GZ + 0.2) ** 2 + 1.0) ** 2).sum() / 800 ** 2 / np.pi
+assert abs(form_factor(0.7, -0.2, 0.5, 1.0) - brute) < 1e-6, (form_factor(0.7, -0.2, 0.5, 1.0), brute)
+
+names = ("BSDF sampling", "light sampling", "MIS")
+small, big = [], []
+ref_s = floor_reference(200, 0.5, 1.0, 1.0)
+ref_b = floor_reference(200, 3.0, 0.1, 0.4)
+for ls in range(3):
+    e = render({"MODE": 3, "SPP": 64, "LIGHT_SAMPLING": ls})[..., 0] - ref_s
+    small.append((e.mean(), np.sqrt((e ** 2).mean())))
+    img = render({"MODE": 3, "SPP": 16, "LIGHT_SAMPLING": ls, "TEST_LIGHT_Y": 0.1, "TEST_LIGHT_HALF": "3.0", "TEST_LIGHT_LE": 0.4})[..., 0]
+    e = img - ref_b
+    big.append((e.mean(), np.sqrt((e ** 2).mean()), (img >= 255).mean()))
+check(all(abs(m) < 0.5 for m, _ in small) and small[1][1] < small[0][1] / 4 and small[2][1] < small[0][1] / 4,
+      "direct light from a 1 x 1 panel 1 above a white floor, against the closed-form form factor (64 samples): "
+      + ", ".join(f"{n} mean error {m:+.2f}, RMS {r:.1f} levels" for n, (m, r) in zip(names, small))
+      + "; all three unbiased, sampling the light cuts the noise "
+      + f"{small[0][1] / small[1][1]:.1f}x")
+check(abs(big[0][0]) < 0.5 and abs(big[2][0]) < 0.5 and big[1][1] > 10 * big[0][1] and big[2][1] < big[1][1] / 5,
+      "a 6 x 6 panel only 0.1 above the floor (16 samples): BSDF sampling RMS "
+      f"{big[0][1]:.1f} levels; light sampling alone RMS {big[1][1]:.0f} with {100 * big[1][2]:.0f}% of pixels saturated "
+      f"(points right under the panel get rare huge samples); MIS RMS {big[2][1]:.1f}, mean error {big[2][0]:+.2f}. "
+      "Each single strategy fails one of the two scenes; MIS stays usable in both")
+ref2 = render({"SPP": 4096, "SEED_OFFSET": "20000.0", "LINEAR_OUT": 1}, 128)
+room = [render({"SPP": 32, "LINEAR_OUT": 1, "LIGHT_SAMPLING": ls}, 128) for ls in range(3)]
+rms = [np.sqrt(((r - ref2) ** 2).mean()) for r in room]
+means = [r.mean() - ref2.mean() for r in room]
+check(all(abs(m) < 0.3 for m in means) and rms[1] < rms[0] / 3 and rms[2] < rms[0] / 3,
+      "room at 32 samples vs a 4096-sample MIS render: RMS " + " / ".join(f"{r:.2f}" for r in rms)
+      + " levels for BSDF / light / MIS sampling, image means within " + f"{max(abs(m) for m in means):.2f} levels; "
+      + f"{(rms[0] / rms[2]) ** 2:.0f}x fewer samples for the same error with the light sampled")
+
+# 10. seeds: same seed, same image; another seed, other noise
 s1 = render({"SPP": 8}, 96)
 s2 = render({"SPP": 8}, 96)
 s3 = render({"SPP": 8, "SEED_OFFSET": "333.0"}, 96)
