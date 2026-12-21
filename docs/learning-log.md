@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: Lottie animation files
+- Added: `skills/web-motion-ui/examples/lottie/lottie_check.py` (builds a six-layer Lottie by hand, plays it with rlottie, checks every frame against its own reading of the spec) and `cc-lottie.json`; Lottie section, gotchas and verification notes in the web-motion-ui SKILL.md; verify.sh step (SKIPPED without rlottie-python).
+- Sources: Lottie 1.0 spec (properties page and single page), lottie-docs concepts page.
+- Checked: 9 checks with rlottie-python 1.3.8. Easing within 0.019 px of our cubic-bezier solver, rotation within 0.002 deg, trim slope within 0.44%, scale area within 0.43%. Found: rlottie counts `op` as a frame (61 for 0..60), opacity lands about 2.5/255 low, and spatial tangents are followed at nearly constant speed (1.9 px from arc length vs 21 px from the raw parameter). Browser players (lottie-web, dotLottie) untested.
+- Coverage: new row "Lottie".
+
 ## 2026-12-21: MSDF text (multi-channel signed distance fields)
 - Added: `skills/typography-and-textmode/examples/msdf_text.py` (TrueType outline to quadratic segments, corner detection and edge colouring, per-channel pseudo-distance, error correction against a plain SDF, bilinear sampling + median + screen-pixel-range anti-aliasing in numpy); section 12 of `references/techniques.md`; SKILL.md row, gotchas and verification notes.
 - Sources: Chlumsky/msdfgen README.

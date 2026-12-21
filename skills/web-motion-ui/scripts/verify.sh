@@ -19,6 +19,14 @@ echo "== ogl";     node test-ogl.mjs "$OUT"
 echo "== canvas";  node render-canvas.mjs "$OUT"
 echo "== css-doodle"; node render-css-doodle.mjs "$OUT"
 echo "== theatre"; node test-theatre.mjs "$OUT"
+echo "== lottie (rlottie)"
+if python3 -c "import rlottie_python" 2>/dev/null; then
+  python3 "$HERE/examples/lottie/lottie_check.py" --out "$OUT/lottie_check.png" --json /tmp/cc_lottie.json
+  cmp -s /tmp/cc_lottie.json "$HERE/examples/lottie/cc-lottie.json" && echo "cc-lottie.json matches the generator" \
+    || { echo "FAIL cc-lottie.json differs from lottie_check.py output"; exit 1; }
+else
+  echo "SKIPPED lottie (pip install rlottie-python)"
+fi
 echo "== images"
 python3 contact-sheet.py "$OUT"
 python3 "$ROOT/scripts/check_image.py" "$OUT"/*.png "$OUT"/seq/*.png

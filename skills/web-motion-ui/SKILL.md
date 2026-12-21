@@ -1,6 +1,6 @@
 ---
 name: web-motion-ui
-description: Builds animated web UI for sites in React or plain JS/CSS - text animations (split text, blur-in, scramble, typewriter, rotating words, count-up, shiny/glitch text, scroll reveal), cursor/hover effects (trail, spark, magnet, tilt, glare, pixel transition), animated components (dock, carousels, card stacks, masonry, spotlight cards, menus), WebGL/canvas section backgrounds (aurora, silk, plasma, dot grid, particles, lightning, iridescence, hyperspeed, letter glitch, ballpit) and micro interactions (switches, buttons, loaders), using GSAP, ScrollTrigger, SplitText, Motion, OGL, matter-js, CSS scroll-driven animations, view transitions, css-doodle (generative CSS grid patterns, @svg) and Theatre.js keyframe sequences, accessible and reduced-motion safe. Use when the user asks for React Bits style effects, GSAP or framer motion animations, a hero background, scroll animations, hover effects, css-doodle, Theatre.js, or says 웹 인터랙션, 애니메이션 UI, 텍스트 애니메이션, 마이크로 인터랙션, 랜딩페이지 배경, 스크롤 애니메이션, 커서 효과.
+description: Builds animated web UI for sites in React or plain JS/CSS - text animations (split text, blur-in, scramble, typewriter, rotating words, count-up, shiny/glitch text, scroll reveal), cursor/hover effects (trail, spark, magnet, tilt, glare, pixel transition), animated components (dock, carousels, card stacks, masonry, spotlight cards, menus), WebGL/canvas section backgrounds (aurora, silk, plasma, dot grid, particles, lightning, iridescence, hyperspeed, letter glitch, ballpit) and micro interactions (switches, buttons, loaders), using GSAP, ScrollTrigger, SplitText, Motion, OGL, matter-js, CSS scroll-driven animations, view transitions, css-doodle (generative CSS grid patterns, @svg) and Theatre.js keyframe sequences, accessible and reduced-motion safe. Use when the user asks for React Bits style effects, GSAP or framer motion animations, a hero background, scroll animations, hover effects, css-doodle, Theatre.js, Lottie or Bodymovin JSON animations, or says 웹 인터랙션, 애니메이션 UI, 텍스트 애니메이션, 마이크로 인터랙션, 랜딩페이지 배경, 스크롤 애니메이션, 커서 효과.
 ---
 
 # Web motion UI
@@ -187,6 +187,30 @@ project.ready.then(() => sheet.sequence.play({ iterationCount: Infinity }));
 - Do not copy or bundle `@theatre/studio` code into a product without checking its licence (it is not the
   Apache-2.0 core). Use it as an editor in development and ship only the exported JSON plus core.
 
+## Lottie (JSON vector animation, played by lottie-web, dotLottie, rlottie, Skia Skottie)
+`examples/lottie/lottie_check.py` writes a six-layer Lottie by hand (`cc-lottie.json`, 512x512, 60 frames at
+30 fps), plays it with rlottie (`pip install rlottie-python`, LGPL-2.1, used only as a player) and checks every
+frame against its own reading of the Lottie 1.0 spec. In a page: `lottie.loadAnimation({ container,
+renderer: 'svg', loop: true, autoplay: true, path: 'cc-lottie.json' })` with lottie-web (not run here).
+- Structure: top level `fr`, `ip`, `op`, `w`, `h`, `layers`; a shape layer is `ty: 4` with a transform `ks`
+  (`a` anchor, `p` position, `s` scale in percent, `r` degrees clockwise, `o` opacity 0-100) and `shapes`
+  (groups `gr` whose `it` ends with a `tr` transform; `el`, `rc`, `fl`, `st`, `tm` trim). Colours are 0-1.
+- Animated property: `{ a: 1, k: [{ t, s, o, i, h }] }`. `o` (out of this key) and `i` (into the next) are
+  cubic-bezier handles from (0,0) to (1,1), x = time, y = value progress (y may overshoot); `o` is the first
+  control point, so CSS `cubic-bezier(x1, y1, x2, y2)` is `o: {x:[x1], y:[y1]}, i: {x:[x2], y:[y2]}`.
+  `h: 1` holds until the next key; the last key needs no handles and holds to the end.
+- Measured with rlottie 1.3.8 (`python3 lottie_check.py`, 9 checks): eased position within 0.019 px of our
+  bezier solver (linear would be 42.7 px off); hold keys jump exactly at their frames; rotation within
+  0.002 deg of 6 deg/frame clockwise about the anchor; trim end draws ink linearly (slope within 0.44% of the
+  ring area, butt caps); eased scale gives the disc area within 0.43%; position `to`/`ti` tangents bend the path
+  150 px and the dot moves at nearly constant speed along that curve (1.9 px from an arc-length model, 21 px
+  from the raw bezier parameter).
+- Gotchas: rlottie reports `op - ip + 1` frames (61 for ip 0, op 60), so a loop whose last key repeats the first
+  pose shows that pose twice unless you play `ip` to `op - 1`. Its opacity comes out about 2.5/255 below the
+  keyed value (never above). Spatial tangents are relative to their key's value (`s + to`, next `s + ti`).
+- Not tested: lottie-web, dotLottie and Skottie players, expressions, masks and mattes, precomps, text layers,
+  After Effects export (Bodymovin).
+
 ## Where to look next
 - references/text-animation.md · cursor-and-hover.md · scroll.md · backgrounds.md (GLSL for each
   background) · components.md · micro-interactions.md · sources.md
@@ -236,6 +260,10 @@ OGL 1.0.11, matter-js 0.20.0, jsdom 31.2, esbuild 0.28.2, headless-gl 8.1.6 unde
   2.000 after 1 s of ticks, ends at 4 and resolves `true`. Negative controls: path `'x'` instead of
   `'["x"]'` leaves x at its default 240; handles in CSS order give a 39.37 px y error. An 8-frame strip
   renders identically twice. The studio editor and playback in a real browser rAF are untested.
+
+- **Lottie** (added 2026-12-21, rlottie-python 1.3.8): `examples/lottie/lottie_check.py` passes its 9 checks
+  (numbers in the Lottie section), `cc-lottie.json` matches the generator byte for byte, and the 4-frame strip
+  `lottie_check.png` was viewed. Without rlottie-python the step prints SKIPPED.
 
 **Not tested here**: anything in a real browser (none available; Playwright/Chromium download is
 blocked): real layout, real scrolling and ScrollTrigger start/end positions, CSS scroll-driven animations

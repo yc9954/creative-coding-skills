@@ -60,3 +60,15 @@ Every number in SKILL.md's Verification status is printed by `scripts/verify.sh`
   layout (`sheetsById`, `tracksByObject`, `trackIdByPropPath` with JSON-encoded paths, `BasicKeyframedTrack`
   keyframes, `connectedRight`, bezier handle order), sequence length default 10, definitionVersion 0.4.0.
   @theatre/dataverse `Ticker.time` (play start uses `performance.now()`).
+
+## Lottie (2026-12-21)
+- https://lottie.github.io/lottie-spec/1.0/specs/properties -- Lottie 1.0 spec, properties: `a`/`k`, keyframe
+  `t`, `s`, `h`, easing handles `o` (first control point) and `i` (second) on a bezier from [0,0] to [1,1], x is
+  time (clamped), y is value progress (not clamped), last key held, position `ti`/`to`.
+- https://lottie.github.io/lottie-spec/1.0/single-page -- the same spec on one page: `fr`, `ip`, `op` ("frame the
+  animation stops/loops at"), layer `ty` 4, parenting `CTM(child) = CTM(parent) x Transform(child)`, ellipse
+  drawn from the top going clockwise, rectangle `p` is its centre, transform `r` in degrees clockwise, scale
+  [100, 100] = none, group items render in reverse order with the `tr` item last.
+- https://lottiefiles.github.io/lottie-docs/concepts -- colours as 0-1 arrays, first item in a list renders on top.
+- PyPI rlottie-python 1.3.8 (`pip show`: LGPL-2.1), used as a player only; its frame count, opacity and
+  spatial behaviour above were measured, not read.
