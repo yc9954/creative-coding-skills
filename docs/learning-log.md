@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: line integral convolution (LIC)
+- Added: `skills/data-art/examples/lic.py` (cell-edge streamline stepping, forward and backward to length L, box and phase-animated Hanning ripple kernels with a closed-form segment integral, 3-degree parallel rule); data-art SKILL.md row, gotcha and verification notes.
+- Sources: Cabral and Leedom 1993 (the SIGGRAPH paper PDF).
+- Checked: 10 checks. Output variance 0.00400 against 0.00403 predicted from the per-pixel weights; LIC(-V) and LIC(3.7V) equal LIC(V); streaks follow the vortex field within a 4.1 deg median. Found: on raw white noise the streaks lean toward the pixel grid by up to 14.4 deg (1.4 deg after a 1.5 px blur of the noise), which is the paper's aliasing warning made measurable. GPU and fast LIC untested.
+- Coverage: new row "Line integral convolution (LIC)".
+
 ## 2026-12-21: Lottie animation files
 - Added: `skills/web-motion-ui/examples/lottie/lottie_check.py` (builds a six-layer Lottie by hand, plays it with rlottie, checks every frame against its own reading of the spec) and `cc-lottie.json`; Lottie section, gotchas and verification notes in the web-motion-ui SKILL.md; verify.sh step (SKIPPED without rlottie-python).
 - Sources: Lottie 1.0 spec (properties page and single page), lottie-docs concepts page.

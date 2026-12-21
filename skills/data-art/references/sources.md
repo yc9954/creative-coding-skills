@@ -14,3 +14,10 @@
 - https://vega.github.io/vega-lite/usage/compile — `vegaLite.compile(vlSpec).spec`; vl2svg/vl2png CLIs.
 - https://github.com/terkelg/awesome-creative-coding — the list this repo grows from (data visualization entries: Visualizing Algorithms, awesome visualization research, Data Stories).
 - Local checks (installed packages, 2026-12-12): d3 7.9.2, d3-sankey 0.12.3, @observablehq/plot 0.6.19, vega 6.4.2, vega-lite 6.5.0, topojson-client 3.1.0, world-atlas 2.0.2, jsdom 31.2.0, matplotlib 3.11.2. Behaviours found by running them (not from docs): cairosvg renders Plot's SVG blank unless its `<style>` is removed; Vega's stack "center" shares a midline that is not 0; Plot.formatMonth expects a month index; an RFC 7946 (counter-clockwise) ring has geoArea ≈ 4π in d3-geo. API names listed in d3-cookbook.md that are not on the pages above (contourDensity, stackOffsetWiggle, chordDirected, ribbonArrow, curveBumpX, scaleSymlog, geoConicEqualArea, treemapResquarify …) were confirmed to exist in the installed d3 7.9.2 but not exercised by an example.
+
+## Line integral convolution (2026-12-21)
+- https://courses.cs.duke.edu/spring03/cps296.8/papers/cabralLineIntegralConvolutions.pdf -- Cabral and Leedom,
+  "Imaging Vector Fields Using Line Integral Convolution" (SIGGRAPH 1993): streamline from the cell centre stepped
+  to the nearest cell edge plus a round-off term, forward and backward to length L, weights = exact kernel integral
+  per segment, normalized sum; box kernel; Hanning ripple kernel with a phase for periodic motion; the 3-degree
+  parallel rule; zero vectors stop the line; low-pass the input noise against aliasing; contrast falls with L.

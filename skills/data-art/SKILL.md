@@ -1,6 +1,6 @@
 ---
 name: data-art
-description: Turns data into art and generative information design with D3 (scales, shapes, force layouts, treemap/pack/partition hierarchies, chord and sankey flows, Voronoi/Delaunay, geo projections and TopoJSON maps), Observable Plot, Vega-Lite and Python (numpy, matplotlib). Renders headlessly in Node via jsdom to SVG/PNG, so pieces can be checked, printed, plotted or projected. Use for data art, data visualization as art, generative infographics, network art, maps and globes, radial or spiral time series, streamgraphs, ridgelines, Voronoi stippling, Lloyd relaxation, flow diagrams, calendar heatmaps, or when the user says 데이터 시각화, 데이터 아트, 인포그래픽, 지도, 네트워크 시각화, D3, d3.js, Observable Plot, Vega-Lite. Includes 12 seeded examples with numeric self-checks (equal-area map, flow conservation, packing without overlap), a browser template and a verify script. Points to sound-and-livecoding for sonification and to plotter-svg / projection-mapping for physical output.
+description: Turns data into art and generative information design with D3 (scales, shapes, force layouts, treemap/pack/partition hierarchies, chord and sankey flows, Voronoi/Delaunay, geo projections and TopoJSON maps), Observable Plot, Vega-Lite and Python (numpy, matplotlib). Renders headlessly in Node via jsdom to SVG/PNG, so pieces can be checked, printed, plotted or projected. Use for data art, data visualization as art, generative infographics, network art, maps and globes, radial or spiral time series, streamgraphs, ridgelines, Voronoi stippling, Lloyd relaxation, flow diagrams, calendar heatmaps, or when the user says 데이터 시각화, 데이터 아트, 인포그래픽, 지도, 네트워크 시각화, 벡터장 시각화, D3, d3.js, Observable Plot, Vega-Lite, line integral convolution (LIC), vector field. Includes 13 seeded examples with numeric self-checks (equal-area map, flow conservation, packing without overlap), a browser template and a verify script. Points to sound-and-livecoding for sonification and to plotter-svg / projection-mapping for physical output.
 ---
 
 # Data art
@@ -56,6 +56,7 @@ Every example imports from `../scripts/deps.mjs`, which re-exports the packages 
 | `chord_ribbons.mjs` | `d3.chord` + `d3.ribbon`, gravity-model matrix | arcs + pads = 2π, arc = row sum |
 | `plot_calendar.mjs` | Observable Plot `cell` calendar heatmap, server-side | 365 rects, weekday > weekend |
 | `vegalite_stream.mjs` | Vega-Lite streamgraph -> Vega -> `toSVG()` | 8 area marks, shared midline spread 6e-14 |
+| `lic.py` | line integral convolution of a vortex field (Cabral and Leedom 1993: cell-edge streamline stepping, box and phase-animated Hanning ripple kernels), numpy | variance 0.0040 vs 0.0040 predicted from the weights; LIC(-V) = LIC(3.7V) = LIC(V); white-noise streaks bent up to 14.4 deg toward the grid, 1.4 deg with low-passed noise; 10 checks |
 | `mpl_ridgelines.py` | matplotlib (Agg) ridgelines with occlusion fills | 64 lines, 95% of energy central |
 
 ## Core patterns
@@ -97,6 +98,10 @@ More in `references/d3-cookbook.md` (scales, shapes, every layout, geo, Plot, Ve
   cull with `geoDistance(p, centre) > π/2`.
 - Use `d3.scaleUtc`/`utcDay` for time so output does not change with the machine's time zone.
 - Sankey input must be acyclic; chord input must be a square matrix.
+- LIC on raw white noise bends the streaks toward the pixel grid: in uniform fields at 10/30/60 deg the
+  structure-tensor angle was off by up to 14.4 deg, and 1.4 deg after a 1.5 px Gaussian on the noise (the
+  paper also says to low-pass the input). Contrast drops as L grows (std 0.135, 0.088, 0.064, 0.046 at L =
+  2, 5, 10, 20), so stretch it afterwards. Only the field's direction matters; show speed with colour.
 
 ## Where to look next
 - `references/d3-cookbook.md`: scales, shape generators, layouts, geo, Delaunay, contours, Plot,
@@ -104,6 +109,8 @@ More in `references/d3-cookbook.md` (scales, shapes, every layout, geo, Plot, Ve
 - `references/art-direction.md`: choosing encodings, colour, data licensing, data to sound
   (sound-and-livecoding skill), data to plotter / projection / print / fabrication.
 - `references/sources.md`: the pages and local checks these facts came from.
+- `examples/lic.py`: line integral convolution for vector fields (wind, flow, gradients), with a
+  seamless phase loop for animation.
 - Related skills: generative-algorithms (noise, flow fields), plotter-svg, projection-mapping,
   export-and-delivery, typography-and-textmode (labels and type posters).
 
@@ -115,8 +122,11 @@ Run here (Linux, Node 22.23, Python 3.13, cairosvg 2.9.1, matplotlib 3.11.2) on 
   - All 12 PNGs passed `scripts/check_image.py` (grayscale stddev 17–68, threshold 3).
   - Determinism: `voronoi_stipple` and `force_network` produce byte-identical SVGs on a second run.
   - `templates/d3-sketch.html`: its module script passes `node --check`.
+- 2026-12-21: `lic.py` (10 checks, about 15 s) writes `lic.png` (512 px field plus four ripple phases);
+  viewed, and the field was strengthened after review so the vortices read.
 - Every gallery PNG was opened and reviewed; the stipple, network, chord palette, ridgeline
   amplitude and calendar labels were reworked after review.
 - **Not tested here:** the browser template in a real browser (no browser in this environment;
   it loads D3 from jsDelivr at runtime), Canvas rendering paths, Vega's PNG path (node-canvas not
-  installed), `vl2svg` CLI, real (non-synthetic) datasets other than world-atlas, physical output.
+  installed), `vl2svg` CLI, LIC on the GPU and fast LIC (streamline reuse), LIC zero-vector cells (the
+  field here has none), real (non-synthetic) datasets other than world-atlas, physical output.
