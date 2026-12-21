@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: coherent line drawing (ETF + FDoG)
+- Added: `skills/computer-vision-input/examples/fdog.py` (edge tangent flow with the paper's three weights and sign term, flow-based DoG with streamline integration, iterated FDoG, isotropic DoG for comparison); computer-vision-input SKILL.md paragraph, gotcha and verification notes; verify step 9f; glsl-shaders XDoG note points here.
+- Sources: Kang, Lee and Chui 2007 (the NPAR paper PDF).
+- Checked: 10 checks on synthetic discs. ETF angle error 20.2 -> 5.3 deg; specks 23 vs 2383 for isotropic DoG at noise 0.03. Found by running: the tanh threshold needs 8-bit intensities (nothing is drawn on 0..1 data), bilinear sampling of the flow lets t and -t cancel (110 specks vs 23 with nearest), and on a weak edge FDoG finds no more of it than DoG, only cleaner. GPU and video untested.
+- Coverage: new row "Coherent line drawing".
+
 ## 2026-12-21: line integral convolution (LIC)
 - Added: `skills/data-art/examples/lic.py` (cell-edge streamline stepping, forward and backward to length L, box and phase-animated Hanning ripple kernels with a closed-form segment integral, 3-degree parallel rule); data-art SKILL.md row, gotcha and verification notes.
 - Sources: Cabral and Leedom 1993 (the SIGGRAPH paper PDF).

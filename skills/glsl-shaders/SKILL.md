@@ -173,8 +173,8 @@ Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 s
   8 s: GPU = NumPy within 0.5/255 (isotropic and edge-aligned); flat fields equal T(c); a ramp crosses 0.5 within
   0.03 px of the prediction; an edge between 0.7 and 0.9 gets no line at p = 0 and a 3 / 6 px line at sigma 1 / 2;
   under noise the edge-aligned mode leaves 0% specks vs 1.31% isotropic; p 0 / 20 / 60 darkens 0 / 8.7 / 32.7% of a
-  flat noisy field. Gallery: Kuwahara then XDoG over the path-traced room (inspected). Untested: the curved-flow
-  FDoG of the paper, hatching textures, the HLSL port (skipped: textures), a browser, video.
+  flat noisy field. Gallery: Kuwahara then XDoG over the path-traced room (inspected). The curved-flow FDoG of the
+  paper now runs in NumPy (computer-vision-input `examples/fdog.py`); untested here: hatching textures, the HLSL port (skipped: textures), a browser, video.
 - Kuwahara (2026-12-21): `examples/kuwahara.frag` passes `validate.sh` (ES 1.00 + 3.00) and the four port wrappers;
   `check_kuwahara.py` 8/8 in about 10 s: `--image` upload bit-exact; GPU = NumPy reference (generalized and
   anisotropic within 0.5/255; classic 0.01% of values differ on near-tied squares); constant images unchanged; noisy

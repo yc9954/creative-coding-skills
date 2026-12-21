@@ -59,4 +59,8 @@
 - https://merl.com/publications/docs/TR2008-064.pdf -- Rubinstein, Shamir and Avidan, "Improved Seam Carving for Video
   Retargeting" (SIGGRAPH 2008): forward energy C_L, C_U, C_R and the recurrence with P(i, j); why backward energy breaks
   straight structures. Formulas used, no code copied.
-
+- https://umsl.edu/cmpsci/about/People/Faculty/HenryKang/coon.pdf -- Kang, Lee and Chui, "Coherent Line Drawing"
+  (NPAR 2007): ETF update with ws (radius r), wm = 1/2 (1 + tanh(eta (g(y) - g(x)))), wd = |t(x).t(y)|, the sign term,
+  2-3 passes, r = 5, eta = 1; FDoG f(t) = G(sigma_c) - rho G(1.6 sigma_c) across the flow, Gaussian sigma_m along it,
+  threshold H < 0 and 1 + tanh(H) < tau; defaults sigma_c 1, sigma_m 3, rho 0.99, tau 0.5; iterated FDoG. Formulas
+  used, no code copied.

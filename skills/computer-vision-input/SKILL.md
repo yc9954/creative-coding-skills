@@ -1,6 +1,6 @@
 ---
 name: computer-vision-input
-description: Turns cameras into input for interactive art and installations - webcam capture (getUserMedia), hand / pose / face tracking with MediaPipe Tasks Vision and ml5.js (p5.js 2.x), frame differencing and motion energy, OpenCV background subtraction (MOG2) and blob tracking with One Euro smoothing, Farneback optical flow, camera-to-projector homography, depth cameras (Kinect, Azure Kinect / Orbbec Femto, RealSense, OAK-D), Leap Motion / Ultraleap hand data (LeapC hands, digits and bones, pinch and grab, InteractionBox mapping) and sending the data over OSC / WebSocket to TouchDesigner, p5.js, Max or SuperCollider, plus privacy guidance for public spaces. Use when the user says "webcam", "camera input", "hand tracking", "pose tracking", "body tracking", "MediaPipe", "ml5", "Kinect", "Leap Motion", "Ultraleap", "립모션", "depth camera", "motion detection", "blob tracking", "optical flow", "interactive installation", "slit-scan", "time displacement", "seam carving", "content-aware resize", "liquid rescale", "심 카빙", "rolling shutter effect", "photo finish", "슬릿 스캔", "타임 디스플레이스먼트", "people counting", "touch floor", "인터랙티브", "웹캠", "손 인식", "모션 인식", "키넥트", "인터랙티브 설치".
+description: Turns cameras into input for interactive art and installations - webcam capture (getUserMedia), hand / pose / face tracking with MediaPipe Tasks Vision and ml5.js (p5.js 2.x), frame differencing and motion energy, OpenCV background subtraction (MOG2) and blob tracking with One Euro smoothing, Farneback optical flow, camera-to-projector homography, depth cameras (Kinect, Azure Kinect / Orbbec Femto, RealSense, OAK-D), Leap Motion / Ultraleap hand data (LeapC hands, digits and bones, pinch and grab, InteractionBox mapping) and sending the data over OSC / WebSocket to TouchDesigner, p5.js, Max or SuperCollider, plus privacy guidance for public spaces. Use when the user says "webcam", "camera input", "hand tracking", "pose tracking", "body tracking", "MediaPipe", "ml5", "Kinect", "Leap Motion", "Ultraleap", "립모션", "depth camera", "motion detection", "blob tracking", "optical flow", "interactive installation", "slit-scan", "time displacement", "seam carving", "content-aware resize", "liquid rescale", "심 카빙", "line drawing", "coherent line drawing", "FDoG", "edge tangent flow", "선화", "rolling shutter effect", "photo finish", "슬릿 스캔", "타임 디스플레이스먼트", "people counting", "touch floor", "인터랙티브", "웹캠", "손 인식", "모션 인식", "키넥트", "인터랙티브 설치".
 ---
 
 # Computer vision as input
@@ -61,6 +61,10 @@ of `max(D) + 2` frames (`SlitScanner`), blend the two nearest frames for fractio
 Seam carving (`examples/seam_carving.py`): resize by removing the cheapest 8-connected seams found by dynamic
 programming, `M(i, j) = cost(i, j) + min` of the three pixels above; forward energy charges the edges a removal
 creates, enlarging duplicates the first k seams, a negative-energy mask removes an object (`references/seam-carving.md`).
+Coherent line drawing (`examples/fdog.py`, Kang, Lee and Chui 2007): an edge tangent flow (Sobel gradient turned
+90 deg, smoothed 3 times over radius 5 with magnitude, direction and sign weights) steers a flow-based DoG: a 1D DoG
+across the flow (sigma_c 1, rho 0.99), summed along the streamline with a Gaussian (sigma_m 3), black where H < 0 and
+1 + tanh(H) < tau (0.5). Iterating lays the last lines over the input and runs FDoG again on the same flow.
 Camera -> projector: `cv2.findHomography(cam_pts, proj_pts, 0)` then `perspectiveTransform`
 (`examples/homography.py`; JS `applyHomography` in `motion.js`).
 
@@ -74,6 +78,11 @@ Camera -> projector: `cv2.findHomography(cam_pts, proj_pts, 0)` then `perspectiv
   right-handed, +y up, +z toward the user.
 
 ## Gotchas
+- FDoG's tanh threshold assumes 8-bit intensities: on 0..1 images H is a few hundredths, 1 + tanh(H) never drops
+  below tau and nothing is drawn (scale by 255). Sample the tangent flow nearest, not bilinear: neighbours can hold t
+  and -t, which cancel when blended (specks on the test disc went from 110 to 23). On a weak edge (contrast 0.06,
+  twice the noise) both FDoG and isotropic DoG find only about a quarter of it; FDoG's gain is far fewer specks (55
+  vs 652) and fewer pieces (28 vs 65) at the same coverage, not more edge.
 - Leap/Ultraleap: the thumb's metacarpal is a zero-length bone (both joints at one point, width 0), so
   code that normalizes every bone direction divides by zero on it. pinch_strength counts the thumb against
   ANY finger, while pinch_distance is thumb to index only: a thumb on the middle fingertip gives strength 1
@@ -139,6 +148,12 @@ browser). All checks passed:
   object removal in 33 seams for a 34 px disc; heights by transposing; zero edge cost turns carving into cropping
   (100% edge seams). `seam_carving.png` (the path-traced room carved 35% both ways, scaled, enlarged) inspected.
   Untested: ImageMagick liquid-rescale, the transport map for both dimensions, video.
+- 2026-12-21: `examples/fdog.py --selftest` 10/10 in about 7 s: ETF median edge-angle error 20.2, 10.0, 6.1, 5.3 deg
+  over passes 0-3; random sign flips give the same flow; DoG profile sums to 1 - rho; specks > 6 px off the edge at
+  noise 0.03: FDoG 23 vs isotropic DoG 2383 (0.08: 3385 vs 13741); iterating takes edge coverage 99.6% -> 99.9%;
+  tau orders the line count; a flat image draws nothing. `fdog.png` (input, flow hue, DoG, FDoG x3 on the path-traced
+  room) inspected: FDoG walls and the light are continuous, parts of the sphere outlines are missing in both. Untested:
+  the GPU version, video (flow flicker), the paper's optional blur between iterations.
 - 2026-12-16: `examples/slit_scan.py --selftest` 10/10 on a synthetic scene with known motion: runner widths in
   the strip photo 24/12/6/12 columns at 1/2/4/-2 px/frame (= 24 / speed); photo-finish frames read from the strip
   equal ground truth (161, 99, 72, 85); 40 rows without runners do not change along time; every runner's front

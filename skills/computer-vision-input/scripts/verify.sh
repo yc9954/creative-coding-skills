@@ -84,13 +84,16 @@ python3 "$EX/slit_scan.py" --out "$OUT/slit_scan.png"
 echo "== 9e. seam carving (DP vs brute force, forward energy = new edges, lines, objects, enlarging, object removal)"
 python3 "$EX/seam_carving.py" --selftest
 python3 "$EX/seam_carving.py" --out "$OUT/seam_carving.png" --input "$HERE/../../gallery/threejs/progressive-accumulation.png"
+echo "== 9f. coherent line drawing (ETF + FDoG vs isotropic DoG on noisy and weak edges)"
+python3 "$EX/fdog.py" --selftest
+python3 "$EX/fdog.py" --out "$OUT/fdog.png" --input "$HERE/../../gallery/threejs/progressive-accumulation.png"
 
 echo "== 9d. Leap Motion / Ultraleap style hand data (LEAP_HAND/DIGIT/BONE layout, pinch and grab, ids, InteractionBox)"
 python3 "$EX/leap_style/leapmodel.py" --selftest --out "$OUT/leap_hand_model.png" | tee "$WORK/leap.log"
 grep -q '^15/15 checks passed' "$WORK/leap.log"
 
 echo "== 10. blank-image check (grayscale stddev >= 3)"
-python3 - "$OUT"/annotated.png "$OUT"/flow.png "$OUT"/homography.png "$OUT"/slit_scan.png "$OUT"/seam_carving.png "$OUT"/leap_hand_model.png <<'EOF'
+python3 - "$OUT"/annotated.png "$OUT"/flow.png "$OUT"/homography.png "$OUT"/slit_scan.png "$OUT"/seam_carving.png "$OUT"/fdog.png "$OUT"/leap_hand_model.png <<'EOF'
 import sys
 from PIL import Image, ImageStat
 bad = 0
