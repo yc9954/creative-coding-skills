@@ -118,3 +118,20 @@ lines, where the plate stays still.
   are closer than 2 sqrt(2) r), vector outlines of a threshold mask, plotter-ready contour hatching.
 - Example: `examples/marching_squares.py` (`--selftest`). The shader version of metaballs is in
   `glsl-shaders` (`examples/metaballs.frag`).
+
+## Isosurfaces in 3D (meshes)
+- Marching tetrahedra: cut each cube into 6 tetrahedra sharing its main diagonal (all 6 orders of the
+  x, y, z steps), so the cut faces line up with the neighbours. 1 corner across the level gives a
+  triangle, 2 a quad; there are no ambiguous cases (Bourke). Key each crossing by its grid edge and the
+  mesh is welded; orient each triangle from the inside corners towards the outside ones.
+- Naive surface nets: one vertex per crossed cube at the mean of its edge crossings, one quad per
+  crossed grid edge joining the 4 cubes around it. About 3x fewer triangles than marching tetrahedra
+  here; vertices are off the surface (area and volume errors about 2.3x larger), and thin walls make
+  non-manifold edges (white noise: 2176 edges with 4 faces).
+- Checks that need no reference: a closed mesh has every directed edge's reverse exactly once, and
+  V - E + F = 2 - 2g (sphere 2, torus 0, two fused tori -2); area and volume of a sphere converge at
+  second order and always come out low.
+- Sharp creases from max()/min() of fields (clipping, CSG) stair-step: vertices stay on grid edges.
+  Dual contouring with gradients places them on the crease (not done here).
+- Example: `examples/isosurface_mesh.py` (`--selftest`, `--obj`). For three.js, load the OBJ or fill a
+  BufferGeometry from the same vertex and face arrays.

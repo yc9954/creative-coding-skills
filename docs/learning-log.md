@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: 3D isosurface meshes (marching tetrahedra, surface nets)
+- Added: `skills/generative-algorithms/examples/isosurface_mesh.py` (both methods vectorised in NumPy, welded and oriented meshes, OBJ export, painter's-algorithm render of metaballs, a gyroid sheet and two fused tori; `--selftest` 10 checks), verify.sh row and step, a Pick-the-job row, a section in `references/noise-and-fields.md`.
+- Sources: Paul Bourke, "Polygonising a scalar field"; Mikola Lysenko (0fps), "Smooth voxel terrain (part 2)".
+- Checked: plane exact to 1.5e-16; spheres closed with chi 2; area and volume errors fall 4.0x per halving, surface nets about 2.3x the error with 3.0x fewer triangles; torus chi 0, fused tori -2; white noise: tetrahedra manifold, surface nets 2176 non-manifold edges; 97^3 gyroid in 0.9 s.
+- Coverage: new row "3D isosurface meshing".
+
 ## 2026-12-21: glass in the path tracer
 - Added: material 2 (glass) in `skills/glsl-shaders/examples/path-tracer.frag`: exact dielectric Fresnel, Snell refraction, total internal reflection, Beer-Lambert absorption (`GLASS_SIGMA_R/G/B`, a light teal by default); a glass sphere in the room; MODE 4 (glass furnace) and MODE 5 (head-on slab); 3 more checks in `scripts/check_path_tracer.py` (13 in all).
 - Sources: pbrt 4th edition, "Specular Reflection and Transmission".

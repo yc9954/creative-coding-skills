@@ -170,6 +170,13 @@ Synth source code was read or copied.
 - https://en.wikipedia.org/wiki/Marching_squares -- the 4-bit cell index, linear interpolation of
   edge crossings, the two saddle cases and the centre-average rule (CC BY-SA text; code written here,
   nothing copied).
+- https://paulbourke.net/geometry/polygonise/ (2026-12-21) -- Paul Bourke, Polygonising a scalar field: cube
+  index from the 8 corner signs, interpolation P = P1 + (iso - V1)(P2 - P1)/(V2 - V1), marching tetrahedra with
+  6 tetrahedra per cell (the 5-tet split does not line up with neighbours), no marching-cubes ambiguities. No
+  licence stated for the page's code; nothing copied, the tables are not used.
+- https://0fps.net/2012/07/12/smooth-voxel-terrain-part-2/ (2026-12-21) -- Mikola Lysenko, naive surface nets:
+  vertex at the centre of mass of a cube's edge crossings, a quad per crossed edge, fewer vertices and faces than
+  marching cubes, possible non-manifold vertices. Nothing copied.
 - https://jamie-wong.com/2014/08/19/metaballs-and-marching-squares -- Jamie Wong, Metaballs and
   Marching Squares: the r^2 / d^2 field summed over balls, threshold 1, interpolated cell edges (no code
   licence stated; nothing copied).
