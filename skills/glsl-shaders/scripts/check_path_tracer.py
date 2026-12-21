@@ -2,7 +2,7 @@
 """Checks for examples/path-tracer.frag. Each check prepends #defines to the shader, renders it with
 render.mjs (headless-gl, 8-bit output) and compares the pixels with closed-form answers.
 
-  python3 check_path_tracer.py          # 10 checks, about 30 s
+  python3 check_path_tracer.py          # 13 checks, about 40 s
 
 Test scenes (see the shader's header): MODE 1 is a furnace (diffuse sphere, albedo a = 0.8, uniform sky
 of radiance 1), MODE 2 puts the camera inside a closed diffuse sphere that emits E = 0.25 with albedo
@@ -157,6 +157,39 @@ check(all(abs(m) < 0.3 for m in means) and rms[1] < rms[0] / 3 and rms[2] < rms[
       "room at 32 samples vs a 4096-sample MIS render: RMS " + " / ".join(f"{r:.2f}" for r in rms)
       + " levels for BSDF / light / MIS sampling, image means within " + f"{max(abs(m) for m in means):.2f} levels; "
       + f"{(rms[0] / rms[2]) ** 2:.0f}x fewer samples for the same error with the light sampled")
+
+# 11-13. glass: exact Fresnel, Snell refraction, total internal reflection, Beer-Lambert absorption
+clear = {"GLASS_SIGMA_R": "0.0", "GLASS_SIGMA_G": "0.0", "GLASS_SIGMA_B": "0.0"}
+gs = render({"MODE": 4, "SPP": 16, "RR_START": 999, **clear})[..., 0]
+gc = render({"MODE": 4, "SPP": 16, "RR_START": 999, "TEST_GLASS_CUBE": 1, **clear})[..., 0]
+gr = render({"MODE": 4, "SPP": 16, "RR_START": 999, "TEST_RAW_NORMAL": 1, **clear})[..., 0]
+gg = render({"MODE": 4, "SPP": 16, "RR_START": 999, "TEST_RAW_NORMAL": 1, "TEST_GLSL_REFRACT": 1, **clear})[..., 0]
+lost, lost2 = int((gr < round(SCALE)).sum()), int((gg < round(SCALE)).sum())
+check((gs == round(SCALE)).all() and (gc == round(SCALE)).all() and 0 < lost < lost2,
+      f"glass furnace (lossless glass, IOR 1.5, white sky; reflect with probability F, else refract, so every path keeps "
+      f"weight 1): sphere and cube (with total internal reflection) give exactly 1 in all {gs.size} pixels. With the "
+      f"sphere normal (p - c)/r and reflected directions left unnormalised, {lost} pixels near the rim lose light "
+      f"(grazing rays enter near the critical angle, reflect inside many times, and the length error grows until the "
+      f"path is trapped); with GLSL refract() on top, {lost2}")
+
+
+def slab_t(n, sigma, d=1.0):
+    """Transmittance of a slab at normal incidence with incoherent multiple reflections (geometric series)."""
+    r = ((n - 1) / (n + 1)) ** 2
+    a = np.exp(-sigma * d)
+    return (1 - r) ** 2 * a / (1 - r * r * a * a)
+
+
+got = []
+for n in (1.5, 2.4):
+    got.append((n, render({"MODE": 5, "SPP": 64, "IOR": n, **clear})[..., 0].mean() / SCALE, slab_t(n, 0.0)))
+check(all(abs(g - w) < 0.002 for _, g, w in got),
+      "glass slab seen head-on, against T = (1 - R)/(1 + R) with R = ((n - 1)/(n + 1))^2 (both faces, all inner "
+      "reflections): " + ", ".join(f"IOR {n}: {g:.4f} vs {w:.4f}" for n, g, w in got))
+ab = render({"MODE": 5, "SPP": 64, "GLASS_SIGMA_R": "0.5", "GLASS_SIGMA_G": "0.5", "GLASS_SIGMA_B": "0.5"})[..., 0].mean() / SCALE
+want = slab_t(1.5, 0.5)
+check(abs(ab - want) < 0.002,
+      f"absorbing slab (sigma 0.5, thickness 1): {ab:.4f} vs (1 - R)^2 e^(-sigma d) / (1 - R^2 e^(-2 sigma d)) = {want:.4f}")
 
 # 10. seeds: same seed, same image; another seed, other noise
 s1 = render({"SPP": 8}, 96)

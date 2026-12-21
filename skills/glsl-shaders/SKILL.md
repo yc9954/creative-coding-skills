@@ -19,8 +19,8 @@ description: Writes, validates, renders and ports GLSL fragment shaders for crea
 - Shader code split into `#include` modules (Lygia-style: one function per file, `FNC_` guards, option
   defines): flatten with `scripts/glsl-include.mjs`; see `references/modular-glsl.md` and its license note.
 - Global illumination in one pass: `examples/path-tracer.frag` (Monte Carlo path tracer, Cornell-style room,
-  cosine-weighted diffuse bounces, mirror, Russian roulette, light sampling combined with BSDF sampling by
-  multiple importance sampling); see `references/path-tracing.md`.
+  cosine-weighted diffuse bounces, mirror, glass with exact Fresnel and Beer-Lambert absorption, Russian
+  roulette, light sampling combined with BSDF sampling by multiple importance sampling); see `references/path-tracing.md`.
 - Not for scene graphs with meshes/cameras/lights — use the threejs skill (it can host these shaders);
   not for CPU canvas drawing — use the p5js skill.
 
@@ -128,7 +128,10 @@ Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 s
   steps of 1.0): the example uses Wichmann-Hill, whose products stay exact in float32. Without light sampling a
   small light means noise: error only halves per 4x samples (measured 1.99 and 1.98). Sample the light too
   (next event estimation) and weight both strategies with the power heuristic: alone, light sampling breaks
-  down for a big light close to a surface (RMS 175 levels where BSDF sampling gave 2.1).
+  down for a big light close to a surface (RMS 175 levels where BSDF sampling gave 2.1). For glass, normalise the
+  sphere normal and every reflected direction: left as `(p - c)/r` and `reflect()`, grazing rays that reflect
+  many times inside a sphere drift until trapped (68 of 40000 furnace pixels lost light; 354 with GLSL
+  `refract()` as well, whose own cos(theta_t) can disagree with the Fresnel test's).
 - Performance: cost = pixels × per-pixel work. Lower loop counts, octaves and raymarch steps first;
   render at half resolution and upscale for heavy scenes; avoid branches that diverge per pixel.
 
@@ -194,6 +197,10 @@ Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run, glslangValidat
   +0.01 / +0.01 levels for BSDF / light / MIS sampling and RMS 13.8 / 2.1 / 2.0; a 6 x 6 panel 0.1 above the floor
   flips it: RMS 2.1 / 175 (9% of pixels saturated) / 8.9. In the room at 32 samples RMS falls 17.07 -> 4.23, about
   16x fewer samples for the same error; image means agree within 0.04 levels. The gallery render now uses MIS.
+  Glass (2026-12-21, 13 checks, about 25 s): a lossless glass sphere and cube (with total internal reflection) in a
+  white sky give exactly 1 in every pixel; a slab seen head-on gives 0.9228 vs (1 - R)/(1 + R) = 0.9231 at IOR 1.5
+  and 0.7097 vs 0.7101 at 2.4, and 0.5590 vs 0.5593 with absorption 0.5. HLSL round trip mean |diff| 0.001.
+  Untested: rough glass, dispersion, the 1/eta^2 radiance scaling (not needed for camera paths here).
 - Shader Park (2026-12-14, shader-park-core 0.2.8): `coral-bloom.sp.js` compiles; Shader Park's own GLSL ES 3.00
   output passes glslangValidator; the port (with and without `--bg`) passes `validate.sh`; rendered at t=2
   (`gallery/glsl-shaders/shader-park-coral-bloom.png`, inspected) and t=3.5 (frames differ).

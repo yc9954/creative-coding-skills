@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: glass in the path tracer
+- Added: material 2 (glass) in `skills/glsl-shaders/examples/path-tracer.frag`: exact dielectric Fresnel, Snell refraction, total internal reflection, Beer-Lambert absorption (`GLASS_SIGMA_R/G/B`, a light teal by default); a glass sphere in the room; MODE 4 (glass furnace) and MODE 5 (head-on slab); 3 more checks in `scripts/check_path_tracer.py` (13 in all).
+- Sources: pbrt 4th edition, "Specular Reflection and Transmission".
+- Checked: glass furnace exactly 1 in all 40000 pixels for a sphere and a cube; slab 0.9228 vs 0.9231 (IOR 1.5), 0.7097 vs 0.7101 (2.4), 0.5590 vs 0.5593 with sigma 0.5. Found on the way: without normalising the sphere normal and reflected directions, 68 rim pixels lost light (354 with GLSL `refract()` too); a float32 replay in NumPy showed grazing rays trapped inside after many reflections.
+- Coverage: row "Path tracing" updated.
+
 ## 2026-12-21: light sampling and multiple importance sampling in the path tracer
 - Added: `LIGHT_SAMPLING` 0 / 1 / 2 in `skills/glsl-shaders/examples/path-tracer.frag` (BSDF only, next event estimation only, both with power-heuristic MIS, now the default), a MODE 3 test scene (white floor under a rectangle, orthographic top view), 3 more checks in `scripts/check_path_tracer.py` (10 in all), a section in `references/path-tracing.md`.
 - Sources: pbrt 4th edition, "A Better Path Tracer" and "Improving Efficiency".

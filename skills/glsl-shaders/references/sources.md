@@ -89,6 +89,10 @@ No Lygia code was copied; `examples/modular/lib/` is written for this repo.
 - https://pbr-book.org/4ed/Monte_Carlo_Integration/Improving_Efficiency (2026-12-21) — the MIS estimator, the balance
   heuristic and the power heuristic with exponent 2; Russian roulette never reduces variance, only cost.
 
+- https://pbr-book.org/4ed/Reflection_Models/Specular_Reflection_and_Transmission.html (2026-12-21) — Snell's law
+  with relative IOR, the refracted direction, the dielectric Fresnel terms r_par and r_perp with F = (r_par^2 +
+  r_perp^2)/2, total internal reflection when sin^2(theta_t) >= 1, inverting eta when the ray starts inside.
+
 ## Mandelbulb (2026-12-17)
 - https://mathworld.wolfram.com/Mandelbulb.html — definition of the n-th spherical (triplex) power with r, phi = arg(x + iy), theta = arccos(z/r), and the iteration v -> v^n + c from 0.
 - https://blog.hvidtfeldts.net/index.php/2011/09/distance-estimated-3d-fractals-v-the-mandelbulb-different-de-approximations/ — the running scalar derivative dr = n r^(n-1) dr + 1, DE = 0.5 ln(r) r / dr, gradient-based alternatives and their relative cost, and the caveat that all of them are approximations. Read only; no code copied.

@@ -36,6 +36,16 @@ repeat up to MAX_DEPTH:
 - Checking it: a diffuse floor lit only by a rectangle has `L = albedo * Le * F`, F the point-to-rectangle form
   factor (corner formula, superposed for any position).
 
+## Glass
+- At each surface: relative index eta = n_from / n_to (flip it when the ray hits from inside), Fresnel
+  reflectance F from the exact dielectric formula (`F = (r_s^2 + r_p^2)/2`), F = 1 when sin^2(theta_t) >= 1
+  (total internal reflection). Reflect with probability F, otherwise refract: the path weight stays 1.
+- Absorption: when a ray hits glass from inside it has crossed the glass, so multiply by `exp(-sigma * t)`.
+- Refract with the cos(theta_t) you already computed for F, and normalise the sphere normal and reflected
+  directions. The glass furnace (lossless glass in a white sky must come out exactly 1) catches every slip.
+- Slab check (no reference image needed): head-on transmittance `(1 - R)^2 a / (1 - R^2 a^2)` with
+  `R = ((n - 1)/(n + 1))^2` and `a = exp(-sigma d)`, which is `(1 - R)/(1 + R)` for clear glass.
+
 ## Random numbers in GLSL ES 1.00
 No integers or bit operations, so either hash floats or run small LCGs whose products stay below 2^24
 (exact in float32). The example combines three (Wichmann-Hill). Avoid `fract(sin(big))`: at 1e7 the float32
@@ -49,6 +59,7 @@ step is 1.0, so neighbouring seeds collapse.
 All three are in `scripts/check_path_tracer.py`.
 
 ## Beyond this example
-Several lights need a light-selection pdf; glossy surfaces are where MIS pays off most; progressive
+Caustics under glass come only from BSDF paths here (the shadow ray treats glass as opaque), so they stay
+noisy; several lights need a light-selection pdf; glossy surfaces are where MIS pays off most; progressive
 accumulation over frames needs a float buffer (`mix(prev, cur, 1/(frame+1))`, see `multipass-feedback.md`);
 the 8-bit buffers of this repo's renderer can't hold it. Glass needs Fresnel and refraction.
