@@ -125,6 +125,30 @@ average brightness survives (measured: linear mean 0.2856 → FS 0.2848).
   a quarter of the words turned 90 degrees, seed within 5% of the centre, the candidate mask dilated by the
   padding. On 1000 x 600 it placed 79 of 80 words with 22.5% ink coverage; the rectangular spiral placed 80.
 
+## 12. Multi-channel signed distance fields (MSDF) for text
+- Chlumský's msdfgen README (MIT): a monochrome SDF blurs sharp corners when magnified; MSDF spreads edge
+  directions over the RGB channels so the median of the three reproduces corners almost exactly.
+  Reconstruction: `sd = median(r, g, b)` with `median = max(min(r, g), min(max(r, g), b))`;
+  `screenPxDistance = screenPxRange * (sd - 0.5)`; `opacity = clamp(screenPxDistance + 0.5, 0, 1)`.
+  For 2D, `screenPxRange = pxrange * (drawn size / field size)` (a 2-pixel range on a 32-texel field drawn
+  at 72 px gives 4.5). In 3D it comes from derivatives: `unitRange = pxrange / textureSize`,
+  `screenTexSize = 1 / fwidth(uv)`, `max(0.5 * dot(unitRange, screenTexSize), 1)`. Keep it >= 1, and below 2
+  anti-aliasing suffers: regenerate with a larger range. Channels are linear data, not sRGB.
+- Edge colouring rules from the same page: every edge keeps at least two channels; at a corner the
+  default threshold is 3 radians (`-angle`); msdfgen-atlas-gen packs many glyphs into one atlas.
+- What `examples/msdf_text.py` does (own code): TrueType contours become quadratic segments (lines are
+  degenerate quadratics). A corner is a join where the directions' dot product is <= 0 or the cross product
+  exceeds sin(3 rad) (turn > ~8 degrees). No corners: all white. One corner: magenta, white, yellow thirds.
+  More: cycle cyan, magenta, yellow at each corner, with the last spline re-coloured when it would match the
+  first. Per channel, the nearest edge of that colour by true distance (ties to the more orthogonal edge)
+  gives a pseudo-distance (past an endpoint, the distance to the extended tangent). Inside is positive,
+  calibrated once against an exact inside test. Error correction: where the MSDF median is on the wrong side
+  by > 0.3 texel while a plain SDF of the same size is right (probed on a 1/8-texel grid), the texel that
+  pulls hardest is set to its median, until clean.
+- Measured on "AMSDF&" (Space Grotesk, 32-texel em, pxrange 4, 8x magnification): convex corner gap
+  SDF 0.486, MSDF 0.152 texels; concave corners within 0.2 texel: SDF 0 of 16, MSDF 9; 11 of 5178 texels
+  flattened by error correction.
+
 ## Related skills
 - p5js for browser sketches with `textToPoints`; glsl-shaders for dithering/ASCII as post-process
   passes; plotter-svg for outlines to pen plotters; export-and-delivery for frames → video/GIF;

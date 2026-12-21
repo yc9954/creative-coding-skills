@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: MSDF text (multi-channel signed distance fields)
+- Added: `skills/typography-and-textmode/examples/msdf_text.py` (TrueType outline to quadratic segments, corner detection and edge colouring, per-channel pseudo-distance, error correction against a plain SDF, bilinear sampling + median + screen-pixel-range anti-aliasing in numpy); section 12 of `references/techniques.md`; SKILL.md row, gotchas and verification notes.
+- Sources: Chlumsky/msdfgen README.
+- Checked: 10 checks. Corners: worst convex gap 0.152 texel against 0.486 for an SDF of the same size; near corners 166 vs 793 wrong pixels at 8x; 9 of 16 concave corners within 0.2 texel (SDF 0). Corners closer than 1.5 texels (tiny flats at notch tips) are not resolvable by either. Without error correction 37 probes sat on the wrong side 0.3 to 0.7 texel into the ink at T-junctions; after it, 0, with 11 texels flattened. The GPU shader itself is untested (no browser).
+- Coverage: new row "MSDF text".
+
 ## 2026-12-21: 3D Gaussian splatting (rendering)
 - Added: `skills/web-3d-engines-and-dcc/examples/gaussian_splats/splats.py` (EWA projection, depth-sorted front-to-back compositing with the 1/255 cut and early stop, optional 0.3 px^2 dilation, PLY read/write with the trainers' logit/log/f_dc conventions, a procedural knot-over-disc scene; 10-check selftest), `references/gaussian-splatting.md`, a gotcha, verify.sh step and the two-view gallery render.
 - Sources: Kerbl et al. 2023 (ar5iv), PlayCanvas's splat PLY page, a Rust loader's notes on stored forms.

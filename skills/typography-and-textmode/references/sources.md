@@ -35,6 +35,10 @@ Pages opened while writing this skill (2026-12):
 - basil.js 2, reference — https://basiljs2.netlify.com/reference/
 - Installed packages read locally for signatures: shoebot 1.4.0, drawbot-skia 0.5.1.
 
+## MSDF text (2026-12-21)
+- Chlumsky/msdfgen README (MIT) — https://github.com/Chlumsky/msdfgen
+- Chlumsky/msdf-atlas-gen (only its listing in search results; README not opened) — https://github.com/Chlumsky/msdf-atlas-gen
+
 ## Found by running code here (not from a page)
 - opentype.js 2.0.1 `font.getPath` throws on Space Mono's chained-context `ccmp` lookup → glyph-by-glyph layout.
 - `glyph.getPath(x, y, size, opts, font)` needs the font argument for variation settings to apply.

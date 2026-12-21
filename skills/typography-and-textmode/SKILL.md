@@ -47,6 +47,7 @@ Python / numpy + Pillow (all use the same synthetic test image from `testimage.p
 | `pixel_art_tic80.py` | 240×136, Sweetie 16 palette, CIELAB + Bayer between nearest pair | 10 colours, all in palette |
 | `ascii_art.py` | ramp measured from the font, aspect-correct cells, Sobel edge chars, `.txt` | tone correlation 0.891 |
 | `textmode_plasma.py` | 80×36 char/colour grid, PNG + ANSI truecolour `.ans` | every ramp char used, no missing glyphs |
+| `msdf_text.py` | multi-channel signed distance field text written from scratch: TrueType quadratics (fontTools), edge colouring, per-channel pseudo-distance, error correction, the median + screen-pixel-range shader in numpy | 135 edges coloured with 0 rule breaks; worst convex corner gap 0.152 texel vs SDF 0.486; 793 vs 166 wrong pixels near corners; 8-bit storage moves the edge <= 0.0075 texel; 10 checks |
 | `word_cloud.py` | word cloud: glyph masks placed largest first along an Archimedean spiral, 32-pixel packed collision board | 79 of 80 words, no shared or touching pixels, 2000/2000 packed vs plain probes agree, 11 checks |
 
 Python vector environments (`examples/python-vector/`, notes in `references/python-vector.md`):
@@ -99,6 +100,15 @@ Details, kernels and gotchas: `references/techniques.md`.
 - Word clouds: test collisions on the glyph pixels, not bounding boxes, and dilate the candidate by the
   padding (not the board) so the gap rule holds both ways. An Archimedean step of 0.1 rad moves r x 0.1 px,
   so far from the centre the steps are coarse; very full canvases need a finer step or a second pass.
+- MSDF: a one-channel SDF rounds every corner by about half a texel; the median of three coloured channels
+  keeps them (convex gap 0.15 texel, pixel floor 0.09). Corners closer than ~1.5 texels (a tiny flat at the tip
+  of a notch) can't be resolved by either, so size the field for the smallest feature, not the em.
+- MSDF without error correction leaves specks at T-junctions (37 wrong probes here, 0.3 to 0.7 texel inside the
+  ink). A half-texel probe grid missed them; a 1/8-texel grid compared against the plain SDF found them.
+  Flattening a texel to its median fixes it but rounds the corner next to it (worst concave gap 0.48 texel).
+- MSDF storage: keep `screenPxRange = pxrange x scale >= 1` (2 or more for clean anti-aliasing), read the
+  texture as linear (not sRGB), and remember values clip beyond pxrange, so effects like outlines and glows
+  only reach pxrange texels out.
 - shoebot 1.4.0 from PyPI needs `libgirepository-2.0-dev`, the Pango gir typelibs and `setuptools<81`.
 
 ## Related skills
@@ -119,9 +129,11 @@ Run here (Linux, Node 22.23, Python 3.13, Pillow 13.0, numpy 2.5, cairosvg 2.9.1
   (shoebot 1.4.0 in a venv, `SBOT=/path/to/sbot`) render in verify.sh; both PNGs viewed and passed the
   image check (stddev 47.5 and 60.4). Without the packages they print SKIPPED. Not run: the DrawBot app
   (macOS only), shoebot's window and live `var` sliders, basil.js (needs InDesign).
+- 2026-12-21: `msdf_text.py` (10 checks, about 16 s) renders "AMSDF&" from 32-texel fields with pxrange 4 into
+  `msdf_text.png`; the picture was viewed and specks at T-junctions led to the finer artefact probe.
 - Every gallery PNG was opened and reviewed; dithering metric, halftone dot size, pixel-art
   speckle, ASCII contrast, textmode palette/frame, text-on-path colours and the kinetic contact
   sheet were reworked after review.
 - **Not tested here:** the browser template and textmode.js (no browser in this environment),
-  p5 `textToPoints` / `textToContours`, HarfBuzz shaping and non-Latin scripts, WOFF2 fonts,
+  the MSDF shader on a GPU (the same median + screenPxRange code runs here in numpy), msdfgen itself, cubic (CFF) fonts in `msdf_text.py` (it splits cubics into 4 quadratics, untested), p5 `textToPoints` / `textToContours`, HarfBuzz shaping and non-Latin scripts, WOFF2 fonts,
   real video datamosh with ffmpeg, TIC-80 itself, physical output (print, riso, plotter).

@@ -6,7 +6,7 @@
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")/.." && pwd)"; ROOT="$(cd "$HERE/../.." && pwd)"
 OUT="${1:-$ROOT/gallery/typography-and-textmode}"; mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"
-python3 -c 'import numpy, PIL, cairosvg, fontTools' 2>/dev/null || { echo "need: pip install numpy pillow cairosvg fonttools"; exit 1; }
+python3 -c 'import numpy, PIL, cairosvg, fontTools, matplotlib' 2>/dev/null || { echo "need: pip install numpy pillow cairosvg fonttools matplotlib"; exit 1; }
 [ -d "$HERE/scripts/node_modules" ] || (cd "$HERE/scripts" && npm install --no-audit --no-fund >/dev/null) || exit 1
 FAIL=0
 
