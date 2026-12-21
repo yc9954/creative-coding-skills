@@ -1,6 +1,6 @@
 ---
 name: audio-reactive
-description: Makes visuals respond to sound - music visualizers, audio-reactive sketches, VJ loops and rendered music videos. Covers Web Audio AnalyserNode (FFT, fftSize, smoothingTimeConstant, mic via getUserMedia and the user-gesture rule), p5.sound for p5.js 2.x (p5.FFT / p5.Amplitude), band energies (bass/mid/treble, log-spaced bins), RMS, spectral-flux onset and beat detection with adaptive threshold, envelope followers, auto-gain, BPM and beat-phase sync, YIN pitch tracking (f0, voicing, pitch-class hue) for melody-driven visuals, chromagram, Krumhansl-Schmuckler key finding and chord templates for harmony-driven colour, and an offline WAV -> per-frame feature CSV -> rendered frames -> ffmpeg MP4 pipeline, plus TouchDesigner CHOP pointers. Use when the user says "audio reactive", "music visualizer", "sound reactive", "beat detection", "kick detection", "FFT", "spectrum bars", "react to the mic", "sync visuals to music/BPM", "pitch tracking", "pitch detection", "YIN", "follow the melody", "pitch to color", "chroma", "chromagram", "key detection", "chord detection", "harmony to color", "render a music video", "오디오 반응", "음악 시각화", "비트 감지", "사운드 리액티브".
+description: Makes visuals respond to sound - music visualizers, audio-reactive sketches, VJ loops and rendered music videos. Covers Web Audio AnalyserNode (FFT, fftSize, smoothingTimeConstant, mic via getUserMedia and the user-gesture rule), p5.sound for p5.js 2.x (p5.FFT / p5.Amplitude), band energies (bass/mid/treble, log-spaced bins), RMS, spectral-flux onset and beat detection with adaptive threshold, envelope followers, auto-gain, BPM and beat-phase sync, YIN and pYIN pitch tracking (f0, voicing with an HMM, pitch-class hue) for melody-driven visuals, chromagram, Krumhansl-Schmuckler key finding and chord templates for harmony-driven colour, and an offline WAV -> per-frame feature CSV -> rendered frames -> ffmpeg MP4 pipeline, plus TouchDesigner CHOP pointers. Use when the user says "audio reactive", "music visualizer", "sound reactive", "beat detection", "kick detection", "FFT", "spectrum bars", "react to the mic", "sync visuals to music/BPM", "pitch tracking", "pitch detection", "YIN", "pYIN", "follow the melody", "pitch to color", "chroma", "chromagram", "key detection", "chord detection", "harmony to color", "render a music video", "오디오 반응", "음악 시각화", "비트 감지", "사운드 리액티브".
 ---
 
 # Audio-reactive visuals
@@ -86,6 +86,10 @@ function draw() {
   gross error at 5-15 dB SNR here); take the first dip close to the minimum instead (0.5%). The window must be
   longer than the longest period (W = 1024 + 735 lags for a 60 Hz floor at 44.1 kHz); plain autocorrelation
   peaks and plain difference minima land on period multiples (22-34% errors), so normalise.
+- Voicing flicker: a thresholded voicing flag (YIN's d' < 0.25) toggled 15-27 times on a melody with 7 true
+  voiced/unvoiced changes; pYIN's HMM (stay probability 0.99) toggled 6-7. Drive on/off visuals from pYIN, or
+  add hysteresis. In noise pYIN calls frames unvoiced readily: with the mean-0.10 threshold prior a melody at
+  10 dB SNR came out 0% voiced, with mean 0.20 84% (YIN 93%).
 - Key finding: don't log-compress chroma before summing it (log(1 + 100 c) dropped 69/72 to 55/72 keys here);
   expect misses to the key a fifth away. Bass notes need a long window: at 22.05 kHz and N = 4096, E2 gets one
   bin and Eb2 none.
@@ -106,6 +110,8 @@ function draw() {
 - `examples/make_test_wav.py`, `features.py`, `render_from_features.py` - offline pipeline.
 - `examples/test_analysis_node.mjs` - Node test of analysis.js; `examples/flux_band_experiment.py`.
 - `examples/pitch_yin.py` - YIN pitch tracker with steps compared, voicing, per-frame pitch CSV and a pitch wheel.
+- `examples/pitch_pyin.py` - pYIN: threshold priors, candidate probabilities, 960-state HMM and Viterbi; YIN vs pYIN
+  pitch and voicing strips on a noisy melody.
 - `examples/chroma_key.py` - chromagram, key finding, chord templates, fifths-wheel colour and a per-frame harmony CSV.
 
 ## Verification status
@@ -129,6 +135,13 @@ Pillow, Node 22, ffmpeg 6.1, Linux, no browser/mic). All checks passed:
   voiced precision 0.985, recall 1.000, median 0.9 cents, nearest note right on 98.5% of frames; CSV and WAV
   round trips; `pitch_yin.png` inspected. Untested: real voices and instruments, polyphony, the paper's step 6,
   pYIN, a browser/AudioWorklet port.
+- pYIN (step 10, added 2026-12-21), `pitch_pyin.py` 8 checks in about 15 s: Beta(2, b) threshold priors with means
+  0.1003 / 0.1502 / 0.2001; a clean 220 Hz voice gets one candidate with probability 0.969, white noise 0.01 in all;
+  Viterbi = brute force on a 3-state HMM; clean melody gross errors 1.1% (YIN 0.9%), voicing recall 100%, no false
+  alarms; at 20 / 15 / 10 dB gross errors 1.1 / 1.6 / 0.3% vs YIN 0.7 / 0.5 / 1.0%, voicing switches 6 / 6 / 7 vs
+  17 / 23 / 27 (truth 7); the mean-0.10 prior voices 0% at 10 dB, mean 0.20 84%; the C4 -> C5 leap tracked with
+  no lag; 5.4 s in about 3 s. pYIN's errors are the first frames of notes, where the window spans a glide.
+  Untested: real recordings, the paper's sparse Viterbi and its exact unvoiced weighting in the reference code.
 - Harmony (step 9, added 2026-12-20), `chroma_key.py` 10 checks: FMP pitch bands P(76) = 119..126 ... P(39)
   empty; sines land in their pitch class (95.8%+ of energy) in any octave; the Oswego melody ranks F major 0.873,
   C 0.786, A minor 0.699, D minor 0.602, F minor 0.394 exactly; C major's profile neighbours A minor 0.650, G and F

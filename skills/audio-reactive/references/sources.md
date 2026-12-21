@@ -37,6 +37,14 @@
   cumulative mean normalised difference, absolute threshold 0.1 with global-minimum fallback, parabolic
   interpolation on the raw difference, best local estimate, Table I gross errors 10.0 -> 0.50%, 25 ms window.
 
+- https://core.ac.uk/download/30696897.pdf (2026-12-21) - M. Mauch and S. Dixon, "pYIN: a fundamental frequency
+  estimator using probabilistic threshold distributions" (ICASSP 2014): Beta threshold priors with means 0.10 / 0.15 /
+  0.20 over 100 thresholds, p_a = 0.01 for the global-minimum fallback, leftover mass = unvoiced; HMM with 480 bins of
+  10 cents from 55 Hz, voiced and unvoiced copies, 0.99 voicing stay, triangular pitch steps of at most 25 bins;
+  Viterbi; recall, octave error and voicing figures against YIN. Nothing copied.
+- https://essentia.upf.edu/reference/std_PitchYinProbabilistic.html (2026-12-21) - Essentia's PitchYinProbabilistic:
+  frame 2048, hop 256, low-RMS threshold, outputs pitch and voiced probability, citing the paper.
+
 ## Chroma, key and chords (2026-12-20)
 - https://audiolabs-erlangen.de/resources/MIR/FMP/C3/C3S1_SpecLogFreq-Chromagram.html - FMP notebook (Zalkow and
   Mueller): F_pitch(p), the bin set P(p), log-frequency spectrogram, chroma by p mod 12, empty low-pitch bands.

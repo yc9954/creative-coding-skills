@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: pYIN (probabilistic YIN with an HMM)
+- Added: `skills/audio-reactive/examples/pitch_pyin.py` (Beta threshold priors, candidate probabilities, 960-state voiced/unvoiced HMM, Viterbi; a render with pitch lines and voicing strips; 8 checks), verify.sh step 10, a gotcha on voicing flicker.
+- Sources: Mauch and Dixon, "pYIN" (ICASSP 2014); Essentia's PitchYinProbabilistic reference page.
+- Checked: Viterbi = brute force; pitch errors about 1% for both YIN and pYIN on a synthetic melody; voicing switches 6-7 for pYIN vs 15-27 for thresholded YIN against 7 true changes; the mean-0.10 prior voices 0% of a melody at 10 dB SNR, mean 0.20 84%. pYIN did not reduce pitch errors here: our YIN fallback had already removed most of them.
+- Coverage: new row "Pitch tracking with an HMM".
+
 ## 2026-12-21: three.js MarchingCubes (metaballs)
 - Added: `skills/threejs/examples/marching-metaballs.html` (9 coloured balls melting into a floor, rebuilt every frame), `scripts/check_marching.mjs` (6 checks in plain Node, a verify.sh step), a gotcha, a section in `references/geometry-instancing-points.md`.
 - Sources: three 0.162.0 `MarchingCubes.js` (read locally), the three.js docs page for MarchingCubes, a three.js forum thread on its limits.

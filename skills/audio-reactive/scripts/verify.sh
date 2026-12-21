@@ -79,4 +79,6 @@ echo "== 8. pitch tracking (YIN): difference identity, d' dips, interpolation ac
 python3 "$EX/pitch_yin.py" --out "$OUT/pitch_yin.png"
 echo "== 9. harmony: FMP pitch bands, chroma per pitch class, Krumhansl-Schmuckler worked example, profile neighbours, key of 72 songs, chords per frame, fifths-wheel colour, CSV, WAV"
 python3 "$EX/chroma_key.py" --out "$OUT/chroma_key.png"
+echo "== 10. pYIN: threshold priors, candidate probabilities, Viterbi vs brute force, clean and noisy melody vs YIN, voicing switches, prior in noise, octave leap, speed"
+python3 "$EX/pitch_pyin.py" --out "$OUT/pitch_pyin.png"
 echo "ALL CHECKS PASSED -> $OUT"
