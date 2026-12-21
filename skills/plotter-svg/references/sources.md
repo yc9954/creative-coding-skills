@@ -51,3 +51,14 @@
 
 Not taken from a source: the library's algorithms (greedy NN sort, endpoint merge, RDP, scanline hatching,
 horizon-buffer occlusion) are standard techniques, implemented here and checked by `scripts/selftest.py`.
+
+## Image to lines (2026-12-21)
+- https://vasulka.org/Kitchen/PDF_Eigenwelt/pdf/136-139.pdf -- the Rutt/Etra scan processor in the Vasulkas'
+  "Eigenwelt der Apparatewelt": ramp-driven deflection chains with multipliers, scaling and a rotation slot,
+  intensity control, the "Vasulka effect" of feeding brightness into vertical position, origin in New York in
+  the early 1970s.
+- https://en.wikipedia.org/wiki/Rutt/Etra_Video_Synthesizer -- name and inventors (Steve Rutt, Bill Etra).
+- https://docs.drawingbotv3.com/en/latest/pfms.html -- DrawingBotV3's path finding modules: spiral (Archimedean or
+  parabolic, a mark across the track sized by brightness, ring spacing x amplitude), sketch, scribble and hatch
+  modules and how they map tone. No code read.
+

@@ -51,6 +51,23 @@ So the rules for plotter output are:
 - **Plotting.** One pen-down for the whole picture (the Evil Mad Scientist wiki notes that long
   continuous paths suit plotters better than thousands of dots).
 
+## A picture as scan lines or a spiral (`examples/image_lines.py`)
+
+- Rutt-Etra scan lines: the Rutt/Etra scan processor (Steve Rutt and Bill Etra, New York, early 1970s) fed video
+  brightness into the raster's vertical deflection, so bright parts lift the scan lines (the "Vasulka effect").
+  For paper: each row becomes a polyline lifted by gain x brightness, then hidden-line removal front (bottom of
+  the page) to back with a horizon buffer, cutting each hidden stretch where it meets the nearer line. With gain
+  14 mm and 4.5 mm rows, uncut lines cross (35 pairs up to 3 rows apart); after the cut, 0 crossings.
+- Squiggle spiral: one Archimedean spiral (`r = pitch theta / 2 pi`) carries a sine across the track whose
+  amplitude follows darkness (DrawingBotV3's spiral path finders, SquiggleCam). Keep the amplitude at most
+  `(pitch - gap) / 2` so turns never touch. Ink per track length is the sine's arc length ratio, 1 for a flat
+  track and towards `4 A / lambda` for tall waves (1.000, 1.113, 1.727, 3.231 at A = 0, 0.1, 0.3, 0.675 mm with
+  lambda 0.9 mm). Mapping amplitude = darkness gives ink that is not linear in darkness (R^2 0.975 over 144 cells);
+  inverting the arc-length curve gives R^2 1.0000. A flat track still lays ink, so paper white is not reachable
+  unless the pen lifts.
+- Both run in arc length or fixed x steps: resample the spiral by arc length (Newton on `s(theta)`), not by
+  angle, or the outer turns get long chords.
+
 ## Hidden lines (occlusion)
 
 - **Painter's order in reverse.** Process shapes from front to back, keep a mask or a geometric union of

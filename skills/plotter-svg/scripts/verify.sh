@@ -22,6 +22,8 @@ JOBS=(
   "geometric_grid|geometric_grid.py --seed 4"
   "tsp_art|tsp_art.py --seed 1"
   "hidden_lines_3d|hidden_lines_3d.py --seed 2"
+  "rutt_etra|image_lines.py --mode rutt"
+  "squiggle_spiral|image_lines.py --mode spiral"
 )
 
 printf '\n%-16s %6s %7s %10s %12s %12s %7s %s\n' example time paths draw_mm penup_before penup_after saved result
@@ -59,6 +61,8 @@ done
 echo
 echo "== TSP art self-test: Lloyd stippling, jump-flood Voronoi, tone, spacing, tour, 2-opt, crossings, small-instance optimum, B-spline, SVG (examples/tsp_art.py --selftest)"
 (cd "$HERE/examples" && python3 tsp_art.py --selftest) || FAIL=1
+echo "== image to lines self-test: Rutt-Etra lift, horizon vs brute force, cut ends, crossings, spiral spacing, arc length, tone calibration, one path (examples/image_lines.py --selftest)"
+(cd "$HERE/examples" && python3 image_lines.py --selftest) || FAIL=1
 
 echo
 echo "== 3D hidden lines self-test: ray/triangle, sphere vs analytic, floor behind sphere, eps, depth buffer vs ray casting, SVG (examples/hidden_lines_3d.py --selftest)"

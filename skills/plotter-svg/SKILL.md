@@ -76,6 +76,9 @@ Examples (each is self-contained, seeded, and writes `--out x.svg`):
 - `tsp_art.py`: a picture as one closed line (Kaplan and Bosch TSP art): weighted Voronoi stippling
   with jump flooding, a Hilbert-order start, 2-opt, and a B-spline version with no corners. `--image`
   stipples your own picture; `--selftest` runs 11 checks.
+- `image_lines.py`: a picture as Rutt-Etra scan lines (lifted by brightness, nearer lines hide farther ones,
+  cuts ending on the occluding line) or as one squiggle spiral whose wave amplitude is calibrated so ink per
+  area is linear in darkness. `--image` takes your own picture; `--selftest` runs 9 checks.
 - `hidden_lines_3d.py`: a 3D scene (UV sphere, torus, striped box, gridded floor) as triangle meshes,
   projected through a perspective camera; every line is chopped into samples and a sample is drawn only
   if a ray from it to the eye hits no triangle (the approach of Fogleman's ln). The sphere and torus
@@ -129,6 +132,13 @@ Examples (each is self-contained, seeded, and writes `--out x.svg`):
 - `scripts/plotsvg.py` docstrings, and `scripts/selftest.py` for usage by example.
 
 ## Verification status
+Added 2026-12-21: `examples/image_lines.py --selftest` 9/9 (about 15 s): every scan-line vertex at row - gain x
+brightness exactly; horizon visibility = brute force against every nearer line for all 13640 kept points (5.5%
+hidden); cut ends on the nearer outline to 1e-13 mm, 0 crossings among the 63 kept pieces vs 35 crossing pairs
+uncut; spiral tracks 1.6 mm apart to 2e-14 with amplitude <= (pitch - gap)/2; sine arc-length ratios agree with a
+200000-segment polyline to 2e-7; ink vs darkness R^2 1.0000 calibrated vs 0.975 naive; the spiral is 1 path
+(26.7 m); a saved picture reads back within 1/255; Rutt-Etra 12.3 m in 114 paths. The two gallery SVGs
+(`rutt_etra`, `squiggle_spiral`) were inspected. Untested: a real plot (pen bleed changes the tone curve), photos.
 Added 2026-12-20: `examples/hidden_lines_3d.py --selftest` 8/8 (about 45 s): vectorised Moeller-Trumbore
 = scalar reference on 400 pairs; one sphere 98.63% equal to the analytic front-facing test, all
 disagreements within |cos| < 0.051 of the silhouette; a floor grid behind a sphere 99.97% equal to an

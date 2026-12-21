@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: Rutt-Etra scan lines and squiggle spirals for plotters
+- Added: `skills/plotter-svg/examples/image_lines.py` (`--mode rutt` scan lines lifted by brightness with horizon hidden-line removal; `--mode spiral` one Archimedean squiggle spiral with tone-calibrated amplitude; 9-check selftest), a section in `references/techniques.md`, two gallery SVG/PNGs, verify.sh jobs.
+- Sources: the Vasulkas' archive on the Rutt/Etra scan processor, Wikipedia's entry, DrawingBotV3's path-finder docs.
+- Checked: horizon visibility matches brute force on all 13640 points, cuts end on the occluding outline, no crossings remain; the spiral keeps its pitch and clearance; ink per area is linear in darkness only after inverting the sine's arc-length curve (R^2 1.0000 vs 0.975).
+- Coverage: new row "Image to plotter lines".
+
 ## 2026-12-21: mathematical paper marbling
 - Added: `skills/generative-algorithms/examples/marbling.py` (drops, straight and circular tines, vortex; raster renderer that pulls pixels back through exact inverses, vector renderer with adaptive subdivision and SVG; 9-check selftest), a row in the SKILL table, a gotcha, verify.sh render and selftest, the gallery pattern.
 - Sources: Aubrey Jaffer's "Dropping Paint" and "Mathematics" marbling pages.
