@@ -1,6 +1,6 @@
 ---
 name: computer-vision-input
-description: Turns cameras into input for interactive art and installations - webcam capture (getUserMedia), hand / pose / face tracking with MediaPipe Tasks Vision and ml5.js (p5.js 2.x), frame differencing and motion energy, OpenCV background subtraction (MOG2) and blob tracking with One Euro smoothing, Farneback optical flow, camera-to-projector homography, depth cameras (Kinect, Azure Kinect / Orbbec Femto, RealSense, OAK-D), Leap Motion / Ultraleap hand data (LeapC hands, digits and bones, pinch and grab, InteractionBox mapping) and sending the data over OSC / WebSocket to TouchDesigner, p5.js, Max or SuperCollider, plus privacy guidance for public spaces. Use when the user says "webcam", "camera input", "hand tracking", "pose tracking", "body tracking", "MediaPipe", "ml5", "Kinect", "Leap Motion", "Ultraleap", "립모션", "depth camera", "motion detection", "blob tracking", "optical flow", "interactive installation", "slit-scan", "time displacement", "rolling shutter effect", "photo finish", "슬릿 스캔", "타임 디스플레이스먼트", "people counting", "touch floor", "인터랙티브", "웹캠", "손 인식", "모션 인식", "키넥트", "인터랙티브 설치".
+description: Turns cameras into input for interactive art and installations - webcam capture (getUserMedia), hand / pose / face tracking with MediaPipe Tasks Vision and ml5.js (p5.js 2.x), frame differencing and motion energy, OpenCV background subtraction (MOG2) and blob tracking with One Euro smoothing, Farneback optical flow, camera-to-projector homography, depth cameras (Kinect, Azure Kinect / Orbbec Femto, RealSense, OAK-D), Leap Motion / Ultraleap hand data (LeapC hands, digits and bones, pinch and grab, InteractionBox mapping) and sending the data over OSC / WebSocket to TouchDesigner, p5.js, Max or SuperCollider, plus privacy guidance for public spaces. Use when the user says "webcam", "camera input", "hand tracking", "pose tracking", "body tracking", "MediaPipe", "ml5", "Kinect", "Leap Motion", "Ultraleap", "립모션", "depth camera", "motion detection", "blob tracking", "optical flow", "interactive installation", "slit-scan", "time displacement", "seam carving", "content-aware resize", "liquid rescale", "심 카빙", "rolling shutter effect", "photo finish", "슬릿 스캔", "타임 디스플레이스먼트", "people counting", "touch floor", "인터랙티브", "웹캠", "손 인식", "모션 인식", "키넥트", "인터랙티브 설치".
 ---
 
 # Computer vision as input
@@ -58,6 +58,9 @@ Slit-scan / time displacement (`examples/slit_scan.py`): keep the clip as an x-y
 `frames[:, :, x0]` laid side by side (time runs along x); a delay map D gives `out(y, x) =
 frames[t - D(y, x)](y, x)` (D = k * y is a rolling shutter, D = k * radius rings of time). Live: a ring buffer
 of `max(D) + 2` frames (`SlitScanner`), blend the two nearest frames for fractional delays.
+Seam carving (`examples/seam_carving.py`): resize by removing the cheapest 8-connected seams found by dynamic
+programming, `M(i, j) = cost(i, j) + min` of the three pixels above; forward energy charges the edges a removal
+creates, enlarging duplicates the first k seams, a negative-energy mask removes an object (`references/seam-carving.md`).
 Camera -> projector: `cv2.findHomography(cam_pts, proj_pts, 0)` then `perspectiveTransform`
 (`examples/homography.py`; JS `applyHomography` in `motion.js`).
 
@@ -91,6 +94,9 @@ Camera -> projector: `cv2.findHomography(cam_pts, proj_pts, 0)` then `perspectiv
 - Slit-scan: in a strip photo anything moving toward the slit's time axis reads front first, so right-movers
   come out mirrored, and width is width / speed (a still pole becomes a streak). Rounding fractional delays
   leaves seams (row-to-row jump 24.9 vs 9.2 blended); a radial map needs a buffer of max delay + 2 frames.
+- Seam carving: forward energy keeps lines unbroken (4 pieces vs 5 with backward energy) but sees nothing to protect
+  inside a flat-coloured object (a flat disc squashed to 0.79); add a protect mask. Replicate the edge pixels: with the
+  exact zero cost on edge columns carving becomes cropping. Enlarge with k distinct seams, not one seam k times.
 - Azure Kinect DK is discontinued; Orbbec Femto Bolt is the usual replacement but its K4A wrapper is not drop-in.
 - Privacy: process on-device, store no frames, put up a sign; face *recognition* or recording needs consent
   and legal review (`references/networking-and-privacy.md`).
@@ -101,9 +107,10 @@ Camera -> projector: `cv2.findHomography(cam_pts, proj_pts, 0)` then `perspectiv
 - `references/depth-and-hardware.md` - Kinect / Femto / RealSense / OAK-D / ZED status, depth patterns, TouchDesigner TOPs.
 - `references/networking-and-privacy.md` - OSC/WebSocket message design, TD/Max/Pd/SC receivers, osc-js bridge, privacy.
 - `references/slit-scan.md` - strip photos, delay maps, rolling shutter, streaming buffer, notable works.
+- `references/seam-carving.md` - backward and forward energy, enlarging, object removal, what the checks measured.
 - `references/sources.md` - URLs and packages read.
 - Examples: `make_synthetic_video.py` (ground-truth clip), `track_blobs.py`, `smoothing_test.py`,
-  `optical_flow.py`, `homography.py`, `slit_scan.py`, `osc_send.py`, `motion.js` + `test_motion_node.mjs`,
+  `optical_flow.py`, `homography.py`, `slit_scan.py`, `seam_carving.py`, `osc_send.py`, `motion.js` + `test_motion_node.mjs`,
   `osc_bridge_test.cjs`, `webcam-motion.html`, `mediapipe-hands.html`, `ml5-handpose-sketch.js`,
   `leap_style/leapmodel.py`.
 
@@ -125,6 +132,13 @@ browser). All checks passed:
 - `node --check` of `ml5-handpose-sketch.js`, `osc_bridge_test.cjs` and the inline modules of both HTML files;
   every MediaPipe 1.4.0 / ml5 1.5.1 API name used was found in the published packages.
 - `annotated.png`, `flow.png`, `homography.png` non-blank and visually inspected.
+- 2026-12-21: `examples/seam_carving.py --selftest` 10/10 in about 5 s: DP = brute force (40 grids, both energies);
+  forward cost = energy of the new neighbour pairs (exact, interior seams); 60 valid seams, no pixel twice; discs
+  stay round (1.00) where scaling gives 0.74-0.77; thin lines 4 pieces forward vs 5 backward; a flat disc 0.79
+  forward, 1.00 backward and with a protect mask; enlarging with 48 distinct seams (longest repeated run 2 vs 34);
+  object removal in 33 seams for a 34 px disc; heights by transposing; zero edge cost turns carving into cropping
+  (100% edge seams). `seam_carving.png` (the path-traced room carved 35% both ways, scaled, enlarged) inspected.
+  Untested: ImageMagick liquid-rescale, the transport map for both dimensions, video.
 - 2026-12-16: `examples/slit_scan.py --selftest` 10/10 on a synthetic scene with known motion: runner widths in
   the strip photo 24/12/6/12 columns at 1/2/4/-2 px/frame (= 24 / speed); photo-finish frames read from the strip
   equal ground truth (161, 99, 72, 85); 40 rows without runners do not change along time; every runner's front

@@ -50,3 +50,13 @@
 
 ## Networking
 - npm package `osc-js@2.4.1` (`README.md`, `lib/osc.js`) - plugins, BridgePlugin config and default ports (WS 8080).
+
+## Seam carving (2026-12-21)
+- https://www.cs.princeton.edu/courses/archive/spring14/cos426/papers/Avidan07.pdf -- Avidan and Shamir, "Seam Carving
+  for Content-Aware Image Resizing" (SIGGRAPH 2007): e1 energy, seam definition, the DP recurrence and backtracking,
+  enlarging by duplicating the first k seams (and why one seam k times stretches), object removal, the transport map,
+  enlarging in steps past about 50%. Formulas used, no code copied.
+- https://merl.com/publications/docs/TR2008-064.pdf -- Rubinstein, Shamir and Avidan, "Improved Seam Carving for Video
+  Retargeting" (SIGGRAPH 2008): forward energy C_L, C_U, C_R and the recurrence with P(i, j); why backward energy breaks
+  straight structures. Formulas used, no code copied.
+

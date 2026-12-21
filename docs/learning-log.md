@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: seam carving
+- Added: `skills/computer-vision-input/examples/seam_carving.py` (backward and forward energy, carve, enlarge, object removal with masks, 10-check selftest, panel render), `references/seam-carving.md`, a gotcha, verify.sh step 9e and the gallery panel of the path-traced room.
+- Sources: Avidan and Shamir 2007; Rubinstein, Shamir and Avidan 2008 (MERL report).
+- Checked: the DP seam is the brute-force optimum; the forward cost is exactly the energy of the new neighbour pairs; carving keeps discs round where scaling squashes them to 0.74; forward energy keeps thin lines whole (4 pieces vs 5). Surprises: taken literally, the new-edge cost is 0 on the edge columns, which turns carving into cropping; and forward energy has nothing to protect inside a flat-coloured object (a flat disc squashed to 0.79, the gallery's yellow ball shrinks), so a protect mask matters.
+- Coverage: new row "Seam carving".
+
 ## 2026-12-21: XDoG line drawing
 - Added: `skills/glsl-shaders/examples/xdog.frag` (MODE 0 isotropic XDoG, MODE 1 edge-aligned 1D DoG smoothed along the tangent; COLOR and SPLIT options), `scripts/check_xdog.py` (7 checks), an XDoG section in `references/image-filters.md`, a gotcha, verify.sh steps and a gallery picture made by chaining the Kuwahara example into XDoG.
 - Source: Winnemoeller, Kyprianidis, Olsen 2012 (the XDoG compendium).
