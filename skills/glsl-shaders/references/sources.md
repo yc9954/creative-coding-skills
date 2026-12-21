@@ -106,3 +106,9 @@ No Lygia code was copied; `examples/modular/lib/` is written for this repo.
 - https://www.umsl.edu/~kangh/Papers/kang-tpcg2010.pdf -- Kyprianidis, Semmo, Kang, Doellner, "Anisotropic Kuwahara
   Filtering with Polynomial Weighting Functions" (2010): sector weight ((x + zeta) - eta y^2)^2, zeta = 2/r, eta from
   the zero-crossing angle, normalisation under a radial Gaussian, blend weights. Formulas used, no code copied.
+
+## XDoG (2026-12-21)
+- https://users.cs.northwestern.edu/~sco590/winnemoeller-cag2012.pdf -- Winnemoeller, Kyprianidis, Olsen, "XDoG: An
+  eXtended difference-of-Gaussians compendium" (2012): DoG with tau, the p form (1 + p) G_sigma - p G_k sigma, k = 1.6,
+  the soft threshold with eps and phi, parameter ranges in Lab units, the flow-based DoG (structure tensor sigma_c,
+  1D DoG across edges, line integral convolution sigma_m). Formulas used, no code copied.

@@ -1,6 +1,6 @@
 ---
 name: glsl-shaders
-description: Writes, validates, renders and ports GLSL fragment shaders for creative coding — ShaderToy-style mainImage shaders, 2D/3D signed distance fields (SDF), raymarching with soft shadows and AO, noise (value, gradient, simplex, Voronoi/Worley, fBm, domain warping), cosine palettes, tone mapping, kaleidoscopes, Truchet tiles, plasma, metaballs, Mandelbulb and other distance-estimated 3D fractals, Monte Carlo path tracing (global illumination, Cornell box), tunnels, feedback/multipass buffers and image filters on an input picture (classic, generalized and anisotropic Kuwahara for a painterly look). Includes a headless renderer, a GLSL ES 1.00/3.00 validator, a Lygia-style #include resolver, plus porting recipes to plain WebGL, three.js ShaderMaterial, p5.js createShader/createFilterShader, TouchDesigner GLSL TOP, ISF, Hydra, glslViewer, KodeLife and HLSL, a Shader Park sculpture-to-GLSL compiler and a vertexshaderart-style renderer. Use when the user mentions a shader, GLSL, fragment shader, pixel shader, ShaderToy, Shader Park, Lygia, vertexshaderart, glslViewer, KodeLife, HLSL, ShaderTool, raymarching, SDF, distance field, Mandelbulb, 3D fractal, path tracing, global illumination, Cornell box, Kuwahara, painterly or oil-paint filter, procedural texture, noise shader, generative pattern on the GPU, or 셰이더 / 프래그먼트 셰이더 / 레이마칭.
+description: Writes, validates, renders and ports GLSL fragment shaders for creative coding — ShaderToy-style mainImage shaders, 2D/3D signed distance fields (SDF), raymarching with soft shadows and AO, noise (value, gradient, simplex, Voronoi/Worley, fBm, domain warping), cosine palettes, tone mapping, kaleidoscopes, Truchet tiles, plasma, metaballs, Mandelbulb and other distance-estimated 3D fractals, Monte Carlo path tracing (global illumination, Cornell box), tunnels, feedback/multipass buffers and image filters on an input picture (classic, generalized and anisotropic Kuwahara for a painterly look, XDoG and edge-aligned DoG for ink lines). Includes a headless renderer, a GLSL ES 1.00/3.00 validator, a Lygia-style #include resolver, plus porting recipes to plain WebGL, three.js ShaderMaterial, p5.js createShader/createFilterShader, TouchDesigner GLSL TOP, ISF, Hydra, glslViewer, KodeLife and HLSL, a Shader Park sculpture-to-GLSL compiler and a vertexshaderart-style renderer. Use when the user mentions a shader, GLSL, fragment shader, pixel shader, ShaderToy, Shader Park, Lygia, vertexshaderart, glslViewer, KodeLife, HLSL, ShaderTool, raymarching, SDF, distance field, Mandelbulb, 3D fractal, path tracing, global illumination, Cornell box, Kuwahara, painterly or oil-paint filter, XDoG, DoG edges, line drawing or ink filter, procedural texture, noise shader, generative pattern on the GPU, or 셰이더 / 프래그먼트 셰이더 / 레이마칭.
 ---
 
 # GLSL shaders (ShaderToy-style, portable)
@@ -22,7 +22,8 @@ description: Writes, validates, renders and ports GLSL fragment shaders for crea
   cosine-weighted diffuse bounces, mirror, glass with exact Fresnel and Beer-Lambert absorption, Russian
   roulette, light sampling combined with BSDF sampling by multiple importance sampling); see `references/path-tracing.md`.
 - Filters on an input picture: `examples/kuwahara.frag` (classic, generalized and anisotropic Kuwahara: painterly,
-  edge-keeping smoothing), rendered on any image with `render.mjs --image`; see `references/image-filters.md`.
+  edge-keeping smoothing) and `examples/xdog.frag` (XDoG ink lines, isotropic or edge-aligned), rendered on any
+  image with `render.mjs --image`; see `references/image-filters.md`.
 - Not for scene graphs with meshes/cameras/lights — use the threejs skill (it can host these shaders);
   not for CPU canvas drawing — use the p5js skill.
 
@@ -138,6 +139,9 @@ Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 s
 - Kuwahara (and any filter after a paper written for 0..255 pixels): measure standard deviations in 0..255 units or
   rescale Q. With colours in 0..1 the generalized filter at Q = 8 blurred a step edge to 2.6 px instead of 0.8 px.
   The classic filter cannot erase a 1-px line on its own column (all four squares contain it): 14.3% survives.
+- XDoG: the paper's eps and phi are for Lab L* in 0..100; with 0..1 luminance use eps/100 and phi*100, and set eps
+  near the picture's midtone. Its sharpening p turns noise into texture (8.7% of a flat noisy field dark at p 20,
+  32.7% at p 60): abstract or denoise first (Kuwahara works).
 - Performance: cost = pixels × per-pixel work. Lower loop counts, octaves and raymarch steps first;
   render at half resolution and upscale for heavy scenes; avoid branches that diverge per pixel.
 
@@ -154,17 +158,23 @@ Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 s
 - `references/hlsl-porting.md` — GLSL → HLSL table (matrix order, `mod`, casts, `SV_Position` flip), ShaderTool notes, round-trip check and its blind spot.
 - `references/modular-glsl.md` — Lygia's file/guard/option conventions, its license, `glsl-include.mjs`, writing a module.
 - `references/porting.md` — ShaderToy ↔ WebGL1/2 ↔ three.js ↔ p5.js 2.x ↔ TouchDesigner ↔ ISF ↔ Hydra.
-- `references/image-filters.md` — Kuwahara family: formulas, parameters, what the checks measured, cost.
+- `references/image-filters.md` — Kuwahara family and XDoG: formulas, parameters, what the checks measured, cost.
 - `references/path-tracing.md` — the path loop, cosine sampling, Russian roulette, self-hits, GLSL ES random numbers, reference-free checks.
 - `references/sources.md` — URLs read while writing this skill.
 - `examples/` — `domain-warp-fbm`, `sdf-2d-shapes`, `voronoi-cells`, `raymarch-scene`, `sdf-3d-blobs`,
-  `kaleidoscope`, `truchet`, `plasma-palette`, `metaballs`, `tunnel`, `mandelbulb`, `path-tracer`, `kuwahara`, `feedback/{bufA,image}`,
+  `kaleidoscope`, `truchet`, `plasma-palette`, `metaballs`, `tunnel`, `mandelbulb`, `path-tracer`, `kuwahara`, `xdog`, `feedback/{bufA,image}`,
   `shader-park/coral-bloom.sp.js` (Shader Park sculpture), `vertexshaderart/{phyllotaxis-bloom,harmonograph-strip}.vert`,
   `glslviewer/ink-swirl.frag` (BUFFER_0 + DOUBLE_BUFFER_0 in one file), `modular/ink-rings.frag` + `modular/lib/`
   (our own Lygia-style module library: math, space, generative, color, sdf, draw).
-- Scripts: `render.mjs` (headless renderer), `sp-to-frag.mjs` (Shader Park compiler + port), `vsa-render.mjs` (vertex shader art), `port-host.mjs` (glslViewer / KodeLife wrappers), `glslviewer-render.mjs` (glslViewer-style multipass stand-in), `glsl-to-hlsl.mjs` + `hlsl_roundtrip.py` (HLSL port and its pixel check), `glsl-include.mjs` + `check_modular.sh` (#include resolver and its checks), `validate.sh`, `lint_es1.py`, `port_check.sh`, `check_mandelbulb.py` (Mandelbulb distance-estimate checks), `check_path_tracer.py` (path tracer vs closed forms), `check_kuwahara.py` (Kuwahara filters vs NumPy), `verify.sh`.
+- Scripts: `render.mjs` (headless renderer), `sp-to-frag.mjs` (Shader Park compiler + port), `vsa-render.mjs` (vertex shader art), `port-host.mjs` (glslViewer / KodeLife wrappers), `glslviewer-render.mjs` (glslViewer-style multipass stand-in), `glsl-to-hlsl.mjs` + `hlsl_roundtrip.py` (HLSL port and its pixel check), `glsl-include.mjs` + `check_modular.sh` (#include resolver and its checks), `validate.sh`, `lint_es1.py`, `port_check.sh`, `check_mandelbulb.py` (Mandelbulb distance-estimate checks), `check_path_tracer.py` (path tracer vs closed forms), `check_kuwahara.py` (Kuwahara filters vs NumPy), `check_xdog.py` (XDoG vs NumPy and closed forms), `verify.sh`.
 
 ## Verification status
+- XDoG (2026-12-21): `examples/xdog.frag` passes `validate.sh` and the four port wrappers; `check_xdog.py` 7/7 in about
+  8 s: GPU = NumPy within 0.5/255 (isotropic and edge-aligned); flat fields equal T(c); a ramp crosses 0.5 within
+  0.03 px of the prediction; an edge between 0.7 and 0.9 gets no line at p = 0 and a 3 / 6 px line at sigma 1 / 2;
+  under noise the edge-aligned mode leaves 0% specks vs 1.31% isotropic; p 0 / 20 / 60 darkens 0 / 8.7 / 32.7% of a
+  flat noisy field. Gallery: Kuwahara then XDoG over the path-traced room (inspected). Untested: the curved-flow
+  FDoG of the paper, hatching textures, the HLSL port (skipped: textures), a browser, video.
 - Kuwahara (2026-12-21): `examples/kuwahara.frag` passes `validate.sh` (ES 1.00 + 3.00) and the four port wrappers;
   `check_kuwahara.py` 8/8 in about 10 s: `--image` upload bit-exact; GPU = NumPy reference (generalized and
   anisotropic within 0.5/255; classic 0.01% of values differ on near-tied squares); constant images unchanged; noisy

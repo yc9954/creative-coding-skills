@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: XDoG line drawing
+- Added: `skills/glsl-shaders/examples/xdog.frag` (MODE 0 isotropic XDoG, MODE 1 edge-aligned 1D DoG smoothed along the tangent; COLOR and SPLIT options), `scripts/check_xdog.py` (7 checks), an XDoG section in `references/image-filters.md`, a gotcha, verify.sh steps and a gallery picture made by chaining the Kuwahara example into XDoG.
+- Source: Winnemoeller, Kyprianidis, Olsen 2012 (the XDoG compendium).
+- Checked: GPU = NumPy; flat fields and a ramp land exactly where the closed forms say (the DoG of constants and linear ramps is 0); line width doubles with sigma; the edge-aligned mode removes the specks that noise leaves around an edge. Surprise: as with Kuwahara, the paper's thresholds are in 0..100 Lab units, and the sharpening turns render noise into a hatching-like texture unless the picture is abstracted first.
+- Coverage: new row "XDoG line drawing".
+
 ## 2026-12-21: Kuwahara filters (painterly smoothing)
 - Added: `skills/glsl-shaders/examples/kuwahara.frag` (MODE 0 classic, 1 generalized with polynomial sectors, 2 anisotropic with a structure tensor; SPLIT views), `render.mjs --image` (a picture as iChannel0, NEAREST, bit-exact), `scripts/check_kuwahara.py` (8 checks against a NumPy reference and measured properties), `references/image-filters.md`, a gotcha, verify.sh steps, the before/after gallery picture. `hlsl_roundtrip.py` now skips texture-reading examples, which the porter refuses.
 - Sources: Kyprianidis, Kang, Doellner 2009 and Kyprianidis, Semmo, Kang, Doellner 2010 (papers on umsl.edu).

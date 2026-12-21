@@ -44,6 +44,14 @@ for f in "$skill"/examples/*.frag; do
          --out "$out/$n.png" --size 800x600; then imgs+=("$out/$n.png"); else echo "RENDER FAIL $n"; fail=1; fi
     continue
   fi
+  if [ "$n" = xdog ]; then   # Kuwahara then XDoG lines over the colours: a cartoon of the path-traced room
+    (printf '#define EPS 0.35\n#define COLOR 1\n'; cat "$f") > "$snip/xdog-ink.frag"
+    if node "$here/render.mjs" "$skill/examples/kuwahara.frag" --image "$skill/../../gallery/threejs/progressive-accumulation.png" \
+         --out "$snip/room-kuwahara.png" --size 800x600 \
+       && node "$here/render.mjs" "$snip/xdog-ink.frag" --image "$snip/room-kuwahara.png" --out "$out/$n.png" --size 800x600; then
+      imgs+=("$out/$n.png"); else echo "RENDER FAIL $n"; fail=1; fi
+    continue
+  fi
   if node "$here/render.mjs" "$f" --out "$out/$n.png" --size 640x640 --time 2; then imgs+=("$out/$n.png")
   else echo "RENDER FAIL $n"; fail=1; fi
 done
@@ -131,6 +139,8 @@ echo "== path tracer (examples/path-tracer.frag against closed forms: furnace, c
 python3 "$here/check_path_tracer.py" || fail=1
 echo "== Kuwahara filters (examples/kuwahara.frag via render.mjs --image vs a NumPy reference; edges, lines, stripes)"
 python3 "$here/check_kuwahara.py" || fail=1
+echo "== XDoG line drawing (examples/xdog.frag vs NumPy; flat fields, ramp crossing, edge lines vs sigma, noise)"
+python3 "$here/check_xdog.py" || fail=1
 echo "== blank check (grayscale stddev >= 3)"
 python3 - "${imgs[@]}" <<'PY' || fail=1
 import sys
