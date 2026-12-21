@@ -445,3 +445,9 @@ Synth source code was read or copied.
   vortex as a circular tine with r = 0, z and u as displacement and viscosity, composition of homeomorphisms,
   rendering by mapping paint boundaries forward. Formulas used, no code copied.
 
+## Image quilting (2026-12-21)
+- https://people.csail.mit.edu/billf/papers/efrosFreeman.pdf -- Efros and Freeman, "Image Quilting for Texture
+  Synthesis and Transfer" (SIGGRAPH 2001): square blocks, overlap 1/6 of the block, L2 overlap error, random pick
+  within 0.1 x the best error, minimum error boundary cut E(i, j) = e(i, j) + min of the three above, the two cuts
+  meeting for corner blocks; transfer with a correspondence map, alpha-weighted error, 3-5 passes with the block
+  reduced by a third and matching against the previous pass. Formulas used, no code copied.

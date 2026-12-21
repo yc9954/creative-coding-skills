@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: image quilting (texture synthesis and transfer)
+- Added: `skills/generative-algorithms/examples/image_quilting.py` (procedural pebble sample, raster block placement with B/6 overlap, tolerance pick, minimum error boundary cut, FFT window errors, texture transfer over 3 passes); algorithm-map row, gotcha and verification notes; verify step.
+- Sources: Efros and Freeman 2001 (the SIGGRAPH paper PDF).
+- Checked: 10 checks. Boundary jump ratio 1.15 for the quilt against 3.92 without the cut and 17.9 for random blocks; transfer correlation with the target rises 0.75, 0.76, 0.77 over three passes. Found: FFT correlation cuts a 2-minute direct search to about a second with identical picks; normalising the target's correspondence map is what lets the texture draw it (0.69 before, 0.77 after).
+- Coverage: new row "Image quilting".
+
 ## 2026-12-21: coherent line drawing (ETF + FDoG)
 - Added: `skills/computer-vision-input/examples/fdog.py` (edge tangent flow with the paper's three weights and sign term, flow-based DoG with streamline integration, iterated FDoG, isotropic DoG for comparison); computer-vision-input SKILL.md paragraph, gotcha and verification notes; verify step 9f; glsl-shaders XDoG note points here.
 - Sources: Kang, Lee and Chui 2007 (the NPAR paper PDF).
