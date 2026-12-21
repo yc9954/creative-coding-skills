@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: spiral waves in excitable media (Barkley model)
+- Added: `skills/physics-simulation/examples/barkley.py` (five-point Laplacian with no-flux walls, semi-implicit reaction step, delta trick, broken-wave spiral start, phase-singularity tip finder, three-frame render); physics-simulation SKILL.md row, gotcha and verification notes; verify loop.
+- Sources: Barkley 1991 (Physica D paper PDF).
+- Checked: 10 checks. One spiral tip, rotation period 2.344 with 0.44% spread, delta trick skips 74% of points as the paper reports (over 70%). Found: explicit Euler on the reaction blows up at the paper's N = 241 (dt/eps 1.11) while a semi-implicit step is stable; fronts run 2.9% under the Nagumo formula; on a coarse grid our diagonal fronts ran ahead, the opposite of the paper's remark.
+- Coverage: new row "Excitable media and spiral waves".
+
 ## 2026-12-21: multi-scale Turing patterns
 - Added: `skills/generative-algorithms/examples/multiscale_turing.py` (disc activator/inhibitor averages by FFT, least-variation scale selection, renormalisation, cyclic n-fold symmetry, colour drifting toward the winning scale); algorithm-map row, gotcha and verification notes; verify step.
 - Sources: McCabe's Bridges 2010 paper, Ricky Reusser's notebook (prose).

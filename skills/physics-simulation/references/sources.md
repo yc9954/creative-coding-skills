@@ -64,3 +64,8 @@
 - https://unpkg.com/planck@1.5.1/docs/pages/world/simulation.md — Planck `world.step(timeStep, velocityIterations, positionIterations)`, fixed 1/60 s, 8 and 3 suggested.
 - https://app.unpkg.com/planck@1.4.2/files/docs/pages/fixture.md — friction mixed by geometric mean, restitution by max, inelastic below `Settings.velocityThreshold`.
 - Local: npm box2d-wasm@7.0.0 (Zlib, links MIT Box2D; README: Box2D v2.4.1, Box2D.d.ts read for `restitutionThreshold`) and planck@1.5.1 (MIT; dist/planck.js read for mixFriction, mixRestitution, `velocityThreshold` 1, `maxTranslation` 2) run in Node 22.
+- Barkley 1991, "A model for fast computer simulation of waves in excitable media", Physica D 49, 61-70 (course PDF at
+  https://moodle.uni-saarland.de/pluginfile.php/784115/mod_page/content/37/BAR91.pdf): equations with v not diffusing,
+  u_th = (v + b)/a; plates Ia/Ic parameters (a 0.3, b 0.01, 1/eps 200, L 40, N 81/241); dt = h^2/5; five-point
+  Laplacian; the delta boundary layer where u is set to 0 and v decays; over 70% of Plate Ic skipped; dt/eps about 1
+  as the accuracy limit; coarse grids slow waves along diagonals. Formulas used, our own semi-implicit step.

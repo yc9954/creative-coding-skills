@@ -1,6 +1,6 @@
 ---
 name: physics-simulation
-description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, a chaotic double pendulum (two uniform rods, RK4, Lyapunov exponent, time-to-flip map), a magnetic pendulum over three magnets (fractal basins of attraction, Wada test, uncertainty exponent), Position Based Fluids, fixed-timestep loops, matter-js rigid bodies headless in Node, 3D rigid bodies in Oimo.js, Ammo.js, Rapier and cannon-es, 2D in Box2D (WASM) and Planck.js, and Phaser 4 Arcade Physics drawn by Phaser's own Canvas renderer on jsdom; plus a guide to choosing an engine. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Phaser, Arcade Physics, 페이저, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice.
+description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, a chaotic double pendulum (two uniform rods, RK4, Lyapunov exponent, time-to-flip map), a magnetic pendulum over three magnets (fractal basins of attraction, Wada test, uncertainty exponent), Position Based Fluids, fixed-timestep loops, matter-js rigid bodies headless in Node, 3D rigid bodies in Oimo.js, Ammo.js, Rapier and cannon-es, 2D in Box2D (WASM) and Planck.js, and Phaser 4 Arcade Physics drawn by Phaser's own Canvas renderer on jsdom; plus a guide to choosing an engine. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Phaser, Arcade Physics, 페이저, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice, excitable media, spiral waves, Barkley model, 나선파.
 ---
 
 # Physics simulation for creative coding
@@ -39,6 +39,7 @@ Open the PNG and look at it before telling the user it is done.
 | Sprays, sparks, trails | `examples/particles.py` | forces: drag, softened attractors, curl swirl; additive long exposure |
 | Orbits / galaxies | `examples/nbody.py` | leapfrog KDK + softening |
 | Chaos, pendulum art, time-to-flip maps | `examples/double_pendulum.py` | Lagrangian equations of two uniform rods, RK4 at 1-2 ms, twin runs for sensitivity |
+| Spiral waves, target waves, excitable media (heart tissue, BZ reaction look) | `examples/barkley.py` | Barkley: u_t = (1/eps) u(1-u)(u - (v+b)/a) + lap u, v_t = u - v; a 0.3, b 0.01, 1/eps 200, L 40, N 241, dt = h^2/5; semi-implicit reaction, delta trick skips quiet points; start a spiral from a broken wave (excited quarter next to a refractory half) |
 | Fractal basin maps, 'which magnet' pictures | `examples/magnetic_pendulum.py` | x'' = -w^2 x - a x' - sum (x - x_i)/D_i^3; a 0.2, w 0.5, d 0.3, magnets on the unit circle; RK4 dt 0.03 per start, drop a start once it rests within 0.05 of a magnet's rest point |
 | Balls / billiards / gas | `examples/collisions.py` | uniform grid broadphase, impulses, de-overlap |
 | Smoke / ink / marbling | `examples/stable_fluids.py` | Stam's step order, semi-Lagrangian advection, FFT projection |
@@ -137,6 +138,12 @@ draw(lerp(prev, cur, acc / DT))
   (per its source) fewer steps when a frame runs past 33 ms of wall clock. For replays use `matter: { autoUpdate: false }`
   and `this.matter.world.step(1000 / 60)`.
 
+- Barkley spiral waves: at the paper's resolution (N = 241, dt/eps = 1.11) explicit Euler on the reaction blows
+  up within 400 steps; a semi-implicit reaction step (u taken implicitly below the threshold, 1 - u above) stays in
+  [0, 1]. A kick just above b/a still dies because v rises with u (1.5x peaks at 0.149); 0.25 fires. Plane fronts run
+  about 3% under the Nagumo formula sqrt(2/eps)(1/2 - b/a) (9.06 vs 9.33), and spiral wavelength is only 0.87 x
+  period x plane speed. At h = 0.5 the diagonal front ran ahead (axis/diagonal 0.90); at h = 0.125 it was 0.99.
+
 ## Where to look next
 - references/integrators-and-constraints.md: integrators, PBD, springs, fixed step, determinism.
 - references/fluids.md: Stable Fluids details and limits, PBF equations, SPH-lite, rendering.
@@ -145,6 +152,11 @@ draw(lerp(prev, cur, acc / DT))
 
 ## Verification status
 `bash scripts/verify.sh` (run here, all passed; numbers from that run):
+- Barkley spiral waves (2026-12-21): 10 checks in about 20 s: threshold behaviour, front speed converging 8.99 /
+  9.04 / 9.06 at h = 0.04 / 0.02 / 0.01, explicit vs semi-implicit stability and the h^2/4 diffusion limit, one
+  phase singularity at t = 30, rotation period 2.344 (spread 0.44% over 8 turns), wavelength 18.5, delta trick skips
+  74% of points (paper: over 70%) with 0.009 max change, grid anisotropy shrinking with h, fields in range; the
+  three-frame picture viewed. Untested: meandering tips, 3D scroll waves, the paper's exact rational step, GPU.
 - Magnetic pendulum (2026-12-19): rest points |force| 1.4e-15 and stable (largest real part -0.100), energy
   drift 1.6e-9 without friction, energy falls by a |v|^2 dt to 3.6e-7 with it, RK4 order 4.02, all 14400
   starts settle (slowest 40.7 s), basin shares 0.343 / 0.329 / 0.329, 120-degree and mirror symmetry on
