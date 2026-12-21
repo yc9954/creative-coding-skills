@@ -1,6 +1,6 @@
 ---
 name: glsl-shaders
-description: Writes, validates, renders and ports GLSL fragment shaders for creative coding — ShaderToy-style mainImage shaders, 2D/3D signed distance fields (SDF), raymarching with soft shadows and AO, noise (value, gradient, simplex, Voronoi/Worley, fBm, domain warping), cosine palettes, tone mapping, kaleidoscopes, Truchet tiles, plasma, metaballs, Mandelbulb and other distance-estimated 3D fractals, tunnels and feedback/multipass buffers. Includes a headless renderer, a GLSL ES 1.00/3.00 validator, a Lygia-style #include resolver, plus porting recipes to plain WebGL, three.js ShaderMaterial, p5.js createShader/createFilterShader, TouchDesigner GLSL TOP, ISF, Hydra, glslViewer, KodeLife and HLSL, a Shader Park sculpture-to-GLSL compiler and a vertexshaderart-style renderer. Use when the user mentions a shader, GLSL, fragment shader, pixel shader, ShaderToy, Shader Park, Lygia, vertexshaderart, glslViewer, KodeLife, HLSL, ShaderTool, raymarching, SDF, distance field, Mandelbulb, 3D fractal, procedural texture, noise shader, generative pattern on the GPU, or 셰이더 / 프래그먼트 셰이더 / 레이마칭.
+description: Writes, validates, renders and ports GLSL fragment shaders for creative coding — ShaderToy-style mainImage shaders, 2D/3D signed distance fields (SDF), raymarching with soft shadows and AO, noise (value, gradient, simplex, Voronoi/Worley, fBm, domain warping), cosine palettes, tone mapping, kaleidoscopes, Truchet tiles, plasma, metaballs, Mandelbulb and other distance-estimated 3D fractals, Monte Carlo path tracing (global illumination, Cornell box), tunnels and feedback/multipass buffers. Includes a headless renderer, a GLSL ES 1.00/3.00 validator, a Lygia-style #include resolver, plus porting recipes to plain WebGL, three.js ShaderMaterial, p5.js createShader/createFilterShader, TouchDesigner GLSL TOP, ISF, Hydra, glslViewer, KodeLife and HLSL, a Shader Park sculpture-to-GLSL compiler and a vertexshaderart-style renderer. Use when the user mentions a shader, GLSL, fragment shader, pixel shader, ShaderToy, Shader Park, Lygia, vertexshaderart, glslViewer, KodeLife, HLSL, ShaderTool, raymarching, SDF, distance field, Mandelbulb, 3D fractal, path tracing, global illumination, Cornell box, procedural texture, noise shader, generative pattern on the GPU, or 셰이더 / 프래그먼트 셰이더 / 레이마칭.
 ---
 
 # GLSL shaders (ShaderToy-style, portable)
@@ -18,6 +18,8 @@ description: Writes, validates, renders and ports GLSL fragment shaders for crea
   glslViewer-style multipass file headlessly with `scripts/glslviewer-render.mjs`; see `references/glslviewer-kodelife.md`.
 - Shader code split into `#include` modules (Lygia-style: one function per file, `FNC_` guards, option
   defines): flatten with `scripts/glsl-include.mjs`; see `references/modular-glsl.md` and its license note.
+- Global illumination in one pass: `examples/path-tracer.frag` (Monte Carlo path tracer, Cornell-style room,
+  cosine-weighted diffuse bounces, mirror, Russian roulette); see `references/path-tracing.md`.
 - Not for scene graphs with meshes/cameras/lights — use the threejs skill (it can host these shaders);
   not for CPU canvas drawing — use the p5js skill.
 
@@ -119,6 +121,11 @@ Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 s
   orbit has not escaped in `ITERS` steps; stop at `d < eps*t` (eps ~5e-4) rather than a fixed eps, clip rays to a
   bounding sphere (power 8 fits in r < 1.1), and keep `ITERS` around 8-12: more iterations sharpen detail near the
   surface but cost every step. The power-8 bulb has 7-fold symmetry about its own z axis, not 8, and no up/down mirror.
+- Path tracing: a bounce that starts exactly on its surface can hit that surface again at t ~ 0. With
+  neither a hit epsilon nor an origin offset the furnace test came out 60% too dark; either fix alone made it
+  exact. Don't seed the random stream through `sin()` of a large number (a seed of 1e5 times 91 has float32
+  steps of 1.0): the example uses Wichmann-Hill, whose products stay exact in float32. Without light sampling a
+  small light means noise: error only halves per 4x samples (measured 1.99 and 1.98).
 - Performance: cost = pixels × per-pixel work. Lower loop counts, octaves and raymarch steps first;
   render at half resolution and upscale for heavy scenes; avoid branches that diverge per pixel.
 
@@ -135,13 +142,14 @@ Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 s
 - `references/hlsl-porting.md` — GLSL → HLSL table (matrix order, `mod`, casts, `SV_Position` flip), ShaderTool notes, round-trip check and its blind spot.
 - `references/modular-glsl.md` — Lygia's file/guard/option conventions, its license, `glsl-include.mjs`, writing a module.
 - `references/porting.md` — ShaderToy ↔ WebGL1/2 ↔ three.js ↔ p5.js 2.x ↔ TouchDesigner ↔ ISF ↔ Hydra.
+- `references/path-tracing.md` — the path loop, cosine sampling, Russian roulette, self-hits, GLSL ES random numbers, reference-free checks.
 - `references/sources.md` — URLs read while writing this skill.
 - `examples/` — `domain-warp-fbm`, `sdf-2d-shapes`, `voronoi-cells`, `raymarch-scene`, `sdf-3d-blobs`,
-  `kaleidoscope`, `truchet`, `plasma-palette`, `metaballs`, `tunnel`, `mandelbulb`, `feedback/{bufA,image}`,
+  `kaleidoscope`, `truchet`, `plasma-palette`, `metaballs`, `tunnel`, `mandelbulb`, `path-tracer`, `feedback/{bufA,image}`,
   `shader-park/coral-bloom.sp.js` (Shader Park sculpture), `vertexshaderart/{phyllotaxis-bloom,harmonograph-strip}.vert`,
   `glslviewer/ink-swirl.frag` (BUFFER_0 + DOUBLE_BUFFER_0 in one file), `modular/ink-rings.frag` + `modular/lib/`
   (our own Lygia-style module library: math, space, generative, color, sdf, draw).
-- Scripts: `render.mjs` (headless renderer), `sp-to-frag.mjs` (Shader Park compiler + port), `vsa-render.mjs` (vertex shader art), `port-host.mjs` (glslViewer / KodeLife wrappers), `glslviewer-render.mjs` (glslViewer-style multipass stand-in), `glsl-to-hlsl.mjs` + `hlsl_roundtrip.py` (HLSL port and its pixel check), `glsl-include.mjs` + `check_modular.sh` (#include resolver and its checks), `validate.sh`, `lint_es1.py`, `port_check.sh`, `check_mandelbulb.py` (Mandelbulb distance-estimate checks), `verify.sh`.
+- Scripts: `render.mjs` (headless renderer), `sp-to-frag.mjs` (Shader Park compiler + port), `vsa-render.mjs` (vertex shader art), `port-host.mjs` (glslViewer / KodeLife wrappers), `glslviewer-render.mjs` (glslViewer-style multipass stand-in), `glsl-to-hlsl.mjs` + `hlsl_roundtrip.py` (HLSL port and its pixel check), `glsl-include.mjs` + `check_modular.sh` (#include resolver and its checks), `validate.sh`, `lint_es1.py`, `port_check.sh`, `check_mandelbulb.py` (Mandelbulb distance-estimate checks), `check_path_tracer.py` (path tracer vs closed forms), `verify.sh`.
 
 ## Verification status
 Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run, glslangValidator), 2026-12-12:
@@ -169,6 +177,15 @@ Run in this repo on Linux (node 22, headless-gl 8 under xvfb-run, glslangValidat
   traced hits have the set within 0.02 and all are outside 0.02 back along the ray; 98.9% of normals face the
   viewer; the shader's 96×96 hit mask matches the numpy tracer on 99.99% of pixels. Untested: other powers' looks,
   Mandelbox / Julia-bulb variants, a trig-free polynomial power, the analytic-Jacobian or gradient estimates.
+- Path tracer (2026-12-21): `examples/path-tracer.frag` passes `validate.sh` (ES 1.00 + 3.00), all four port wrappers
+  and the HLSL round trip (mean |diff| 0.001); 512 samples per pixel at 640x640 render in a few seconds under
+  headless-gl (`gallery/glsl-shaders/path-tracer.png`, inspected). `scripts/check_path_tracer.py` passes 7 checks in
+  about 10 s: furnace test (albedo 0.8 sphere, white sky) gives 0.804 with zero pixel spread under cosine sampling;
+  uniform hemisphere sampling keeps the mean (0.797) but adds 11.6 levels of noise vs the predicted 11.8; with no hit
+  epsilon and no origin offset the sphere is 60% too dark; inside a closed emitting sphere 4 bounces give
+  E(1-a^4)/(1-a) and Russian roulette gives E/(1-a) = 1.0006 vs 1.0000; RMS error vs a 4096-sample render falls
+  1.99x and 1.98x per 4x samples; same seed, same pixels. Untested: light sampling (next event estimation), glass,
+  textures, progressive accumulation across frames (the renderer's buffers are 8-bit).
 - Shader Park (2026-12-14, shader-park-core 0.2.8): `coral-bloom.sp.js` compiles; Shader Park's own GLSL ES 3.00
   output passes glslangValidator; the port (with and without `--bg`) passes `validate.sh`; rendered at t=2
   (`gallery/glsl-shaders/shader-park-coral-bloom.png`, inspected) and t=3.5 (frames differ).

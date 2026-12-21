@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-21: Monte Carlo path tracing in GLSL
+- Added: `skills/glsl-shaders/examples/path-tracer.frag` (Cornell-style room, ceiling light, diffuse and mirror spheres, cosine-weighted bounces, Russian roulette, Wichmann-Hill random numbers, test modes behind #defines), `scripts/check_path_tracer.py` (7 checks) as a verify.sh step, `references/path-tracing.md`.
+- Sources: pbrt 4th edition, "Path Tracing" section; Ray Tracing in One Weekend (Lambertian scatter, shadow acne, gamma).
+- Checked: furnace 0.804 vs 0.8 with zero spread; uniform hemisphere noise 11.6 vs predicted 11.8 levels; no epsilon and no offset makes the sphere 60% darker; closed emitting sphere matches E(1-a^4)/(1-a) and, with roulette, E/(1-a) = 1.0006 vs 1.0000; error falls 1.99x and 1.98x per 4x samples. A `sin()` seed at 1e5 broke the convergence check before the switch to Wichmann-Hill.
+- Coverage: new row "Path tracing".
+
 ## 2026-12-20: contour (silhouette) outlines for 3D plotter scenes
 - Added: `mesh_contours` and `interp_contours` in `skills/plotter-svg/examples/hidden_lines_3d.py`; the scene now outlines the sphere and torus; `--selftest` 6 -> 8 checks; SKILL.md gotcha, techniques.md note.
 - Sources: Benard and Hertzmann, "Line Drawings from 3D Models: A Tutorial" (ar5iv).

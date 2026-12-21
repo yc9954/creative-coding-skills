@@ -75,6 +75,14 @@
 - https://raw.githubusercontent.com/patriciogonzalezvivo/lygia/main/DESIGN.md — one function per file, collection files, multi-language files, header fields, `FNC_` guards, `#define` options prefixed with the function name, argument order.
 No Lygia code was copied; `examples/modular/lib/` is written for this repo.
 
+## Path tracing (2026-12-21)
+- https://pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/Path_Tracing.html — paths built from the camera one
+  vertex at a time, the per-vertex factor f |cos| / pdf, emission added where a path hits an emitter, Russian
+  roulette (stop with probability q, weight survivors by 1/(1-q); unbiased because every term can still be reached).
+- https://raytracing.github.io/books/RayTracingInOneWeekend.html — Lambertian scattering as normal + random unit
+  vector, the zero-vector edge case, shadow acne and ignoring hits closer than 0.001, gamma 2 output. No code copied;
+  `examples/path-tracer.frag` is written for this repo (Wichmann-Hill random numbers are the 1982 published algorithm).
+
 ## Mandelbulb (2026-12-17)
 - https://mathworld.wolfram.com/Mandelbulb.html — definition of the n-th spherical (triplex) power with r, phi = arg(x + iy), theta = arccos(z/r), and the iteration v -> v^n + c from 0.
 - https://blog.hvidtfeldts.net/index.php/2011/09/distance-estimated-3d-fractals-v-the-mandelbulb-different-de-approximations/ — the running scalar derivative dr = n r^(n-1) dr + 1, DE = 0.5 ln(r) r / dr, gradient-based alternatives and their relative cost, and the caveat that all of them are approximations. Read only; no code copied.

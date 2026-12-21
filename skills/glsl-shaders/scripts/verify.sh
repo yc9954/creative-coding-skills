@@ -121,6 +121,8 @@ echo "== modular GLSL (Lygia-style #include library in examples/modular/lib, gls
 if bash "$here/check_modular.sh" "$out"; then imgs+=("$out/modular-ink-rings.png"); else echo "FAIL modular"; fail=1; fi
 echo "== Mandelbulb (numpy copy of the distance estimate vs escape-time membership; shader hit mask vs numpy tracer)"
 python3 "$here/check_mandelbulb.py" || fail=1
+echo "== path tracer (examples/path-tracer.frag against closed forms: furnace, closed emitting sphere, Russian roulette, 1/sqrt(N))"
+python3 "$here/check_path_tracer.py" || fail=1
 echo "== blank check (grayscale stddev >= 3)"
 python3 - "${imgs[@]}" <<'PY' || fail=1
 import sys
