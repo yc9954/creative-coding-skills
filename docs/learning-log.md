@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: Voronoi fracture
+- Added: `skills/physics-simulation/examples/voronoi_fracture.py` (2D slab shattered into Voronoi shards around an impact, seeds denser near the hit and more numerous for a harder hit, mass properties, rigid flight, the concave-shape gotcha); SKILL.md map row, gotcha and verification notes; verify loop.
+- Sources: Houdini "Voronoi fracture" docs; the RWTH Aachen SCA 2014 adaptive brittle fracture paper; Wikipedia "Sutherland-Hodgman algorithm".
+- Checked: 10 checks. 52 shards sum to the slab area exactly, all convex, every one of 20000 random points in exactly one shard (its nearest seed's); median shard area 123x smaller near the hit; shard moments add up to the slab's by the parallel-axis rule to 1e-15. Found: clipping a concave L directly returns one ring with a zero-width bridge for cells crossing the notch (4 of 360), which a convex split fixes.
+- Coverage: new row "Voronoi fracture".
+
 ## 2026-12-23: chimera states
 - Added: `skills/generative-algorithms/examples/chimera.py` (Abrams-Strogatz ring with the cosine kernel in O(N), snapshot, R(x) with its closed-form fit, frequency profile, space-time plot); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Abrams and Strogatz, "Chimera states for coupled oscillators" (2004).

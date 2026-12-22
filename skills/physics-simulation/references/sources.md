@@ -110,3 +110,16 @@
   annulus with R2 = Delta_J/(2 sqrt 3) and small-J estimates R1 ~ J/3, R2 ~ 1 + J/6, K_c ~ -1.2 J with -0.53 seen at
   J = 0.5, simulation settings (N 1000, dt 0.1, Heun). The R1 formula came out garbled and is not used. Code is our
   own.
+
+## Voronoi fracture (2026-12-23)
+- SideFX, Houdini documentation, "Voronoi fracture" (dynamics), https://www.sidefx.com/docs/houdini/dyno/voronoifracture.html
+  (read through a summarising fetch): each point is the centre of one convex piece, point placement sets the piece
+  shapes (dense points give small pieces), density painted for Scatter, cluster attribute fusing pieces, flat
+  interior faces unless interior detail is turned on, noise ramp keeping edges matched.
+- RWTH Aachen animation group, adaptive brittle fracture paper (SCA 2014; authors and title not checked here),
+  https://animation.rwth-aachen.de/media/papers/2014-SCA-AdaptiveBrittleFracture.pdf (summarising fetch): critique
+  of purely geometric fracture that the impact's magnitude does not affect shard geometry; Voronoi-based models
+  guided by deformation cited as prior work. Used only for that point; their stress-based method is not implemented.
+- Wikipedia, "Sutherland-Hodgman algorithm", https://en.wikipedia.org/wiki/Sutherland%E2%80%93Hodgman_algorithm
+  (summarising fetch): clipping one infinite edge at a time, the four inside/outside cases, clip region must be
+  convex, a concave subject can come back with coincident overlapping edges. Code is our own.
