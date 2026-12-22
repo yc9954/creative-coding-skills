@@ -61,6 +61,7 @@ JOBS=(
   "diamond_square|diamond_square.py|"
   "falling_sand|falling_sand.py|"
   "loop_subdivision|loop_subdivision.py|"
+  "doo_sabin|doo_sabin.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

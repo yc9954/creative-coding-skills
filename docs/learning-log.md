@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-22: Doo-Sabin subdivision
+- Added: `skills/generative-algorithms/examples/doo_sabin.py` (Doo-Sabin on closed meshes with any face sizes: F-, E- and V-faces, six shaded cages and a shrink plot); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Sequin's CS284 notes (weights and eigenvalues); Dodgson's Cambridge notes (9:3:3:1 as tensor Chaikin).
+- Checked: 10 checks. A quad torus gives exactly the tensor-Chaikin points (3e-16); the face map has eigenvalues 1, 1/2, 1/2, 1/4... for every n from 3 to 10. Found: the cos weight formula as printed sums to 3/4 per face unless the own corner gets (n+5)/(4n); non-quad faces never disappear and shrink by exactly 1/2 per step; Doo-Sabin shrinks a cube far less than Loop or Catmull-Clark (radius 1.00-1.16 from corners at 1.73).
+- Coverage: new row "Doo-Sabin subdivision surfaces".
+
 ## 2026-12-22: shallow water equations
 - Added: `skills/physics-simulation/examples/shallow_water.py` (1D/2D finite volumes, HLL flux, hydrostatic reconstruction, MUSCL + RK2, dam breaks and a 2D flood over a sloped bed with an island); SKILL.md pattern, gotcha and verification notes; verify loop.
 - Sources: SWASHES (Delestre et al.), analytic dam-break and lake-at-rest solutions.

@@ -468,6 +468,15 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Doo-Sabin subdivision (2026-12-22)
+- https://people.eecs.berkeley.edu/~sequin/CS284/LECT09/L12.html -- C. Sequin, CS284 notes on Doo-Sabin: weights
+  w_ij = (3 + 2 cos(2 pi (i - j)/n))/(4n) at extraordinary faces, quadratic B-spline surfaces, tangent-plane
+  continuity, eigenvalues 1, 0.5 and 0.25 of the local map. The diagonal weight (n + 5)/(4n) is our own, chosen so
+  each row sums to 1 (checked).
+- https://www.cl.cam.ac.uk/teaching/0001/AGraphHCI/SMEG/node6.html -- N. Dodgson's Cambridge notes: Chaikin's 3/4,
+  1/4 curve rules, Doo-Sabin's 9:3:3:1 blend on quads as their tensor product, four new vertices per quad, works
+  with extraordinary vertices and non-quad faces. The F/E/V face construction and all code are our own.
+
 ## Loop subdivision (2026-12-22)
 - https://uio.no/studier/emner/matnat/math/MAT-INF4160/h13/undervisningsmateriale/surf-sub.pdf -- M. Floater, "Surface
   subdivision" lecture notes (2011), section 5: Loop's 1-4 split based on C2 quartic box splines, edge point
