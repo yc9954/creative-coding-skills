@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: pulse-coupled oscillators
+- Added: `skills/generative-algorithms/examples/pulse_coupled.py` (Mirollo-Strogatz fireflies, event-driven with avalanches and absorption; flash raster, group counts for three curvatures, the two-firefly maps, a firefly field); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Mirollo and Strogatz (1990).
+- Checked: 10 checks. The paper's affine maps reproduced exactly (R' = e^(2 b eps)); 30 of 30 random starts of 100 flies ended in one flash. Found: with a fixed pulse per flash every fly fires in the first avalanche at N 100, so pulses are scaled by 1/(N-1); a linear rise keeps a pair apart forever and a concave-up rise drives it to the antiphase point; sync time falls about 5x from eps 0.02 to 0.1.
+- Coverage: new row "Pulse-coupled oscillators".
+
 ## 2026-12-22: Kuramoto synchronisation
 - Added: `skills/generative-algorithms/examples/kuramoto.py` (all-to-all Kuramoto via the order parameter, RK4, Lorentzian and Gaussian frequencies, a firefly flash raster, a 96x96 neighbour-coupled lattice); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Strogatz, "From Kuramoto to Crawford" (2000).

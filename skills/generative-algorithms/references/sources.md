@@ -468,6 +468,15 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Pulse-coupled oscillators (2026-12-23)
+- R. Mirollo and S. Strogatz, "Synchronization of pulse-coupled biological oscillators", SIAM J. Appl. Math. 50
+  (1990), copy at https://www.iasi.cnr.it/~vbonifaci/semcn/Mirollo1990.pdf (read through a summarising fetch):
+  x = f(phi) with f(0) = 0, f(1) = 1, f' > 0, f'' < 0; fire at 1, reset, others x -> min(1, x + eps); absorption;
+  firing map h(phi) = g(eps + f(1 - phi)) and return map R = h(h(phi)) with one repelling fixed point; the example
+  f(phi) = ln(1 + (e^b - 1) phi)/b with affine maps and eigenvalue e^(b eps); almost all starts synchronise; a linear
+  time course never does and concave up fails too; firefly motivation. The eps/(N-1) scaling, the event-driven
+  simulation and all code are our own.
+
 ## Kuramoto synchronisation (2026-12-22)
 - S. Strogatz, "From Kuramoto to Crawford: exploring the onset of synchronization in populations of coupled
   oscillators", Physica D 143 (2000), course copy at
