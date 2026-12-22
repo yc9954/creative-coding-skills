@@ -468,6 +468,21 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Loop subdivision (2026-12-22)
+- https://uio.no/studier/emner/matnat/math/MAT-INF4160/h13/undervisningsmateriale/surf-sub.pdf -- M. Floater, "Surface
+  subdivision" lecture notes (2011), section 5: Loop's 1-4 split based on C2 quartic box splines, edge point
+  (3v + 3e_i + e_{i-1} + e_{i+1})/8, vertex point alpha_N v + (1 - alpha_N) mean of neighbours with
+  alpha_N = (3/8 + cos(2pi/N)/4)^2 + 3/8, alpha_6 = 5/8 gives box-spline subdivision (C2), C1 at extraordinary points.
+- https://www.cs.princeton.edu/courses/archive/fall06/cos526/lectures/subdivision.pdf -- T. Funkhouser, COS 526
+  slides: Loop's beta = (1/n)(5/8 - (3/8 + cos(2pi/n)/4)^2) and Warren's 3/(8n) (3/16 at n = 3), eigenvalue
+  conditions for smooth limits. Formulas partly garbled in the extracted text.
+- https://rogrosso.github.io/lectures/gm/subdivision-surfaces/loop.html -- the same beta, but Warren's n = 3 value
+  printed as 5/16; our eigenvalue check shows that value loses C1, so 3/16 is used.
+- https://en.wikipedia.org/wiki/Loop_subdivision_surface and
+  https://people.engr.tamu.edu/schaefer/research/tutorial.pdf -- C2 except C1 at extraordinary vertices, quartic box
+  spline basis, Loop as linear subdivision plus averaging. The limit-point formula and the eigenvalue derivation in
+  our code are our own. All code is our own.
+
 ## Falling sand (2026-12-22)
 - https://pvigier.github.io/2020/12/12/procedural-death-animation-with-falling-sand-automata.html -- P. Vigier,
   "Procedural death animation with falling sand automata": a grain falls down into an empty cell, else down-left or

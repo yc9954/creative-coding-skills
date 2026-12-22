@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-22: Loop subdivision
+- Added: `skills/generative-algorithms/examples/loop_subdivision.py` (Loop subdivision of closed triangle meshes, limit points, 1-ring eigen-analysis, six shaded meshes and an eigenvalue plot); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Floater's "Surface subdivision" notes; Funkhouser's COS 526 slides; a Loop lecture page; Wikipedia and Schaefer's tutorial for the smoothness claims.
+- Checked: 10 checks. The valence-6 rules equal the quartic box-spline mask; 1-ring eigenvalues match the formulas to 1e-15 and Loop's beta makes 5/8 - n beta exactly the square of the subdominant eigenvalue. Found: a vertex converges at 5/8 - n beta, not at the subdominant rate (the ring tightens at that rate instead); one lecture page's 5/16 for Warren's n = 3 weight would break C1; Loop shrinks small cages a lot (tetrahedron to radius 0.15-0.20).
+- Coverage: new row "Loop subdivision surfaces".
+
 ## 2026-12-22: falling sand
 - Added: `skills/generative-algorithms/examples/falling_sand.py` (sequential powder-game CA with sand, water, oil and walls; Margolus 2x2 block CA in numpy; funnel scene render); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: P. Vigier's falling-sand death-animation post; 80 Level's article on Noita's simulation.
