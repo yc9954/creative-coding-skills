@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-22: Kuramoto synchronisation
+- Added: `skills/generative-algorithms/examples/kuramoto.py` (all-to-all Kuramoto via the order parameter, RK4, Lorentzian and Gaussian frequencies, a firefly flash raster, a 96x96 neighbour-coupled lattice); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Strogatz, "From Kuramoto to Crawford" (2000).
+- Checked: 10 checks. r = sqrt(1 - K_c/K) reproduced within 0.001 for K from 1.25 to 4 with 4000 oscillators; the locked fraction 0.8710 vs 0.8712 predicted. Found: random Lorentzian draws contain huge frequencies that wreck the step size, quantile sampling avoids that; below K_c r never reaches 0 (0.017 even at N 8000); a lattice with neighbour coupling is locally smooth (0.987) but globally incoherent (0.14).
+- Coverage: new row "Kuramoto synchronisation".
+
 ## 2026-12-22: Doo-Sabin subdivision
 - Added: `skills/generative-algorithms/examples/doo_sabin.py` (Doo-Sabin on closed meshes with any face sizes: F-, E- and V-faces, six shaded cages and a shrink plot); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Sequin's CS284 notes (weights and eigenvalues); Dodgson's Cambridge notes (9:3:3:1 as tensor Chaikin).

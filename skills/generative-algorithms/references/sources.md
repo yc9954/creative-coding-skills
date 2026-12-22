@@ -468,6 +468,15 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Kuramoto synchronisation (2026-12-22)
+- S. Strogatz, "From Kuramoto to Crawford: exploring the onset of synchronization in populations of coupled
+  oscillators", Physica D 143 (2000), course copy at
+  https://courses.physics.ucsd.edu/2019/Spring/physics235/Strogatz.%20From%20kuramoto%20to%20crawford%20-%20exploring%20the%20onset%20of%20synchronization%20in%20populations%20of%20coupled%20oscillators..pdf
+  (read through a summarising fetch): the model, the order parameter r e^{i psi}, the mean-field form, K_c = 2/(pi
+  g(0)), K_c = 2 gamma and r = sqrt(1 - K_c/K) for a Lorentzian, locked |omega| <= K r with sin theta = omega/(K r),
+  drifting oscillators, O(N^-1/2) finite-N fluctuations, fireflies among the motivations. The drift-speed formula,
+  quantile sampling, the lattice and all code are our own.
+
 ## Doo-Sabin subdivision (2026-12-22)
 - https://people.eecs.berkeley.edu/~sequin/CS284/LECT09/L12.html -- C. Sequin, CS284 notes on Doo-Sabin: weights
   w_ij = (3 + 2 cos(2 pi (i - j)/n))/(4n) at extraordinary faces, quadratic B-spline surfaces, tangent-plane
