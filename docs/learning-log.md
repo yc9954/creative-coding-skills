@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-22: Voronoi treemaps
+- Added: `skills/data-art/examples/voronoi_treemap.py` (power diagram by half-plane clipping, centroid and radius iterations, two-level treemap of a made-up weekly time budget in a circle); examples table row, gotcha and verification notes (the verify script picks it up automatically).
+- Sources: Nocaj and Brandes 2012 (EuroVis paper PDF).
+- Checked: 10 checks. Cells match the argmin of power distance on 31k samples, areas partition the disc exactly, and leaf areas land within 0.19% median of their values. Found: the radius update as we read it from the paper stalls at 2.1% misplaced area on a 1..49 range; dropping the border cap diverges; a square-root damped update converges to 0.1%.
+- Coverage: new row "Voronoi treemaps".
+
 ## 2026-12-22: Poisson image editing
 - Added: `skills/computer-vision-input/examples/poisson_editing.py` (matrix-free conjugate gradients for the discrete Poisson system, seamless cloning, mixed gradients, seamless tiling, procedural test images); SKILL.md pattern, gotcha and verification notes; verify step 9g.
 - Sources: Perez, Gangnet and Blake 2003 (SIGGRAPH paper PDF).

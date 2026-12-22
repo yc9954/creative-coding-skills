@@ -1,6 +1,6 @@
 ---
 name: data-art
-description: Turns data into art and generative information design with D3 (scales, shapes, force layouts, treemap/pack/partition hierarchies, chord and sankey flows, Voronoi/Delaunay, geo projections and TopoJSON maps), Observable Plot, Vega-Lite and Python (numpy, matplotlib). Renders headlessly in Node via jsdom to SVG/PNG, so pieces can be checked, printed, plotted or projected. Use for data art, data visualization as art, generative infographics, network art, maps and globes, radial or spiral time series, streamgraphs, ridgelines, Voronoi stippling, Lloyd relaxation, flow diagrams, calendar heatmaps, or when the user says 데이터 시각화, 데이터 아트, 인포그래픽, 지도, 네트워크 시각화, 벡터장 시각화, D3, d3.js, Observable Plot, Vega-Lite, line integral convolution (LIC), vector field. Includes 13 seeded examples with numeric self-checks (equal-area map, flow conservation, packing without overlap), a browser template and a verify script. Points to sound-and-livecoding for sonification and to plotter-svg / projection-mapping for physical output.
+description: Turns data into art and generative information design with D3 (scales, shapes, force layouts, treemap/pack/partition hierarchies, chord and sankey flows, Voronoi/Delaunay, geo projections and TopoJSON maps), Observable Plot, Vega-Lite and Python (numpy, matplotlib). Renders headlessly in Node via jsdom to SVG/PNG, so pieces can be checked, printed, plotted or projected. Use for data art, data visualization as art, generative infographics, network art, maps and globes, radial or spiral time series, streamgraphs, ridgelines, Voronoi stippling, Lloyd relaxation, flow diagrams, calendar heatmaps, or when the user says 데이터 시각화, 데이터 아트, 인포그래픽, 지도, 네트워크 시각화, 벡터장 시각화, D3, d3.js, Observable Plot, Vega-Lite, line integral convolution (LIC), vector field, Voronoi treemap, power diagram, 보로노이 트리맵. Includes 14 seeded examples with numeric self-checks (equal-area map, flow conservation, packing without overlap), a browser template and a verify script. Points to sound-and-livecoding for sonification and to plotter-svg / projection-mapping for physical output.
 ---
 
 # Data art
@@ -57,6 +57,7 @@ Every example imports from `../scripts/deps.mjs`, which re-exports the packages 
 | `plot_calendar.mjs` | Observable Plot `cell` calendar heatmap, server-side | 365 rects, weekday > weekend |
 | `vegalite_stream.mjs` | Vega-Lite streamgraph -> Vega -> `toSVG()` | 8 area marks, shared midline spread 6e-14 |
 | `lic.py` | line integral convolution of a vortex field (Cabral and Leedom 1993: cell-edge streamline stepping, box and phase-animated Hanning ripple kernels), numpy | variance 0.0040 vs 0.0040 predicted from the weights; LIC(-V) = LIC(3.7V) = LIC(V); white-noise streaks bent up to 14.4 deg toward the grid, 1.4 deg with low-passed noise; 10 checks |
+| `voronoi_treemap.py` | two-level Voronoi treemap in a circle: power-diagram cells by half-plane clipping, centroid steps plus radius updates (Nocaj and Brandes 2012), numpy | power cells = argmin |x - s|^2 - w on 31k samples, misplaced area 0.10% (22 cells, values 1..49), leaves median 0.19% off |
 | `mpl_ridgelines.py` | matplotlib (Agg) ridgelines with occlusion fills | 64 lines, 95% of energy central |
 
 ## Core patterns
@@ -98,6 +99,11 @@ More in `references/d3-cookbook.md` (scales, shapes, every layout, geo, Plot, Ve
   cull with `geoDistance(p, centre) > π/2`.
 - Use `d3.scaleUtc`/`utcDay` for time so output does not change with the machine's time zone.
 - Sankey input must be acyclic; chord input must be a square matrix.
+- Voronoi treemaps: scaling the radius sqrt(w) by A_target / A and capping it by the border distance after each
+  centroid step (our reading of Nocaj and Brandes) stalled at 2.1% misplaced area on a 1..49 value range; without the
+  border cap it reached 0.3% and then diverged (19% at 300 iterations). Scaling by sqrt(A_target / A) converged
+  steadily (0.10% in 294 iterations). The area error is area-weighted, so the smallest cell can still be 16% off:
+  stop on a tighter error or check small cells. Fixed sites (no centroid steps) never converge here.
 - LIC on raw white noise bends the streaks toward the pixel grid: in uniform fields at 10/30/60 deg the
   structure-tensor angle was off by up to 14.4 deg, and 1.4 deg after a 1.5 px Gaussian on the noise (the
   paper also says to low-pass the input). Contrast drops as L grows (std 0.135, 0.088, 0.064, 0.046 at L =
@@ -109,6 +115,7 @@ More in `references/d3-cookbook.md` (scales, shapes, every layout, geo, Plot, Ve
 - `references/art-direction.md`: choosing encodings, colour, data licensing, data to sound
   (sound-and-livecoding skill), data to plotter / projection / print / fabrication.
 - `references/sources.md`: the pages and local checks these facts came from.
+- `examples/voronoi_treemap.py`: Voronoi treemaps (nested power diagrams) in any convex container.
 - `examples/lic.py`: line integral convolution for vector fields (wind, flow, gradients), with a
   seamless phase loop for animation.
 - Related skills: generative-algorithms (noise, flow fields), plotter-svg, projection-mapping,
@@ -122,6 +129,11 @@ Run here (Linux, Node 22.23, Python 3.13, cairosvg 2.9.1, matplotlib 3.11.2) on 
   - All 12 PNGs passed `scripts/check_image.py` (grayscale stddev 17–68, threshold 3).
   - Determinism: `voronoi_stipple` and `force_network` produce byte-identical SVGs on a second run.
   - `templates/d3-sketch.html`: its module script passes `node --check`.
+- 2026-12-22: `voronoi_treemap.py` (10 checks, about 25 s): power diagram and Voronoi agreement on 31343 samples,
+  exact partition (1e-15), 0.10% misplaced area for 22 cells vs 2.1% for the undamped rule, radius cap kept and no
+  empty cell, rounder cells with centroid steps (isoperimetric 0.79 vs 0.69), children tile parents, two-level leaf
+  areas median 0.19% / worst 1.7% off, deterministic; `voronoi_treemap.png` viewed. Untested: non-convex
+  containers, animated transitions, d3-voronoi-treemap itself.
 - 2026-12-21: `lic.py` (10 checks, about 15 s) writes `lic.png` (512 px field plus four ripple phases);
   viewed, and the field was strengthened after review so the vortices read.
 - Every gallery PNG was opened and reviewed; the stipple, network, chord palette, ridgeline

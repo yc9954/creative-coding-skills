@@ -21,3 +21,10 @@
   to the nearest cell edge plus a round-off term, forward and backward to length L, weights = exact kernel integral
   per segment, normalized sum; box kernel; Hanning ripple kernel with a phase for periodic motion; the 3-degree
   parallel rule; zero vectors stop the line; low-pass the input noise against aliasing; contrast falls with L.
+- https://kops.uni-konstanz.de/bitstream/123456789/19893/2/nb-cvt-12.pdf -- Nocaj and Brandes, "Computing Voronoi
+  Treemaps: Faster, Simpler, and Resolution-independent" (EuroVis 2012), read through a summarising fetch: power
+  diagram |x - s|^2 - w with straight boundaries, Algorithm 1 (sites at random, small epsilon weights, alternate
+  AdaptPositionsWeights and AdaptWeights until the area error is small), centroid step with sqrt(w) capped by the
+  distance to the cell border, radius scaled by A_target / A and capped by the nearest-neighbour distance, the
+  no-empty-cell invariant. The summary lost the error formula's exact form; ours is sum |A - A_target| / (2 A_total).
+  Balzer and Deussen 2005 is cited there as the origin of Voronoi treemaps (not opened). Code is our own.
