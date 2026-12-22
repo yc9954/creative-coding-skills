@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-22: shallow water equations
+- Added: `skills/physics-simulation/examples/shallow_water.py` (1D/2D finite volumes, HLL flux, hydrostatic reconstruction, MUSCL + RK2, dam breaks and a 2D flood over a sloped bed with an island); SKILL.md pattern, gotcha and verification notes; verify loop.
+- Sources: SWASHES (Delestre et al.), analytic dam-break and lake-at-rest solutions.
+- Checked: 10 checks. Ritter L1 error 0.23% at 800 cells; Stoker middle depth matched to 4 digits (our root of the jump conditions); lake at rest stays at 1e-15 m/s. Found: a plain centred slope term sets a still lake moving at 0.04 m/s; the wet edge on a dry bed trails the exact front by 11-13% of the run-out even on fine grids; x-then-y sweeps leave a 0.75% diagonal asymmetry in a round drop.
+- Coverage: new row "Shallow water equations".
+
 ## 2026-12-22: Loop subdivision
 - Added: `skills/generative-algorithms/examples/loop_subdivision.py` (Loop subdivision of closed triangle meshes, limit points, 1-ring eigen-analysis, six shaded meshes and an eigenvalue plot); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Floater's "Surface subdivision" notes; Funkhouser's COS 526 slides; a Loop lecture page; Wikipedia and Schaefer's tutorial for the smoothness claims.

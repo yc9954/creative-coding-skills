@@ -93,3 +93,12 @@
   equation G^2 - 2aG + 1 = 0 with |G| = 1 when stable, r = 1 exact in 1D, 2D condition (dt/dx)^2 + (dt/dy)^2 <= 1/c^2,
   conserved discrete energy. The dispersion relation sin(w dt/2) = r sqrt(sin^2(kx h/2) + sin^2(ky h/2)) used in our
   checks is derived from that growth equation, not quoted. Code is our own.
+
+## Shallow water (2026-12-22)
+- Delestre et al., "SWASHES: a compilation of Shallow Water Analytic Solutions for Hydraulic and Environmental
+  Studies" (https://arxiv.org/pdf/1110.0288), read through a summarising fetch: the 1D equations with the -g h z_x
+  source, Ritter's dry-bed solution (x_A = x0 - t sqrt(g h_l), x_B = x0 + 2 t sqrt(g h_l), parabolic depth),
+  Stoker's wet-bed wave positions and depths (its c_m equation came out garbled; we solve the jump conditions for
+  h_m ourselves), lake at rest h + z = const, hydrostatic reconstruction for well-balancing and positivity, MUSCL
+  with HLL. The HLL and hydrostatic-reconstruction formulas in the code are written from the standard forms, not
+  copied from a source opened here. Code is our own.
