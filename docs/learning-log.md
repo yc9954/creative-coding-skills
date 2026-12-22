@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: Eden growth
+- Added: `skills/generative-algorithms/examples/eden_growth.py` (lattice Eden cluster and strip, off-lattice Eden after Takeuchi with a grid for overlap tests, birth-time colouring, width plots); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Takeuchi (2012), off-lattice Eden and KPZ statistics.
+- Checked: 10 checks. Off-lattice front speed 0.500 against the published 0.5139 (our runs stop at t 115, the paper's at 2000); strip roughness exponent 0.317 against KPZ 1/3. Found: a single run's width is too noisy to fit, and strips narrower than about 1000 saturate within the fit window (beta 0.19-0.28 at L 256); saturated widths on tiny strips give alpha 0.37, not 1/2; a 30000-cell square-lattice cluster shows no lattice bias beyond run-to-run scatter.
+- Coverage: new row "Eden growth".
+
 ## 2026-12-23: pulse-coupled oscillators
 - Added: `skills/generative-algorithms/examples/pulse_coupled.py` (Mirollo-Strogatz fireflies, event-driven with avalanches and absorption; flash raster, group counts for three curvatures, the two-firefly maps, a firefly field); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Mirollo and Strogatz (1990).

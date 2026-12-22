@@ -468,6 +468,14 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Eden growth (2026-12-23)
+- K. Takeuchi, "Statistics of circular interface fluctuations in an off-lattice Eden model" (2012),
+  https://arxiv.org/pdf/1203.2483 (read through a summarising fetch): the off-lattice rule (random active particle,
+  uniform random angle, accept if no overlap, time 1/N_a per attempt), lattice anisotropy of the original Eden
+  model, KPZ exponents alpha 1/2, beta 1/3, z 3/2, h = v t + (Gamma t)^{1/3} chi with v = 0.5139(2) and
+  Gamma = 1.01(2), ensemble (not spatial) width, GUE Tracy-Widom fluctuations, t^(-2/3) corrections, runs to
+  t = 1999. Our inactivity test (48 trial angles), the strip version and all code are our own.
+
 ## Pulse-coupled oscillators (2026-12-23)
 - R. Mirollo and S. Strogatz, "Synchronization of pulse-coupled biological oscillators", SIAM J. Appl. Math. 50
   (1990), copy at https://www.iasi.cnr.it/~vbonifaci/semcn/Mirollo1990.pdf (read through a summarising fetch):

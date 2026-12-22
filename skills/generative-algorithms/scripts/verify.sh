@@ -64,6 +64,7 @@ JOBS=(
   "doo_sabin|doo_sabin.py|"
   "kuramoto|kuramoto.py|"
   "pulse_coupled|pulse_coupled.py|"
+  "eden_growth|eden_growth.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
