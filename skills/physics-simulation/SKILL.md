@@ -1,6 +1,6 @@
 ---
 name: physics-simulation
-description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, a chaotic double pendulum (two uniform rods, RK4, Lyapunov exponent, time-to-flip map), a magnetic pendulum over three magnets (fractal basins of attraction, Wada test, uncertainty exponent), Position Based Fluids, fixed-timestep loops, matter-js rigid bodies headless in Node, 3D rigid bodies in Oimo.js, Ammo.js, Rapier and cannon-es, 2D in Box2D (WASM) and Planck.js, and Phaser 4 Arcade Physics drawn by Phaser's own Canvas renderer on jsdom; plus a guide to choosing an engine. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Phaser, Arcade Physics, 페이저, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice, excitable media, spiral waves, Barkley model, 나선파, phase separation, spinodal decomposition, Cahn-Hilliard, 상분리, coarsening labyrinths and droplets, Swift-Hohenberg pattern formation, convection rolls, stripes vs hexagons, 줄무늬 육각형 패턴.
+description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, a chaotic double pendulum (two uniform rods, RK4, Lyapunov exponent, time-to-flip map), a magnetic pendulum over three magnets (fractal basins of attraction, Wada test, uncertainty exponent), Position Based Fluids, fixed-timestep loops, matter-js rigid bodies headless in Node, 3D rigid bodies in Oimo.js, Ammo.js, Rapier and cannon-es, 2D in Box2D (WASM) and Planck.js, and Phaser 4 Arcade Physics drawn by Phaser's own Canvas renderer on jsdom; plus a guide to choosing an engine. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Phaser, Arcade Physics, 페이저, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice, excitable media, spiral waves, Barkley model, 나선파, phase separation, spinodal decomposition, Cahn-Hilliard, 상분리, coarsening labyrinths and droplets, Swift-Hohenberg pattern formation, convection rolls, stripes vs hexagons, 줄무늬 육각형 패턴, ripple tank, 2D wave equation, 물결 수조, 파동 방정식, double-slit interference, 이중 슬릿 간섭, refraction lens, sponge absorbing boundary, CFL limit.
 ---
 
 # Physics simulation for creative coding
@@ -41,6 +41,7 @@ Open the PNG and look at it before telling the user it is done.
 | Chaos, pendulum art, time-to-flip maps | `examples/double_pendulum.py` | Lagrangian equations of two uniform rods, RK4 at 1-2 ms, twin runs for sensitivity |
 | Spiral waves, target waves, excitable media (heart tissue, BZ reaction look) | `examples/barkley.py` | Barkley: u_t = (1/eps) u(1-u)(u - (v+b)/a) + lap u, v_t = u - v; a 0.3, b 0.01, 1/eps 200, L 40, N 241, dt = h^2/5; semi-implicit reaction, delta trick skips quiet points; start a spiral from a broken wave (excited quarter next to a refractory half) |
 | Phase separation: labyrinths that coarsen, droplets, oil-and-water or alloy looks | `examples/cahn_hilliard.py` | Cahn-Hilliard c_t = lap(-2c + c^3 - kappa lap c), kappa 2, grid 1, periodic; semi-implicit Fourier step (1 + dt A k^2 + dt kappa k^4) c_new = (1 + dt A k^2) c - dt k^2 [f'(c)]; stabiliser A = 2 (max f''/2) lets dt = 1..5; mean 0 gives labyrinths, mean 0.6 droplets, beyond 0.816 nothing happens |
+| Ripple tank: water-like waves, double-slit interference, refraction through a slow lens, absorbing edges | `examples/ripple_tank.py` | 2D wave equation u_tt = c^2 lap u, staggered leapfrog u_next = 2u - u_prev + (c dt/h)^2 lap u; stable for r = c dt/h <= 1/sqrt(2) in 2D (use 0.5..0.7), r = 1 exact in 1D; slow regions (c < 1) shorten the wavelength and bend waves; sponge edge (u_next = (2u - (1 - s)u_prev + r^2 lap u)/(1 + s), s ramped quadratically over 40..80 cells) stops reflections; walls = u held at 0 |
 | Stripes, fingerprint labyrinths, hexagonal spots, convection-roll looks | `examples/swift_hohenberg.py` | Swift-Hohenberg psi_t = eps psi - (lap + 1)^2 psi + g2 psi^2 - psi^3; pseudospectral, linear part exact (e^{L dt}) and ETD1 for the rest, dt 0.5, 8 points per wavelength 2 pi; g2 0, eps 0.3 labyrinth; g2 0.3, eps 0.05 spots; a box of 4 pi m x (4 pi / sqrt 3) rows fits a perfect hexagon lattice; vary g2 over space to blend stripes into spots |
 | Fractal basin maps, 'which magnet' pictures | `examples/magnetic_pendulum.py` | x'' = -w^2 x - a x' - sum (x - x_i)/D_i^3; a 0.2, w 0.5, d 0.3, magnets on the unit circle; RK4 dt 0.03 per start, drop a start once it rests within 0.05 of a magnet's rest point |
 | Balls / billiards / gas | `examples/collisions.py` | uniform grid broadphase, impulses, de-overlap |
@@ -160,6 +161,12 @@ draw(lerp(prev, cur, acc / DT))
   4 g2^2/3 = 0.12 (ratio 0.62, 0.86, 0.96 at g2 0.3, 0.15, 0.075), and a perturbed hexagon seed at g2 0.3 stayed
   hexagonal even at eps 1.3, far past 16 g2^2/3 = 0.48 (one run; at g2 0.15 the seed turned to stripes at eps 0.4).
 
+- Ripple tank: in 2D the leapfrog limit is r = c dt/h <= 1/sqrt(2), and r exactly 1/sqrt(2) is only marginal (the
+  checkerboard mode grows linearly), so keep r <= 0.7: at 0.70 the field stayed at 4.7e-3, at 0.72 it reached 1e94
+  within 600 steps. The grid is dispersive: short waves run slower and slower diagonally than along an axis (group
+  speed 0.846 vs 0.948 at 5 cells per wavelength, r = 0.5), so use 10+ cells per wavelength for round ripples. A
+  bare grid edge is a hard wall (reflects 85%); a 40-cell sponge still reflects 4.3% (-26 dB), 80 cells 0.5% (-45 dB).
+
 ## Where to look next
 - references/integrators-and-constraints.md: integrators, PBD, springs, fixed step, determinism.
 - references/fluids.md: Stable Fluids details and limits, PBF equations, SPH-lite, rendering.
@@ -168,6 +175,13 @@ draw(lerp(prev, cur, acc / DT))
 
 ## Verification status
 `bash scripts/verify.sh` (run here, all passed; numbers from that run):
+- Ripple tank (2026-12-22): 10 checks in about 20 s: standing modes in a box oscillate at the discrete dispersion
+  frequency to 3e-14 (continuum value is 6% off for the (16,16) mode), r = 0.70 stable and 0.72 explodes, r = 1 in
+  1D transports a pulse exactly (3e-16), staggered energy constant to 9e-16 over 2000 steps, double-slit maxima at
+  sin(theta) -0.395, -0.204, 0, 0.207, 0.395 vs m lambda/d = 0, +-0.2, +-0.4, sponge reflection -26 dB (40 cells) and
+  -45 dB (80), wavelength ratio 1.523 in a c = 1/1.5 medium, measured packet speed 0.8463 vs group velocity
+  0.8464, point-source amplitude falls as r^-0.500; picture viewed. Untested: perfectly matched layer, variable
+  depth (shallow-water) dispersion, nonlinear waves, GPU.
 - Swift-Hohenberg (2026-12-22): 10 checks in about 60 s: growth rate eps - (1 - k^2)^2 to 1e-6 for 5 modes, Lyapunov
   functional never rises over 600 steps, labyrinth <|k|> 0.992 with skew 0.004, stripe amplitude 2 sqrt(eps/3)
   (0.1633, 0.2582, 0.3651 at eps 0.02, 0.05, 0.1), hexagon amplitude (g2 + sqrt(g2^2 + 15 eps))/15 within 1.1%

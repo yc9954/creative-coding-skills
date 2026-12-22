@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-22: ripple tank (2D wave equation)
+- Added: `skills/physics-simulation/examples/ripple_tank.py` (staggered leapfrog with walls, sponge edges and variable wave speed; double slit, slow-disc lens, point source, screen intensity); SKILL.md pattern, gotcha and verification notes; verify loop.
+- Sources: Strang, MIT 18.086 notes "5.3 The Wave Equation and Staggered Leapfrog".
+- Checked: 10 checks. Box modes match the discrete dispersion to 3e-14; the 2D limit r <= 1/sqrt(2) holds (0.70 stays bounded, 0.72 reaches 1e94); r = 1 is exact in 1D; double-slit maxima land within 0.005 of m lambda/d. Found: r = 1/sqrt(2) itself is only marginal (linear growth), so 0.7 is the safe choice; a 40-cell sponge still reflects 4.3% (-26 dB), 80 cells 0.5%; at 5 cells per wavelength waves run 12% slower along an axis than diagonally.
+- Coverage: new row "Ripple tank".
+
 ## 2026-12-22: Markov-chain melodies
 - Added: `skills/sound-and-livecoding/examples/markov_melody.py` (orders 0-5 learned from two public-domain tunes, separate pitch and rhythm chains, back-off at dead ends, minimal MIDI writer/reader, piano rolls); SKILL.md pattern, gotcha and verification notes; verify step 27.
 - Sources: MIT 21M.380 lecture notes "Probability and Markov Chains" (2010).

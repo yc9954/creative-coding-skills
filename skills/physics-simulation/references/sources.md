@@ -86,3 +86,10 @@
   u_th = (v + b)/a; plates Ia/Ic parameters (a 0.3, b 0.01, 1/eps 200, L 40, N 81/241); dt = h^2/5; five-point
   Laplacian; the delta boundary layer where u is set to 0 and v decays; over 70% of Plate Ic skipped; dt/eps about 1
   as the accuracy limit; coarse grids slow waves along diagonals. Formulas used, our own semi-implicit step.
+
+## Ripple tank (2026-12-22)
+- G. Strang, "5.3 The Wave Equation and Staggered Leapfrog", MIT 18.086 notes
+  (https://math.mit.edu/classes/18.086/2006/am53.pdf): leapfrog for u_tt = c^2 u_xx, CFL condition r <= 1, growth
+  equation G^2 - 2aG + 1 = 0 with |G| = 1 when stable, r = 1 exact in 1D, 2D condition (dt/dx)^2 + (dt/dy)^2 <= 1/c^2,
+  conserved discrete energy. The dispersion relation sin(w dt/2) = r sqrt(sin^2(kx h/2) + sin^2(ky h/2)) used in our
+  checks is derived from that growth equation, not quoted. Code is our own.

@@ -9,7 +9,7 @@ OUT="${1:-$ROOT/gallery/physics-simulation}"; mkdir -p "$OUT"
 python3 -c 'import numpy, PIL' 2>/dev/null || { echo "need: pip install numpy pillow"; exit 1; }
 [ -d "$HERE/scripts/node_modules/matter-js" ] && [ -d "$HERE/scripts/node_modules/phaser" ] && [ -d "$HERE/scripts/node_modules/jsdom" ] && [ -d "$HERE/scripts/node_modules/oimo" ] && [ -d "$HERE/scripts/node_modules/ammojs-typed" ] && [ -d "$HERE/scripts/node_modules/@dimforge/rapier3d-compat" ] && [ -d "$HERE/scripts/node_modules/cannon-es" ] && [ -d "$HERE/scripts/node_modules/box2d-wasm" ] && [ -d "$HERE/scripts/node_modules/planck" ] && [ -d "$HERE/scripts/node_modules/gl" ] || (cd "$HERE/scripts" && npm install --no-audit --no-fund >/dev/null)
 cd "$HERE/examples"
-for e in integrators fixed_timestep springs verlet_rope verlet_cloth soft_body particles nbody collisions stable_fluids pbf double_pendulum magnetic_pendulum barkley cahn_hilliard swift_hohenberg; do
+for e in integrators fixed_timestep springs verlet_rope verlet_cloth soft_body particles nbody collisions stable_fluids pbf double_pendulum magnetic_pendulum barkley cahn_hilliard swift_hohenberg ripple_tank; do
   echo "== $e"; python3 "$e.py" --out "$OUT/$e.png"
 done
 echo "== matter_stack"; node matter_stack.mjs --out "$OUT/matter_stack.png"
