@@ -64,6 +64,14 @@
 - https://unpkg.com/planck@1.5.1/docs/pages/world/simulation.md — Planck `world.step(timeStep, velocityIterations, positionIterations)`, fixed 1/60 s, 8 and 3 suggested.
 - https://app.unpkg.com/planck@1.4.2/files/docs/pages/fixture.md — friction mixed by geometric mean, restitution by max, inelastic below `Settings.velocityThreshold`.
 - Local: npm box2d-wasm@7.0.0 (Zlib, links MIT Box2D; README: Box2D v2.4.1, Box2D.d.ts read for `restitutionThreshold`) and planck@1.5.1 (MIT; dist/planck.js read for mixFriction, mixRestitution, `velocityThreshold` 1, `maxTranslation` 2) run in Node 22.
+- Gomila, Colet, San Miguel, Oppo, "Inhomogeneous frozen states in the Swift-Hohenberg equation: hexagonal
+  patterns vs. localized structures" (https://arxiv.org/pdf/cond-mat/0306535), read through a summarising fetch: the
+  equation psi_t = eps psi - (xi0^2/4k0^2)(lap + k0^2)^2 psi + g2 psi^2 - psi^3, hexagon amplitude
+  (g2 + sqrt(g2^2 + 15 eps))/15 existing from eps = -g2^2/15, hexagons stable up to 16 g2^2/3 and stripes from
+  4 g2^2/3 (leading order), a pseudospectral method. Our runs use k0 = 1, xi0 = 2; code is our own.
+- M. C. Cross's pattern demos (https://www.its.caltech.edu/~mcc/Patterns/Demo4_1.html, Demo4_2.html and
+  https://www.its.caltech.edu/~mcc/BNU/HTML/Demo8_4.html): g1 = 0 gives stripes, g1 != 0 hexagons and breaks
+  psi -> -psi; square of side 32 on a 32x32 mesh, noise of +-0.00005. No code used.
 - Zhu, Chen, Shen and Tikare 1999, "Coarsening kinetics from a variable-mobility Cahn-Hilliard equation: application
   of a semi-implicit Fourier spectral method", Phys. Rev. E 60, 3564 (PDF at
   https://personal.ems.psu.edu/~chen/publications/JZZhu1999PRE_variablemobility.pdf): scaled equation

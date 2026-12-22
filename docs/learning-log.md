@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-22: pattern formation (Swift-Hohenberg)
+- Added: `skills/physics-simulation/examples/swift_hohenberg.py` (pseudospectral Swift-Hohenberg with an exact linear part and ETD1, Lyapunov functional, hexagon-fitting periodic box, labyrinth, spots, bistable pair and a stripes-to-hexagons sweep); physics-simulation SKILL.md row, gotcha and verification notes; verify loop.
+- Sources: Gomila, Colet, San Miguel, Oppo (arXiv:cond-mat/0306535), M. C. Cross's pattern demo pages.
+- Checked: 10 checks. Growth rates exact to 1e-6, stripe and hexagon amplitudes match the amplitude equations (within 1.1%), stripes and hexagons coexist at eps 0.25, hexagons persist slightly below onset. Found: carrying the rfft2 half-spectrum between steps overflows in growing modes while re-transforming each step is steady; the stripe threshold is 0.62 x the leading-order 4 g2^2/3 at g2 0.3 and 0.96 x at g2 0.075.
+- Coverage: new row "Pattern formation (Swift-Hohenberg)".
+
 ## 2026-12-22: phase separation (Cahn-Hilliard)
 - Added: `skills/physics-simulation/examples/cahn_hilliard.py` (scaled constant-mobility Cahn-Hilliard, stabilised semi-implicit Fourier step, energy and structure-factor length, labyrinth and droplet renders); physics-simulation SKILL.md row, gotcha and verification notes; verify loop.
 - Sources: Zhu, Chen, Shen and Tikare 1999 (Phys. Rev. E PDF), Li, Qiao and Tang (arXiv:1410.7541).
