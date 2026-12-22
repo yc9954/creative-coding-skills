@@ -213,4 +213,7 @@ python3 "$HERE/../../scripts/check_image.py" "$OUT/antialiasing.png"
 echo "== 26. wavetables: 1/2/4-point error slopes, Puckette table value, guard points, band-limited tables, mipmap aliasing, pitch, octave crossfade, morph"
 python3 "$EX/wavetable.py" --out "$OUT/wavetable.png"
 python3 "$HERE/../../scripts/check_image.py" "$OUT/wavetable.png"
+echo "== 27. Markov melodies: lecture counts, transition convergence, stationary mix, copying vs order, loops and back-off, entropy, rhythm chain, MIDI round trip"
+python3 "$EX/markov_melody.py" --out "$OUT/markov_melody.png"
+python3 "$HERE/../../scripts/check_image.py" "$OUT/markov_melody.png"
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi

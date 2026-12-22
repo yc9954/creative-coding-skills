@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-22: Markov-chain melodies
+- Added: `skills/sound-and-livecoding/examples/markov_melody.py` (orders 0-5 learned from two public-domain tunes, separate pitch and rhythm chains, back-off at dead ends, minimal MIDI writer/reader, piano rolls); SKILL.md pattern, gotcha and verification notes; verify step 27.
+- Sources: MIT 21M.380 lecture notes "Probability and Markov Chains" (2010).
+- Checked: 10 checks. The lecture's AUma counts 6/6/3/2/2 reproduced; generated transitions converge to the matrix (0.0045 over 200k steps); the share of copied 6-note runs rises 0.003 -> 0.95 from order 0 to 5. Found: at orders 3-4 every one of 50 runs ended stuck in Frere Jacques's closing "60 55 60" loop, while order 5 hit dead ends, backed off and escaped.
+- Coverage: new row "Markov-chain melody generation".
+
 ## 2026-12-22: wavetable oscillators
 - Added: `skills/sound-and-livecoding/examples/wavetable.py` (1-, 2- and 4-point table lookup with guard points, band-limited saw tables, octave mipmaps with crossfade, table morphing, sweep spectrograms); SKILL.md pattern, gotcha and verification notes; verify step 26.
 - Sources: Puckette, Theory and Techniques of Electronic Music, section "Interpolation". (Force-directed edge bundling was tried first and dropped this run: the original paper could not be read here.)

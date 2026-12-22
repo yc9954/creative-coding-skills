@@ -1,6 +1,6 @@
 ---
 name: sound-and-livecoding
-description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "additive synthesis", "Risset bell", "band-limited oscillator", "Gibbs", "Moog ladder", "resonant filter", "subtractive synthesis", "self-oscillation", "reverb", "Schroeder allpass", "feedback delay network", "FDN", "JCRev", "T60", "vocoder", "channel vocoder", "robot voice", "modal synthesis", "struck bar", "drum modes", "xylophone", "phase vocoder", "time stretch", "pitch shift", "state-variable filter", "SVF", "Chamberlin filter", "resonant bandpass sweep", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "PolyBLEP", "band-limited oscillator", "aliasing", "antiderivative antialiasing", "ADAA", "waveshaping", "hard clipping distortion", "wavetable synthesis", "wavetable oscillator", "mipmapped wavetables", "table interpolation", "웨이브테이블", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
+description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "additive synthesis", "Risset bell", "band-limited oscillator", "Gibbs", "Moog ladder", "resonant filter", "subtractive synthesis", "self-oscillation", "reverb", "Schroeder allpass", "feedback delay network", "FDN", "JCRev", "T60", "vocoder", "channel vocoder", "robot voice", "modal synthesis", "struck bar", "drum modes", "xylophone", "phase vocoder", "time stretch", "pitch shift", "state-variable filter", "SVF", "Chamberlin filter", "resonant bandpass sweep", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "PolyBLEP", "band-limited oscillator", "aliasing", "antiderivative antialiasing", "ADAA", "waveshaping", "hard clipping distortion", "wavetable synthesis", "wavetable oscillator", "mipmapped wavetables", "table interpolation", "웨이브테이블", "Markov chain melody", "Markov music", "n-gram music generation", "마르코프 체인 작곡", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
 ---
 
 # Sound and live coding
@@ -203,6 +203,14 @@ duller table across the octave; morphing is a plain crossfade of tables.
 python3 examples/wavetable.py --out wavetable.png --wav sweep.wav   # 10 checks, error vs table size, mipmap vs one table
 ```
 
+Markov melodies (`examples/markov_melody.py`): count, for every context of the last k notes, which note
+came next in the source tunes; generate by drawing the next note with those counts as weights. Learn pitch and
+rhythm as separate chains; learn each tune on its own (joining them invents transitions); back off to a lower
+order when a context has no successor; write a type-0 MIDI file.
+```bash
+python3 examples/markov_melody.py --out markov_melody.png --mid tune.mid   # 10 checks, orders 0..5
+```
+
 ## Gotchas
 - No sound before a user gesture; a page that "works on reload" may just have had a click earlier.
 - Inside Tone callbacks use the `time` argument; `Tone.now()`/`Date.now()` there makes sloppy timing.
@@ -213,6 +221,10 @@ python3 examples/wavetable.py --out wavetable.png --wav sweep.wav   # 10 checks,
 - Karplus-Strong tuning: the allpass coefficient (1 - d)/(1 + d) gives delay d only as f -> 0 (439.76 Hz, about 1 cent flat, at
   440 Hz with N = 49); solve C for the phase delay at the note itself. Measure pitch by maximising the windowed
   DTFT, not by parabolic autocorrelation, which is biased unless the period is near a half sample.
+- Markov melodies: order 2 is the useful middle on a two-tune corpus (46% of 6-note runs copied, 0.59 bits per
+  note); orders 3 and 4 copied 71-86% and, in all 50 runs, ended stuck repeating the closing "60 55 60" figure of
+  Frere Jacques for good, an absorbing loop of the chain; order 5 copied 95% but hit dead ends, backed off and
+  escaped. Watch for loops (cap repeats or mix orders) rather than only raising the order.
 - Wavetables: one full-band table is not a band-limited oscillator. A 2048-point saw with 1023 harmonics had
   non-harmonic power of -21, -15 and -11 dB at 330, 1244 and 3520 Hz; octave mipmaps brought it to -72, -68 and
   -80 dB. Switching tables at an octave border without a crossfade jumps the spectral centroid by 2.6 kHz at
@@ -335,6 +347,12 @@ without it the render step is reported as SKIPPED. All checks passed:
   rotation table, alternation, polymeter, every/iter, `?` = degradeBy 0.5, time-pure randomness, scales).
   The same 18 patterns in Strudel 1.3.0: 14 identical (Strudel (5,8,6) = Tidal (5,8,2)); Euclid rotation runs the other way in Strudel and the
   random streams differ (recorded in `compare_tidal_strudel.py`). `tidal-vs-strudel.png` inspected.
+- Markov melodies (step 27, added 2026-12-22), 10 checks in about 3 s: the lecture's AUma counts 6/6/3/2/2
+  reproduced; generated transition frequencies within 0.0045 of the matrix over 200k steps; stationary vector equals
+  the cyclic source's pitch mix to 4e-16; copy share 0.003 -> 0.950 over orders 0..5; every (k+1)-run of order-k
+  output occurs in a tune; loops at orders 3-4 and back-off at order 5 as in the gotcha; entropy 2.53 -> 0.08 bits;
+  rhythm chain keeps the source's values and mean beat (1.032); MIDI written and read back exactly; piano rolls
+  viewed. Untested: listening, variable or fractional order, constraint-based Markov generation.
 - Wavetables (step 26, added 2026-12-22), 10 checks in under a second: error per table doubling -6.01 / -12.04 /
   -24.08 dB for 1 / 2 / 4-point sine lookup; 4-point at 128 points -143.2 dB vs -144.7 dB in Puckette's table 2.1;
   guard points equal modular indexing exactly; table harmonics 2/(pi m) to 1e-16; mipmap aliasing as in the gotcha;

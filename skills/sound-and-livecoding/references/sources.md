@@ -213,3 +213,9 @@ Read only; no code copied. Our examples use their models with our own parser, sy
   rounding domains; repeating points at the ends (guard points) for 2- and 4-point lookup; error falls 12 dB per
   doubling for linear and about 24 dB for 4-point; table 2.1 (4-point at 128 points: -144.7 dB). Octave mipmaps and
   the crossfade are our own; code is our own.
+- https://ocw.mit.edu/courses/21m-380-music-and-technology-algorithmic-and-generative-music-spring-2010/3897887714108d3a505e0a1993bb5e82_MIT21M_380S10_lec10.pdf
+  - MIT 21M.380 (Spring 2010), Meeting 10 "Probability and Markov Chains": order 0/1/higher, learning by counting
+  successors, generation by weighted choice, higher order = closer to the source (Shakespeare regenerations), pitch
+  and rhythm analysed separately (Mozart example), the athenaCL AUma example 0 1 1 1 1 0 1 2 3 4 0 0 2 1 3 2 4 0 0
+  with weights a=6|b=6|c=3|d=2|e=2, history (Markov 1906, Shannon and Weaver 1949, Pinkerton 1956, Olson and Belar).
+  Code, corpus entry, loop and back-off findings are our own.
