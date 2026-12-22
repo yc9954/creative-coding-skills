@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: swarmalators
+- Added: `skills/physics-simulation/examples/swarmalators.py` (O'Keeffe-Hong-Strogatz swarmalators, both the paper's unit-vector model and the solvable linear-attraction variant, five states, order parameter sweep); SKILL.md pattern, gotcha and verification notes; verify loop.
+- Sources: O'Keeffe, Hong and Strogatz, "Oscillators that sync and swarm" (2017).
+- Checked: 10 checks. Sync and async disc radii within 0.3% of (1+J)^(-1/2) and 1, the phase-wave ring within 2% of R2; centroid and mean phase conserved to 1e-17. Found: the closed-form radii belong to the linear-attraction variant; the paper's main model gives an async disc of radius 1.10; finite swarms end about 5% inside the continuum edge, so compare equal-spread radii; S switches on between K -0.45 and -0.3 at J 0.5.
+- Coverage: new row "Swarmalators".
+
 ## 2026-12-23: Eden growth
 - Added: `skills/generative-algorithms/examples/eden_growth.py` (lattice Eden cluster and strip, off-lattice Eden after Takeuchi with a grid for overlap tests, birth-time colouring, width plots); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Takeuchi (2012), off-lattice Eden and KPZ statistics.

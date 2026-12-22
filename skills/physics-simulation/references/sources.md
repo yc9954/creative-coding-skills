@@ -102,3 +102,11 @@
   h_m ourselves), lake at rest h + z = const, hydrostatic reconstruction for well-balancing and positivity, MUSCL
   with HLL. The HLL and hydrostatic-reconstruction formulas in the code are written from the standard forms, not
   copied from a source opened here. Code is our own.
+
+## Swarmalators (2026-12-23)
+- K. O'Keeffe, H. Hong and S. Strogatz, "Oscillators that sync and swarm", Nature Communications 8 (2017),
+  https://arxiv.org/pdf/1701.05670 (read through a summarising fetch): the model with A = B = 1, the five states
+  with example (J, K) values, S+- order parameters, the linear-kernel radii (1 + J)^(-1/2) and 1, the phase-wave
+  annulus with R2 = Delta_J/(2 sqrt 3) and small-J estimates R1 ~ J/3, R2 ~ 1 + J/6, K_c ~ -1.2 J with -0.53 seen at
+  J = 0.5, simulation settings (N 1000, dt 0.1, Heun). The R1 formula came out garbled and is not used. Code is our
+  own.
