@@ -468,6 +468,17 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Butterfly subdivision (2026-12-23)
+- D. Zorin, P. Schroeder, W. Sweldens, "Interpolating Subdivision for Meshes with Arbitrary Topology", SIGGRAPH
+  1996, https://mrl.cs.nyu.edu/~dzorin/papers/zorin1996ism.pdf (summarising fetch; minus signs and pi symbols were
+  lost in the extracted text): the 10-point extension a = 1/2 - w, b = 1/8 + 2w, c, d = w with w = 0 used, the
+  valence-K weights s_j for K >= 5 and the K = 3, 4 special cases, averaging when both ends are extraordinary, the
+  four-point boundary rule, the regular scheme reproducing cubics, C1 only in the regular setting for the original
+  Butterfly. Signs here are fixed by requiring every stencil to sum to 1. Code is our own.
+- D. Zorin (ed.), SIGGRAPH 2000 course notes "Subdivision for Modeling and Animation",
+  https://cs.nyu.edu/~dzorin/sig00course/coursenotes00.pdf (first 100k characters fetched): only a passing mention
+  of the Butterfly scheme there; its Section 4.3 body was not in the part read.
+
 ## Shape grammars (2026-12-23)
 - Mueller, Wonka, Haegler, Ulmer and Van Gool, "Procedural Modeling of Buildings", SIGGRAPH 2006,
   course copy https://course.ccs.neu.edu/cs5150f13/readings/muller_buildings.pdf (summarising fetch): shape =

@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: Butterfly subdivision
+- Added: `skills/generative-algorithms/examples/butterfly_subdivision.py` (interpolating 1-to-4 subdivision with the 8-point regular stencil and the modified rule of Zorin, Schroeder and Sweldens at other valences, compared with Loop); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Zorin, Schroeder and Sweldens, "Interpolating Subdivision for Meshes with Arbitrary Topology" (1996); Zorin's SIGGRAPH 2000 course notes (only a passing mention in the part read).
+- Checked: 10 checks. Original vertices stay bit-identical; cubic heights are reproduced to 2e-13 on the regular lattice; at a valence-3 vertex the original rule keeps a 109 degree kink while the modified rule closes it to 11 degrees in 5 steps; an icosahedron keeps radius 0.96-1.00 where Loop shrinks it to 0.71. Found: taking the near instead of the far wing vertex still sums to 1 but makes the surface buckle; at valence 4 the original rule is already fine; the edge-to-midpoint gap falls 0.276 per step, slower than 1/4.
+- Coverage: new row "Butterfly subdivision".
+
 ## 2026-12-23: shape grammars
 - Added: `skills/generative-algorithms/examples/shape_grammar.py` (a small CGA-style split grammar interpreter: Subdiv, Repeat, priority levels, occlusion query, snap lines, per-floor style; a street of four facades and a box whose faces run the same rule); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Mueller, Wonka, Haegler, Ulmer and Van Gool, "Procedural Modeling of Buildings" (2006); "Instant Architecture" (2003, TU Wien copy).
