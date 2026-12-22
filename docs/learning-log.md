@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-22: falling sand
+- Added: `skills/generative-algorithms/examples/falling_sand.py` (sequential powder-game CA with sand, water, oil and walls; Margolus 2x2 block CA in numpy; funnel scene render); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: P. Vigier's falling-sand death-animation post; 80 Level's article on Noita's simulation.
+- Checked: 10 checks. Grains conserved, poured piles at 0.93 (sequential) and 1.00 (Margolus) cells per cell, sand settles under water under oil. Found: scanning rows always left to right pushes a collapsing sand block 5.1 cells right, and liquids that always try left first drift 9-16 cells left even with alternating rows; liquids never come to rest under the sideways rule; a Margolus clump falls as every-other-row stripes.
+- Coverage: new row "Falling sand".
+
 ## 2026-12-22: diamond-square terrain
 - Added: `skills/generative-algorithms/examples/diamond_square.py` (1D midpoint displacement, diamond-square and Miller's square-square on a torus, FFT spectral fBm as reference, hillshaded renders, spectra); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Fournier, Fussell and Carpenter 1982 (CACM); Miller 1986 (SIGGRAPH).

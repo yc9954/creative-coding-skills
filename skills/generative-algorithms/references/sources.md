@@ -468,6 +468,15 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Falling sand (2026-12-22)
+- https://pvigier.github.io/2020/12/12/procedural-death-animation-with-falling-sand-automata.html -- P. Vigier,
+  "Procedural death animation with falling sand automata": a grain falls down into an empty cell, else down-left or
+  down-right at random, else stays; 2D piles look too high and fall at one speed; random 1..n row skips for speed.
+- https://80.lv/articles/noita-a-game-based-on-falling-sand-simulation/ -- 80 Level on Noita's tech (Petri Purho's
+  GDC talk): liquids check down, then left and right; density comparison then swap; gas is inverted water; update
+  "from the bottom up"; 64x64 chunks with dirty rects; four checkerboard rounds of chunks for threads; rigid bodies.
+  The Margolus block rule, the scan-order measurements and all code are our own.
+
 ## Diamond-square and midpoint displacement (2026-12-22)
 - https://ohiostate.pressbooks.pub/app/uploads/sites/45/2017/09/stochastic-fournier.pdf -- Fournier, Fussell and
   Carpenter, "Computer rendering of stochastic models", CACM 25 (1982): fBm with 0 < H < 1 (H = 0.5 Brownian), 1D

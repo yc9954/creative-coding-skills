@@ -59,6 +59,7 @@ JOBS=(
   "seashell_patterns|seashell_patterns.py|"
   "catmull_clark|catmull_clark.py|"
   "diamond_square|diamond_square.py|"
+  "falling_sand|falling_sand.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
