@@ -468,6 +468,18 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Diamond-square and midpoint displacement (2026-12-22)
+- https://ohiostate.pressbooks.pub/app/uploads/sites/45/2017/09/stochastic-fournier.pdf -- Fournier, Fussell and
+  Carpenter, "Computer rendering of stochastic models", CACM 25 (1982): fBm with 0 < H < 1 (H = 0.5 Brownian), 1D
+  recursive subdivision midpoint = mean of ends + Gaussian x std, std x 2^-H per level, no variance correction; the
+  result is "neither stationary, isotropic, nor self-similar"; polygon subdivision shows derivative discontinuities.
+  The sqrt(1 - 2^(2H-2)) first-offset factor in our code is our own derivation, not the paper's.
+- https://metalbyexample.com/wp-content/uploads/miller-terrain.pdf -- G. Miller, "The definition and rendering of
+  terrain maps", SIGGRAPH 1986: diamond-square (square makes a centre, the diamonds then make theirs) gives creases
+  and "tell-tale" streaks from its two-tier scheme; square-square weighs points 9:3:3:1, converges to a biquadratic
+  surface without creases but no longer passes through the control points. Both read through a summarising fetch;
+  code is our own.
+
 ## Catmull-Clark subdivision (2026-12-22)
 - https://cs.princeton.edu/courses/archive/fall01/cs426/assignments/assn3/papers/Catmull-Clark.pdf -- K. Joy,
   "On-Line Geometric Modeling Notes: Catmull-Clark surfaces" (UC Davis, 1997), citing Catmull and Clark, Computer-Aided

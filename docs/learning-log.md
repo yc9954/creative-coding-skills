@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-22: diamond-square terrain
+- Added: `skills/generative-algorithms/examples/diamond_square.py` (1D midpoint displacement, diamond-square and Miller's square-square on a torus, FFT spectral fBm as reference, hillshaded renders, spectra); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Fournier, Fussell and Carpenter 1982 (CACM); Miller 1986 (SIGGRAPH).
+- Checked: 10 checks. With the first offset scaled by sqrt(1 - 2^(2H-2)), endpoint/midpoint pairs follow lag^(2H) within 3.6%; spectrum slopes -2.54 / -3.52 against -2.6 / -3.6. Found: the creases Miller describes are measurable (second differences 9.1x higher on the coarse grid lines with no noise, still 1.18x with full noise, square-square 1.00); lag-2 pairs straddling a coarser boundary differ by 13-25% unless H = 0.5; the last level's white noise flattens the top octave (-1.7 instead of -3.6).
+- Coverage: new row "Fractal terrain by subdivision".
+
 ## 2026-12-22: ripple tank (2D wave equation)
 - Added: `skills/physics-simulation/examples/ripple_tank.py` (staggered leapfrog with walls, sponge edges and variable wave speed; double slit, slow-disc lens, point source, screen intensity); SKILL.md pattern, gotcha and verification notes; verify loop.
 - Sources: Strang, MIT 18.086 notes "5.3 The Wave Equation and Staggered Leapfrog".
