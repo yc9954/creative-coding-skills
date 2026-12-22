@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-22: wavetable oscillators
+- Added: `skills/sound-and-livecoding/examples/wavetable.py` (1-, 2- and 4-point table lookup with guard points, band-limited saw tables, octave mipmaps with crossfade, table morphing, sweep spectrograms); SKILL.md pattern, gotcha and verification notes; verify step 26.
+- Sources: Puckette, Theory and Techniques of Electronic Music, section "Interpolation". (Force-directed edge bundling was tried first and dropped this run: the original paper could not be read here.)
+- Checked: 10 checks. Error per doubling -6.01 / -12.04 / -24.08 dB as the book says, 4-point at 128 points -143.2 dB vs the book's -144.7, guard points exact. Found: a single full-band table aliases at -11 to -21 dB on high notes, and octave mipmaps bring that to -68 to -80 dB; switching tables without a crossfade jumps the brightness by 2.6 kHz.
+- Coverage: new row "Wavetable oscillators".
+
 ## 2026-12-22: Catmull-Clark subdivision surfaces
 - Added: `skills/generative-algorithms/examples/catmull_clark.py` (one subdivision step on any closed polygon mesh, cube, prism, torus grid and a ring of 8 cubes, matplotlib render of levels); algorithm-map row, gotcha and verification notes; verify job.
 - Sources: K. Joy's Catmull-Clark notes (citing the 1978 paper), Wikipedia for the vertex weights.

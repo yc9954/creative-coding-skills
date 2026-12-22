@@ -1,6 +1,6 @@
 ---
 name: sound-and-livecoding
-description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "additive synthesis", "Risset bell", "band-limited oscillator", "Gibbs", "Moog ladder", "resonant filter", "subtractive synthesis", "self-oscillation", "reverb", "Schroeder allpass", "feedback delay network", "FDN", "JCRev", "T60", "vocoder", "channel vocoder", "robot voice", "modal synthesis", "struck bar", "drum modes", "xylophone", "phase vocoder", "time stretch", "pitch shift", "state-variable filter", "SVF", "Chamberlin filter", "resonant bandpass sweep", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "PolyBLEP", "band-limited oscillator", "aliasing", "antiderivative antialiasing", "ADAA", "waveshaping", "hard clipping distortion", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
+description: Makes sound and music for creative-coding work and links it to visuals - Tone.js 15 (Transport, synths, Sequence/Part, effects, Draw sync, offline render), plain Web Audio synthesis (envelopes, subtractive, FM, drums, look-ahead scheduling), Strudel/TidalCycles mini-notation and patterns, Hydra live-coded visuals with audio FFT, SuperCollider (SynthDef, Pbind, OSCdef), Sonic Pi live_loops, Max/MSP and Pure Data pointers, text-to-MIDI languages Melrose and Handel exported to .mid, and OSC/WebSocket/Web MIDI bridges so sound engines drive TouchDesigner, p5.js or shaders in sync; LiveCodeLab (play patterns) and Shelly-style playgrounds. Use when the user says "Tone.js", "Web Audio synth", "sequencer", "generative music", "algorithmic music", "live coding", "algorave", "Strudel", "TidalCycles", "Hydra", "SuperCollider", "Sonic Pi", "Max/MSP", "Pure Data", "Melrose", "Handel", "LiveCodeLab", "Shelly", "MIDI file", "oscilloscope music", "XY audio", "Karplus-Strong", "plucked string", "physical modelling", "FM synthesis", "Chowning", "Bessel sidebands", "feedback FM", "granular synthesis", "grain cloud", "granular time stretch", "additive synthesis", "Risset bell", "band-limited oscillator", "Gibbs", "Moog ladder", "resonant filter", "subtractive synthesis", "self-oscillation", "reverb", "Schroeder allpass", "feedback delay network", "FDN", "JCRev", "T60", "vocoder", "channel vocoder", "robot voice", "modal synthesis", "struck bar", "drum modes", "xylophone", "phase vocoder", "time stretch", "pitch shift", "state-variable filter", "SVF", "Chamberlin filter", "resonant bandpass sweep", "Shepard tone", "Risset glissando", "endless rising pitch", "auditory illusion", "OSC", "MIDI controller", "sync sound and visuals", "PolyBLEP", "band-limited oscillator", "aliasing", "antiderivative antialiasing", "ADAA", "waveshaping", "hard clipping distortion", "wavetable synthesis", "wavetable oscillator", "mipmapped wavetables", "table interpolation", "웨이브테이블", "사운드", "생성 음악", "라이브 코딩", "신스", "시퀀서", "오실로스코프", "셰퍼드 음".
 ---
 
 # Sound and live coding
@@ -194,6 +194,15 @@ second order uses F2'' = f. Both are cheap; pair ADAA with 2x oversampling for d
 python3 examples/antialiasing.py --out antialiasing.png --wav antialiasing.wav   # 11 checks, naive vs PolyBLEP sweeps, plain vs ADAA clipping
 ```
 
+Wavetables (`examples/wavetable.py`): store one period, read it with a phase accumulator in float64, and
+interpolate: 1-point (truncate), 2-point (linear) or Puckette's 4-point cubic with guard points (1 before, 2 after)
+so the lookup never wraps. Error falls 6 / 12 / 24 dB per doubling of the table. For bright waves keep one
+band-limited table per octave (harmonics below Nyquist at the octave's top note) and crossfade toward the next,
+duller table across the octave; morphing is a plain crossfade of tables.
+```bash
+python3 examples/wavetable.py --out wavetable.png --wav sweep.wav   # 10 checks, error vs table size, mipmap vs one table
+```
+
 ## Gotchas
 - No sound before a user gesture; a page that "works on reload" may just have had a click earlier.
 - Inside Tone callbacks use the `time` argument; `Tone.now()`/`Date.now()` there makes sloppy timing.
@@ -204,6 +213,10 @@ python3 examples/antialiasing.py --out antialiasing.png --wav antialiasing.wav  
 - Karplus-Strong tuning: the allpass coefficient (1 - d)/(1 + d) gives delay d only as f -> 0 (439.76 Hz, about 1 cent flat, at
   440 Hz with N = 49); solve C for the phase delay at the note itself. Measure pitch by maximising the windowed
   DTFT, not by parabolic autocorrelation, which is biased unless the period is near a half sample.
+- Wavetables: one full-band table is not a band-limited oscillator. A 2048-point saw with 1023 harmonics had
+  non-harmonic power of -21, -15 and -11 dB at 330, 1244 and 3520 Hz; octave mipmaps brought it to -72, -68 and
+  -80 dB. Switching tables at an octave border without a crossfade jumps the spectral centroid by 2.6 kHz at
+  1280 Hz (59 Hz with it). Band-limited saws overshoot to about 1.17 (Gibbs): leave headroom.
 - PolyBLEP's gain is all below the top octave: aliases under 5 kHz drop 38-46 dB, but near Nyquist only about
   8 dB, because the triangle passes sinc^2(1/2) = -7.8 dB there, and real harmonics droop the same way (-6.8 dB at
   22.4 kHz). Use a higher-order BLEP or oversample when the top octave matters. ADAA adds 0.5 (first order) or 1
@@ -322,6 +335,12 @@ without it the render step is reported as SKIPPED. All checks passed:
   rotation table, alternation, polymeter, every/iter, `?` = degradeBy 0.5, time-pure randomness, scales).
   The same 18 patterns in Strudel 1.3.0: 14 identical (Strudel (5,8,6) = Tidal (5,8,2)); Euclid rotation runs the other way in Strudel and the
   random streams differ (recorded in `compare_tidal_strudel.py`). `tidal-vs-strudel.png` inspected.
+- Wavetables (step 26, added 2026-12-22), 10 checks in under a second: error per table doubling -6.01 / -12.04 /
+  -24.08 dB for 1 / 2 / 4-point sine lookup; 4-point at 128 points -143.2 dB vs -144.7 dB in Puckette's table 2.1;
+  guard points equal modular indexing exactly; table harmonics 2/(pi m) to 1e-16; mipmap aliasing as in the gotcha;
+  pitch 440.00000 Hz; crossfade removes the brightness step; table morph = mixed spectra to 6e-17; sweep render.
+  `wavetable.png` (one-table vs mipmap sweep spectrograms, error vs size) viewed. Untested: listening, real-time
+  use in Web Audio (PeriodicWave builds band-limited tables itself), drawn or sampled single-cycle waves.
 - Antialiasing (step 25, added 2026-12-20), 11 checks: BLEP residuals = integrated triangle minus step (6e-17);
   PolyBLEP saw = continuous saw * 2-sample triangle at 260 samples (1e-11) and harmonics = i/(pi m) sinc^2(m f0/fs)
   (2e-16); loudest alias under 5 kHz naive -> PolyBLEP -39.8 -> -78.0 dB at 440 Hz, -19.1 -> -64.8 dB at 4978 Hz,

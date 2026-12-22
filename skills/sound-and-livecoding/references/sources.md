@@ -208,3 +208,8 @@ Read only; no code copied. Our examples use their models with our own parser, sy
 - https://www.mathe-museum.uni-passau.de/fileadmin/dokumente/fakultaeten/fim/lehrstuhl/forster-heinlein/oscilloscope-music/index.html - Mathe-Museum Passau: XY mode with left channel on X and right on Y, Lissajous example (x = cos 220 Hz, y = sin 440 Hz), shapes from frequency, volume and phase.
 - https://www.eeworldonline.com/making-pictures-from-sound-on-an-oscilloscope-faq/ - EE World FAQ (reached from testandmeasurementtips.com): left channel horizontal, right vertical, same signal on both gives a line, sine + cosine a circle; tools OsciStudio, Blender, Audacity and Raber's simulator.
 - Beam speed, stroke order, edge routing, AC coupling and the phosphor model are our own measurements in `examples/oscilloscope_music.py`; no oscilloscope-music code was read or copied.
+- https://msp.ucsd.edu/techniques/latest/book-html/node31.html - Miller Puckette, "Theory and Techniques of Electronic
+  Music", section "Interpolation": fractional index x0 = floor(x), f = x - x0; the 4-point formula; truncating vs
+  rounding domains; repeating points at the ends (guard points) for 2- and 4-point lookup; error falls 12 dB per
+  doubling for linear and about 24 dB for 4-point; table 2.1 (4-point at 128 points: -144.7 dB). Octave mipmaps and
+  the crossfade are our own; code is our own.

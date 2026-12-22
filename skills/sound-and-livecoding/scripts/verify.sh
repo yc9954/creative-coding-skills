@@ -210,4 +210,7 @@ python3 "$HERE/../../scripts/check_image.py" "$OUT/svf.png"
 echo "== 25. antialiasing: BLEP residual, PolyBLEP = triangle-filtered saw, sinc^2 harmonics, alias levels, square, ADAA antiderivatives, linear-region delay, hard clip and tanh aliasing, WAV round trip"
 python3 "$EX/antialiasing.py" --out "$OUT/antialiasing.png"
 python3 "$HERE/../../scripts/check_image.py" "$OUT/antialiasing.png"
+echo "== 26. wavetables: 1/2/4-point error slopes, Puckette table value, guard points, band-limited tables, mipmap aliasing, pitch, octave crossfade, morph"
+python3 "$EX/wavetable.py" --out "$OUT/wavetable.png"
+python3 "$HERE/../../scripts/check_image.py" "$OUT/wavetable.png"
 if [ $skips = 0 ]; then echo "ALL CHECKS PASSED -> $OUT"; else echo "PASSED WITH $skips SKIPPED STEP(S) -> $OUT"; fi
