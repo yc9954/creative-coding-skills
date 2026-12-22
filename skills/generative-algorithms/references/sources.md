@@ -468,6 +468,19 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Seashell pigment patterns (2026-12-22)
+- https://www.bio.mpg.de/268545/pigmentation-patterns -- Max Planck page on Meinhardt's shell work: the shell as a
+  space-time plot of its growing edge; lines along growth = stationary sites, across = synchronous oscillation
+  (antagonist too slow, refractory phase, fast diffusion synchronises), oblique = travelling waves (small activator
+  diffusion, nearly non-diffusing antagonist); crossing lines and branching need extra reactions (second antagonist,
+  a hormone measuring wave number). No equations or parameters given.
+- https://www-archiv.fdm.uni-hamburg.de/b-online/e28_1/pattern5.htm -- Meinhardt's essay on Botany online: the same
+  three line directions and staggered dots from two inhibitors; points to the book's programs (not available here).
+- https://www.maths.tcd.ie/EMIS/journals/HOA/DDNS/Volume1_1/76.pdf -- Plath, Plath, Schwietering, "Collision
+  patterns on mollusc shells", Discrete Dynamics in Nature and Society 1 (1997): colliding chemical waves annihilate;
+  their own cellular-automaton rules (not used here).
+- The activator-substrate equations are Gierer and Meinhardt 1972 eq. 11 (listed below) with our own parameters.
+
 ## Gierer-Meinhardt activator-inhibitor (2026-12-22)
 - https://jeti.uni-freiburg.de/studenten_seminar/term_paper_SS_22/gierer_meinhardt.pdf -- Gierer and Meinhardt, "A
   Theory of Biological Pattern Formation", Kybernetik 12 (1972), scanned (read through a summarising fetch; the OCR

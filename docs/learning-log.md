@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-22: seashell pigment patterns
+- Added: `skills/generative-algorithms/examples/seashell_patterns.py` (1D activator-substrate system drawn as edge x time: synchronous lines across, a pacemaker tent of oblique lines, colliding wave trains, stationary lines along); algorithm-map row, gotcha and verification notes; verify job.
+- Sources: Max Planck page and Botany online essay on Meinhardt's shell models, Plath et al. 1997 (collision patterns), Gierer and Meinhardt 1972 eq. 11.
+- Checked: 10 checks. Hopf point sigma 0.985 and its period 6.35 (measured 6.39 just below), relaxation period converged in dt, a pacemaker's entrained zone grows at 8.6 cells per 100 time units (R^2 0.999), 36 stationary peaks vs 34.3 predicted. Found: random starting phases stay unsynchronised even with strong diffusion, so lines across need the edge to start in step.
+- Coverage: new row "Seashell pigment patterns".
+
 ## 2026-12-22: Gierer-Meinhardt activator-inhibitor patterns
 - Added: `skills/generative-algorithms/examples/gierer_meinhardt.py` (activator-inhibitor with optional saturation, IMEX Fourier stepping, uniform state and Jacobian, Turing threshold and fastest mode, spots, stripes and a saturation sweep); algorithm-map row, gotcha and verification notes; verify job.
 - Sources: Gierer and Meinhardt 1972 (Kybernetik scan), Meinhardt 2012 (Interface Focus).
