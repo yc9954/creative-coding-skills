@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: sqrt(3) subdivision
+- Added: `skills/generative-algorithms/examples/sqrt3_subdivision.py` (Kobbelt's scheme on closed meshes and a flat patch, compared with Loop, with a frozen-boundary experiment); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Kobbelt, "sqrt(3)-Subdivision" (SIGGRAPH 2000); Labsik and Greiner's interpolatory variant, read for contrast.
+- Checked: 10 checks. Faces x3 per step and x9 per two steps with the Euler characteristic kept; on a flat lattice new edges are exactly 1/sqrt3 long at 30 degrees and two steps land every inner vertex on the 1/3 lattice; vertex moves fall exactly 1/3 per step on a regular torus. Found: per-step measures alternate because the mesh turns 30 degrees each step (compare two steps); shrink is the same as Loop; a merely frozen boundary breeds slivers down to 0.4 degrees after 5 steps.
+- Coverage: new row "sqrt(3) subdivision".
+
 ## 2026-12-23: Voronoi fracture
 - Added: `skills/physics-simulation/examples/voronoi_fracture.py` (2D slab shattered into Voronoi shards around an impact, seeds denser near the hit and more numerous for a harder hit, mass properties, rigid flight, the concave-shape gotcha); SKILL.md map row, gotcha and verification notes; verify loop.
 - Sources: Houdini "Voronoi fracture" docs; the RWTH Aachen SCA 2014 adaptive brittle fracture paper; Wikipedia "Sutherland-Hodgman algorithm".

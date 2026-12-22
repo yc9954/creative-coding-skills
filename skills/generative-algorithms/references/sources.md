@@ -468,6 +468,18 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## sqrt(3) subdivision (2026-12-23)
+- L. Kobbelt, "sqrt(3)-Subdivision", SIGGRAPH 2000, copy at
+  https://git.wmi.amu.edu.pl/fraktal/modelowanie_geometryczne_23_24/raw/commit/31e7c6e66c4c022441497c7742938f88ed63ec6c/pdf/Kobbelt.pdf
+  (read through a summarising fetch; some equations came out garbled): centre point (a+b+c)/3, relaxation with
+  alpha_n = (4 - 2 cos(2 pi/n))/9, flip of every old edge, two steps = tri-adic 1-to-9 split, x3 growth, new vertices
+  valence 6, C2 in regular regions and C1 at extraordinary vertices, boundary edges not flipped and trisected every
+  other step with a cubic spline mask, generation-indexed adaptive refinement. The eigenvalue formula was garbled and
+  is not used. Code is our own.
+- U. Labsik and G. Greiner, interpolatory sqrt(3) subdivision (Eurographics 2000), Berkeley CS284 copy at
+  https://people.eecs.berkeley.edu/%7Esequin/CS284/PAPERS/root3subdiv.pdf (summarising fetch): the interpolating
+  variant's 12-point face stencil (32/81, -1/81, -2/81) and boundary rules. Read for contrast only; not implemented.
+
 ## Chimera states (2026-12-23)
 - D. Abrams and S. Strogatz, "Chimera states for coupled oscillators", PRL 93 (2004), read as
   https://ar5iv.labs.arxiv.org/html/nlin/0407045 through a summarising fetch: the ring model with phase lag alpha,
