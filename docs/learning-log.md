@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: shape grammars
+- Added: `skills/generative-algorithms/examples/shape_grammar.py` (a small CGA-style split grammar interpreter: Subdiv, Repeat, priority levels, occlusion query, snap lines, per-floor style; a street of four facades and a box whose faces run the same rule); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Mueller, Wonka, Haegler, Ulmer and Van Gool, "Procedural Modeling of Buildings" (2006); "Instant Architecture" (2003, TU Wien copy).
+- Checked: 10 checks. Every child stays inside its parent and the leaves cover the facade exactly; derivation levels never go back; no window lands behind the annex; snapped ledges line up exactly where unsnapped ones miss by 0.25 m. Found: absolute sizes that overrun the scope leave relative parts at 0 and push the row past its parent; choosing style per window mixes every floor, choosing per floor mixes none.
+- Coverage: new row "Shape grammars".
+
 ## 2026-12-23: sqrt(3) subdivision
 - Added: `skills/generative-algorithms/examples/sqrt3_subdivision.py` (Kobbelt's scheme on closed meshes and a flat patch, compared with Loop, with a frozen-boundary experiment); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Kobbelt, "sqrt(3)-Subdivision" (SIGGRAPH 2000); Labsik and Greiner's interpolatory variant, read for contrast.

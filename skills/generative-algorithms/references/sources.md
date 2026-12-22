@@ -468,6 +468,17 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Shape grammars (2026-12-23)
+- Mueller, Wonka, Haegler, Ulmer and Van Gool, "Procedural Modeling of Buildings", SIGGRAPH 2006,
+  course copy https://course.ccs.neu.edu/cs5150f13/readings/muller_buildings.pdf (summarising fetch): shape =
+  symbol + scope (P, X, Y, Z, S), rule format with condition and probability, Subdiv with absolute and relative (r)
+  sizes, Repeat with the count rounded up, Comp component splits, scope commands and push/pop, priority-driven
+  breadth-first derivation keeping inactive shapes, occlusion queries (noparent, labels), snap lines, roofs.
+- "Instant Architecture" (TU Wien copy; SIGGRAPH 2003, authors not checked here),
+  https://www.cg.tuwien.ac.at/research/vr/instantarchitecture/instant_architecture.pdf (summarising fetch): split
+  and conversion rules, successors contained in the predecessor's volume, the control grammar spreading attribute
+  choices so a floor's windows match, two-stage rule selection. Code is our own; no CityEngine/CGA code used.
+
 ## sqrt(3) subdivision (2026-12-23)
 - L. Kobbelt, "sqrt(3)-Subdivision", SIGGRAPH 2000, copy at
   https://git.wmi.amu.edu.pl/fraktal/modelowanie_geometryczne_23_24/raw/commit/31e7c6e66c4c022441497c7742938f88ed63ec6c/pdf/Kobbelt.pdf

@@ -67,6 +67,7 @@ JOBS=(
   "eden_growth|eden_growth.py|"
   "chimera|chimera.py|"
   "sqrt3_subdivision|sqrt3_subdivision.py|"
+  "shape_grammar|shape_grammar.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
