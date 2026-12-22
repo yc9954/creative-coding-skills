@@ -1,6 +1,6 @@
 ---
 name: physics-simulation
-description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, a chaotic double pendulum (two uniform rods, RK4, Lyapunov exponent, time-to-flip map), a magnetic pendulum over three magnets (fractal basins of attraction, Wada test, uncertainty exponent), Position Based Fluids, fixed-timestep loops, matter-js rigid bodies headless in Node, 3D rigid bodies in Oimo.js, Ammo.js, Rapier and cannon-es, 2D in Box2D (WASM) and Planck.js, and Phaser 4 Arcade Physics drawn by Phaser's own Canvas renderer on jsdom; plus a guide to choosing an engine. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Phaser, Arcade Physics, 페이저, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice, excitable media, spiral waves, Barkley model, 나선파.
+description: Physics for art and interaction, deterministic and numerically checked. Verlet ropes and cloth with position-based constraints, mass-spring jelly and pressure soft bodies, exact critically damped springs for UI motion, particle systems with forces, n-body orbits with leapfrog, elastic collisions with a grid broadphase, Stable Fluids (Jos Stam) grid fluid, a chaotic double pendulum (two uniform rods, RK4, Lyapunov exponent, time-to-flip map), a magnetic pendulum over three magnets (fractal basins of attraction, Wada test, uncertainty exponent), Position Based Fluids, fixed-timestep loops, matter-js rigid bodies headless in Node, 3D rigid bodies in Oimo.js, Ammo.js, Rapier and cannon-es, 2D in Box2D (WASM) and Planck.js, and Phaser 4 Arcade Physics drawn by Phaser's own Canvas renderer on jsdom; plus a guide to choosing an engine. Use for physics simulation, 물리 시뮬레이션, cloth simulation, 천 시뮬레이션, rope, soft body, 젤리, spring animation, 스프링 애니메이션, particles, 파티클, fluid, 유체, smoke, ink, liquid, gravity, orbit, 궤도, n-body, collisions, 충돌, rigid body, 강체, ragdoll, dominoes, matter.js, Phaser, Arcade Physics, 페이저, Rapier, cannon-es, Box2D, Ammo.js, Oimo.js, fixed timestep, energy drift, integrator choice, excitable media, spiral waves, Barkley model, 나선파, phase separation, spinodal decomposition, Cahn-Hilliard, 상분리, coarsening labyrinths and droplets.
 ---
 
 # Physics simulation for creative coding
@@ -40,6 +40,7 @@ Open the PNG and look at it before telling the user it is done.
 | Orbits / galaxies | `examples/nbody.py` | leapfrog KDK + softening |
 | Chaos, pendulum art, time-to-flip maps | `examples/double_pendulum.py` | Lagrangian equations of two uniform rods, RK4 at 1-2 ms, twin runs for sensitivity |
 | Spiral waves, target waves, excitable media (heart tissue, BZ reaction look) | `examples/barkley.py` | Barkley: u_t = (1/eps) u(1-u)(u - (v+b)/a) + lap u, v_t = u - v; a 0.3, b 0.01, 1/eps 200, L 40, N 241, dt = h^2/5; semi-implicit reaction, delta trick skips quiet points; start a spiral from a broken wave (excited quarter next to a refractory half) |
+| Phase separation: labyrinths that coarsen, droplets, oil-and-water or alloy looks | `examples/cahn_hilliard.py` | Cahn-Hilliard c_t = lap(-2c + c^3 - kappa lap c), kappa 2, grid 1, periodic; semi-implicit Fourier step (1 + dt A k^2 + dt kappa k^4) c_new = (1 + dt A k^2) c - dt k^2 [f'(c)]; stabiliser A = 2 (max f''/2) lets dt = 1..5; mean 0 gives labyrinths, mean 0.6 droplets, beyond 0.816 nothing happens |
 | Fractal basin maps, 'which magnet' pictures | `examples/magnetic_pendulum.py` | x'' = -w^2 x - a x' - sum (x - x_i)/D_i^3; a 0.2, w 0.5, d 0.3, magnets on the unit circle; RK4 dt 0.03 per start, drop a start once it rests within 0.05 of a magnet's rest point |
 | Balls / billiards / gas | `examples/collisions.py` | uniform grid broadphase, impulses, de-overlap |
 | Smoke / ink / marbling | `examples/stable_fluids.py` | Stam's step order, semi-Lagrangian advection, FFT projection |
@@ -144,6 +145,13 @@ draw(lerp(prev, cur, acc / DT))
   about 3% under the Nagumo formula sqrt(2/eps)(1/2 - b/a) (9.06 vs 9.33), and spiral wavelength is only 0.87 x
   period x plane speed. At h = 0.5 the diagonal front ran ahead (axis/diagonal 0.90); at h = 0.125 it was 0.99.
 
+- Cahn-Hilliard: the semi-implicit Fourier step alone (A = 0) is fine at dt = 1 with kappa = 2 (its worst linear
+  amplification is exactly 1) but blows up at dt = 5; with A = max f''/2 = 2 it stays bounded and the energy never
+  rises. A big stabilised step still slows the physics: at t = 1000 a dt = 4 run lags dt = 1 by 7% in domain size.
+  A plain log-log fit of L(t) over t = 300..3000 gives 0.27 (three seeds 0.26-0.29), not 1/3, while L^3 is linear in
+  t to R^2 0.9994: fit L^3 - L0^3 = K t (as Zhu et al. do), not L ~ t^n. The mean is conserved, so a mixture outside
+  the spinodal (|c| > sqrt(2/3)) just stays mixed: noise alone never nucleates droplets here.
+
 ## Where to look next
 - references/integrators-and-constraints.md: integrators, PBD, springs, fixed step, determinism.
 - references/fluids.md: Stable Fluids details and limits, PBF equations, SPH-lite, rendering.
@@ -152,6 +160,12 @@ draw(lerp(prev, cur, acc / DT))
 
 ## Verification status
 `bash scripts/verify.sh` (run here, all passed; numbers from that run):
+- Cahn-Hilliard (2026-12-22): 10 checks in about 80 s: linear growth rate k^2(2 - kappa k^2) within 0.7% for 5 modes
+  (signs right on both sides of sqrt(2/kappa)), early structure-factor peak at k = 0.688 vs 1/sqrt(kappa) = 0.707,
+  1D interface = sqrt(2) tanh(x/sqrt(kappa)) to 3.9e-6, mean drift 4e-17, energy never rises over 216 samples,
+  domains at +-sqrt(2) (median 1.403), coarsening exponent 0.27 with L^3 linear in t, dt = 5 needs the stabiliser,
+  mean 0.6 separates while 0.9 decays to variance 1e-8; picture viewed. Untested: variable (interface) mobility and
+  its t^(1/4) law, 3D, thermal noise (Cahn-Hook-Cook), GPU.
 - Barkley spiral waves (2026-12-21): 10 checks in about 20 s: threshold behaviour, front speed converging 8.99 /
   9.04 / 9.06 at h = 0.04 / 0.02 / 0.01, explicit vs semi-implicit stability and the h^2/4 diffusion limit, one
   phase singularity at t = 30, rotation period 2.344 (spread 0.44% over 8 turns), wavelength 18.5, delta trick skips

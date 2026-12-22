@@ -64,6 +64,15 @@
 - https://unpkg.com/planck@1.5.1/docs/pages/world/simulation.md — Planck `world.step(timeStep, velocityIterations, positionIterations)`, fixed 1/60 s, 8 and 3 suggested.
 - https://app.unpkg.com/planck@1.4.2/files/docs/pages/fixture.md — friction mixed by geometric mean, restitution by max, inelastic below `Settings.velocityThreshold`.
 - Local: npm box2d-wasm@7.0.0 (Zlib, links MIT Box2D; README: Box2D v2.4.1, Box2D.d.ts read for `restitutionThreshold`) and planck@1.5.1 (MIT; dist/planck.js read for mixFriction, mixRestitution, `velocityThreshold` 1, `maxTranslation` 2) run in Node 22.
+- Zhu, Chen, Shen and Tikare 1999, "Coarsening kinetics from a variable-mobility Cahn-Hilliard equation: application
+  of a semi-implicit Fourier spectral method", Phys. Rev. E 60, 3564 (PDF at
+  https://personal.ems.psu.edu/~chen/publications/JZZhu1999PRE_variablemobility.pdf): scaled equation
+  c_t = lap(-2c + c^3 - kappa lap c), first-order semi-implicit update (1 + dt kappa k^4) c_new = c - dt k^2 [f'(c)],
+  dt = 1 on 1024^2 with noise in [-0.1, 0.1], R^3 - R0^3 = K t with exponent 0.333 (bulk) and 0.247 (interface
+  mobility). Read through a summarising fetch; the variable-mobility scheme came out garbled, so it is not used.
+- Li, Qiao and Tang, "Characterizing the stabilization size for semi-implicit Fourier-spectral method to phase field
+  equations" (https://arxiv.org/pdf/1410.7541): the stabiliser A lap(u_new - u) and energy decay for large enough A
+  independent of the time step; earlier analyses tied A to a Lipschitz bound on the nonlinearity. Code is our own.
 - Barkley 1991, "A model for fast computer simulation of waves in excitable media", Physica D 49, 61-70 (course PDF at
   https://moodle.uni-saarland.de/pluginfile.php/784115/mod_page/content/37/BAR91.pdf): equations with v not diffusing,
   u_th = (v + b)/a; plates Ia/Ic parameters (a 0.3, b 0.01, 1/eps 200, L 40, N 81/241); dt = h^2/5; five-point

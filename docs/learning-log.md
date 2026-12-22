@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-22: phase separation (Cahn-Hilliard)
+- Added: `skills/physics-simulation/examples/cahn_hilliard.py` (scaled constant-mobility Cahn-Hilliard, stabilised semi-implicit Fourier step, energy and structure-factor length, labyrinth and droplet renders); physics-simulation SKILL.md row, gotcha and verification notes; verify loop.
+- Sources: Zhu, Chen, Shen and Tikare 1999 (Phys. Rev. E PDF), Li, Qiao and Tang (arXiv:1410.7541).
+- Checked: 10 checks. Linear growth rates within 0.7% of k^2(2 - kappa k^2), interface = sqrt(2) tanh(x/sqrt(kappa)) to 4e-6, mass kept to 4e-17, energy never rises. Found: a plain log-log fit of the domain size gives 0.27 rather than 1/3 while L^3 is linear in t (R^2 0.9994), so fit with an offset; dt = 5 blows up without the stabiliser and a stabilised dt = 4 runs 7% behind dt = 1; a mixture at 0.9 (outside the spinodal) stays mixed.
+- Coverage: new row "Phase separation (Cahn-Hilliard)".
+
 ## 2026-12-21: spiral waves in excitable media (Barkley model)
 - Added: `skills/physics-simulation/examples/barkley.py` (five-point Laplacian with no-flux walls, semi-implicit reaction step, delta trick, broken-wave spiral start, phase-singularity tip finder, three-frame render); physics-simulation SKILL.md row, gotcha and verification notes; verify loop.
 - Sources: Barkley 1991 (Physica D paper PDF).
