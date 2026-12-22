@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: chimera states
+- Added: `skills/generative-algorithms/examples/chimera.py` (Abrams-Strogatz ring with the cosine kernel in O(N), snapshot, R(x) with its closed-form fit, frequency profile, space-time plot); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Abrams and Strogatz, "Chimera states for coupled oscillators" (2004).
+- Checked: 10 checks. 73 of 256 identical oscillators locked and 183 drifting; the lock rule R(x) >= |Delta| matched 99.2% of them; drift rates within 1.7% of sqrt(Delta^2 - R^2). Found: the start written as 6 r exp(-30 x^2) in the text we read locks the whole ring here, while 6 r exp(-0.76 x^2) gives the chimera; all-to-all coupling from the same start locks everyone.
+- Coverage: new row "Chimera states".
+
 ## 2026-12-23: swarmalators
 - Added: `skills/physics-simulation/examples/swarmalators.py` (O'Keeffe-Hong-Strogatz swarmalators, both the paper's unit-vector model and the solvable linear-attraction variant, five states, order parameter sweep); SKILL.md pattern, gotcha and verification notes; verify loop.
 - Sources: O'Keeffe, Hong and Strogatz, "Oscillators that sync and swarm" (2017).

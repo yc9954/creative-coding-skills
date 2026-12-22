@@ -468,6 +468,14 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Chimera states (2026-12-23)
+- D. Abrams and S. Strogatz, "Chimera states for coupled oscillators", PRL 93 (2004), read as
+  https://ar5iv.labs.arxiv.org/html/nlin/0407045 through a summarising fetch: the ring model with phase lag alpha,
+  G(x) = (1 + A cos x)/(2 pi), beta = pi/2 - alpha, Fig. 1 settings A 0.995, beta 0.18, N 256, RK4 dt 0.025, the
+  order parameter R e^{i Theta}, the rotating-frame equation, locked where R >= Delta, R(x) = |c + a cos x|,
+  Kuramoto-Battogtokh's exp(-kappa|x|) kernel. The fetched start was 6 r exp(-30 x^2); we use 0.76 in the exponent
+  (see the gotcha). The drift-rate formula and all code are our own.
+
 ## Eden growth (2026-12-23)
 - K. Takeuchi, "Statistics of circular interface fluctuations in an off-lattice Eden model" (2012),
   https://arxiv.org/pdf/1203.2483 (read through a summarising fetch): the off-lattice rule (random active particle,
