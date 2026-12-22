@@ -468,6 +468,15 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Catmull-Clark subdivision (2026-12-22)
+- https://cs.princeton.edu/courses/archive/fall01/cs426/assignments/assn3/papers/Catmull-Clark.pdf -- K. Joy,
+  "On-Line Geometric Modeling Notes: Catmull-Clark surfaces" (UC Davis, 1997), citing Catmull and Clark, Computer-Aided
+  Design 10 (1978): face, edge and vertex points from Q, R and S, connectivity (every new face a quad), locally
+  bicubic uniform B-spline except at finitely many points. The vertex formula is garbled in the extracted text.
+- https://en.wikipedia.org/wiki/Catmull-Clark_subdivision -- the vertex point as the barycentre of P, R and F with
+  weights n - 3, 2 and 1, i.e. (F + 2R + (n - 3)P)/n; tangent-plane continuity at extraordinary vertices; their
+  number stays constant after one step; Stam's exact evaluation (1998). CC BY-SA text, formulas only; code our own.
+
 ## Seashell pigment patterns (2026-12-22)
 - https://www.bio.mpg.de/268545/pigmentation-patterns -- Max Planck page on Meinhardt's shell work: the shell as a
   space-time plot of its growing edge; lines along growth = stationary sites, across = synchronous oscillation

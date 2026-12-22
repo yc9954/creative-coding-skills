@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-22: Catmull-Clark subdivision surfaces
+- Added: `skills/generative-algorithms/examples/catmull_clark.py` (one subdivision step on any closed polygon mesh, cube, prism, torus grid and a ring of 8 cubes, matplotlib render of levels); algorithm-map row, gotcha and verification notes; verify job.
+- Sources: K. Joy's Catmull-Clark notes (citing the 1978 paper), Wikipedia for the vertex weights.
+- Checked: 10 checks. On an all-valence-4 torus grid one step equals tensor-product cubic B-spline refinement to 4e-16, a regular vertex converges to the (1,4,1)/6 limit point at exactly 1/4 per step, the extraordinary count stays at 8 after step 1 on a prism, and all 48 cube symmetries survive. Found: the cube shrinks to about half its corner radius (0.85-0.87 vs 1.73) after 3 steps.
+- Coverage: new row "Catmull-Clark subdivision surfaces".
+
 ## 2026-12-22: Voronoi treemaps
 - Added: `skills/data-art/examples/voronoi_treemap.py` (power diagram by half-plane clipping, centroid and radius iterations, two-level treemap of a made-up weekly time budget in a circle); examples table row, gotcha and verification notes (the verify script picks it up automatically).
 - Sources: Nocaj and Brandes 2012 (EuroVis paper PDF).

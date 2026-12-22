@@ -57,6 +57,7 @@ JOBS=(
   "multiscale_turing|multiscale_turing.py|"
   "gierer_meinhardt|gierer_meinhardt.py|"
   "seashell_patterns|seashell_patterns.py|"
+  "catmull_clark|catmull_clark.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
