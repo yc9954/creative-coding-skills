@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-22: Poisson image editing
+- Added: `skills/computer-vision-input/examples/poisson_editing.py` (matrix-free conjugate gradients for the discrete Poisson system, seamless cloning, mixed gradients, seamless tiling, procedural test images); SKILL.md pattern, gotcha and verification notes; verify step 9g.
+- Sources: Perez, Gangnet and Blake 2003 (SIGGRAPH paper PDF).
+- Checked: 10 checks. CG agrees with a dense solve to 3e-16; the outline jump falls from 0.283 to 0.031; adding any harmonic function to the source changes nothing (2e-15); mixed gradients keep 99% of the wall's mortar contrast under ink vs 1% for plain cloning. Found: cloning shifts the source's colours toward the surroundings (a yellow emblem came out pink), so masks should hug the object.
+- Coverage: new row "Poisson image editing".
+
 ## 2026-12-22: seashell pigment patterns
 - Added: `skills/generative-algorithms/examples/seashell_patterns.py` (1D activator-substrate system drawn as edge x time: synchronous lines across, a pacemaker tent of oblique lines, colliding wave trains, stationary lines along); algorithm-map row, gotcha and verification notes; verify job.
 - Sources: Max Planck page and Botany online essay on Meinhardt's shell models, Plath et al. 1997 (collision patterns), Gierer and Meinhardt 1972 eq. 11.

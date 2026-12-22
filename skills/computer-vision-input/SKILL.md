@@ -1,6 +1,6 @@
 ---
 name: computer-vision-input
-description: Turns cameras into input for interactive art and installations - webcam capture (getUserMedia), hand / pose / face tracking with MediaPipe Tasks Vision and ml5.js (p5.js 2.x), frame differencing and motion energy, OpenCV background subtraction (MOG2) and blob tracking with One Euro smoothing, Farneback optical flow, camera-to-projector homography, depth cameras (Kinect, Azure Kinect / Orbbec Femto, RealSense, OAK-D), Leap Motion / Ultraleap hand data (LeapC hands, digits and bones, pinch and grab, InteractionBox mapping) and sending the data over OSC / WebSocket to TouchDesigner, p5.js, Max or SuperCollider, plus privacy guidance for public spaces. Use when the user says "webcam", "camera input", "hand tracking", "pose tracking", "body tracking", "MediaPipe", "ml5", "Kinect", "Leap Motion", "Ultraleap", "립모션", "depth camera", "motion detection", "blob tracking", "optical flow", "interactive installation", "slit-scan", "time displacement", "seam carving", "content-aware resize", "liquid rescale", "심 카빙", "line drawing", "coherent line drawing", "FDoG", "edge tangent flow", "선화", "rolling shutter effect", "photo finish", "슬릿 스캔", "타임 디스플레이스먼트", "people counting", "touch floor", "인터랙티브", "웹캠", "손 인식", "모션 인식", "키넥트", "인터랙티브 설치".
+description: Turns cameras into input for interactive art and installations - webcam capture (getUserMedia), hand / pose / face tracking with MediaPipe Tasks Vision and ml5.js (p5.js 2.x), frame differencing and motion energy, OpenCV background subtraction (MOG2) and blob tracking with One Euro smoothing, Farneback optical flow, camera-to-projector homography, depth cameras (Kinect, Azure Kinect / Orbbec Femto, RealSense, OAK-D), Leap Motion / Ultraleap hand data (LeapC hands, digits and bones, pinch and grab, InteractionBox mapping) and sending the data over OSC / WebSocket to TouchDesigner, p5.js, Max or SuperCollider, plus privacy guidance for public spaces. Use when the user says "webcam", "camera input", "hand tracking", "pose tracking", "body tracking", "MediaPipe", "ml5", "Kinect", "Leap Motion", "Ultraleap", "립모션", "depth camera", "motion detection", "blob tracking", "optical flow", "interactive installation", "slit-scan", "time displacement", "seam carving", "content-aware resize", "liquid rescale", "심 카빙", "line drawing", "coherent line drawing", "FDoG", "edge tangent flow", "선화", "Poisson image editing", "seamless cloning", "gradient-domain blending", "mixed gradients", "seamless tile", "자연스러운 합성", "rolling shutter effect", "photo finish", "슬릿 스캔", "타임 디스플레이스먼트", "people counting", "touch floor", "인터랙티브", "웹캠", "손 인식", "모션 인식", "키넥트", "인터랙티브 설치".
 ---
 
 # Computer vision as input
@@ -65,6 +65,11 @@ Coherent line drawing (`examples/fdog.py`, Kang, Lee and Chui 2007): an edge tan
 90 deg, smoothed 3 times over radius 5 with magnitude, direction and sign weights) steers a flow-based DoG: a 1D DoG
 across the flow (sigma_c 1, rho 0.99), summed along the streamline with a Gaussian (sigma_m 3), black where H < 0 and
 1 + tanh(H) < tau (0.5). Iterating lays the last lines over the input and runs FDoG again on the same flow.
+Poisson image editing (`examples/poisson_editing.py`, Perez, Gangnet and Blake 2003): inside a mask, keep the
+source's gradients and match the destination on the outline: for each pixel `4 f_p - sum(f_q inside) = sum(f*_q on
+the outline) + sum(v_pq)`, with `v_pq = g_p - g_q` (seamless cloning) or the larger of the source and destination
+differences (mixed gradients, for ink or holes). One scalar solve per channel; plain conjugate gradients on the masked
+Laplacian converge in a few hundred iterations. Seamless tiles: put the averages of opposite borders on the outline.
 Camera -> projector: `cv2.findHomography(cam_pts, proj_pts, 0)` then `perspectiveTransform`
 (`examples/homography.py`; JS `applyHomography` in `motion.js`).
 
@@ -106,6 +111,10 @@ Camera -> projector: `cv2.findHomography(cam_pts, proj_pts, 0)` then `perspectiv
 - Seam carving: forward energy keeps lines unbroken (4 pieces vs 5 with backward energy) but sees nothing to protect
   inside a flat-coloured object (a flat disc squashed to 0.79); add a protect mask. Replicate the edge pixels: with the
   exact zero cost on edge columns carving becomes cropping. Enlarge with k distinct seams, not one seam k times.
+- Poisson cloning changes the source's colours, not just its edges: the clone only keeps gradients, so a yellow
+  emblem on a green card cloned onto sky and bricks came out pink (mean RGB 0.53 0.53 0.30 -> 0.88 0.49 0.63). Keep the
+  mask tight around the object, or use mixed gradients. Plain cloning also wipes destination texture inside the mask
+  (mortar edges kept 1% vs 99% with mixed gradients). The mask must not touch the image border here (np.roll wraps).
 - Azure Kinect DK is discontinued; Orbbec Femto Bolt is the usual replacement but its K4A wrapper is not drop-in.
 - Privacy: process on-device, store no frames, put up a sign; face *recognition* or recording needs consent
   and legal review (`references/networking-and-privacy.md`).
@@ -148,6 +157,12 @@ browser). All checks passed:
   object removal in 33 seams for a 34 px disc; heights by transposing; zero edge cost turns carving into cropping
   (100% edge seams). `seam_carving.png` (the path-traced room carved 35% both ways, scaled, enlarged) inspected.
   Untested: ImageMagick liquid-rescale, the transport map for both dimensions, video.
+- 2026-12-22: `examples/poisson_editing.py` 10/10 in about 6 s: CG to relative residual 1e-10 (322-348 iterations,
+  9841 pixels) and equal to a dense solve to 3e-16, outline jump 0.283 (paste) -> 0.031 (clone; inside pairs 0.016),
+  f - g discrete-harmonic to 9e-11, added brightness, ramp and saddle removed to 2e-15, self-clone is the identity,
+  mixed gradients keep 99% of mortar contrast vs 1%, seamless tiling wrap jump 0.18 -> 0, CG iterations 94 / 192 / 349
+  for radius 15 / 30 / 60, channel independence; render viewed. Untested: local illumination change (log domain),
+  texture flattening, multigrid, GPU, real photos.
 - 2026-12-21: `examples/fdog.py --selftest` 10/10 in about 7 s: ETF median edge-angle error 20.2, 10.0, 6.1, 5.3 deg
   over passes 0-3; random sign flips give the same flow; DoG profile sums to 1 - rho; specks > 6 px off the edge at
   noise 0.03: FDoG 23 vs isotropic DoG 2383 (0.08: 3385 vs 13741); iterating takes edge coverage 99.6% -> 99.9%;

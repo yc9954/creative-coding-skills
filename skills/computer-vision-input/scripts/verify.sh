@@ -87,13 +87,15 @@ python3 "$EX/seam_carving.py" --out "$OUT/seam_carving.png" --input "$HERE/../..
 echo "== 9f. coherent line drawing (ETF + FDoG vs isotropic DoG on noisy and weak edges)"
 python3 "$EX/fdog.py" --selftest
 python3 "$EX/fdog.py" --out "$OUT/fdog.png" --input "$HERE/../../gallery/threejs/progressive-accumulation.png"
+echo "== 9g. Poisson image editing (eq. 7 by CG vs dense, seams, harmonic invariance, mixed gradients, seamless tiling)"
+python3 "$EX/poisson_editing.py" --out "$OUT/poisson_editing.png"
 
 echo "== 9d. Leap Motion / Ultraleap style hand data (LEAP_HAND/DIGIT/BONE layout, pinch and grab, ids, InteractionBox)"
 python3 "$EX/leap_style/leapmodel.py" --selftest --out "$OUT/leap_hand_model.png" | tee "$WORK/leap.log"
 grep -q '^15/15 checks passed' "$WORK/leap.log"
 
 echo "== 10. blank-image check (grayscale stddev >= 3)"
-python3 - "$OUT"/annotated.png "$OUT"/flow.png "$OUT"/homography.png "$OUT"/slit_scan.png "$OUT"/seam_carving.png "$OUT"/fdog.png "$OUT"/leap_hand_model.png <<'EOF'
+python3 - "$OUT"/annotated.png "$OUT"/flow.png "$OUT"/homography.png "$OUT"/slit_scan.png "$OUT"/seam_carving.png "$OUT"/fdog.png "$OUT"/poisson_editing.png "$OUT"/leap_hand_model.png <<'EOF'
 import sys
 from PIL import Image, ImageStat
 bad = 0

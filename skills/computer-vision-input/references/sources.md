@@ -64,3 +64,8 @@
   2-3 passes, r = 5, eta = 1; FDoG f(t) = G(sigma_c) - rho G(1.6 sigma_c) across the flow, Gaussian sigma_m along it,
   threshold H < 0 and 1 + tanh(H) < tau; defaults sigma_c 1, sigma_m 3, rho 0.99, tau 0.5; iterated FDoG. Formulas
   used, no code copied.
+- https://www.cs.princeton.edu/courses/archive/fall14/cos526/papers/perez03.pdf -- Perez, Gangnet and Blake, "Poisson
+  Image Editing" (SIGGRAPH 2003): guided interpolation min |grad f - v|^2 with f = f* on the outline, the discrete
+  system (eq. 7), seamless cloning v = grad g, mixed gradients (eq. 13), texture flattening, local illumination and
+  colour changes, seamless tiling from averaged opposite borders, Gauss-Seidel/SOR or multigrid, each colour channel
+  solved on its own. Equations used; the solver here is our own CG.
