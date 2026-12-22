@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-22: Gierer-Meinhardt activator-inhibitor patterns
+- Added: `skills/generative-algorithms/examples/gierer_meinhardt.py` (activator-inhibitor with optional saturation, IMEX Fourier stepping, uniform state and Jacobian, Turing threshold and fastest mode, spots, stripes and a saturation sweep); algorithm-map row, gotcha and verification notes; verify job.
+- Sources: Gierer and Meinhardt 1972 (Kybernetik scan), Meinhardt 2012 (Interface Focus).
+- Checked: 10 checks. Measured growth rates equal the top eigenvalue of J - k^2 D to 0.001; noise dies below and grows above both the computed Dh threshold (11.86) and saturation threshold (kappa 0.0695); spots at kappa 0, stripes at 0.05. Found: the stripe window is narrow (patterns vanish past kappa 0.07), and spots peak near 8 while stripes peak near 3, so a shared linear colour scale hides the stripes.
+- Coverage: new row "Gierer-Meinhardt activator-inhibitor".
+
 ## 2026-12-22: pattern formation (Swift-Hohenberg)
 - Added: `skills/physics-simulation/examples/swift_hohenberg.py` (pseudospectral Swift-Hohenberg with an exact linear part and ETD1, Lyapunov functional, hexagon-fitting periodic box, labyrinth, spots, bistable pair and a stripes-to-hexagons sweep); physics-simulation SKILL.md row, gotcha and verification notes; verify loop.
 - Sources: Gomila, Colet, San Miguel, Oppo (arXiv:cond-mat/0306535), M. C. Cross's pattern demo pages.

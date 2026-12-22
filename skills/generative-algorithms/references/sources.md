@@ -468,6 +468,17 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Gierer-Meinhardt activator-inhibitor (2026-12-22)
+- https://jeti.uni-freiburg.de/studenten_seminar/term_paper_SS_22/gierer_meinhardt.pdf -- Gierer and Meinhardt, "A
+  Theory of Biological Pattern Formation", Kybernetik 12 (1972), scanned (read through a summarising fetch; the OCR
+  is rough): activator-inhibitor eq. 15 (a^2/h production, removal, diffusion, basal source), saturation a^2/(1 +
+  kappa a^2) in eq. 16, depletion model eq. 11, inhibitor diffusing much faster, 1D runs on 40 cells, parameter tables.
+- https://pmc.ncbi.nlm.nih.gov/articles/PMC3363033 -- Meinhardt, "Turing's theory of morphogenesis of 1952 and the
+  subsequent discovery of the crucial role of local self-enhancement and long-range inhibition", Interface Focus 2012:
+  local self-enhancement plus long-range inhibition is necessary and sufficient; source density usually equal to the
+  removal rate so values sit near 1; saturation a^2/(1 + kappa a^2) turns activated regions into stripes.
+- The Turing condition and fastest wavenumber are worked out here from the Jacobian; no code from either source.
+
 ## Multi-scale Turing patterns (2026-12-21)
 - https://static1.bridgesmathart.org/2010/cdrom/proceedings/93/paper_93.pdf -- Jonathan McCabe, "Cyclic Symmetric
   Multi-Scale Turing Patterns" (Bridges 2010): one substance, activator = small-area average, inhibitor = larger-area
