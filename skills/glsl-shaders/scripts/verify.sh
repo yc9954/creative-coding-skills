@@ -44,6 +44,7 @@ for f in "$skill"/examples/*.frag; do
          --out "$out/$n.png" --size 800x600; then imgs+=("$out/$n.png"); else echo "RENDER FAIL $n"; fail=1; fi
     continue
   fi
+  if [ "$n" = depth-of-field ]; then continue; fi   # needs colour + depth: check_dof.py renders its gallery picture
   if [ "$n" = xdog ]; then   # Kuwahara then XDoG lines over the colours: a cartoon of the path-traced room
     (printf '#define EPS 0.35\n#define COLOR 1\n'; cat "$f") > "$snip/xdog-ink.frag"
     if node "$here/render.mjs" "$skill/examples/kuwahara.frag" --image "$skill/../../gallery/threejs/progressive-accumulation.png" \
@@ -100,7 +101,10 @@ done
 echo "OK   $gvok/$gvn shaders wrapped for glslViewer and KodeLife and compiled by glslangValidator"
 same=0; tot=0
 for f in "$skill"/examples/*.frag; do
-  n=$(basename "$f" .frag); tot=$((tot+1))
+  n=$(basename "$f" .frag)
+  # the stand-in binds iChannel0 to a feedback buffer, so a filter that reads its own output back as depth changes
+  [ "$n" = depth-of-field ] && { echo "SKIP $n pixel match: reads colour + depth from iChannel0, which the glslViewer stand-in feeds back"; continue; }
+  tot=$((tot+1))
   node "$here/render.mjs" "$f" --out "$snip/$n.st.png" --size 256x256 --time 2 >/dev/null \
     && node "$here/glslviewer-render.mjs" "$snip/$n.gv.frag" --out "$snip/$n.gv.png" --size 256x256 --time 2 >/dev/null \
     && python3 -c 'import sys; from PIL import Image, ImageChops as C; a,b=(Image.open(x).convert("RGB") for x in sys.argv[1:]); sys.exit(C.difference(a,b).getbbox() is not None)' "$snip/$n.st.png" "$snip/$n.gv.png" \
@@ -141,6 +145,8 @@ echo "== Kuwahara filters (examples/kuwahara.frag via render.mjs --image vs a Nu
 python3 "$here/check_kuwahara.py" || fail=1
 echo "== XDoG line drawing (examples/xdog.frag vs NumPy; flat fields, ramp crossing, edge lines vs sigma, noise)"
 python3 "$here/check_xdog.py" || fail=1
+echo "== depth of field (examples/depth-of-field.frag vs NumPy and the thin lens; bokeh disc and hexagon, spill rules)"
+if python3 "$here/check_dof.py" "$out"; then imgs+=("$out/depth-of-field.png"); else fail=1; fi
 echo "== blank check (grayscale stddev >= 3)"
 python3 - "${imgs[@]}" <<'PY' || fail=1
 import sys

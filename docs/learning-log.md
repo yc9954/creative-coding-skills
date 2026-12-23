@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: depth of field and bokeh
+- Added: `skills/glsl-shaders/examples/depth-of-field.frag` (one-pass scatter-as-gather lens blur from a colour + depth picture, round or polygonal bokeh, CoC view) and `scripts/check_dof.py`; SKILL.md, gotcha and verification notes; verify step and gallery picture.
+- Sources: GPU Gems chapter 23, the depth-of-field survey.
+- Checked: 10 checks. The shader matches a NumPy reference within 1/255, a point light becomes a flat disc of the thin-lens radius (8.0 vs 8.17 px) and a hexagon of the right area. Found: 8-bit lights all but vanish when spread (use HDR or bigger highlights), and normalising by summed weights makes a near blur over a sharp wall too thin (0.32 where a lens gives about 0.5).
+- Coverage: new row "Depth of field and bokeh".
+
 ## 2026-12-23: origami flat folding
 - Added: `skills/generative-algorithms/examples/origami_flat_fold.py` (single-vertex flat folds with a brute-force stacking search, Kawasaki and Maekawa, Hull's counts, a Miura-ori crease pattern with its fold map and folded shape); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Tom Hull's survey on the combinatorics of flat folds.

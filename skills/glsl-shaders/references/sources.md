@@ -112,3 +112,10 @@ No Lygia code was copied; `examples/modular/lib/` is written for this repo.
   eXtended difference-of-Gaussians compendium" (2012): DoG with tau, the p form (1 + p) G_sigma - p G_k sigma, k = 1.6,
   the soft threshold with eps and phi, parameter ranges in Lab units, the flow-based DoG (structure tensor sigma_c,
   1D DoG across edges, line integral convolution sigma_m). Formulas used, no code copied.
+
+## Depth of field (2026-12-23)
+- https://developer.nvidia.com/gpugems/gpugems/part-iv-image-processing/chapter-23-depth-field-survey-techniques --
+  Demers, "Depth of Field: A Survey of Techniques", GPU Gems ch. 23: thin-lens CoC = |a f (z - z_f) / (z (z_f - f))|,
+  distributed ray tracing, accumulation buffer, layers, forward-mapped (scatter) z-buffer blending only into farther
+  pixels, reverse-mapped (gather) mip blur and its artifacts (foreground not blurring over a sharp midground, bilinear
+  blocks, in-focus pixels bleeding). Formula used; the scatter-as-gather weighting and depth rule are our own.
