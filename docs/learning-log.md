@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: water caustics
+- Added: `skills/physics-simulation/examples/water_caustics.py` (sunlight refracted by a wavy sea onto a pool floor, by photon splatting and by a light mesh whose brightness is old area / new area; focal depth of a crest; folds past the focus); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Evan Wallace's article on realtime caustics in WebGL; Kragen Sitaker's note on caustic simulation.
+- Checked: 10 checks. Flux is conserved to 1e-15, a single crest focuses at 2.100 against the predicted 2.112, and folds appear only past that depth. Found: at the same 4096 surface samples the light mesh is 17x closer to a 4.2M-photon reference than photons, and a grid with 8 vertices per wavelength misses the folds entirely.
+- Coverage: new row "Water caustics".
+
 ## 2026-12-23: dungeon and cave generation
 - Added: `skills/generative-algorithms/examples/dungeon_generation.py` (BSP rooms and corridors; cellular-automaton caves with the 4-5 rule and the R1/R2 variant; flood fill keeping the biggest cave); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: RogueBasin's cave cellular-automaton page and its basic BSP dungeon page.

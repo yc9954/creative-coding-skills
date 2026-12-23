@@ -139,3 +139,15 @@
   their channel parameters (q = 2, n = 0.033 etc.), the advice to compute the ground on a finer step than the code's.
   The normal-depth and Manning-velocity formulas follow from S_f = S0 (our algebra); the semi-implicit friction
   update is our own choice (SWASHES does not prescribe one). Our MacDonald case uses our own depth profile.
+
+## Water caustics (2026-12-23)
+- Evan Wallace, "Rendering Realtime Caustics in WebGL" (Medium),
+  https://medium.com/@evanwallace/rendering-realtime-caustics-in-webgl-2a99a29a0b2c (summarising fetch): the light
+  mesh as an approximate wavefront, one ray per vertex refracted through the water and intersected with the ground,
+  brightness proportional to original area / final area, areas from fragment-shader screen-space derivatives because
+  WebGL has no geometry shader, limited to roughly planar water. No code copied.
+- Kragen Javier Sitaker, "Caustic simulation" (2018 note), https://dercuano.github.io/notes/caustic-simulation.html
+  (summarising fetch): landing point as a continuous function of the surface point, brightness from the product of its
+  derivatives (spot size), infinite brightness where the beam converges to a line or point, a grid of traced rays
+  whose cell areas give brightness and which can fold over itself. No licence shown; no code copied.
+  The focal depth n / ((n - 1) a k^2) and the small-slope refraction are our own algebra.
