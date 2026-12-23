@@ -468,6 +468,15 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Hexagonal grids (2026-12-23)
+- A. Patel, Red Blob Games, "Hexagonal Grids", https://redblobgames.com/grids/hexagons (summarising fetch; several
+  formula blocks did not come through): cube coordinates with q + r + s = 0, axial, offset and doubled systems,
+  distance forms, rounding by resetting the component with the largest change, movement range bounds and BFS, rings
+  of 6k and spirals of 1 + 3N(N+1), 60-degree rotation and reflections, pixel <-> hex via fractional cube + rounding,
+  line drawing by interpolation and rounding, field of view by lines, wraparound with six mirror centres such as
+  (2N+1, -N, -N-1). The page states no licence for its code, so none was taken; the pixel matrices and neighbour
+  tables here were derived by us. The hex Truchet tile is our own addition.
+
 ## Generative watercolour (2026-12-23)
 - T. Hobbs, "A Guide to Simulating Watercolor Paint with Generative Art",
   https://www.tylerxhobbs.com/words/a-guide-to-simulating-watercolor-paint-with-generative-art (summarising fetch):

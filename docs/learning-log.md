@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: hexagonal grids
+- Added: `skills/generative-algorithms/examples/hex_grid.py` (cube-coordinate hex toolkit with distance, rings, lines, rotation, pixel conversion, odd-r offsets and wraparound, plus a hex Truchet pattern and a movement-range map); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Red Blob Games, "Hexagonal Grids" (Amit Patel).
+- Checked: 10 checks. Three distance formulas equal breadth-first steps on all 127 hexes; every random point rounds to the hex with the nearest centre; all 16002 lines in a radius-6 map are contiguous; the wraparound mirrors fold every hex just outside the map back exactly once; a 271-tile hex Truchet closes 71 loops. Found: the 60-degree rotation's direction flips with the y axis; a single odd-r neighbour table is wrong on every odd row; without the nudge 111006 line samples sit exactly on hex edges.
+- Coverage: new row "Hexagonal grids".
+
 ## 2026-12-23: generative watercolour
 - Added: `skills/generative-algorithms/examples/watercolor.py` (Tyler Hobbs's layered deformed-polygon watercolour: recursive midpoint deformation with per-edge spread, 4% layers, circle texture masks, interleaved colours); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Tyler Hobbs, "A Guide to Simulating Watercolor Paint with Generative Art".
