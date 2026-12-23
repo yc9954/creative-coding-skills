@@ -77,6 +77,7 @@ JOBS=(
   "origami_flat_fold|origami_flat_fold.py|"
   "low_poly|low_poly.py|"
   "island_map|island_map.py|"
+  "street_tensor|street_tensor.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

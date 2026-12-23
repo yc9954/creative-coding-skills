@@ -468,6 +468,14 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Tensor-field street networks (2026-12-23)
+- G. Chen, G. Esch, P. Wonka, P. Mueller, E. Zhang, "Interactive Procedural Street Modeling", SIGGRAPH 2008,
+  https://web.engr.oregonstate.edu/~zhange/images/street_sig08.pdf (summarising fetch): the traceless symmetric tensor
+  R [[cos 2t, sin 2t], [sin 2t, -cos 2t]], grid and radial (centre) basis fields, boundary and height-field fields,
+  blending with exp(-d abs(p - p_i)^2), degenerate points, interleaved major/minor hyperstreamline tracing with seeds
+  every d_sep, stopping rules (boundary, degenerate point, loop, length, d_sep), adaptive Cash-Karp integration,
+  seed priorities, a density map for d_sep, rotation and noise fields, minor roads. No code copied; we use fixed RK4.
+
 ## Polygonal island maps (2026-12-23)
 - Amit Patel, "Polygon map generation" (mapgen2 draft, Red Blob Games),
   https://www.redblobgames.com/maps/polygon-map-generation/ (summarising fetch): evenly spread points (Poisson disc

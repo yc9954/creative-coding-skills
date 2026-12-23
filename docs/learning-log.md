@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: tensor-field street networks
+- Added: `skills/generative-algorithms/examples/street_tensor.py` (grid and radial tensor basis fields blended by distance, major and minor hyperstreamlines with d_sep seeding and a density map, crossings); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Chen, Esch, Wonka, Mueller and Zhang, "Interactive Procedural Street Modeling" (SIGGRAPH 2008).
+- Checked: 10 checks. Crossings sit at 90 deg (median 0.16 off), downtown gets 2.2x the street length per area, and the degenerate points' indices add up to the index around the map. Found: blending splits the radial element's +1 point into two +1/2 points, which makes ring streets spiral unless a street stops when it nears its own older points.
+- Coverage: new row "Tensor-field street networks".
+
 ## 2026-12-23: polygonal island maps
 - Added: `skills/generative-algorithms/examples/island_map.py` (Poisson-disc points on our Bowyer-Watson mesh, ocean and lakes, elevation from coast distance, drainage, rivers, moisture, Whittaker-style biomes); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Amit Patel's polygon map generation page (mapgen2) and part 2 of his 2010 series.
