@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: painterly rendering
+- Added: `skills/generative-algorithms/examples/painterly.py` (Hertzmann's layered curved brush strokes with the paper's four styles) on the path-traced room from the gallery; SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Hertzmann, "Painterly Rendering with Curved Brush Strokes of Multiple Sizes" (SIGGRAPH 1998).
+- Checked: 10 checks. Every stroke starts perpendicular to the gradient, each smaller brush lowers the error (236 -> 17.9 -> 16.6 -> 14.9), and the curvature filter straightens strokes from 17 to 7 deg per step. Found: brush radii are in pixels, so at 220 px the strokes swirled over whole walls; 320 px reads as painting.
+- Coverage: new row "Painterly stroke-based rendering".
+
 ## 2026-12-24: density-wave spiral galaxies
 - Added: `skills/generative-algorithms/examples/galaxy_density_wave.py` (stars on tilted ellipses, de Vaucouleurs bulge, exponential disc, arm phase measured from the two-arm Fourier term, a painted-arm control that winds); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Ingo Berg's galaxy renderer article; Harsoula et al. on precessing ellipses as the building blocks of spiral arms.

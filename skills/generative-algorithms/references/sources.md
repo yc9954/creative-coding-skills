@@ -468,6 +468,14 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Painterly rendering (2026-12-24)
+- A. Hertzmann, "Painterly Rendering with Curved Brush Strokes of Multiple Sizes", SIGGRAPH 1998,
+  https://www.cs.princeton.edu/courses/archive/fall00/cs597b/papers/hertzmann98.pdf (summarising fetch): layers from the
+  largest radius, Gaussian reference of sigma f_sigma R, grid f_g R with area error against T and the stroke at the
+  cell's worst point, random paint order, spline strokes normal to the Sobel gradient with the filter
+  D' = f_c D + (1 - f_c) D'_prev, the three stop rules, and the style table (impressionist, expressionist, colorist
+  wash, pointillist with T, R, f_c, f_sigma, alpha, f_g, lengths and jitter). No code copied.
+
 ## Density-wave galaxies (2026-12-24)
 - Ingo Berg, "Rendering a Galaxy with the Density Wave Theory", https://beltoforion.de/en/spiral_galaxy_renderer
   (summarising fetch): stars on ellipses centred on the core, eccentricity rising then falling to circles at twice
