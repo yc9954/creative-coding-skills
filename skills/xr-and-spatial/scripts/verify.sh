@@ -43,6 +43,9 @@ python3 "$EX/ambisonics.py" --selftest | tee "$WORK/amb.txt" | sed 's/^/  /'
 grep -q '^12/12 checks passed' "$WORK/amb.txt"
 python3 "$EX/ambisonics.py" --render "$OUT/ambisonics.png" >/dev/null
 
+echo "== 5c. autostereograms (SIRDS: symmetric links, hidden-surface removal, decoded back to depth)"
+python3 "$EX/autostereogram.py" "$OUT" | sed 's/^/  /'
+
 echo "== 6. syntax of browser examples (not executed: no WebXR device / camera / browser here)"
 node --check "$EX/spatial_math.js"
 python3 - "$EX" "$WORK" <<'EOF'

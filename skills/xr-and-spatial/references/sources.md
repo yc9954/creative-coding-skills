@@ -39,3 +39,7 @@
 - https://en.wikipedia.org/wiki/Ambisonic_data_exchange_formats - FuMa WXYZ with W -3 dB, ACN WYZX, SN3D vs N3D first-order factors, azimuth counter-clockwise, no Condon-Shortley phase.
 - https://support.google.com/youtube/answer/6395969?hl=en - YouTube spatial audio: FOA AmbiX (ACN, SN3D) W Y Z X 48 kHz, optional head-locked L R, one track, metadata, codecs.
 - https://core.ac.uk/download/80701351.pdf - Pulkki 2001 dissertation: VBAP as barycentric gains g = L^-1 p in a pair/triangle, loudness scaling, spread varies with direction.
+- https://www.cs.waikato.ac.nz/%7Eihw/papers/94-HWT-SI-IHW-SIRDS-paper.pdf - Thimbleby, Inglis, Witten, "Displaying 3D
+  images: algorithms for single-image random-dot stereograms" (IEEE Computer, 1994): s = (1 - mu z) E / (2 - mu z),
+  E = 2.5 in at 72 dpi, mu = 1/3, symmetric same[] links, hidden-surface test, right-to-left colouring, echoes and
+  chance artifacts, about 8 grey levels, convergence marks. Read 2026-12-24; our code is written from the text.

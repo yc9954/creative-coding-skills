@@ -1,6 +1,6 @@
 ---
 name: xr-and-spatial
-description: Builds immersive and spatial art - WebXR VR/AR in the browser with three.js and A-Frame (immersive-vr / immersive-ar sessions, hit-test placement, anchors, hand tracking and pinch), image and marker AR with MindAR and AR.js, "view in your room" with Google model-viewer, pointers to 8th Wall, Unity, visionOS and Quest, plus the format math these projects need - equirectangular 360 <-> cubemap, fisheye domemaster for planetariums and fulldome, stereo pairs from depth, red/cyan anaglyph (Dubois), VR180 side-by-side, and Web Audio spatial sound and first-order Ambisonics / VBAP for speaker rings (HRTF PannerNode, equal-power panning, distance models). Use when the user says "WebXR", "VR", "AR", "XR", "mixed reality", "hit test", "hand tracking", "A-Frame", "MindAR", "AR.js", "image tracking", "marker AR", "model-viewer", "360 video", "equirectangular", "cubemap", "skybox", "fulldome", "domemaster", "planetarium", "VR180", "stereoscopic", "anaglyph", "spatial audio", "binaural", "ambisonics", "AmbiX", "VBAP", "웹XR", "증강현실", "가상현실", "360 영상", "돔 영상", "입체 영상".
+description: Builds immersive and spatial art - WebXR VR/AR in the browser with three.js and A-Frame (immersive-vr / immersive-ar sessions, hit-test placement, anchors, hand tracking and pinch), image and marker AR with MindAR and AR.js, "view in your room" with Google model-viewer, pointers to 8th Wall, Unity, visionOS and Quest, plus the format math these projects need - equirectangular 360 <-> cubemap, fisheye domemaster for planetariums and fulldome, stereo pairs from depth, red/cyan anaglyph (Dubois), VR180 side-by-side, and Web Audio spatial sound and first-order Ambisonics / VBAP for speaker rings (HRTF PannerNode, equal-power panning, distance models). Use when the user says "WebXR", "VR", "AR", "XR", "mixed reality", "hit test", "hand tracking", "A-Frame", "MindAR", "AR.js", "image tracking", "marker AR", "model-viewer", "360 video", "equirectangular", "cubemap", "skybox", "fulldome", "domemaster", "planetarium", "VR180", "stereoscopic", "anaglyph", "autostereogram", "Magic Eye", "SIRDS", "random dot stereogram", "매직아이", "spatial audio", "binaural", "ambisonics", "AmbiX", "VBAP", "웹XR", "증강현실", "가상현실", "360 영상", "돔 영상", "입체 영상".
 ---
 
 # XR and spatial media
@@ -30,6 +30,8 @@ python3 -m http.server 8000   # http://localhost:8000/examples/webxr-vr-360.html
 `model-viewer.html` (glb + usdz), `spatial-audio.html` (HRTF orbit, click to start).
 Speaker rings, domes and 360 video sound: `python3 examples/ambisonics.py --selftest` (AmbiX encode, FuMa,
 rotation, ring decoders, VBAP) and `--render out.png`.
+Autostereograms (Magic Eye, random-dot or textured): `python3 examples/autostereogram.py out/` (Thimbleby,
+Inglis and Witten's symmetric links with hidden-surface removal, a decoder that reads the depth back).
 
 ## Workflow
 1. **Pick the delivery**: link/QR for anyone -> model-viewer or image-target AR (MindAR / AR.js, camera
@@ -92,6 +94,11 @@ cos 45 deg (max-rE). VBAP: the adjacent pair with `g = M^-1 p >= 0`, scaled to `
 - Web Audio needs a click before `AudioContext` starts; ramp positions with `setTargetAtTime` to avoid zipper
   noise; spatialisation differs slightly between browsers.
 - Never ship analytics or camera frames off the device in AR installations without consent signage.
+- Autostereograms: link each pair symmetrically about x (left = x - s // 2, right = left + s). Copying each
+  pixel from s to its left, the older way, slid our decoded shapes 42 px left of where they were drawn. At 72 dpi
+  with E = 2.5 in and mu = 1/3 there are only 19 depth levels (90 to 72 px), so smooth domes look terraced; raise
+  the dpi for more. Binary dots agree by chance half the time: 8 grey levels decoded 97.3% of pixels within one
+  level against 95.6%. A texture tile must be at least the far separation (90 px) wide.
 - Ambisonics: FuMa vs AmbiX mix-ups swap channels and change W by 3 dB; YouTube wants AmbiX 4 channels (W Y Z X,
   48 kHz, one audio track) plus spatial-audio metadata. First order is wide (max-rE source width 45 deg) and
   sends an out-of-phase lobe to the rear speakers (13 % of the peak with max-rE, 30 % basic). A ring needs
@@ -124,7 +131,12 @@ cos 45 deg (max-rE). VBAP: the adjacent pair with `g = M^-1 p >= 0`, scaled to `
   (45 deg) max-rE at every azimuth; rear lobe -0.298 vs -0.133; 3 speakers: even loudness, |rE| varies by 0.50,
   4 and 8: constant; VBAP <= 2 speakers, power 1, |rE| 1.000 on a speaker vs 0.924 midway; 4-channel 48 kHz
   WAV read back in ACN order; decoded feeds peak as a circling noise passes each speaker (worst 9 deg).
-- All 8 HTML pages: inline module scripts pass `node --check`; 18 PNGs pass `check_image.py` and were looked at.
+- Autostereogram (2026-12-24, `autostereogram.py`, 10/10 in about 3 s): separations 90 / 72 px and 19 levels,
+  135203 links all satisfied, 99.9% of interior pixels away from depth edges decoded within one level (texture
+  100%), hidden-surface removal dropping 5695 links, the background repeating every 90 px exactly, symmetric links
+  0 px off vs 42 px for the asymmetric method, 8 grey levels beating 2, 18 depth steps; pictures viewed. Untested:
+  free-viewing by people (we decode by machine), animated or shimmering versions, colour textures from photos.
+- All 8 HTML pages: inline module scripts pass `node --check`; 20 PNGs pass `check_image.py` and were looked at.
 - **Untested (reference only)**: everything that needs a device or browser - live WebXR VR/AR sessions,
   hit-test, anchors, hand tracking, MindAR / AR.js tracking, model-viewer AR, HRTF listening, Ambisonics on real
   speakers or binaural, YouTube's metadata injector, real dome or

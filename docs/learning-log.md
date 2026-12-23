@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: autostereograms
+- Added: `skills/xr-and-spatial/examples/autostereogram.py` (random-dot and textured Magic Eye pictures from a depth map, with a decoder that reads the depth back); SKILL.md entry, gotcha and verification notes; verify step and two gallery pictures.
+- Sources: Thimbleby, Inglis, Witten, "Displaying 3D images: algorithms for single-image random-dot stereograms" (1994).
+- Checked: 10 checks. 99.9% of pixels decode back to within one depth level. Found: the older copy-from-the-left method slides the hidden picture 42 px left.
+- Coverage: new row "Autostereograms".
+
 ## 2026-12-24: fireworks
 - Added: `skills/physics-simulation/examples/fireworks.py` (quadratic-drag shells and stars, peony, willow and ring bursts, long-exposure render); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Zohdi, "On firework blasts and qualitative parameter dependency" (Proc. R. Soc. A, 2016).
