@@ -123,3 +123,11 @@
 - Wikipedia, "Sutherland-Hodgman algorithm", https://en.wikipedia.org/wiki/Sutherland%E2%80%93Hodgman_algorithm
   (summarising fetch): clipping one infinite edge at a time, the four inside/outside cases, clip region must be
   convex, a concave subject can come back with coincident overlapping edges. Code is our own.
+
+## 3D Voronoi fracture (2026-12-23)
+- Lawrence Berkeley Lab, "Voro++: a general overview", https://math.lbl.gov/voro++/about.html (summarising fetch):
+  each cell computed independently, starting from a box and repeatedly cut by the perpendicular bisector planes to
+  neighbouring particles; cells give volume, centroid and face counts; tolerance for degenerate vertices; walls
+  approximated by planes; the radical tessellation weighting boundaries by particle radii. The page does not say how
+  Voro++ picks which neighbours to test; the twice-the-farthest-corner stop used here is our own reasoning. No Voro++
+  code used. Seeding by impact follows the Houdini page listed under Voronoi fracture above.

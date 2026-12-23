@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: 3D Voronoi fracture
+- Added: `skills/physics-simulation/examples/voronoi_fracture_3d.py` (a block cut into convex polyhedra one cell at a time with bisector planes, impact-biased seeds, a security-radius stop, power cells, inertia tensors, rigid flight with spin); SKILL.md pattern, gotcha and verification notes; verify loop.
+- Sources: the Voro++ overview page (LBL); the Houdini Voronoi fracture page from the 2D run.
+- Checked: 10 checks. 70 shards fill the block exactly (volume and inertia tensor by the parallel-axis rule to 1e-15), each a closed convex polyhedron, every random point in exactly one shard, its nearest seed's. Found: the radius stop halves the cuts near the hit but barely helps big far shards; power cells can vanish (39 of 60 small seeds lost theirs), so check for empty cells.
+- Coverage: new row "3D Voronoi fracture".
+
 ## 2026-12-23: straight skeleton roofs
 - Added: `skills/generative-algorithms/examples/straight_skeleton_roofs.py` (edge-event wavefront for convex footprints with per-edge speeds, roof faces by half-plane clipping, gable ends, a village rendered from above and four roofs in 3D); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Aichholzer et al., "A novel type of skeleton for polygons" (1995).
