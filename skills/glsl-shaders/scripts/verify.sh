@@ -45,6 +45,7 @@ for f in "$skill"/examples/*.frag; do
     continue
   fi
   if [ "$n" = depth-of-field ]; then continue; fi   # needs colour + depth: check_dof.py renders its gallery picture
+  if [ "$n" = crt ]; then continue; fi              # image filter: check_crt.py renders its gallery picture
   if [ "$n" = xdog ]; then   # Kuwahara then XDoG lines over the colours: a cartoon of the path-traced room
     (printf '#define EPS 0.35\n#define COLOR 1\n'; cat "$f") > "$snip/xdog-ink.frag"
     if node "$here/render.mjs" "$skill/examples/kuwahara.frag" --image "$skill/../../gallery/threejs/progressive-accumulation.png" \
@@ -147,6 +148,8 @@ echo "== XDoG line drawing (examples/xdog.frag vs NumPy; flat fields, ramp cross
 python3 "$here/check_xdog.py" || fail=1
 echo "== depth of field (examples/depth-of-field.frag vs NumPy and the thin lens; bokeh disc and hexagon, spill rules)"
 if python3 "$here/check_dof.py" "$out"; then imgs+=("$out/depth-of-field.png"); else fail=1; fi
+echo "== CRT look (examples/crt.frag vs NumPy; flat field, scanline profile, grille, curved border, fringe, vignette)"
+if python3 "$here/check_crt.py" "$out"; then imgs+=("$out/crt.png"); else fail=1; fi
 echo "== blank check (grayscale stddev >= 3)"
 python3 - "${imgs[@]}" <<'PY' || fail=1
 import sys

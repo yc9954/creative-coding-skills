@@ -119,3 +119,13 @@ No Lygia code was copied; `examples/modular/lib/` is written for this repo.
   distributed ray tracing, accumulation buffer, layers, forward-mapped (scatter) z-buffer blending only into farther
   pixels, reverse-mapped (gather) mip blur and its artifacts (foreground not blurring over a sharp midground, bilinear
   blocks, in-focus pixels bleeding). Formula used; the scatter-as-gather weighting and depth rule are our own.
+
+## CRT look (2026-12-24)
+- https://docs.libretro.com/shader/crt_royale/ -- libretro docs, CRT-Royale: Gaussian and generalised Gaussian
+  scanline beams, aperture grille / slot / shadow masks with typical triad pitches and a 2-pixel minimum triad,
+  phosphor bloom to win back the brightness the mask takes, halation and diffusion, spherical and cylindrical
+  curvature, sRGB framebuffers to avoid banding. No code read or copied.
+- https://gamedeveloper.com/programming/shader-tutorial-crt-emulation -- Svyatoslav Cherkasov, "Shader tutorial:
+  CRT emulation" (Game Developer, 2014): per-column RGB mask with leak coefficients, darkened scanline rows,
+  brightness and contrast after the mask, an external bloom pass. Ideas only; our beam normalisation, mask boost,
+  curvature and aberration formulas are our own.

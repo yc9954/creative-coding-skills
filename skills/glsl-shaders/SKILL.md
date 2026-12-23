@@ -1,6 +1,6 @@
 ---
 name: glsl-shaders
-description: Writes, validates, renders and ports GLSL fragment shaders for creative coding — ShaderToy-style mainImage shaders, 2D/3D signed distance fields (SDF), raymarching with soft shadows and AO, noise (value, gradient, simplex, Voronoi/Worley, fBm, domain warping), cosine palettes, tone mapping, kaleidoscopes, Truchet tiles, plasma, metaballs, Mandelbulb and other distance-estimated 3D fractals, Monte Carlo path tracing (global illumination, Cornell box), tunnels, feedback/multipass buffers and image filters on an input picture (classic, generalized and anisotropic Kuwahara for a painterly look, XDoG and edge-aligned DoG for ink lines). Includes a headless renderer, a GLSL ES 1.00/3.00 validator, a Lygia-style #include resolver, plus porting recipes to plain WebGL, three.js ShaderMaterial, p5.js createShader/createFilterShader, TouchDesigner GLSL TOP, ISF, Hydra, glslViewer, KodeLife and HLSL, a Shader Park sculpture-to-GLSL compiler and a vertexshaderart-style renderer. Use when the user mentions a shader, GLSL, fragment shader, pixel shader, ShaderToy, Shader Park, Lygia, vertexshaderart, glslViewer, KodeLife, HLSL, ShaderTool, raymarching, SDF, distance field, Mandelbulb, 3D fractal, path tracing, global illumination, Cornell box, Kuwahara, painterly or oil-paint filter, XDoG, DoG edges, line drawing or ink filter, depth of field, bokeh, circle of confusion, lens blur post effect, procedural texture, noise shader, generative pattern on the GPU, or 셰이더 / 프래그먼트 셰이더 / 레이마칭.
+description: Writes, validates, renders and ports GLSL fragment shaders for creative coding — ShaderToy-style mainImage shaders, 2D/3D signed distance fields (SDF), raymarching with soft shadows and AO, noise (value, gradient, simplex, Voronoi/Worley, fBm, domain warping), cosine palettes, tone mapping, kaleidoscopes, Truchet tiles, plasma, metaballs, Mandelbulb and other distance-estimated 3D fractals, Monte Carlo path tracing (global illumination, Cornell box), tunnels, feedback/multipass buffers and image filters on an input picture (classic, generalized and anisotropic Kuwahara for a painterly look, XDoG and edge-aligned DoG for ink lines). Includes a headless renderer, a GLSL ES 1.00/3.00 validator, a Lygia-style #include resolver, plus porting recipes to plain WebGL, three.js ShaderMaterial, p5.js createShader/createFilterShader, TouchDesigner GLSL TOP, ISF, Hydra, glslViewer, KodeLife and HLSL, a Shader Park sculpture-to-GLSL compiler and a vertexshaderart-style renderer. Use when the user mentions a shader, GLSL, fragment shader, pixel shader, ShaderToy, Shader Park, Lygia, vertexshaderart, glslViewer, KodeLife, HLSL, ShaderTool, raymarching, SDF, distance field, Mandelbulb, 3D fractal, path tracing, global illumination, Cornell box, Kuwahara, painterly or oil-paint filter, XDoG, DoG edges, line drawing or ink filter, depth of field, CRT monitor look (screen curvature, Gaussian scanline beams, aperture-grille phosphor mask, chromatic aberration, vignette, retro TV effect, 브라운관 효과), bokeh, circle of confusion, lens blur post effect, procedural texture, noise shader, generative pattern on the GPU, or 셰이더 / 프래그먼트 셰이더 / 레이마칭.
 ---
 
 # GLSL shaders (ShaderToy-style, portable)
@@ -27,6 +27,9 @@ description: Writes, validates, renders and ports GLSL fragment shaders for crea
 - Depth of field from a colour + depth picture: `examples/depth-of-field.frag` (thin-lens circle of confusion,
   scatter-as-gather bokeh, round or polygonal blades, near blur spills over a sharp background but a far blur
   never smears over a sharp foreground; right half of the output shows the CoC).
+- CRT / retro monitor look on any picture: `examples/crt.frag` (barrel curvature with a black border, one colour
+  per scanline drawn as a normalised Gaussian beam that widens when bright, aperture-grille R/G/B stripes with
+  brightness compensation, radial chromatic aberration, vignette; all blending in linear light).
 - Not for scene graphs with meshes/cameras/lights — use the threejs skill (it can host these shaders);
   not for CPU canvas drawing — use the p5js skill.
 
@@ -145,6 +148,12 @@ Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 s
 - XDoG: the paper's eps and phi are for Lab L* in 0..100; with 0..1 luminance use eps/100 and phi*100, and set eps
   near the picture's midtone. Its sharpening p turns noise into texture (8.7% of a flat noisy field dark at p 20,
   32.7% at p 60): abstract or denoise first (Kuwahara works).
+- CRT: blend the beams and the mask in linear light and normalise them, or the picture darkens: our flat grey
+  keeps 1.002 of its linear mean with normalised beams and the mask boost 3 / (1 + 2 MLO). Boosted stripes clip on
+  white (the leak measured 0.61 instead of 0.35 until we tested on grey), so leave headroom or accept the clip.
+  Tie the scanline count to the screen height, not to output pixels, so it survives resizing (40 lines at 240 and
+  480 px). The grille needs at least one output pixel per stripe (MPX); the gallery uses 2 px stripes so
+  the R, G, B columns stay visible in the zoom. Curvature pushes the picture's edge in to where p (1 + k p^2) = 1.
 - Depth of field: an 8-bit LDR light spreads into a dim bokeh disc (a 1.0 pixel over a 10 px CoC leaves 1/314 per
   pixel, which 8-bit rounds away), so feed HDR or make highlights a few pixels wide. Normalising by the summed
   weights makes a near blur over a sharp wall too thin: 0.32 of the near colour at the edge where a lens gives
@@ -171,13 +180,20 @@ Checked in this repo with glslangValidator (ES 1.00 vs 3.00) and the WebGL 1.0 s
 - `references/path-tracing.md` — the path loop, cosine sampling, Russian roulette, self-hits, GLSL ES random numbers, reference-free checks.
 - `references/sources.md` — URLs read while writing this skill.
 - `examples/` — `domain-warp-fbm`, `sdf-2d-shapes`, `voronoi-cells`, `raymarch-scene`, `sdf-3d-blobs`,
-  `kaleidoscope`, `truchet`, `plasma-palette`, `metaballs`, `tunnel`, `mandelbulb`, `path-tracer`, `kuwahara`, `xdog`, `depth-of-field`, `feedback/{bufA,image}`,
+  `kaleidoscope`, `truchet`, `plasma-palette`, `metaballs`, `tunnel`, `mandelbulb`, `path-tracer`, `kuwahara`, `xdog`, `depth-of-field`, `crt`, `feedback/{bufA,image}`,
   `shader-park/coral-bloom.sp.js` (Shader Park sculpture), `vertexshaderart/{phyllotaxis-bloom,harmonograph-strip}.vert`,
   `glslviewer/ink-swirl.frag` (BUFFER_0 + DOUBLE_BUFFER_0 in one file), `modular/ink-rings.frag` + `modular/lib/`
   (our own Lygia-style module library: math, space, generative, color, sdf, draw).
 - Scripts: `render.mjs` (headless renderer), `sp-to-frag.mjs` (Shader Park compiler + port), `vsa-render.mjs` (vertex shader art), `port-host.mjs` (glslViewer / KodeLife wrappers), `glslviewer-render.mjs` (glslViewer-style multipass stand-in), `glsl-to-hlsl.mjs` + `hlsl_roundtrip.py` (HLSL port and its pixel check), `glsl-include.mjs` + `check_modular.sh` (#include resolver and its checks), `validate.sh`, `lint_es1.py`, `port_check.sh`, `check_mandelbulb.py` (Mandelbulb distance-estimate checks), `check_path_tracer.py` (path tracer vs closed forms), `check_kuwahara.py` (Kuwahara filters vs NumPy), `check_xdog.py` (XDoG vs NumPy and closed forms), `check_dof.py` (depth of field vs NumPy and the thin lens), `verify.sh`.
 
 ## Verification status
+- CRT (2026-12-24): `examples/crt.frag` passes `validate.sh` (ES 1.00 + 3.00), the four port wrappers and the
+  glslViewer pixel match; `check_crt.py` 10/10 in about 6 s: GPU = NumPy with every feature on (100% of channels
+  within 2/255), flat grey keeps its linear mean (1.0023 / 1.0022 with the mask), scanline profile within 0.0017 of
+  three normalised Gaussians, gap / peak 0.22 for dark grey vs 0.94 for white, grille cycling R, G, B with leak
+  0.347 (MLO 0.35), curved border at row 231 / column 307 vs 230.6 / 307.5, colour fringe 4 px vs 4.00, 40
+  scanlines at 240 and 480 px, vignette 0.790 vs 0.791; gallery viewed. Untested: slot and shadow masks, interlacing,
+  real phosphor bloom and halation, NTSC colour bleed, a three.js or TouchDesigner host.
 - Depth of field (2026-12-23): `examples/depth-of-field.frag` passes `validate.sh` (ES 1.00 + 3.00) and the four port
   wrappers; `check_dof.py` 10/10 in about 10 s: in-focus picture unchanged (0/255), GPU = NumPy within 1/255 on a
   layered scene and 0/255 for hexagonal blades, flat colour over random depth unchanged, point light becomes a flat

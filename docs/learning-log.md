@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: CRT look shader
+- Added: `skills/glsl-shaders/examples/crt.frag` (curved screen, Gaussian scanline beams that widen when bright, aperture grille, chromatic aberration, vignette) and `scripts/check_crt.py`; SKILL.md entry, gotcha and verification notes; verify step and gallery picture.
+- Sources: libretro CRT-Royale docs; Cherkasov, "Shader tutorial: CRT emulation" (2014).
+- Checked: 10 checks, GPU = NumPy within 2/255. Found: the beams and mask need normalising in linear light or the picture darkens (we keep 1.002 of the mean). Boosted stripes clip on white, so the leak test has to use grey.
+- Coverage: new row "CRT / retro monitor look".
+
 ## 2026-12-24: ant foraging
 - Added: `skills/generative-algorithms/examples/ant_foraging.py` (binary bridge model and a 2D two-pheromone colony that grows trails to three food piles); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Perna et al. 2012 (Argentine ant trail rules); Dorigo, Di Caro, Gambardella 1999 (ant algorithms).
