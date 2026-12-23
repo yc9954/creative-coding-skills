@@ -468,6 +468,17 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Density-wave galaxies (2026-12-24)
+- Ingo Berg, "Rendering a Galaxy with the Density Wave Theory", https://beltoforion.de/en/spiral_galaxy_renderer
+  (summarising fetch): stars on ellipses centred on the core, eccentricity rising then falling to circles at twice
+  the disc radius, each ellipse turned a little more with radius, a pattern speed that keeps arms from winding, extra
+  arms from an artificial counter-rotating perturbation, de Vaucouleurs bulge I_e exp(-7.669 ((R/R_e)^(1/4) - 1)),
+  Freeman disc I_0 exp(-R/R_D), nebulae and H II regions. No numeric parameters given; ours are our own. No code read.
+- M. Harsoula et al., "Precessing ellipses as the building blocks of spiral arms" (2021), https://arxiv.org/pdf/2109.01506
+  (summarising fetch): families of near-elliptical stable periodic orbits whose orientation changes with radius
+  form spiral density waves (Lindblad's dispersion orbits, Kalnajs 1973), m = 2 logarithmic spirals, the inner
+  Lindblad resonance where the pattern speed equals Omega - kappa / 2.
+
 ## Tensor-field street networks (2026-12-23)
 - G. Chen, G. Esch, P. Wonka, P. Mueller, E. Zhang, "Interactive Procedural Street Modeling", SIGGRAPH 2008,
   https://web.engr.oregonstate.edu/~zhange/images/street_sig08.pdf (summarising fetch): the traceless symmetric tensor

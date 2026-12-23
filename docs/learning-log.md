@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: density-wave spiral galaxies
+- Added: `skills/generative-algorithms/examples/galaxy_density_wave.py` (stars on tilted ellipses, de Vaucouleurs bulge, exponential disc, arm phase measured from the two-arm Fourier term, a painted-arm control that winds); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Ingo Berg's galaxy renderer article; Harsoula et al. on precessing ellipses as the building blocks of spiral arms.
+- Checked: 10 checks. The arm pattern keeps its slope (1.351 -> 1.335) after the inner stars lap it 16 times, while arms painted on stars wind from 29 to 10 deg. Found: the measured arm slope only roughly follows the tilt (+27% at low tilt), and a high eccentricity (0.6) makes thin caustic arms; 0.35 looks like a galaxy.
+- Coverage: new row "Density-wave spiral galaxies".
+
 ## 2026-12-23: tensor-field street networks
 - Added: `skills/generative-algorithms/examples/street_tensor.py` (grid and radial tensor basis fields blended by distance, major and minor hyperstreamlines with d_sep seeding and a density map, crossings); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Chen, Esch, Wonka, Mueller and Zhang, "Interactive Procedural Street Modeling" (SIGGRAPH 2008).
