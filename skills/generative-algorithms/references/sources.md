@@ -468,6 +468,18 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Dungeon and cave generation (2026-12-23)
+- RogueBasin, "Cellular Automata Method for Generating Random Cave-Like Levels",
+  https://roguebasin.com/index.php/Cellular_Automata_Method_for_Generating_Random_Cave-Like_Levels
+  (summarising fetch): 45% (later 40%) random walls, the 3x3 rule counting the cell itself with at least 5 walls,
+  the variant R1 >= 5 or R2 <= 2 for 4 rounds then R1 >= 5 for 3, the stated problems (big open areas,
+  disconnected caves) and fixes (discard, connect, fill all but the biggest, flood fill with a ~45% open threshold,
+  a blank horizontal strip). No licence shown; no code copied.
+- RogueBasin, "Basic BSP Dungeon generation" (mirror), https://chizaruu.github.io/roguebasin/basic_bsp_dungeon_generation
+  (summarising fetch): random split direction and position, ranges 0.45-0.55 for even and 0.1-0.9 for mixed
+  sub-dungeons, one room per leaf, siblings joined bottom-up with straight or Z corridors, no overlapping rooms.
+  No licence shown; no code copied.
+
 ## Pigment colour mixing (2026-12-23)
 - S. Sochorova and O. Jamriska, "Practical Pigment Mixing for Digital Painting", ACM TOG 2021,
   https://dcgi.fel.cvut.cz/wp-content/wpallimport-dist/publications/pdf/publications-2021-sochorova-tog-pigments-paper.pdf

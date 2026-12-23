@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: dungeon and cave generation
+- Added: `skills/generative-algorithms/examples/dungeon_generation.py` (BSP rooms and corridors; cellular-automaton caves with the 4-5 rule and the R1/R2 variant; flood fill keeping the biggest cave); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: RogueBasin's cave cellular-automaton page and its basic BSP dungeon page.
+- Checked: 10 checks. 39 rooms in 39 leaves, no overlap, one connected floor, 38 corridors. The R1/R2 variant halves the biggest open hall (23 to 12 cells across). Found: the starting wall share is a knife edge (40% gives one 83%-open cave, 55% gives about 52 pieces), so flood fill is not optional.
+- Coverage: new row "Dungeon and cave generation".
+
 ## 2026-12-23: pigment colour mixing
 - Added: `skills/generative-algorithms/examples/pigment_mixing.py` (Kubelka-Munk mixing per channel and a Mixbox-style concentration + residual latent with exact round trip; gradients and a brush-dab painting mixed both ways); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Sochorova and Jamriska, "Practical Pigment Mixing for Digital Painting" (2021); an arXiv paper giving the opaque Kubelka-Munk relations.
