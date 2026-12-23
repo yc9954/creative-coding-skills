@@ -468,6 +468,14 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Straight skeleton roofs (2026-12-23)
+- O. Aichholzer et al., "A novel type of skeleton for polygons", J. UCS 1995,
+  https://www.sthu.org/misc/SKRW14/papers/Aichholzer_1995_ANovelTypeOfSkeletonsForPolygons.pdf (summarising fetch;
+  minus signs garbled): shrinking with vertices on angle bisectors, edge and split events, a tree with n faces,
+  n - 2 nodes and 2n - 3 arcs, the roof model with equal-slope facets, monotone faces, identical to the medial axis
+  for convex polygons, naive O(n^3) and priority-queue algorithms. Weighted speeds, the convex lower-envelope check
+  and the gable-as-fixed-edge trick are our own additions. Code is our own.
+
 ## Butterfly subdivision (2026-12-23)
 - D. Zorin, P. Schroeder, W. Sweldens, "Interpolating Subdivision for Meshes with Arbitrary Topology", SIGGRAPH
   1996, https://mrl.cs.nyu.edu/~dzorin/papers/zorin1996ism.pdf (summarising fetch; minus signs and pi symbols were

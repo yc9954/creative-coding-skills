@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: straight skeleton roofs
+- Added: `skills/generative-algorithms/examples/straight_skeleton_roofs.py` (edge-event wavefront for convex footprints with per-edge speeds, roof faces by half-plane clipping, gable ends, a village rendered from above and four roofs in 3D); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Aichholzer et al., "A novel type of skeleton for polygons" (1995).
+- Checked: 10 checks. On 40 random convex footprints the event algorithm gives n - 2 nodes and 2n - 3 arcs and agrees with the lower envelope of the edge planes to 1e-15; weighted faces come out at exactly atan(1/w); an 8 x 5 footprint gets a 3 m hipped ridge or an 8 m gable ridge. Found: the envelope shortcut puts an L-shaped building's roof below ground in both wings, so non-convex footprints need split events; simultaneous events leave coincident nodes; clipped faces can repeat corners (use Newell normals).
+- Coverage: new row "Straight skeleton roofs".
+
 ## 2026-12-23: Butterfly subdivision
 - Added: `skills/generative-algorithms/examples/butterfly_subdivision.py` (interpolating 1-to-4 subdivision with the 8-point regular stencil and the modified rule of Zorin, Schroeder and Sweldens at other valences, compared with Loop); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Zorin, Schroeder and Sweldens, "Interpolating Subdivision for Meshes with Arbitrary Topology" (1996); Zorin's SIGGRAPH 2000 course notes (only a passing mention in the part read).
