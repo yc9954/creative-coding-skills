@@ -151,3 +151,11 @@
   derivatives (spot size), infinite brightness where the beam converges to a line or point, a grid of traced rays
   whose cell areas give brightness and which can fold over itself. No licence shown; no code copied.
   The focal depth n / ((n - 1) a k^2) and the small-slope refraction are our own algebra.
+
+## Field lines (2026-12-24)
+- Wikipedia, "Field line", https://en.wikipedia.org/wiki/Field_line (summarising fetch; CC BY-SA text, no code):
+  a field line as an integral curve stepped along F/|F|, line density proportional to field strength only when each
+  line carries the same flux, lines starting on positive and ending on negative charges with their number
+  proportional to the charge, lines ending at null points, closed loops for divergence-free fields, the warning that a
+  planar drawing of a 3D field gets the density wrong, and that a finite set of lines is a drafter's choice.
+  The cos-theta seeding, the separatrix angle 1 - cos theta = 2 q2 / q1 and its 2D analogue are our own algebra.

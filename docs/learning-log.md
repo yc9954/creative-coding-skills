@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: field lines
+- Added: `skills/physics-simulation/examples/field_lines.py` (RK4 field-line tracer for point charges, line charges and wires; equal-flux seeding, separatrices, null points); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Wikipedia "Field line".
+- Checked: 10 checks. Found: even launch angles misdraw 3D point charges. With +4q and -q the separating line leaves at 60 deg, not 45, and even angles send 35% of the lines to -q instead of 25%.
+- Coverage: new row "Electric and magnetic field lines".
+
 ## 2026-12-24: painterly rendering
 - Added: `skills/generative-algorithms/examples/painterly.py` (Hertzmann's layered curved brush strokes with the paper's four styles) on the path-traced room from the gallery; SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Hertzmann, "Painterly Rendering with Curved Brush Strokes of Multiple Sizes" (SIGGRAPH 1998).
