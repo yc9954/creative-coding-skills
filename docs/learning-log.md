@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: polygonal island maps
+- Added: `skills/generative-algorithms/examples/island_map.py` (Poisson-disc points on our Bowyer-Watson mesh, ocean and lakes, elevation from coast distance, drainage, rivers, moisture, Whittaker-style biomes); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Amit Patel's polygon map generation page (mapgen2) and part 2 of his 2010 series.
+- Checked: 10 checks. Every land corner drains downhill to the coast, rivers keep their flow at all 9 confluences, and lakes sit in valleys (0.14 against 0.30). Found: elevation ties must be broken by BFS order or drainage stalls, and coast corners must stay out of the ranking or the elevation curve is off (KS 0.17).
+- Coverage: new row "Polygonal island maps".
+
 ## 2026-12-23: low-poly image triangulation
 - Added: `skills/generative-algorithms/examples/low_poly.py` (Bowyer-Watson Delaunay, Garland-Heckbert greedy insertion with a heap, Sobel-edge, random and grid points, flat and linear triangle colours) on the path-traced room from the gallery; SKILL.md map row, gotcha and verification notes; geometry reference line; verify job.
 - Sources: Garland and Heckbert's terrain approximation report; Laske and Ziegelmeier on Sobel vertex selection.

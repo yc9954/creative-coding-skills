@@ -468,6 +468,19 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Polygonal island maps (2026-12-23)
+- Amit Patel, "Polygon map generation" (mapgen2 draft, Red Blob Games),
+  https://www.redblobgames.com/maps/polygon-map-generation/ (summarising fetch): evenly spread points (Poisson disc
+  now, Lloyd before), Delaunay and centroid dual mesh, land/water from noise against distance to the edge, ocean as
+  water connected to the border and lakes as the rest, corner elevation from BFS distance to the coast, drainage to
+  the lowest neighbour (streams join, never fork, no cycles), river sources as a subset, moisture from distance to
+  lakes and rivers. No licence shown beyond copyright; no code read or copied.
+- Amit Patel, "Polygon map generation, part 2" (2010), https://simblob.blogspot.com/2010/09/polygon-map-generation-part-2.html
+  (summarising fetch): water polygons not counted in the coast distance so lakes sit in valleys, redistribution toward
+  more low land, rivers from random mountain corners, moisture redistributed evenly by rank, the Whittaker-style biome
+  table (snow, tundra, bare, scorched; taiga, shrubland, temperate desert; temperate rain forest, deciduous forest,
+  grassland; tropical rain forest, seasonal forest, subtropical desert). Thresholds and the 1 - (1 - y)^2 target are ours.
+
 ## Low-poly image triangulation (2026-12-23)
 - M. Garland and P. Heckbert, "Fast Polygonal Approximation of Terrains and Height Fields" (CMU tech report 1995),
   https://www.mgarland.org/files/papers/scape.pdf (summarising fetch): start from the two corner triangles, insert the
