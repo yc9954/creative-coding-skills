@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: fireworks
+- Added: `skills/physics-simulation/examples/fireworks.py` (quadratic-drag shells and stars, peony, willow and ring bursts, long-exposure render); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Zohdi, "On firework blasts and qualitative parameter dependency" (Proc. R. Soc. A, 2016).
+- Checked: 10 checks against closed forms. Found: a burst stops growing because of drag (ln growth, 92% of the speed gone in 4 s), and without drag it stays a perfect falling sphere, which looks fake. Rings come from projection: 43.6% of stars land beyond 0.9 R.
+- Coverage: new row "Fireworks with air drag".
+
 ## 2026-12-24: cross-stitch charts
 - Added: `skills/generative-algorithms/examples/cross_stitch.py` (picture to stitch grid, k-means Lab palette, CIE94 textile matching, confetti cleanup, backstitch, symbol chart and floss key); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Setiabudi, Isa, Iswanto 2016 (thread colour matching); Cross Stitched blog on pattern design.

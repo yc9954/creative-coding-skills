@@ -159,3 +159,10 @@
   proportional to the charge, lines ending at null points, closed loops for divergence-free fields, the warning that a
   planar drawing of a 3D field gets the density wrong, and that a finite set of lines is a drafter's choice.
   The cos-theta seeding, the separatrix angle 1 - cos theta = 2 q2 / q1 and its 2D analogue are our own algebra.
+
+## Fireworks (2026-12-24)
+- T. I. Zohdi, "On firework blasts and qualitative parameter dependency", Proc. R. Soc. A 472 (2016) 20150720,
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC4786048 (summarising fetch): quadratic drag F = 1/2 rho_a C_D A |v| v with
+  a piecewise C_D in the Reynolds number, terminal velocity with buoyancy, the drag-only radial solution
+  v0 exp(-K (r - r0)) and r0 + ln(K t v0 + 1) / K with K = 3 C_D rho_a / (8 rho R), a 0.5 kg / 1e5 J / 1000-fragment
+  example with a blast radius of about 110 m. No code copied; the ascent closed form and the rendering are our own.
