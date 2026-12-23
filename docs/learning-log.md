@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: origami flat folding
+- Added: `skills/generative-algorithms/examples/origami_flat_fold.py` (single-vertex flat folds with a brute-force stacking search, Kawasaki and Maekawa, Hull's counts, a Miura-ori crease pattern with its fold map and folded shape); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Tom Hull's survey on the combinatorics of flat folds.
+- Checked: 10 checks. The stacking search finds exactly 2^n valid assignments for generic vertices and 2 C(2n, n-1) for equal angles, the same as Hull's recursion. Found: a flat Miura is not a single parallelogram (columns slide by 2a cos of the zigzag angle), and colouring each zigzag line one way fails at every vertex.
+- Coverage: new row "Origami crease patterns".
+
 ## 2026-12-23: water caustics
 - Added: `skills/physics-simulation/examples/water_caustics.py` (sunlight refracted by a wavy sea onto a pool floor, by photon splatting and by a light mesh whose brightness is old area / new area; focal depth of a crest; folds past the focus); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Evan Wallace's article on realtime caustics in WebGL; Kragen Sitaker's note on caustic simulation.

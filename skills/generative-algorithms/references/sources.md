@@ -468,6 +468,14 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Origami flat folding (2026-12-23)
+- T. Hull, "The Combinatorics of Flat Folds: a Survey" (Origami 3, 2002), https://arxiv.org/pdf/1307.1065
+  (summarising fetch): Maekawa M - V = +-2 (credited to Justin, proof to Siwanowicz), Kawasaki's alternating sum
+  alpha1 - alpha2 + ... - alpha2n = 0 (the 180-degree form only on a flat sheet), the bounds
+  2^n <= C <= 2 C(2n, n-1) with C = 2 C(2n, n-1) for equal angles and C(90,90,90,90) = 8, the smallest-angle argument
+  behind the lower bound. The survey leaves out tessellations; the Miura-ori assignment and its folded shape here come
+  from our own checks. No code copied.
+
 ## Dungeon and cave generation (2026-12-23)
 - RogueBasin, "Cellular Automata Method for Generating Random Cave-Like Levels",
   https://roguebasin.com/index.php/Cellular_Automata_Method_for_Generating_Random_Cave-Like_Levels
