@@ -468,6 +468,16 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Cross-stitch charts (2026-12-24)
+- D. Setiabudi, S. M. Isa, B. H. Iswanto, "Digital Color Classification for Colorful Cross Stitch Threads Using
+  RGB+Euclidean Distance and LAB+CIE94" (ICTS 2016), https://core.ac.uk/download/227486345.pdf (summarising fetch):
+  nearest-thread matching to 360 thread colours with RGB Euclidean or LAB CIE94 (textile kL = 2), a pre-quantised
+  codebook, lone stray stitches left as future work. No code; we do not ship any thread table.
+- "How to design cross stitch patterns", Cross Stitched blog,
+  https://cross-stitched.com/blogs/what-is-cross-stitch/how-to-design-cross-stitch-patterns (summarising fetch):
+  finished size = stitches / fabric count with the 100 x 150 example, removing confetti, backstitch for outlines,
+  grid lines every 10 with bold centre lines, a floss key with stitch counts, dithering for gradients.
+
 ## Ant foraging (2026-12-24)
 - A. Perna, B. Granovskiy, S. Garnier et al., "Individual rules for trail pattern formation in Argentine ants
   (Linepithema humile)", arXiv 1201.5827, https://ar5iv.arxiv.org/html/1201.5827 (summarising fetch): the

@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: cross-stitch charts
+- Added: `skills/generative-algorithms/examples/cross_stitch.py` (picture to stitch grid, k-means Lab palette, CIE94 textile matching, confetti cleanup, backstitch, symbol chart and floss key); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Setiabudi, Isa, Iswanto 2016 (thread colour matching); Cross Stitched blog on pattern design.
+- Checked: 10 checks. Found: dithering barely helps at 12 colours (2.46 vs 2.48 dE after a blur) and makes 565 lone stitches against 42. k-means over all stitches lost the small white sphere.
+- Coverage: new row "Cross-stitch charts from pictures".
+
 ## 2026-12-24: CRT look shader
 - Added: `skills/glsl-shaders/examples/crt.frag` (curved screen, Gaussian scanline beams that widen when bright, aperture grille, chromatic aberration, vignette) and `scripts/check_crt.py`; SKILL.md entry, gotcha and verification notes; verify step and gallery picture.
 - Sources: libretro CRT-Royale docs; Cherkasov, "Shader tutorial: CRT emulation" (2014).
