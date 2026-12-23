@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: ant foraging
+- Added: `skills/generative-algorithms/examples/ant_foraging.py` (binary bridge model and a 2D two-pheromone colony that grows trails to three food piles); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Perna et al. 2012 (Argentine ant trail rules); Dorigo, Di Caro, Gambardella 1999 (ant algorithms).
+- Checked: 10 checks. Found: without a detection threshold every ant locked onto one highway to a wall and deliveries stopped. A late shortcut takes over only with evaporation plus 1/length deposits (86%), not evaporation alone (4%).
+- Coverage: new row "Ant colony foraging and pheromone trails".
+
 ## 2026-12-24: field lines
 - Added: `skills/physics-simulation/examples/field_lines.py` (RK4 field-line tracer for point charges, line charges and wires; equal-flux seeding, separatrices, null points); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Wikipedia "Field line".

@@ -80,6 +80,7 @@ JOBS=(
   "street_tensor|street_tensor.py|"
   "galaxy_density_wave|galaxy_density_wave.py|"
   "painterly|painterly.py|"
+  "ant_foraging|ant_foraging.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

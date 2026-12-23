@@ -468,6 +468,16 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Ant foraging (2026-12-24)
+- A. Perna, B. Granovskiy, S. Garnier et al., "Individual rules for trail pattern formation in Argentine ants
+  (Linepithema humile)", arXiv 1201.5827, https://ar5iv.arxiv.org/html/1201.5827 (summarising fetch): the
+  Deneubourg choice function with exponent ~2 and a threshold, a detection threshold below which ants stop
+  responding, left/right sector sensing, 30 min to 4 h pheromone persistence, trails more winding in simulation.
+- M. Dorigo, G. Di Caro, L. M. Gambardella, "Ant Algorithms for Discrete Optimization", Artificial Life 5(2), 1999,
+  https://faculty.washington.edu/paymana/swarm/dorigo99-al.pdf (summarising fetch): the double bridge with equal
+  branches (k ~ 20, exponent ~ 2), the shorter branch reinforced first on the return trip, and the Ant System update
+  tau <- (1 - rho) tau + sum 1/L_k. No code copied; the 2D two-field colony and its parameters are our own.
+
 ## Painterly rendering (2026-12-24)
 - A. Hertzmann, "Painterly Rendering with Curved Brush Strokes of Multiple Sizes", SIGGRAPH 1998,
   https://www.cs.princeton.edu/courses/archive/fall00/cs597b/papers/hertzmann98.pdf (summarising fetch): layers from the
