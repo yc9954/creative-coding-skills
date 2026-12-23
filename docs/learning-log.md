@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: low-poly image triangulation
+- Added: `skills/generative-algorithms/examples/low_poly.py` (Bowyer-Watson Delaunay, Garland-Heckbert greedy insertion with a heap, Sobel-edge, random and grid points, flat and linear triangle colours) on the path-traced room from the gallery; SKILL.md map row, gotcha and verification notes; geometry reference line; verify job.
+- Sources: Garland and Heckbert's terrain approximation report; Laske and Ziegelmeier on Sobel vertex selection.
+- Checked: 10 checks. Greedy insertion reaches RMSE 0.023 at 400 points, against 0.055 for random points, and greedy at 200 already beats random at 400. Found: Sobel-edge points work for flat fills (0.032) but double the error with linear ramps (0.068), so pick points to match the painting.
+- Coverage: new row "Low-poly image triangulation".
+
 ## 2026-12-23: depth of field and bokeh
 - Added: `skills/glsl-shaders/examples/depth-of-field.frag` (one-pass scatter-as-gather lens blur from a colour + depth picture, round or polygonal bokeh, CoC view) and `scripts/check_dof.py`; SKILL.md, gotcha and verification notes; verify step and gallery picture.
 - Sources: GPU Gems chapter 23, the depth-of-field survey.

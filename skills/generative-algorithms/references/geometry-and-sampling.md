@@ -48,7 +48,8 @@ Random points with a guaranteed minimum distance `r` -- even but not gridded ("b
 - **Weighted** Lloyd (centroids weighted by a density image) = Secord's weighted Voronoi stippling:
   cells shrink where density is high. Without weights, Lloyd erases any density bias you started with.
 - Edges: pixels whose neighbour has a different label; shading by distance to the site gives depth.
-- Delaunay triangles + per-triangle colour sampled from an image = low-poly art.
+- Delaunay triangles + per-triangle colour sampled from an image = low-poly art (`examples/low_poly.py`:
+  Bowyer-Watson, Garland-Heckbert greedy insertion vs Sobel-edge and random points, flat vs linear colour).
 
 ## Circle packing
 - **Random-placement / maximal radius** (`examples/circle_packing.py`): sample a centre, radius =

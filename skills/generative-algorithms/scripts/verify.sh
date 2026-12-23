@@ -75,6 +75,7 @@ JOBS=(
   "pigment_mixing|pigment_mixing.py|"
   "dungeon_generation|dungeon_generation.py|"
   "origami_flat_fold|origami_flat_fold.py|"
+  "low_poly|low_poly.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

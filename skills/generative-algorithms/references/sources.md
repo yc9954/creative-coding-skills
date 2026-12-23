@@ -468,6 +468,17 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Low-poly image triangulation (2026-12-23)
+- M. Garland and P. Heckbert, "Fast Polygonal Approximation of Terrains and Height Fields" (CMU tech report 1995),
+  https://www.mgarland.org/files/papers/scape.pdf (summarising fetch): start from the two corner triangles, insert the
+  point with the largest vertical error, incremental Delaunay with edge flips, L2 / L-inf errors, one candidate per
+  triangle kept in a heap, expected O((m + n) log m), the data-dependent swap variant, greedy beating uniform
+  subsampling. We apply it to colour images (squared RGB error). No code copied.
+- O. X. Laske and L. Ziegelmeier, "Image Triangulation Using the Sobel Operator for Vertex Selection" (2024),
+  https://arxiv.org/html/2408.16112v1 (summarising fetch): greyscale, Laplacian sharpen, Sobel magnitude, threshold
+  t = 50, uniform subsampling by d = 60, Delaunay, colour from the centroid pixel, qualitative comparison with random
+  points. We use a percentile threshold and mean colours. No code copied.
+
 ## Origami flat folding (2026-12-23)
 - T. Hull, "The Combinatorics of Flat Folds: a Survey" (Origami 3, 2002), https://arxiv.org/pdf/1307.1065
   (summarising fetch): Maekawa M - V = +-2 (credited to Justin, proof to Siwanowicz), Kawasaki's alternating sum
