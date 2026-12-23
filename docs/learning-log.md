@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: Manning friction
+- Added: `skills/physics-simulation/examples/manning_friction.py` (Manning bed friction for the shallow-water solver, applied semi-implicitly, with steady-channel, decay, closed-tank and dam-break tests); SKILL.md pattern, gotcha and verification notes; verify loop.
+- Sources: SWASHES (Delestre et al.), friction laws and the MacDonald-type steady solutions.
+- Checked: 10 checks. A steep channel settles at the normal depth (n q / sqrt S0)^(3/5) with error halving per grid refinement down to 0.4%; a chosen depth profile is recovered to 0.06%; the friction decay matches its ODE. Found: explicit friction reverses a thin film's flow 122-fold; the slope solver runs about 0.18 x (bed drop per cell / depth) deep; forcing q in the first cell carries only 1.98 of 2.0; coarse-grid numerical damping can outweigh the bed friction.
+- Coverage: new row "Manning bed friction".
+
 ## 2026-12-23: 3D Voronoi fracture
 - Added: `skills/physics-simulation/examples/voronoi_fracture_3d.py` (a block cut into convex polyhedra one cell at a time with bisector planes, impact-biased seeds, a security-radius stop, power cells, inertia tensors, rigid flight with spin); SKILL.md pattern, gotcha and verification notes; verify loop.
 - Sources: the Voro++ overview page (LBL); the Houdini Voronoi fracture page from the 2D run.

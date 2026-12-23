@@ -131,3 +131,11 @@
   approximated by planes; the radical tessellation weighting boundaries by particle radii. The page does not say how
   Voro++ picks which neighbours to test; the twice-the-farthest-corner stop used here is our own reasoning. No Voro++
   code used. Seeding by impact follows the Houdini page listed under Voronoi fracture above.
+
+## Manning friction (2026-12-23)
+- O. Delestre et al., SWASHES (arXiv 1110.0288), https://arxiv.org/pdf/1110.0288 (summarising fetch, re-read for
+  friction): Manning-Strickler S_f = n^2 Q|Q| / h^(10/3) and Darcy-Weisbach / Chezy forms, the MacDonald-type steady
+  solutions built by choosing h(x) and discharge and deriving the ground from z_x = (q^2/(g h^3) - 1) h_x - S_f,
+  their channel parameters (q = 2, n = 0.033 etc.), the advice to compute the ground on a finer step than the code's.
+  The normal-depth and Manning-velocity formulas follow from S_f = S0 (our algebra); the semi-implicit friction
+  update is our own choice (SWASHES does not prescribe one). Our MacDonald case uses our own depth profile.
