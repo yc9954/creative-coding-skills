@@ -468,6 +468,18 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Pigment colour mixing (2026-12-23)
+- S. Sochorova and O. Jamriska, "Practical Pigment Mixing for Digital Painting", ACM TOG 2021,
+  https://dcgi.fel.cvut.cz/wp-content/wpallimport-dist/publications/pdf/publications-2021-sochorova-tog-pigments-paper.pdf
+  (summarising fetch): why RGB averaging greys out blue + yellow, Kubelka-Munk with concentration-weighted K and S and
+  the opaque-layer reflectance, Saunderson correction, CIE/D65 integration over 380-750 nm, four primaries (phthalo
+  blue, quinacridone magenta, hansa yellow, titanium white), the latent [c, residual] with exact RGB round trip,
+  kmerp = decode(lerp(encode a, encode b)), surrogate pigments and 256^3 lookup tables. No Mixbox code was read or
+  used. Our primaries are illustrative per-channel values, not measured data.
+- "Hyperspectral Pigment Analysis of Cultural Heritage Artifacts Using the Opaque Form of Kubelka-Munk Theory",
+  https://arxiv.org/pdf/2104.04884 (summarising fetch): R = 1 + K/S - sqrt((K/S)^2 + 2 K/S) and K/S = (1 - R)^2/(2R)
+  for an opaque layer, single- vs two-constant mixing, the model's assumptions.
+
 ## Hexagonal grids (2026-12-23)
 - A. Patel, Red Blob Games, "Hexagonal Grids", https://redblobgames.com/grids/hexagons (summarising fetch; several
   formula blocks did not come through): cube coordinates with q + r + s = 0, axial, offset and doubled systems,

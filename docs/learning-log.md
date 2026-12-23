@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: pigment colour mixing
+- Added: `skills/generative-algorithms/examples/pigment_mixing.py` (Kubelka-Munk mixing per channel and a Mixbox-style concentration + residual latent with exact round trip; gradients and a brush-dab painting mixed both ways); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Sochorova and Jamriska, "Practical Pigment Mixing for Digital Painting" (2021); an arXiv paper giving the opaque Kubelka-Munk relations.
+- Checked: 10 checks. Blue + yellow comes out green (hue 119) where RGB averaging gives a greyish 51; decode(encode(x)) = x exactly for 600 random colours; colours made from the pigments refit to 1e-15. Found: plain projected gradient stalls (residuals up to 0.08) because K/S blows up near zero reflectance; damped Gauss-Newton fixes it; strong pigments dominate tints (10% blue: luminance 0.40 vs 0.87).
+- Coverage: new row "Pigment colour mixing".
+
 ## 2026-12-23: hexagonal grids
 - Added: `skills/generative-algorithms/examples/hex_grid.py` (cube-coordinate hex toolkit with distance, rings, lines, rotation, pixel conversion, odd-r offsets and wraparound, plus a hex Truchet pattern and a movement-range map); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Red Blob Games, "Hexagonal Grids" (Amit Patel).
