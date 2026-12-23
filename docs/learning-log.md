@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-23: generative watercolour
+- Added: `skills/generative-algorithms/examples/watercolor.py` (Tyler Hobbs's layered deformed-polygon watercolour: recursive midpoint deformation with per-edge spread, 4% layers, circle texture masks, interleaved colours); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Tyler Hobbs, "A Guide to Simulating Watercolor Paint with Generative Art".
+- Checked: 10 checks. Deformation doesn't bias the area; a low-spread edge fades over 1.3 px and a high-spread one over 31 px; the centre reaches exactly 1 - 0.96^50 coverage; texture circle sizes match the cut Gaussian. Found: glazes are order dependent (the last ones dominate), so interleave colours; dropping negative circle sizes moves the mean to 0.033 W.
+- Coverage: new row "Generative watercolour".
+
 ## 2026-12-23: Manning friction
 - Added: `skills/physics-simulation/examples/manning_friction.py` (Manning bed friction for the shallow-water solver, applied semi-implicitly, with steady-channel, decay, closed-tank and dam-break tests); SKILL.md pattern, gotcha and verification notes; verify loop.
 - Sources: SWASHES (Delestre et al.), friction laws and the MacDonald-type steady solutions.

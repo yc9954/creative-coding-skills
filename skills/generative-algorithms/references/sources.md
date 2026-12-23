@@ -468,6 +468,14 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Generative watercolour (2026-12-23)
+- T. Hobbs, "A Guide to Simulating Watercolor Paint with Generative Art",
+  https://www.tylerxhobbs.com/words/a-guide-to-simulating-watercolor-paint-with-generative-art (summarising fetch):
+  recursive midpoint deformation with Gaussian steps, a base polygon from about 7 rounds, 30-100 layers of 4-5 extra
+  rounds at about 4% opacity, per-edge variance inherited and reduced for crisp vs soft edges, a texture mask of about
+  1000 circles (diameter Gaussian around 0.03 W, spread 0.02 W) intersected with each layer, interleaving colours.
+  The shrink factor 0.75-0.9 and all numbers in the checks are our own choices. No code copied.
+
 ## Straight skeleton roofs (2026-12-23)
 - O. Aichholzer et al., "A novel type of skeleton for polygons", J. UCS 1995,
   https://www.sthu.org/misc/SKRW14/papers/Aichholzer_1995_ANovelTypeOfSkeletonsForPolygons.pdf (summarising fetch;

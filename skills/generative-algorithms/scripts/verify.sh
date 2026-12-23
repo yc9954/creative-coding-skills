@@ -70,6 +70,7 @@ JOBS=(
   "shape_grammar|shape_grammar.py|"
   "butterfly_subdivision|butterfly_subdivision.py|"
   "straight_skeleton_roofs|straight_skeleton_roofs.py|"
+  "watercolor|watercolor.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
