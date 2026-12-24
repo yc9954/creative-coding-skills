@@ -14,6 +14,16 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: tectonic-plate planets
+- Added: `skills/generative-algorithms/examples/tectonic_plates.py` (plates on a Fibonacci sphere, Euler poles,
+  boundary classification, seafloor age and depth, collision ranges, trenches and arcs), SKILL.md description, map
+  row, gotcha and verification, verify.sh row, `gallery/generative-algorithms/tectonic_plates.png`.
+- Sources: Wikipedia Plate tectonics and Seafloor depth versus age; Parsons and Sclater 1977; Cortial et al. 2019
+  (abstract).
+- Checked: 10/10; per-edge classification was side-dependent until both rotations were taken at the midpoint with
+  averaged normals. Plates are static here: no motion over time, subduction or erosion.
+- Coverage: new row "Tectonic plates".
+
 ## 2026-12-24: nonograms from pictures
 - Added: `skills/generative-algorithms/examples/nonogram.py` (clues, a DP line solver, FullSettle, the Adapt loop
   that turns a grey picture into a simple puzzle), SKILL.md description, map row, gotcha and verification, verify.sh

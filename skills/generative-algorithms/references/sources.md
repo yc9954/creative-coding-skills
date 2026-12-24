@@ -468,6 +468,18 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Tectonic plates (2026-12-24)
+- https://en.wikipedia.org/wiki/Plate_tectonics -- boundary types and their landforms (ridges and rifts, trenches,
+  island arcs, Andes-type and collision ranges, transform faults), plate speeds up to about 10 cm/yr (Nazca about
+  16), seven or eight major plates, plate motion as rotations on a sphere (McKenzie and Parker 1967).
+- https://en.wikipedia.org/wiki/Seafloor_depth_versus_age -- depth grows with sqrt(age) for young floor, ridge crest
+  about 2500 m, flattening for old floor (Parsons and Sclater 1977 plate model).
+- https://topex.ucsd.edu/geodynamics/parsons_sclater77.pdf -- Parsons and Sclater 1977: d = 2500 + 350 sqrt(t) m for
+  0 < t < 70 Myr and d = 6400 - 3200 exp(-t / 62.8) m for t > 20 Myr.
+- https://diglib.eg.org/items/d7b74043-dcb2-4b18-b128-5ec43b73548d/full -- Cortial, Peytavie, Galin, Guerin,
+  "Procedural Tectonic Planets" (CGF 2019), abstract only: plate motion, subduction, collision, rifting, amplification.
+  Our example is a static version; no code from anywhere.
+
 ## Nonograms (2026-12-24)
 - https://liacs.leidenuniv.nl/home/kosters/nvti2012.pdf -- Batenburg and Kosters, "Nonograms": Settle by dynamic
   programming, FullSettle sweeps, simple puzzles, difficulty in sweeps at most mn + 1, 70.76% of all 6 x 6 images

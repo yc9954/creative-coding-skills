@@ -86,6 +86,7 @@ JOBS=(
   "dungeon_graph|dungeon_graph.py|"
   "tangram|tangram.py|"
   "nonogram|nonogram.py|"
+  "tectonic_plates|tectonic_plates.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
