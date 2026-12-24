@@ -14,6 +14,15 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: rain shadows and foehn
+- Added: `skills/generative-algorithms/examples/rain_shadow.py` (air parcels carried over a heightmap with dry and
+  moist adiabatic cooling and saturation adjustment; rain and ground temperature maps), SKILL.md description, map
+  row, gotcha and verification, verify.sh row, `gallery/generative-algorithms/rain_shadow.png`.
+- Sources: Wikipedia Rain shadow, Foehn wind, Lapse rate, Clausius-Clapeyron relation.
+- Checked: 10/10; the scheme's moist lapse rate matched the formula only once pressure was carried hydrostatically
+  with the parcel. Land evaporation and yearly rainfall units untested.
+- Coverage: new row "Rain shadows and foehn"; the island-map row no longer lists them as untested.
+
 ## 2026-12-24: noisy edges for polygon maps
 - Added: `skills/generative-algorithms/examples/noisy_edges.py` (centroid dual of a Delaunay mesh, recursive
   midpoint displacement per border, island coastline), SKILL.md description, map row, gotcha and verification,

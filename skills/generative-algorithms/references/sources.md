@@ -468,6 +468,16 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Rain shadows (2026-12-24)
+- https://en.wikipedia.org/wiki/Rain_shadow -- orographic lift, cooling to the dew point, windward rain, dry warm
+  descent; South Island (6300-8900 mm west vs under 760 mm east), Olympic Mountains, Arakan Mountains figures.
+- https://en.wikipedia.org/wiki/Foehn_wind -- latent heat released on the windward side makes the lee warmer at
+  the same height; foehn can raise temperatures by up to about 14 C within hours.
+- https://en.wikipedia.org/wiki/Lapse_rate -- dry rate about 9.8 K/km (g / c_p), saturated rate typically 3.6-9.2
+  K/km (about 5), ICAO 6.5 K/km, and the constants g, L, R_d, R_v, eps, c_pd of the saturated-rate formula.
+- https://en.wikipedia.org/wiki/Clausius%E2%80%93Clapeyron_relation -- about 7% more water-holding capacity per
+  kelvin. The e0 = 6.11 hPa reference and the Espy 125 m-per-K rule are not from these pages.
+
 ## Noisy edges (2026-12-24)
 - https://www.redblobgames.com/maps/noisy-edges/ -- Red Blob Games (2017): the quad formed by a border's two corners
   and the two cell centres, recursive midpoint displacement with the division point on the centre-to-centre line,
