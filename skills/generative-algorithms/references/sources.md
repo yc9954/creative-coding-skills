@@ -468,6 +468,14 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Fair Isle knitting (2026-12-24)
+- https://en.wikipedia.org/wiki/Fair_Isle_(technique) -- about five colours in all and only two per row, the unused
+  yarn carried behind as a float, catch floats longer than about 3-5 stitches, traditionally no more than three
+  stitches of one colour, peeries and OXO motifs, knitting in the round with steeks.
+- https://en.wikipedia.org/wiki/Gauge_(knitting) -- gauge as stitches and rows per unit length from a swatch.
+- https://knotions.com/learn-charts-and-proportions/ -- square charts don't match real stitches; a stockinette chart
+  comes out about a fourth too tall (squash rows by about 25%). No code anywhere; the example is our own.
+
 ## Lichtenberg figures (2026-12-24)
 - https://en.wikipedia.org/wiki/Dielectric_breakdown_model -- the DBM (Niemeyer, Pietronero, Wiesmann, PRL 52, 1033,
   1984) combines DLA with an electric field to explain Lichtenberg figures.

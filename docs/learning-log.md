@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: Fair Isle knitting charts
+- Added: `skills/generative-algorithms/examples/fair_isle.py` (picture to a two-colours-per-row chart at the gauge,
+  run-limited DP for floats, catch count, knitted-stitch render), SKILL.md description, map row, gotcha and
+  verification, verify.sh row, `gallery/generative-algorithms/fair_isle.png`.
+- Sources: Wikipedia Fair Isle (technique) and Gauge (knitting); knotions on chart proportions.
+- Checked: 10/10; speckling changed 9.5% of stitches where catching keeps the front exact (372 catches). Not knitted.
+- Coverage: new row "Fair Isle / stranded knitting charts".
+
 ## 2026-12-24: Lichtenberg figures (dielectric breakdown model)
 - Added: `skills/generative-algorithms/examples/lichtenberg.py` (DBM on a grid with warm-started SOR, eta 0 / 1 / 2 / 3),
   SKILL.md description, map row, gotcha and verification, verify.sh row, `gallery/generative-algorithms/lichtenberg.png`.
