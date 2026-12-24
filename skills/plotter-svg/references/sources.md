@@ -62,3 +62,12 @@ horizon-buffer occlusion) are standard techniques, implemented here and checked 
   parabolic, a mark across the track sized by brightness, ring spacing x amplitude), sketch, scribble and hatch
   modules and how they map tone. No code read.
 
+
+## Jigsaw puzzles (2026-12-24)
+- https://hackaday.com/2016/11/05/hackit-laser-cut-your-own-jigsaw-puzzle -- laser-cut puzzles from a laminated
+  photo; generator approaches named in the post and comments (Bezier template shapes with a deviation
+  parameter, random curves row by row), the warning that purely random curves may not interlock, and that
+  closed generators repeat piece shapes. No code read.
+- https://infoscience.epfl.ch/record/199960?ln=en -- "Creating Personalized Jigsaw Puzzles" (NPAR, authors not
+  checked): cuts that follow image contours, an interlocking constraint, self-intersection removal and a
+  minimum width, for laser cutting. Abstract only; the tab geometry and checks here are our own.

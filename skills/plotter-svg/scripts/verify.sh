@@ -24,6 +24,7 @@ JOBS=(
   "hidden_lines_3d|hidden_lines_3d.py --seed 2"
   "rutt_etra|image_lines.py --mode rutt"
   "squiggle_spiral|image_lines.py --mode spiral"
+  "jigsaw|jigsaw.py --seed 3"
 )
 
 printf '\n%-16s %6s %7s %10s %12s %12s %7s %s\n' example time paths draw_mm penup_before penup_after saved result
@@ -67,6 +68,9 @@ echo "== image to lines self-test: Rutt-Etra lift, horizon vs brute force, cut e
 echo
 echo "== 3D hidden lines self-test: ray/triangle, sphere vs analytic, floor behind sphere, eps, depth buffer vs ray casting, SVG (examples/hidden_lines_3d.py --selftest)"
 (cd "$HERE/examples" && python3 hidden_lines_3d.py --selftest) || FAIL=1
+
+echo "== jigsaw self-test: tab curves, interlock margin, corner clearance, tiling, simple outlines, shared edges, one tab per edge, unique pieces, cut lines (examples/jigsaw.py --selftest)"
+(cd "$HERE/examples" && python3 jigsaw.py --selftest) || FAIL=1
 
 if [ $FAIL -ne 0 ]; then echo "verify: FAILED"; exit 1; fi
 echo "verify: ALL PASSED -> $OUT"

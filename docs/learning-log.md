@@ -14,6 +14,16 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: laser-cut jigsaw puzzle generator
+- Added: `skills/plotter-svg/examples/jigsaw.py` (keyhole tabs with random position, size and side; pieces as
+  closed outlines; one cut line per row and column), SKILL.md map row, gotcha and verification, verify.sh row
+  and self-test, `gallery/plotter-svg/jigsaw.svg/png`.
+- Sources: Hackaday "Laser cut your own jigsaw puzzle" (2016); EPFL record "Creating Personalized Jigsaw
+  Puzzles" (abstract only).
+- Checked: `--selftest` 10/10; the first tab ranges reached 0.364 of the edge against 0.29 corner clearance,
+  narrowed to 0.307 vs 0.327; 48 unique pieces; 13 cuts, 4.71 m. Not cut on a laser.
+- Coverage: new row "Jigsaw puzzle generators" (plotter-svg).
+
 ## 2026-12-24: tangram
 - Added: `skills/generative-algorithms/examples/tangram.py` (the seven pieces on a quarter-triangle lattice, an exact-cover solver, all convex figures of area 8 enumerated and solved); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Wikipedia "Tangram" (piece sizes, Wang and Hsiung's 13 convex tangrams).

@@ -1,6 +1,6 @@
 ---
 name: plotter-svg
-description: Produces clean, plot-ready SVG line art for pen plotters, laser cutters and vinyl cutters, and teaches the plotter workflow. Use when the user mentions a pen plotter, plotter art, 플로터, 펜 플로터, AxiDraw, NextDraw, Bantam Tools, vpype, vsketch, "plottable SVG", line art, hatching or cross-hatching, hidden-line removal, single-line output, TSP art / continuous-line drawings (weighted Voronoi stippling plus a travelling-salesman tour),  pen-up travel, path optimisation or ordering, multi-pen or multi-colour layers, mm page sizes (A4/A3/letter), laser-cut SVG, or exporting SVG from p5.js (p5.js-svg, p5.plotSvg), Processing, Paper.js or canvas-sketch. Includes a dependency-light Python library (numpy only) that writes mm-unit SVGs with Inkscape layers, merges and sorts paths, reports draw and pen-up length before and after, hatches polygons and tone fields, and clips; plus eight seeded examples (flow lines, hatched sphere, Truchet arcs, offset rings, ridgelines with hidden lines, geometric grid, TSP art, a 3D scene of meshes with hidden lines removed by ray casting) and a verify script. Also for "3D to plotter", "3D wireframe without hidden lines", "ln-style line art".
+description: Produces clean, plot-ready SVG line art for pen plotters, laser cutters and vinyl cutters, and teaches the plotter workflow. Use when the user mentions a pen plotter, plotter art, 플로터, 펜 플로터, AxiDraw, NextDraw, Bantam Tools, vpype, vsketch, "plottable SVG", line art, hatching or cross-hatching, hidden-line removal, single-line output, TSP art / continuous-line drawings (weighted Voronoi stippling plus a travelling-salesman tour),  pen-up travel, path optimisation or ordering, multi-pen or multi-colour layers, mm page sizes (A4/A3/letter), laser-cut SVG, or exporting SVG from p5.js (p5.js-svg, p5.plotSvg), Processing, Paper.js or canvas-sketch. Includes a dependency-light Python library (numpy only) that writes mm-unit SVGs with Inkscape layers, merges and sorts paths, reports draw and pen-up length before and after, hatches polygons and tone fields, and clips; plus eight seeded examples (flow lines, hatched sphere, Truchet arcs, offset rings, ridgelines with hidden lines, geometric grid, TSP art, a 3D scene of meshes with hidden lines removed by ray casting) and a verify script. Also for "3D to plotter", "3D wireframe without hidden lines", "ln-style line art", and laser-cut jigsaw puzzles (직소 퍼즐 생성기: interlocking tabs, unique pieces, edge-to-edge cut lines, kerf).
 ---
 
 # Plotter SVG
@@ -84,8 +84,18 @@ Examples (each is self-contained, seeded, and writes `--out x.svg`):
   if a ray from it to the eye hits no triangle (the approach of Fogleman's ln). The sphere and torus
   also get contour (silhouette) outlines: mesh edges between a front-facing and a back-facing triangle.
   `--selftest` runs 8 checks, including a depth-buffer comparison and two contour checks.
+- `jigsaw.py`: a laser-cut jigsaw puzzle (8 x 6 pieces of 30 mm by default). Each interior edge gets one
+  keyhole tab (straight neck, round head wider than the neck) with random position, size and side, and
+  every row and column of edges joins into one polyline across the board, so the laser makes 13 cuts
+  instead of 96 edge pieces. `--selftest` runs 10 checks (simple tabs, interlock margin, tiling, unique pieces).
 
 ## Gotchas
+- **Jigsaw tabs: keep each tab out of its neighbours' way.** If a tab's height is less than its distance
+  from either corner of its edge, the tabs on two perpendicular edges of one piece can't touch. With the
+  first ranges tried here (centre 0.45-0.55, head radius up to 0.16) tabs reached 0.364 of the edge, more
+  than their 0.29 corner clearance; 0.47-0.53 and 0.145 give height 0.307 against clearance 0.327. The head
+  has to be wider than the neck by more than a few kerfs or the pieces fall apart once cut: the smallest
+  margin here is 1.87 mm on 30 mm pieces with a 0.2 mm kerf.
 - **3D hidden lines: cast rays, don't trust a depth buffer.** Against ray casting, a 768 px depth buffer
   disagreed on 25.5% of samples with no bias (lines on surfaces hide themselves) and 6.7% at bias 0.05
   (hidden lines show through); the best bias, 0.01, still left 0.8%. Ray casting needs only a tiny offset
@@ -132,6 +142,13 @@ Examples (each is self-contained, seeded, and writes `--out x.svg`):
 - `scripts/plotsvg.py` docstrings, and `scripts/selftest.py` for usage by example.
 
 ## Verification status
+Added 2026-12-24: `examples/jigsaw.py --selftest` 10/10 (about 10 s): 500 random tabs run (0,0) to (1,0)
+with 0 self-crossings; head minus neck width at least 1.87 mm on 30 mm pieces; tab height 0.307 below the
+corner clearance 0.327; 48 piece areas (777-1066 mm^2) sum to the board area exactly; 0 crossings in all 48
+outlines; neighbours share edges exactly; one tab per interior edge (82), outies per piece 0-3; 48 distinct
+shapes with all four turns compared; 13 cuts, 4.71 m, pen-up 2331 -> 387 mm. `jigsaw` row in `verify.sh`.
+Not cut on a laser: real fit depends on kerf and material, so no fit offset is applied.
+
 Added 2026-12-21: `examples/image_lines.py --selftest` 9/9 (about 15 s): every scan-line vertex at row - gain x
 brightness exactly; horizon visibility = brute force against every nearer line for all 13640 kept points (5.5%
 hidden); cut ends on the nearer outline to 1e-13 mm, 0 crossings among the 63 kept pieces vs 35 crossing pairs
