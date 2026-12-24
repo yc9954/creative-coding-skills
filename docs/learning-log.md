@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: Lichtenberg figures (dielectric breakdown model)
+- Added: `skills/generative-algorithms/examples/lichtenberg.py` (DBM on a grid with warm-started SOR, eta 0 / 1 / 2 / 3),
+  SKILL.md description, map row, gotcha and verification, verify.sh row, `gallery/generative-algorithms/lichtenberg.png`.
+- Sources: Wikipedia Dielectric breakdown model and Lichtenberg figure; Hastings 2001 (arXiv cond-mat/0103312).
+- Checked: 10/10; D 2.01 / 1.68 / 1.33 / 1.29 against Hastings' 2 / ~1.7 / 1.43 / 1.26. Branch ends per site rose with
+  eta, so the check counts branches at a fixed radius.
+- Coverage: new row "Lichtenberg figures".
+
 ## 2026-12-24: rain shadows and foehn
 - Added: `skills/generative-algorithms/examples/rain_shadow.py` (air parcels carried over a heightmap with dry and
   moist adiabatic cooling and saturation adjustment; rain and ground temperature maps), SKILL.md description, map

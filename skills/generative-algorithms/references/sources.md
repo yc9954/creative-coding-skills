@@ -468,6 +468,14 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Lichtenberg figures (2026-12-24)
+- https://en.wikipedia.org/wiki/Dielectric_breakdown_model -- the DBM (Niemeyer, Pietronero, Wiesmann, PRL 52, 1033,
+  1984) combines DLA with an electric field to explain Lichtenberg figures.
+- https://arxiv.org/pdf/cond-mat/0103312 -- Hastings 2001: D = 2 (eta 0), about 1.7 (eta 1), 1.433 (2), 1.263 (3),
+  1.128 (4), and one-dimensional clusters from eta_c = 4, by iterated conformal maps.
+- https://en.wikipedia.org/wiki/Lichtenberg_figure -- Lichtenberg 1777, surface figures, electrical trees, lightning,
+  electron-beam figures in acrylic. No code anywhere; the example is our own.
+
 ## Rain shadows (2026-12-24)
 - https://en.wikipedia.org/wiki/Rain_shadow -- orographic lift, cooling to the dew point, windward rain, dry warm
   descent; South Island (6300-8900 mm west vs under 760 mm east), Olympic Mountains, Arakan Mountains figures.
