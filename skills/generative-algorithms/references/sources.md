@@ -468,6 +468,14 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Nonograms (2026-12-24)
+- https://liacs.leidenuniv.nl/home/kosters/nvti2012.pdf -- Batenburg and Kosters, "Nonograms": Settle by dynamic
+  programming, FullSettle sweeps, simple puzzles, difficulty in sweeps at most mn + 1, 70.76% of all 6 x 6 images
+  simple, and the Init / Adapt / Generate loop that adds black pixels to a picture until it is uniquely solvable.
+- https://liacs.leidenuniv.nl/home/kosters/bnaic08JoostWalter.pdf -- Batenburg and Kosters, "Automatic Generation of
+  Japanese Puzzles": generating puzzles from a grey image with a fast solver inside the search. No code read; the
+  recursions and the cost used here are our own.
+
 ## Tangram (2026-12-24)
 - Wikipedia, "Tangram", https://en.wikipedia.org/wiki/Tangram (summarising fetch): the seven pieces with their
   lengths and areas in sixteenths of the square, Wang and Hsiung's 1942 result that there are exactly thirteen

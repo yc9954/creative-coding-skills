@@ -14,6 +14,15 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: nonograms from pictures
+- Added: `skills/generative-algorithms/examples/nonogram.py` (clues, a DP line solver, FullSettle, the Adapt loop
+  that turns a grey picture into a simple puzzle), SKILL.md description, map row, gotcha and verification, verify.sh
+  row, `gallery/generative-algorithms/nonogram.png`.
+- Sources: Batenburg and Kosters, "Nonograms" (Leiden) and "Automatic Generation of Japanese Puzzles".
+- Checked: 10/10; 6 x 6 simple share 70.49% vs the published 70.76%; scattered dots in the sky raised the added
+  pixels from 1 to 29. Colour nonograms and solvers beyond line logic untested.
+- Coverage: new row "Nonograms / picross".
+
 ## 2026-12-24: laser-cut jigsaw puzzle generator
 - Added: `skills/plotter-svg/examples/jigsaw.py` (keyhole tabs with random position, size and side; pieces as
   closed outlines; one cut line per row and column), SKILL.md map row, gotcha and verification, verify.sh row
