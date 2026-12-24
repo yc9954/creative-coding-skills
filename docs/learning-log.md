@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: itajime shibori
+- Added: `skills/generative-algorithms/examples/shibori.py` (accordion folds, clamped boards, layer-depth dye soak with
+  creep, unfolding), SKILL.md description, map row, gotcha and verification, verify.sh row,
+  `gallery/generative-algorithms/shibori.png`.
+- Sources: Wikipedia Shibori.
+- Checked: 10/10; the first creep rate dyed the whole disc, so the creep is now slow next to the soak.
+- Coverage: new row "Shibori / itajime tie-dye".
+
 ## 2026-12-24: machine embroidery (DST)
 - Added: `skills/plotter-svg/examples/embroidery_dst.py` (tatami fill, satin ring, running-stitch star, own DST
   writer and reader), SKILL.md map row, gotcha and verification, verify.sh row and self-test,

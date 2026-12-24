@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Shibori (2026-12-24)
+- https://en.wikipedia.org/wiki/Shibori -- resist dyeing by binding, stitching, folding, twisting or clamping;
+  kanoko, miura, kumo, nui, arashi, itajime (folded cloth between boards or cut acrylic shapes with clamps),
+  folding giving repeats; beni itajime folded 8 times. The diffusion model here is our own.
+
 ## Fair Isle knitting (2026-12-24)
 - https://en.wikipedia.org/wiki/Fair_Isle_(technique) -- about five colours in all and only two per row, the unused
   yarn carried behind as a float, catch floats longer than about 3-5 stitches, traditionally no more than three
