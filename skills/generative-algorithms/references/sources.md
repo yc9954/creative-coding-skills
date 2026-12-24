@@ -468,6 +468,14 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Kintsugi (2026-12-24)
+- https://en.wikipedia.org/wiki/Kintsugi -- urushi lacquer with powdered gold, silver or platinum; crack (hibi),
+  piece method (kake no kintsugi, missing area built up in gold) and joint call (yobitsugi, a similar non-matching
+  fragment); wabi-sabi.
+- https://en.wikipedia.org/wiki/Forensic_Glass_Analysis -- an impact gives radial and concentric fractures;
+  "radial fractures end when they cross paths with another existing fracture line", which orders impacts.
+  The crack tracer and the mend are our own.
+
 ## Batik (2026-12-24)
 - https://en.wikipedia.org/wiki/Batik -- wax resist, several wax and dye cycles, canting (pen with a copper
   reservoir) for batik tulis, copper stamp for batik cap (faster, less detail), UNESCO listing 2 October 2009.

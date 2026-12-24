@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: kintsugi
+- Added: `skills/generative-algorithms/examples/kintsugi.py` (radial and concentric impact cracks that stop on
+  older cracks, shards, gold seams, gold fill, joint-call patch), SKILL.md description, map row, gotcha and
+  verification, verify.sh row, `gallery/generative-algorithms/kintsugi.png`.
+- Sources: Wikipedia Kintsugi; Wikipedia Forensic glass analysis.
+- Checked: 10/10; the order of two impacts reads back from where cracks stop.
+- Coverage: new row "Kintsugi".
+
 ## 2026-12-24: batik
 - Added: `skills/generative-algorithms/examples/batik.py` (wax masks, subtractive dye baths light to dark,
   Voronoi crackle from paraffin, cap vs tulis), SKILL.md description, map row, gotcha and verification, verify.sh
