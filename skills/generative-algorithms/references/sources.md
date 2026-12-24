@@ -468,6 +468,14 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Stained glass (2026-12-24)
+- D. Mould, "A Stained Glass Image Filter", Eurographics Symposium on Rendering 2003,
+  https://gigl.scs.carleton.ca/papers/glass.pdf (summarising fetch): EDISON mean-shift segmentation, simultaneous
+  morphological opening of all regions with a circular element (radii 4-12 tried), splitting narrow necks by
+  erosion, removing lakes, tile sizes 500-10000 px, the seven heraldic tinctures with sable shown near white and a
+  small random colour shift, lead rendered by displacement at boundaries, one close light. No code copied; our
+  segmentation, chamfer distance and lightness weighting are our own substitutes.
+
 ## Cross-stitch charts (2026-12-24)
 - D. Setiabudi, S. M. Isa, B. H. Iswanto, "Digital Color Classification for Colorful Cross Stitch Threads Using
   RGB+Euclidean Distance and LAB+CIE94" (ICTS 2016), https://core.ac.uk/download/227486345.pdf (summarising fetch):

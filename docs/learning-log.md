@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: stained glass
+- Added: `skills/generative-algorithms/examples/stained_glass.py` (segmentation, simultaneous opening, neck splits, size limits, seven tinctures, lead and backlight); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Mould, "A Stained Glass Image Filter" (EGSR 2003).
+- Checked: 10 checks, including spur removal and neck splitting on test shapes. Found: seven saturated tinctures turn a mostly grey scene into mostly argent and sable (96 of 142 pieces). Plain Lab distance sent the blue sphere to sable; halving the lightness weight fixed that.
+- Coverage: new row "Stained glass from pictures".
+
 ## 2026-12-24: pendulum wave
 - Added: `skills/physics-simulation/examples/pendulum_wave.py` (15 pendulums tuned to 51-65 swings a minute, full nonlinear equation, amplitude-corrected lengths, strobed space-time view); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Harvard Natural Sciences Lecture Demonstrations "Pendulum Waves"; Wikipedia "Pendulum (mechanics)".
