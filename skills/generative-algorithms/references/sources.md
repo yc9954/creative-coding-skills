@@ -468,6 +468,14 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Batik (2026-12-24)
+- https://en.wikipedia.org/wiki/Batik -- wax resist, several wax and dye cycles, canting (pen with a copper
+  reservoir) for batik tulis, copper stamp for batik cap (faster, less detail), UNESCO listing 2 October 2009.
+- https://www.dharmatrading.com/info/batik.html -- blends of paraffin and beeswax set the crackle ("the more
+  Paraffin, the more the wax will crackle", beeswax alone does not), dye lightest to darkest, turquoise over
+  yellow gives green, wax between baths, removing wax by boiling.
+  The model and code are our own.
+
 ## Sudoku (2026-12-24)
 - https://en.wikipedia.org/wiki/Mathematics_of_Sudoku -- 6,670,903,752,021,072,936,960 grids, 5,472,730,538
   essentially different, 17 clues proven least (McGuire, Tugemann and Civario), 40 the largest minimal puzzle

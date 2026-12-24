@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: batik
+- Added: `skills/generative-algorithms/examples/batik.py` (wax masks, subtractive dye baths light to dark,
+  Voronoi crackle from paraffin, cap vs tulis), SKILL.md description, map row, gotcha and verification, verify.sh
+  row, `gallery/generative-algorithms/batik.png`.
+- Sources: Wikipedia Batik; Dharma Trading batik introduction.
+- Checked: 10/10; dark-first order brings the closest zones from Delta E 40.7 to 19.3.
+- Coverage: new row "Batik".
+
 ## 2026-12-24: sudoku generation
 - Added: `skills/generative-algorithms/examples/sudoku.py` (bitmask search capped at 2 solutions, full grids,
   minimal and half-turn symmetric puzzles, grading by naked and hidden singles), SKILL.md description, map row,
