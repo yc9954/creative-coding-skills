@@ -468,6 +468,14 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Room-graph dungeons (2026-12-24)
+- A. Adonaac, "Procedural Dungeon Generation Algorithm" (Game Developer blog, 2015, after TinyKeepDev),
+  https://gamedeveloper.com/programming/procedural-dungeon-generation-algorithm (summarising fetch): rooms in a
+  circle with normal sizes snapped to a grid, separation (steering or physics bodies), main rooms above 1.25 x mean,
+  Delaunay of their midpoints, a minimum spanning tree, 15% (TinyKeep) or 8-10% of edges added back, straight or L
+  hallways 3 tiles wide, non-main rooms crossing hallways added. No code copied; our separation and brute-force
+  Delaunay are our own.
+
 ## Stained glass (2026-12-24)
 - D. Mould, "A Stained Glass Image Filter", Eurographics Symposium on Rendering 2003,
   https://gigl.scs.carleton.ca/papers/glass.pdf (summarising fetch): EDISON mean-shift segmentation, simultaneous

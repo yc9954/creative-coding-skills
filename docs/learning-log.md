@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: room-graph dungeons
+- Added: `skills/generative-algorithms/examples/dungeon_graph.py` (scattered rooms pushed apart, main rooms, Delaunay, MST plus loop edges, L-shaped corridors that pick up small rooms); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Adonaac, "Procedural Dungeon Generation Algorithm" (2015, after TinyKeep).
+- Checked: 10 checks, including the Delaunay MST equal to the all-pairs MST (205.141 tiles). Found: adding back 12% of spare edges cut the mean path between main rooms from 62.5 to 58.2 tiles. Only 12 of 150 rooms passed the main-room size test.
+- Coverage: new row "Room-graph dungeons".
+
 ## 2026-12-24: stained glass
 - Added: `skills/generative-algorithms/examples/stained_glass.py` (segmentation, simultaneous opening, neck splits, size limits, seven tinctures, lead and backlight); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Mould, "A Stained Glass Image Filter" (EGSR 2003).
