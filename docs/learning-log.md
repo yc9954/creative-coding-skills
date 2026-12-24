@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: divisionist pointillism
+- Added: `skills/generative-algorithms/examples/divisionism.py` (Poisson-disc dots, 11 pure colours, error diffusion
+  over dots in linear light), SKILL.md description, map row, gotcha and verification, verify.sh row,
+  `gallery/generative-algorithms/divisionism.png`.
+- Sources: Wikipedia Pointillism.
+- Checked: 10/10; Delta E 9.7 vs 25.7 for nearest-colour dots after a 4 px blur.
+- Coverage: new row "Divisionist pointillism".
+
 ## 2026-12-24: itajime shibori
 - Added: `skills/generative-algorithms/examples/shibori.py` (accordion folds, clamped boards, layer-depth dye soak with
   creep, unfolding), SKILL.md description, map row, gotcha and verification, verify.sh row,

@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Pointillism (2026-12-24)
+- https://en.wikipedia.org/wiki/Pointillism -- Seurat and Signac (1886), small distinct dots blended by the viewer's
+  eye, related to divisionism, compared with CMYK printing and RGB screens, colours that often seem brighter than
+  mixed paint (unmixed pigments, white canvas between dots). The algorithm here is our own.
+
 ## Shibori (2026-12-24)
 - https://en.wikipedia.org/wiki/Shibori -- resist dyeing by binding, stitching, folding, twisting or clamping;
   kanoko, miura, kumo, nui, arashi, itajime (folded cloth between boards or cut acrylic shapes with clamps),
