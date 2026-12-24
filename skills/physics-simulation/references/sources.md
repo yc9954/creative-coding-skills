@@ -166,3 +166,13 @@
   a piecewise C_D in the Reynolds number, terminal velocity with buoyancy, the drag-only radial solution
   v0 exp(-K (r - r0)) and r0 + ln(K t v0 + 1) / K with K = 3 C_D rho_a / (8 rho R), a 0.5 kg / 1e5 J / 1000-fragment
   example with a blast radius of about 110 m. No code copied; the ascent closed form and the rendering are our own.
+
+## Pendulum wave (2026-12-24)
+- Harvard Natural Sciences Lecture Demonstrations, "Pendulum Waves",
+  https://sciencedemonstrations.fas.harvard.edu/presentations/pendulum-waves (summarising fetch): 15 uncoupled
+  pendulums, a 60 s cycle, 51 to 65 swings per cycle, travelling and standing waves, beating, the two rows at 30 s,
+  spatial aliasing (Flaten and Parendo), Ernst Mach's design.
+- Wikipedia, "Pendulum (mechanics)", https://en.wikipedia.org/wiki/Pendulum_(mechanics) (summarising fetch): the
+  large-amplitude period through the complete elliptic integral K and the faster arithmetic-geometric-mean form;
+  the rendered formulas did not come through, so we checked T = 2 pi sqrt(L/g) / AGM(1, cos(theta0/2)) against our
+  own RK4 integration (agreement to 1e-6). No code copied.

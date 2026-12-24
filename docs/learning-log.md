@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: pendulum wave
+- Added: `skills/physics-simulation/examples/pendulum_wave.py` (15 pendulums tuned to 51-65 swings a minute, full nonlinear equation, amplitude-corrected lengths, strobed space-time view); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Harvard Natural Sciences Lecture Demonstrations "Pendulum Waves"; Wikipedia "Pendulum (mechanics)".
+- Checked: 10 checks, including the AGM period against RK4 to 1e-6. Found: with the textbook lengths, a 20 deg swing leaves the fastest pendulum half a swing behind after a minute. Lengths from the exact period (1.52% shorter) fix it.
+- Coverage: new row "Pendulum wave".
+
 ## 2026-12-24: autostereograms
 - Added: `skills/xr-and-spatial/examples/autostereogram.py` (random-dot and textured Magic Eye pictures from a depth map, with a decoder that reads the depth back); SKILL.md entry, gotcha and verification notes; verify step and two gallery pictures.
 - Sources: Thimbleby, Inglis, Witten, "Displaying 3D images: algorithms for single-image random-dot stereograms" (1994).
