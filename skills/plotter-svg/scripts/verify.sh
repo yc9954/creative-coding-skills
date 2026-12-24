@@ -25,6 +25,7 @@ JOBS=(
   "rutt_etra|image_lines.py --mode rutt"
   "squiggle_spiral|image_lines.py --mode spiral"
   "jigsaw|jigsaw.py --seed 3"
+  "kirigami|kirigami.py"
 )
 
 printf '\n%-16s %6s %7s %10s %12s %12s %7s %s\n' example time paths draw_mm penup_before penup_after saved result
@@ -71,6 +72,9 @@ echo "== 3D hidden lines self-test: ray/triangle, sphere vs analytic, floor behi
 
 echo "== jigsaw self-test: tab curves, interlock margin, corner clearance, tiling, simple outlines, shared edges, one tab per edge, unique pieces, cut lines (examples/jigsaw.py --selftest)"
 (cd "$HERE/examples" && python3 jigsaw.py --selftest) || FAIL=1
+
+echo "== kirigami self-test: hinge count, one piece, cuts stop at hinges, mechanism closure, Grima cell size, Poisson -1, area x2, no overlap, co-rotation control, SVG (examples/kirigami.py --selftest)"
+(cd "$HERE/examples" && python3 kirigami.py --selftest) || FAIL=1
 
 if [ $FAIL -ne 0 ]; then echo "verify: FAILED"; exit 1; fi
 echo "verify: ALL PASSED -> $OUT"

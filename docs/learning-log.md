@@ -14,6 +14,15 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: rotating-squares kirigami
+- Added: `skills/plotter-svg/examples/kirigami.py` (slit pattern with hinges, deployed previews at 15/30/45
+  degrees), SKILL.md map row, gotcha and verification, verify.sh row and self-test, `gallery/plotter-svg/kirigami.svg/png`.
+- Sources: Grima, Manicaro, Attard 2011; Zheng et al. 2023 (arXiv 2206.00153).
+- Checked: 10/10; the first rotation sign left 17 mm hinge gaps until flipped. Not laser-cut.
+- Coverage: new row "Kirigami / auxetic cut patterns".
+- Also: the Godot 3 check in web-3d-engines-and-dcc failed on this run's host (llvmpipe "Illegal instruction",
+  no PNG); `check_godot.py` now retries with GALLIUM_DRIVER=softpipe and that skill's verify passes again.
+
 ## 2026-12-24: tectonic-plate planets
 - Added: `skills/generative-algorithms/examples/tectonic_plates.py` (plates on a Fibonacci sphere, Euler poles,
   boundary classification, seafloor age and depth, collision ranges, trenches and arcs), SKILL.md description, map

@@ -30,6 +30,12 @@ def run(out, mode, seed, phase_t=1.0):
            out, mode, str(seed), str(phase_t)]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
     log = r.stdout + r.stderr
+    if not os.path.exists(out):
+        # Mesa's llvmpipe JIT died with "Illegal instruction" on one cloud host (2026-12-24); softpipe is the
+        # slower non-JIT software rasteriser and renders the same scene.
+        print('note: no image from the default GL driver (' + (log.strip().splitlines() or ['no output'])[-1] + '); retrying with GALLIUM_DRIVER=softpipe')
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=300, env=dict(os.environ, GALLIUM_DRIVER='softpipe'))
+        log = r.stdout + r.stderr
     beads = [tuple(map(float, l.split()[1:])) for l in log.splitlines() if l.startswith('BEAD ')]
     return r.returncode, log, np.array(beads), np.asarray(Image.open(out).convert('RGB')).astype(float)
 

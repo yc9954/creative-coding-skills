@@ -102,6 +102,9 @@ bash verify.sh                                               # everything -> gal
   The `.gdshader` uses `INSTANCE_ID` for per-instance phase.
 
 ## Gotchas
+- **Godot 3 under xvfb can die with "Illegal instruction" in Mesa's llvmpipe** (seen 2026-12-24 on an AVX-512
+  cloud host, no image written, while softpipe rendered the scene). `examples/godot3/check_godot.py` now retries
+  with `GALLIUM_DRIVER=softpipe` when no PNG appears, and all its checks pass that way.
 - Gaussian splats: sort by depth before compositing (the same formula in the wrong order shows the far splat);
   splats near the camera are drawn with the local affine projection, 17.8% off the true covariance for a big splat
   3 units away; a splat thinner than a pixel disappears unless about 0.3 px^2 is added to its screen covariance;

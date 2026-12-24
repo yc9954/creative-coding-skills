@@ -1,6 +1,6 @@
 ---
 name: plotter-svg
-description: Produces clean, plot-ready SVG line art for pen plotters, laser cutters and vinyl cutters, and teaches the plotter workflow. Use when the user mentions a pen plotter, plotter art, 플로터, 펜 플로터, AxiDraw, NextDraw, Bantam Tools, vpype, vsketch, "plottable SVG", line art, hatching or cross-hatching, hidden-line removal, single-line output, TSP art / continuous-line drawings (weighted Voronoi stippling plus a travelling-salesman tour),  pen-up travel, path optimisation or ordering, multi-pen or multi-colour layers, mm page sizes (A4/A3/letter), laser-cut SVG, or exporting SVG from p5.js (p5.js-svg, p5.plotSvg), Processing, Paper.js or canvas-sketch. Includes a dependency-light Python library (numpy only) that writes mm-unit SVGs with Inkscape layers, merges and sorts paths, reports draw and pen-up length before and after, hatches polygons and tone fields, and clips; plus eight seeded examples (flow lines, hatched sphere, Truchet arcs, offset rings, ridgelines with hidden lines, geometric grid, TSP art, a 3D scene of meshes with hidden lines removed by ray casting) and a verify script. Also for "3D to plotter", "3D wireframe without hidden lines", "ln-style line art", and laser-cut jigsaw puzzles (직소 퍼즐 생성기: interlocking tabs, unique pieces, edge-to-edge cut lines, kerf).
+description: Produces clean, plot-ready SVG line art for pen plotters, laser cutters and vinyl cutters, and teaches the plotter workflow. Use when the user mentions a pen plotter, plotter art, 플로터, 펜 플로터, AxiDraw, NextDraw, Bantam Tools, vpype, vsketch, "plottable SVG", line art, hatching or cross-hatching, hidden-line removal, single-line output, TSP art / continuous-line drawings (weighted Voronoi stippling plus a travelling-salesman tour),  pen-up travel, path optimisation or ordering, multi-pen or multi-colour layers, mm page sizes (A4/A3/letter), laser-cut SVG, or exporting SVG from p5.js (p5.js-svg, p5.plotSvg), Processing, Paper.js or canvas-sketch. Includes a dependency-light Python library (numpy only) that writes mm-unit SVGs with Inkscape layers, merges and sorts paths, reports draw and pen-up length before and after, hatches polygons and tone fields, and clips; plus eight seeded examples (flow lines, hatched sphere, Truchet arcs, offset rings, ridgelines with hidden lines, geometric grid, TSP art, a 3D scene of meshes with hidden lines removed by ray casting) and a verify script. Also for "3D to plotter", "3D wireframe without hidden lines", "ln-style line art", laser-cut jigsaw puzzles (직소 퍼즐 생성기: interlocking tabs, unique pieces, edge-to-edge cut lines, kerf), and kirigami / auxetic cut patterns (키리가미, rotating squares, a sheet that stretches in both directions, Poisson's ratio -1).
 ---
 
 # Plotter SVG
@@ -88,8 +88,16 @@ Examples (each is self-contained, seeded, and writes `--out x.svg`):
   keyhole tab (straight neck, round head wider than the neck) with random position, size and side, and
   every row and column of edges joins into one polyline across the board, so the laser makes 13 cuts
   instead of 96 edge pieces. `--selftest` runs 10 checks (simple tabs, interlock margin, tiling, unique pieces).
+- `kirigami.py`: rotating-squares kirigami. Grid-line slits with a short uncut hinge at one end of every
+  interior edge (vertical edges at even vertices, horizontal at odd ones), plus a blue preview layer of the
+  sheet opened by 15, 30 and 45 degrees. `--selftest` runs 10 checks on the hinges and the mechanism.
 
 ## Gotchas
+- **Kirigami: hinge layout and turning direction go together.** With the hinge rule above, the squares with
+  i + j even must turn clockwise and the others counter-clockwise; the other way round left 17 mm gaps at the
+  hinges here, and turning all squares the same way opens 8.5 mm gaps at 30 degrees on 12 mm squares. Check the
+  hinge corners meet before cutting. Ideal point hinges give sqrt 2 linear stretch at 45 degrees; real hinges
+  have width and stiffness, so a cut sheet opens less (not measured here).
 - **Jigsaw tabs: keep each tab out of its neighbours' way.** If a tab's height is less than its distance
   from either corner of its edge, the tabs on two perpendicular edges of one piece can't touch. With the
   first ranges tried here (centre 0.45-0.55, head radius up to 0.16) tabs reached 0.364 of the edge, more
@@ -142,6 +150,12 @@ Examples (each is self-contained, seeded, and writes `--out x.svg`):
 - `scripts/plotsvg.py` docstrings, and `scripts/selftest.py` for usage by example.
 
 ## Verification status
+Added 2026-12-24: `examples/kirigami.py --selftest` 10/10 (about 2 s): 112 hinges = 2 n (n - 1) for 8 x 8, none
+sharing a corner; one connected piece; no hinge midpoint on a cut (63 segments, 1254 of 1344 mm cut); hinge corners
+meet to 3e-14 mm for 0-45 degrees; sqrt 2 x spacing = Grima et al.'s l sqrt(2 (1 + sin theta)) to 7e-15; Poisson's
+ratio -1.00000 at four angles; area x2 at 45 degrees; no panel overlap; co-rotation opens 8.5 mm gaps. `kirigami`
+row in `verify.sh`. Not cut: hinge width, material and how far a real sheet opens are untested.
+
 Added 2026-12-24: `examples/jigsaw.py --selftest` 10/10 (about 10 s): 500 random tabs run (0,0) to (1,0)
 with 0 self-crossings; head minus neck width at least 1.87 mm on 30 mm pieces; tab height 0.307 below the
 corner clearance 0.327; 48 piece areas (777-1066 mm^2) sum to the board area exactly; 0 crossings in all 48

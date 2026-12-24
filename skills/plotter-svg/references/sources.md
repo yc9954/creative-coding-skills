@@ -71,3 +71,11 @@ horizon-buffer occlusion) are standard techniques, implemented here and checked 
 - https://infoscience.epfl.ch/record/199960?ln=en -- "Creating Personalized Jigsaw Puzzles" (NPAR, authors not
   checked): cuts that follow image contours, an interlocking constraint, self-intersection removal and a
   minimum width, for laser cutting. Abstract only; the tab geometry and checks here are our own.
+
+## Kirigami (2026-12-24)
+- https://www.um.edu.mt/library/oar/bitstream/123456789/18644/1/OA%20-%20%20Auxetic%20behaviour%20from%20connected%20different-sized%20squares%20and%20rectangles.1.pdf --
+  Grima, Manicaro, Attard 2011 (Proc R Soc A): rotating squares, cell size l sqrt(2 (1 + sin theta)), theta 90 fully
+  open, Poisson's ratio -1 for equal squares, the rectangle formula.
+- https://arxiv.org/pdf/2206.00153 -- Zheng, Niloy, Tobasco, Celli, Plucinsky 2023: laser-cut rubber rotating-squares
+  kirigami, hinge size ell/20 by ell/80, nu = -1, hinge bending and gradient terms that make real sheets open less.
+  No code read; the slit rule and checks here are our own.
