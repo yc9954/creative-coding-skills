@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Noisy edges (2026-12-24)
+- https://www.redblobgames.com/maps/noisy-edges/ -- Red Blob Games (2017): the quad formed by a border's two corners
+  and the two cell centres, recursive midpoint displacement with the division point on the centre-to-centre line,
+  amplitude (0.5 in the demo, 0.25 in mapgen), levels until segments are a few pixels, the 0-to-1 level oddity.
+  The page shows no licence, so no code was read or copied; the example is our own.
+
 ## Tectonic plates (2026-12-24)
 - https://en.wikipedia.org/wiki/Plate_tectonics -- boundary types and their landforms (ridges and rifts, trenches,
   island arcs, Andes-type and collision ranges, transform faults), plate speeds up to about 10 cm/yr (Nazca about

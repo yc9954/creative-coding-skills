@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: noisy edges for polygon maps
+- Added: `skills/generative-algorithms/examples/noisy_edges.py` (centroid dual of a Delaunay mesh, recursive
+  midpoint displacement per border, island coastline), SKILL.md description, map row, gotcha and verification,
+  verify.sh row, `gallery/generative-algorithms/noisy_edges.png`.
+- Sources: Red Blob Games "Noisy edges" (text only; no licence shown, no code read).
+- Checked: 10/10; 0 crossings among 63840 segments; coastline box dimension 1.11 at amplitude 0.5.
+- Coverage: new row "Noisy edges"; the island-map row no longer lists them as untested.
+
 ## 2026-12-24: rotating-squares kirigami
 - Added: `skills/plotter-svg/examples/kirigami.py` (slit pattern with hinges, deployed previews at 15/30/45
   degrees), SKILL.md map row, gotcha and verification, verify.sh row and self-test, `gallery/plotter-svg/kirigami.svg/png`.
