@@ -468,6 +468,14 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Sudoku (2026-12-24)
+- https://en.wikipedia.org/wiki/Mathematics_of_Sudoku -- 6,670,903,752,021,072,936,960 grids, 5,472,730,538
+  essentially different, 17 clues proven least (McGuire, Tugemann and Civario), 40 the largest minimal puzzle
+  found, rearrangement group of order 3,359,232 times 9! relabellings, definitions of proper and minimal puzzles,
+  18 believed least with half-turn symmetry.
+- https://oeis.org/A107739 -- complete n^2 x n^2 sudokus: 1, 1, 288, 6670903752021072936960.
+  The solver, generator and grader are our own.
+
 ## Pointillism (2026-12-24)
 - https://en.wikipedia.org/wiki/Pointillism -- Seurat and Signac (1886), small distinct dots blended by the viewer's
   eye, related to divisionism, compared with CMYK printing and RGB screens, colours that often seem brighter than

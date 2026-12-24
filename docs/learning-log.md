@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: sudoku generation
+- Added: `skills/generative-algorithms/examples/sudoku.py` (bitmask search capped at 2 solutions, full grids,
+  minimal and half-turn symmetric puzzles, grading by naked and hidden singles), SKILL.md description, map row,
+  gotcha and verification, verify.sh row, `gallery/generative-algorithms/sudoku.png`.
+- Sources: Wikipedia Mathematics of Sudoku; OEIS A107739.
+- Checked: 10/10; 288 4 x 4 grids; 200 minimal puzzles with 22 to 27 clues, 36% solvable by singles.
+- Coverage: new row "Sudoku generation".
+
 ## 2026-12-24: divisionist pointillism
 - Added: `skills/generative-algorithms/examples/divisionism.py` (Poisson-disc dots, 11 pure colours, error diffusion
   over dots in linear light), SKILL.md description, map row, gotcha and verification, verify.sh row,
