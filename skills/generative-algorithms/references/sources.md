@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Tangram (2026-12-24)
+- Wikipedia, "Tangram", https://en.wikipedia.org/wiki/Tangram (summarising fetch): the seven pieces with their
+  lengths and areas in sixteenths of the square, Wang and Hsiung's 1942 result that there are exactly thirteen
+  convex tangrams, over 6500 problems from 19th-century texts, paradox figures (Dudeney's two monks, Loyd's cups and
+  clipped square). The lattice, enumeration and exact-cover solver are our own; the count of 13 is reproduced by it.
+
 ## Room-graph dungeons (2026-12-24)
 - A. Adonaac, "Procedural Dungeon Generation Algorithm" (Game Developer blog, 2015, after TinyKeepDev),
   https://gamedeveloper.com/programming/procedural-dungeon-generation-algorithm (summarising fetch): rooms in a

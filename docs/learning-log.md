@@ -14,6 +14,12 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: tangram
+- Added: `skills/generative-algorithms/examples/tangram.py` (the seven pieces on a quarter-triangle lattice, an exact-cover solver, all convex figures of area 8 enumerated and solved); SKILL.md map row, gotcha and verification notes; verify job.
+- Sources: Wikipedia "Tangram" (piece sizes, Wang and Hsiung's 13 convex tangrams).
+- Checked: 10 checks. Found: of the 16 convex 8-direction figures of area 8, exactly 13 can be built and 3 are proved impossible, which matches the 1942 theorem. On the lattice, the classic square has only one arrangement up to symmetry.
+- Coverage: new row "Tangram puzzles".
+
 ## 2026-12-24: room-graph dungeons
 - Added: `skills/generative-algorithms/examples/dungeon_graph.py` (scattered rooms pushed apart, main rooms, Delaunay, MST plus loop edges, L-shaped corridors that pick up small rooms); SKILL.md map row, gotcha and verification notes; verify job.
 - Sources: Adonaac, "Procedural Dungeon Generation Algorithm" (2015, after TinyKeep).

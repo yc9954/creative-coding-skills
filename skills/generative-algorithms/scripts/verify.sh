@@ -84,6 +84,7 @@ JOBS=(
   "cross_stitch|cross_stitch.py|"
   "stained_glass|stained_glass.py|"
   "dungeon_graph|dungeon_graph.py|"
+  "tangram|tangram.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
