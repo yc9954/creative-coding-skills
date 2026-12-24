@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: tartan
+- Added: `skills/generative-algorithms/examples/tartan.py` (threadcount parser for full-count, half-count and
+  asymmetric setts, 2/2 twill, solids and blends, far view), SKILL.md description, map row, gotcha and
+  verification, verify.sh row, `gallery/generative-algorithms/tartan.png`.
+- Sources: Wikipedia Tartan.
+- Checked: 10/10; six colours give 21 perceived colours as the article says.
+- Coverage: new row "Tartan".
+
 ## 2026-12-24: kintsugi
 - Added: `skills/generative-algorithms/examples/kintsugi.py` (radial and concentric impact cracks that stop on
   older cracks, shards, gold seams, gold fill, joint-call patch), SKILL.md description, map row, gotcha and

@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Tartan (2026-12-24)
+- https://en.wikipedia.org/wiki/Tartan -- the sett is a square, 2/2 twill over two and under two shifting one
+  thread per pass, solids where colours match and blends where they differ, two colours give three and six give
+  twenty-one, threadcount notation "/K4 R24 K24 Y4/", half count "K/2 R24 K24 Y/2", old style, asymmetric
+  "...K4 R24 K24 Y4...", the Scottish Register of Tartans. Parser and weave are our own; colours are our own picks.
+
 ## Kintsugi (2026-12-24)
 - https://en.wikipedia.org/wiki/Kintsugi -- urushi lacquer with powdered gold, silver or platinum; crack (hibi),
   piece method (kake no kintsugi, missing area built up in gold) and joint call (yobitsugi, a similar non-matching
