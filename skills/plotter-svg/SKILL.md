@@ -1,6 +1,6 @@
 ---
 name: plotter-svg
-description: Produces clean, plot-ready SVG line art for pen plotters, laser cutters and vinyl cutters, and teaches the plotter workflow. Use when the user mentions a pen plotter, plotter art, 플로터, 펜 플로터, AxiDraw, NextDraw, Bantam Tools, vpype, vsketch, "plottable SVG", line art, hatching or cross-hatching, hidden-line removal, single-line output, TSP art / continuous-line drawings (weighted Voronoi stippling plus a travelling-salesman tour),  pen-up travel, path optimisation or ordering, multi-pen or multi-colour layers, mm page sizes (A4/A3/letter), laser-cut SVG, or exporting SVG from p5.js (p5.js-svg, p5.plotSvg), Processing, Paper.js or canvas-sketch. Includes a dependency-light Python library (numpy only) that writes mm-unit SVGs with Inkscape layers, merges and sorts paths, reports draw and pen-up length before and after, hatches polygons and tone fields, and clips; plus eight seeded examples (flow lines, hatched sphere, Truchet arcs, offset rings, ridgelines with hidden lines, geometric grid, TSP art, a 3D scene of meshes with hidden lines removed by ray casting) and a verify script. Also for "3D to plotter", "3D wireframe without hidden lines", "ln-style line art", laser-cut jigsaw puzzles (직소 퍼즐 생성기: interlocking tabs, unique pieces, edge-to-edge cut lines, kerf), and kirigami / auxetic cut patterns (키리가미, rotating squares, a sheet that stretches in both directions, Poisson's ratio -1).
+description: Produces clean, plot-ready SVG line art for pen plotters, laser cutters and vinyl cutters, and teaches the plotter workflow. Use when the user mentions a pen plotter, plotter art, 플로터, 펜 플로터, AxiDraw, NextDraw, Bantam Tools, vpype, vsketch, "plottable SVG", line art, hatching or cross-hatching, hidden-line removal, single-line output, TSP art / continuous-line drawings (weighted Voronoi stippling plus a travelling-salesman tour),  pen-up travel, path optimisation or ordering, multi-pen or multi-colour layers, mm page sizes (A4/A3/letter), laser-cut SVG, or exporting SVG from p5.js (p5.js-svg, p5.plotSvg), Processing, Paper.js or canvas-sketch. Includes a dependency-light Python library (numpy only) that writes mm-unit SVGs with Inkscape layers, merges and sorts paths, reports draw and pen-up length before and after, hatches polygons and tone fields, and clips; plus eight seeded examples (flow lines, hatched sphere, Truchet arcs, offset rings, ridgelines with hidden lines, geometric grid, TSP art, a 3D scene of meshes with hidden lines removed by ray casting) and a verify script. Also for "3D to plotter", "3D wireframe without hidden lines", "ln-style line art", laser-cut jigsaw puzzles (직소 퍼즐 생성기: interlocking tabs, unique pieces, edge-to-edge cut lines, kerf), machine embroidery files (자수 기계, Tajima DST export, tatami fill, satin columns, running stitch, jumps and colour stops), and kirigami / auxetic cut patterns (키리가미, rotating squares, a sheet that stretches in both directions, Poisson's ratio -1).
 ---
 
 # Plotter SVG
@@ -91,8 +91,18 @@ Examples (each is self-contained, seeded, and writes `--out x.svg`):
 - `kirigami.py`: rotating-squares kirigami. Grid-line slits with a short uncut hinge at one end of every
   interior edge (vertical edges at even vertices, horizontal at odd ones), plus a blue preview layer of the
   sheet opened by 15, 30 and 45 degrees. `--selftest` runs 10 checks on the hinges and the mechanism.
+- `embroidery_dst.py`: a badge for an embroidery machine: tatami-filled disc (rows 0.4 mm apart, stitches up to
+  3.5 mm, needle points shifted a third of a stitch per row), satin border, running-stitch star, written as a
+  Tajima DST file (512-byte header, 3-byte balanced-ternary records, jumps, stops, 00 00 F3) plus an SVG preview.
+  `--selftest` runs 10 checks, including all 59049 record values and a decode of the written file.
 
 ## Gotchas
+- **Embroidery: put a needle point on every corner.** Resampling a running-stitch path at equal steps cut the
+  star's tips here; split each segment on its own instead. DST steps are 0.1 mm and at most 121 per record, so
+  a stitch longer than 12.1 mm must be split (into jumps when it travels), and the file is only as accurate as
+  the rounding of absolute positions: encode differences of rounded absolute coordinates, never rounded
+  differences, or the error adds up. Fill needle points that line up row after row make a visible groove;
+  shifting each row by a third of a stitch left 1.7% of inner points near one in the next row.
 - **Kirigami: hinge layout and turning direction go together.** With the hinge rule above, the squares with
   i + j even must turn clockwise and the others counter-clockwise; the other way round left 17 mm gaps at the
   hinges here, and turning all squares the same way opens 8.5 mm gaps at 30 degrees on 12 mm squares. Check the
@@ -150,6 +160,13 @@ Examples (each is self-contained, seeded, and writes `--out x.svg`):
 - `scripts/plotsvg.py` docstrings, and `scripts/selftest.py` for usage by example.
 
 ## Verification status
+Added 2026-12-24 (later): `examples/embroidery_dst.py --selftest` 10/10 (about 3 s): all 243 x 243 steps round-trip;
+records match the published bit table (x+1 01 00 03, y+1 80 00 03, x+81 00 00 07, jump 00 00 83, stop 00 00 43);
+header fields at the published offsets with the right ST and CO; the written file decodes to every needle point;
+no sewn stitch over 12.1 mm; 110 fill rows exactly 0.4 mm apart; satin 3 mm wide at 0.4 mm; two stops and the end
+record; about 5 m of thread. `embroidery_dst` row in `verify.sh`. Not sewn: the DST was not loaded on a machine or in
+embroidery software, and pull compensation, underlay and trims are not implemented.
+
 Added 2026-12-24: `examples/kirigami.py --selftest` 10/10 (about 2 s): 112 hinges = 2 n (n - 1) for 8 x 8, none
 sharing a corner; one connected piece; no hinge midpoint on a cut (63 segments, 1254 of 1344 mm cut); hinge corners
 meet to 3e-14 mm for 0-45 degrees; sqrt 2 x spacing = Grima et al.'s l sqrt(2 (1 + sin theta)) to 7e-15; Poisson's

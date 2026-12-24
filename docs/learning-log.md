@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-24: machine embroidery (DST)
+- Added: `skills/plotter-svg/examples/embroidery_dst.py` (tatami fill, satin ring, running-stitch star, own DST
+  writer and reader), SKILL.md map row, gotcha and verification, verify.sh row and self-test,
+  `gallery/plotter-svg/embroidery.svg/png/dst`.
+- Sources: EduTech Wiki "Embroidery format DST"; KDE Liberty "Tajima Ternary".
+- Checked: 10/10; uniform resampling cut the star's tips until corners were kept. Not sewn.
+- Coverage: new row "Machine embroidery".
+
 ## 2026-12-24: Fair Isle knitting charts
 - Added: `skills/generative-algorithms/examples/fair_isle.py` (picture to a two-colours-per-row chart at the gauge,
   run-limited DP for floats, catch count, knitted-stitch render), SKILL.md description, map row, gotcha and

@@ -79,3 +79,10 @@ horizon-buffer occlusion) are standard techniques, implemented here and checked 
 - https://arxiv.org/pdf/2206.00153 -- Zheng, Niloy, Tobasco, Celli, Plucinsky 2023: laser-cut rubber rotating-squares
   kirigami, hinge size ell/20 by ell/80, nu = -1, hinge bending and gradient terms that make real sheets open less.
   No code read; the slit rule and checks here are our own.
+
+## Embroidery DST (2026-12-24)
+- https://edutechwiki.unige.ch/en/Embroidery_format_DST -- 512-byte header (LA, ST, CO, +X, -X, +Y, -Y, AX, AY, MX,
+  MY, PD), 3-byte records with plus/minus bits for 1, 3, 9, 27, 81, the two set bits, jump 83, colour change 43,
+  end F3, at most 121 per axis.
+- https://community.kde.org/Projects/Liberty/File_Formats/Tajima_Ternary -- the same bit table as a 24-bit value,
+  header field offsets, units of 0.1 mm (CC BY-SA 4.0 text; no code copied). The encoder here is our own.

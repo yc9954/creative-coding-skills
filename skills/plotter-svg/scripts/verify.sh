@@ -26,6 +26,7 @@ JOBS=(
   "squiggle_spiral|image_lines.py --mode spiral"
   "jigsaw|jigsaw.py --seed 3"
   "kirigami|kirigami.py"
+  "embroidery|embroidery_dst.py"
 )
 
 printf '\n%-16s %6s %7s %10s %12s %12s %7s %s\n' example time paths draw_mm penup_before penup_after saved result
@@ -75,6 +76,9 @@ echo "== jigsaw self-test: tab curves, interlock margin, corner clearance, tilin
 
 echo "== kirigami self-test: hinge count, one piece, cuts stop at hinges, mechanism closure, Grima cell size, Poisson -1, area x2, no overlap, co-rotation control, SVG (examples/kirigami.py --selftest)"
 (cd "$HERE/examples" && python3 kirigami.py --selftest) || FAIL=1
+
+echo "== embroidery DST self-test: ternary round trip, bit table, header, file decode, step limits, tatami, satin, stops, thread, preview (examples/embroidery_dst.py --selftest)"
+(cd "$HERE/examples" && python3 embroidery_dst.py --selftest) || FAIL=1
 
 if [ $FAIL -ne 0 ]; then echo "verify: FAILED"; exit 1; fi
 echo "verify: ALL PASSED -> $OUT"
