@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-25: ikat
+- Added: `skills/generative-algorithms/examples/ikat.py` (bundle-bound yarn dyeing, warp shifts, weft drift with
+  correction, warp/weft/double ikat), SKILL.md description, map row, gotcha and verification, verify.sh row,
+  `gallery/generative-algorithms/ikat.png`.
+- Sources: Wikipedia Ikat.
+- Checked: 10/10; double ikat repeats lose twice as much to misalignment as single crossings.
+- Coverage: new row "Ikat".
+
 ## 2026-12-25: kente-style strip cloth
 - Added: `skills/generative-algorithms/examples/kente.py` (per-strip lift plans, warp stripes and weft blocks,
   pattern shaft, twelve strips sewn with a half-period shift), SKILL.md description, map row, gotcha and

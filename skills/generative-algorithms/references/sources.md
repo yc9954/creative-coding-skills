@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Ikat (2026-12-25)
+- https://en.wikipedia.org/wiki/Ikat -- resist dyeing on the yarns before weaving, bundles bound and possibly
+  rebound and redyed, warp, weft and double ikat, blur from the difficulty of lining up the dyed yarns, weft ikat
+  drifting because the weft is one strand, double ikat as the hardest, patola. The model and code are our own.
+
 ## Kente (2026-12-25)
 - https://en.wikipedia.org/wiki/Kente_cloth -- woven on a loom; an 18th-century account of bands three fingers wide
   where twelve long strips sewn together made a sash; ahwepan as warp stripes in plain weave on a single pair of
