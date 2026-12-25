@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-25: shadow art
+- Added: `skills/generative-algorithms/examples/shadow_art.py` (visual hull of three letter shadows, shift and
+  scale search against contradictions, shadow-preserving carving), SKILL.md description, map row, gotcha and
+  verification, verify.sh row, `gallery/generative-algorithms/shadow_art.png`.
+- Sources: Mitra and Pauly, Shadow Art (Stanford project page).
+- Checked: 10/10; lost shadow 17.7% to 5.8%, carving keeps all shadows with 14% of the voxels.
+- Coverage: new row "Shadow art".
+
 ## 2026-12-25: boro
 - Added: `skills/generative-algorithms/examples/boro.py` (stress-driven wear, grouped holes, scrap patches with
   margins, running stitches, fading), SKILL.md description, map row, gotcha and verification, verify.sh row,

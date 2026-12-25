@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Shadow art (2026-12-25)
+- https://graphics.stanford.edu/~niloy/research/shadowArt/shadowArt_sigA_09.html -- Mitra and Pauly, Shadow Art,
+  SIGGRAPH Asia 2009: target shadows as binary images with projections, a 3D shadow volume whose shadows best
+  approximate them, inputs warped towards consistency because shadows often contradict, hull editing that keeps
+  the shadows, LEGO and 3D-printed builds. Our hull, shift search and carving are our own, much simpler.
+
 ## Boro (2026-12-25)
 - https://en.wikipedia.org/wiki/Boro_(textile) -- Japanese mended and patched textiles, mostly indigo-dyed cotton,
   linen or hemp, salvaged cloth stitched or rewoven, many-layered patchwork over decades, lasting several
