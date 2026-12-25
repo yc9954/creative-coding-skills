@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: light painting
+- Added: `skills/generative-algorithms/examples/light_painting.py` (additive long-exposure sensor, strokes at
+  varying speed, unseen painter, strobe, camera drag, clipping), SKILL.md description, map row, gotcha and
+  verification, verify.sh row, `gallery/generative-algorithms/light_painting.png`.
+- Sources: Wikipedia Light painting.
+- Checked: 10/10; brightness P/v exact, walking painter under the noise floor, identical camera-drag trails.
+- Coverage: new row "Light painting".
+
 ## 2026-12-26: Pepper's ghost
 - Added: `skills/generative-algorithms/examples/peppers_ghost.py` (Fresnel reflectance, two-surface pane,
   mirrored virtual image, front-view composite with fade and mirror-image props), SKILL.md description, map

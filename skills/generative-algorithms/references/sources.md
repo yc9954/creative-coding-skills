@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Light painting (2026-12-26)
+- https://en.wikipedia.org/wiki/Light_painting -- slow shutter (usually at least a second), tripod, dark room
+  or night, colour gels, light drawing vs kinetic light painting (camera drag), strobe during the exposure to
+  freeze the subject, light sources, artists moving through the scene unseen. The exposure model and code are
+  our own; the article gives no relation between speed and brightness, so ours is derived.
+
 ## Pepper's ghost (2026-12-26)
 - https://en.wikipedia.org/wiki/Pepper%27s_ghost -- glass or film at 45 degrees reflecting a hidden lit area,
   fade in and out by its lighting, translucent figures seen among the actors, mirror-image hidden set, matte
