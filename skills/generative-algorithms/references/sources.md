@@ -468,6 +468,14 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Decorative mosaics (2026-12-25)
+- https://isgwww.cs.uni-magdeburg.de/~stefans/npr/entry-Hausner-2001-SDM.html -- abstract of Hausner, Simulating
+  Decorative Mosaics (SIGGRAPH 2001): square tiles packed along chosen edges, centroidal Voronoi diagrams with a
+  distance whose main axis follows a direction field, computed with the z-buffer.
+- https://cgl.uwaterloo.ca/jiexu/courses/cs798_project.html -- a student implementation: square pyramids per site
+  aligned to the gradient of the edge distance, Lloyd's algorithm, tiles kept off edges, mean colour per tile.
+  Our code is our own; we did not read the paper's PDF.
+
 ## Quilling (2026-12-25)
 - https://en.wikipedia.org/wiki/Quilling -- narrow paper strips rolled, shaped and glued; widths 1/8 inch (3 mm),
   1/4 inch, 3/8 inch, 5 mm most used; slotted tool; history with quills and filigree.

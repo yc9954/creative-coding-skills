@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-25: decorative mosaics
+- Added: `skills/generative-algorithms/examples/decorative_mosaic.py` (CVT with a turned square metric along a
+  distance-gradient field, region-limited sites, grout, Euclidean control), SKILL.md description, map row, gotcha
+  and verification, verify.sh row, `gallery/generative-algorithms/decorative_mosaic.png`.
+- Sources: Hausner 2001 abstract (Magdeburg NPR bibliography); Waterloo CS798 project page.
+- Checked: 10/10; tiles by an edge sit within 2.7 degrees of it; only partly square from random sites.
+- Coverage: new row "Decorative tile mosaics".
+
 ## 2026-12-25: paper quilling
 - Added: `skills/generative-algorithms/examples/quilling.py` (tight and loose coils with conserved strip length,
   teardrop and eye pinches, heart), SKILL.md description, map row, gotcha and verification, verify.sh row,
