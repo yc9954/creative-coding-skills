@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: linocut
+- Added: `skills/generative-algorithms/examples/linocut.py` (reduction method on one block, mirrored carving,
+  opaque inks light to dark, gouge ridges, speckle, registration), SKILL.md description, map row, gotcha and
+  verification, verify.sh row, `gallery/generative-algorithms/linocut.png`.
+- Sources: Wikipedia Linocut.
+- Checked: 10/10; four colours from one shrinking block, 2 px misregistration halo matches prediction.
+- Coverage: new row "Linocut".
+
 ## 2026-12-26: cyanotype
 - Added: `skills/generative-algorithms/examples/cyanotype.py` (brushed coating, UV dose and saturating
   density, photogram, digital negative, rinse, bleach, tea toning, sun penumbra), SKILL.md description, map

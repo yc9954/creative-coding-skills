@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Linocut (2026-12-26)
+- https://en.wikipedia.org/wiki/Linocut -- relief print in linoleum, raised uncut areas print so the design is
+  carved mirror-reversed, brayer inking, hand or press printing, colour by separate blocks or the reduction
+  method (one block cut away further for each colour, Picasso). The article gives no colour order; light to
+  dark is our choice. The model and code are our own.
+
 ## Cyanotype (2026-12-26)
 - https://en.wikipedia.org/wiki/Cyanotype -- ferric ammonium citrate and potassium ferricyanide, UV forming
   insoluble Prussian blue, exposures from seconds in strong sun to 10-20 minutes on a dull day, water rinse,
