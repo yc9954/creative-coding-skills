@@ -114,6 +114,7 @@ JOBS=(
   "pinscreen|pinscreen.py|"
   "mirror_anamorphosis|mirror_anamorphosis.py|"
   "penrose_triangle|penrose_triangle.py|"
+  "cyanotype|cyanotype.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

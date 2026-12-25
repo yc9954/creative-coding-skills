@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: cyanotype
+- Added: `skills/generative-algorithms/examples/cyanotype.py` (brushed coating, UV dose and saturating
+  density, photogram, digital negative, rinse, bleach, tea toning, sun penumbra), SKILL.md description, map
+  row, gotcha and verification, verify.sh row, `gallery/generative-algorithms/cyanotype.png`.
+- Sources: Wikipedia Cyanotype.
+- Checked: 10/10; white under the leaf, mid blue under the petal, positive through the negative.
+- Coverage: new row "Cyanotype".
+
 ## 2026-12-26: Penrose triangle
 - Added: `skills/generative-algorithms/examples/penrose_triangle.py` (open chain of three beams, isometric
   closure, slab-test ray caster, turned view, angle count), SKILL.md description, map row, gotcha and

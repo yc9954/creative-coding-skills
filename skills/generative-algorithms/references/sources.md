@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Cyanotype (2026-12-26)
+- https://en.wikipedia.org/wiki/Cyanotype -- ferric ammonium citrate and potassium ferricyanide, UV forming
+  insoluble Prussian blue, exposures from seconds in strong sun to 10-20 minutes on a dull day, water rinse,
+  tone reversal needing a negative, photograms (Anna Atkins), bleaching and tannin toning, Herschel 1842.
+  The exposure curve, colours and code are our own.
+
 ## Penrose triangle (2026-12-26)
 - https://en.wikipedia.org/wiki/Penrose_triangle -- three straight beams of square section meeting pairwise
   at right angles, impossible as a solid in ordinary space, partial views consistent but the whole impossible,
