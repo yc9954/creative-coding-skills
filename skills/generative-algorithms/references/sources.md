@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Mola (2026-12-25)
+- https://en.wikipedia.org/wiki/Mola_(art_form) -- Guna women's reverse appliqué: usually two to seven layers of
+  coloured cotton, the largest pattern cut from the top layer and smaller ones below, edges turned under and sewn
+  with matching thread, cutting several layers at once changes the colour order, lattice-work and even cutouts as
+  marks of quality. The offset model and code are our own.
+
 ## Paper cutting (2026-12-25)
 - https://en.wikipedia.org/wiki/Chinese_paper_cutting -- jianzhi; paper usually folded an even number of times,
   such as twice or four times, for symmetric designs; scissors (up to eight sheets) or a knife on a soft base;

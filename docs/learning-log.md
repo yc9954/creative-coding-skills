@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-25: mola
+- Added: `skills/generative-algorithms/examples/mola.py` (signed-distance offsets per cloth layer, hems, lattice
+  and deep slits, seam lengths), SKILL.md description, map row, gotcha and verification, verify.sh row,
+  `gallery/generative-algorithms/mola.png`.
+- Sources: Wikipedia Mola (art form).
+- Checked: 10/10; a deeper seam came out longer than the one above where the outline is concave.
+- Coverage: new row "Mola / reverse appliqué".
+
 ## 2026-12-25: folded paper cutting
 - Added: `skills/generative-algorithms/examples/papercut.py` (fold map into the wedge, disc cuts placed under
   one-piece and bridge rules, hole count from cut positions, exact symmetry tests), SKILL.md description, map row,
