@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-25: kente-style strip cloth
+- Added: `skills/generative-algorithms/examples/kente.py` (per-strip lift plans, warp stripes and weft blocks,
+  pattern shaft, twelve strips sewn with a half-period shift), SKILL.md description, map row, gotcha and
+  verification, verify.sh row, `gallery/generative-algorithms/kente.png`.
+- Sources: Wikipedia Kente cloth.
+- Checked: 10/10; plain strips need two shafts and patterned ones three, as the article says.
+- Coverage: new row "Kente-style strip cloth".
+
 ## 2026-12-25: mola
 - Added: `skills/generative-algorithms/examples/mola.py` (signed-distance offsets per cloth layer, hems, lattice
   and deep slits, seam lengths), SKILL.md description, map row, gotcha and verification, verify.sh row,

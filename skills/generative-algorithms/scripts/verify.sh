@@ -102,6 +102,7 @@ JOBS=(
   "decorative_mosaic|decorative_mosaic.py|"
   "papercut|papercut.py|"
   "mola|mola.py|"
+  "kente|kente.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Kente (2026-12-25)
+- https://en.wikipedia.org/wiki/Kente_cloth -- woven on a loom; an 18th-century account of bands three fingers wide
+  where twelve long strips sewn together made a sash; ahwepan as warp stripes in plain weave on a single pair of
+  heddles; adweneasa with weft patterns in every block, needing three heddles; Asante and Ewe (double-woven bands).
+  Layout, colours and code are our own.
+
 ## Mola (2026-12-25)
 - https://en.wikipedia.org/wiki/Mola_(art_form) -- Guna women's reverse appliqué: usually two to seven layers of
   coloured cotton, the largest pattern cut from the top layer and smaller ones below, edges turned under and sewn
