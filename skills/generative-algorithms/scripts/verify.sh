@@ -106,6 +106,7 @@ JOBS=(
   "ikat|ikat.py|"
   "boro|boro.py|"
   "shadow_art|shadow_art.py|"
+  "phenakistiscope|phenakistiscope.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

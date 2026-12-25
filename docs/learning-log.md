@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-25: phenakistiscope
+- Added: `skills/generative-algorithms/examples/phenakistiscope.py` (picture ring and slits, views read from
+  the rotated raster, drift for unequal counts, brightness and blur from slit width), SKILL.md description,
+  map row, gotcha and verification, verify.sh row, `gallery/generative-algorithms/phenakistiscope.png`.
+- Sources: Wikipedia Phenakistiscope.
+- Checked: 10/10; drift +2.32 and -2.73 degrees per view as predicted, frames seen in order.
+- Coverage: new row "Phenakistiscope".
+
 ## 2026-12-25: shadow art
 - Added: `skills/generative-algorithms/examples/shadow_art.py` (visual hull of three letter shadows, shift and
   scale search against contradictions, shadow-preserving carving), SKILL.md description, map row, gotcha and

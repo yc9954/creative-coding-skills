@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Phenakistiscope (2026-12-25)
+- https://en.wikipedia.org/wiki/Phenakistoscope -- disc with a ring of pictures and evenly spaced slits, spun
+  before a mirror; equal counts animate in place, unequal counts drift with or against the spin; thinner slits
+  sharper but darker; figures look slimmer and curved. The disc model and code are our own.
+
 ## Shadow art (2026-12-25)
 - https://graphics.stanford.edu/~niloy/research/shadowArt/shadowArt_sigA_09.html -- Mitra and Pauly, Shadow Art,
   SIGGRAPH Asia 2009: target shadows as binary images with projections, a 3D shadow volume whose shadows best
