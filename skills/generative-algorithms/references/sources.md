@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Penrose triangle (2026-12-26)
+- https://en.wikipedia.org/wiki/Penrose_triangle -- three straight beams of square section meeting pairwise
+  at right angles, impossible as a solid in ordinary space, partial views consistent but the whole impossible,
+  Reutersvard 1934, the Penroses 1958, real solids that look the same from one angle (East Perth sculpture).
+  The open-chain construction, ray caster and code are our own.
+
 ## Mirror anamorphosis (2026-12-26)
 - https://en.wikipedia.org/wiki/Anamorphosis -- catoptric anamorphosis with a conical or cylindrical mirror
   placed on the distorted drawing, viewable from many angles unlike perspective anamorphosis (Holbein's skull),

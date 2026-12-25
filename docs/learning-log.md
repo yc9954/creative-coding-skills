@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: Penrose triangle
+- Added: `skills/generative-algorithms/examples/penrose_triangle.py` (open chain of three beams, isometric
+  closure, slab-test ray caster, turned view, angle count), SKILL.md description, map row, gotcha and
+  verification, verify.sh row, `gallery/generative-algorithms/penrose_triangle.png`.
+- Sources: Wikipedia Penrose triangle.
+- Checked: 10/10; closes to 1.8e-16 in the view, 6.93 apart in space, false corner fully hidden.
+- Coverage: new row "Penrose triangle".
+
 ## 2026-12-26: mirror anamorphosis
 - Added: `skills/generative-algorithms/examples/mirror_anamorphosis.py` (ray-traced cylindrical mirror,
   table drawing by rasterised quads, view back through the mirror, eye-height sensitivity), SKILL.md
