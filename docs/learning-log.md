@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-25: lenticular printing
+- Added: `skills/generative-algorithms/examples/lenticular.py` (strip interlacing, paraxial lenticule view,
+  ghosting, phasing, banding, stereo eye separation), SKILL.md description, map row, gotcha and verification,
+  verify.sh row, `gallery/generative-algorithms/lenticular.png`.
+- Sources: Wikipedia Lenticular printing.
+- Checked: 10/10; exact frames at zone centres, 1% pitch error bands the print.
+- Coverage: new row "Lenticular printing".
+
 ## 2026-12-25: phenakistiscope
 - Added: `skills/generative-algorithms/examples/phenakistiscope.py` (picture ring and slits, views read from
   the rotated raster, drift for unequal counts, brightness and blur from slit width), SKILL.md description,

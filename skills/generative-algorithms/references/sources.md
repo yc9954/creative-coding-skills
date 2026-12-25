@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Lenticular printing (2026-12-25)
+- https://en.wikipedia.org/wiki/Lenticular_printing -- images sliced into strips and interlaced, lenses aligned
+  with the interlaces; flip needs a large angle change, animation medium, 3D small; ghosting, double images,
+  misregistration, phasing errors from cutting, banding from calibration. The paraxial lens model and code are
+  our own; the article gives no LPI or dpi formula, so none is claimed.
+
 ## Phenakistiscope (2026-12-25)
 - https://en.wikipedia.org/wiki/Phenakistoscope -- disc with a ring of pictures and evenly spaced slits, spun
   before a mirror; equal counts animate in place, unequal counts drift with or against the spin; thinner slits
