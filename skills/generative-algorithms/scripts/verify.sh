@@ -104,6 +104,7 @@ JOBS=(
   "mola|mola.py|"
   "kente|kente.py|"
   "ikat|ikat.py|"
+  "boro|boro.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

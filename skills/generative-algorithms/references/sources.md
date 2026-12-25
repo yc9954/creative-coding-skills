@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Boro (2026-12-25)
+- https://en.wikipedia.org/wiki/Boro_(textile) -- Japanese mended and patched textiles, mostly indigo-dyed cotton,
+  linen or hemp, salvaged cloth stitched or rewoven, many-layered patchwork over decades, lasting several
+  generations, made by farming families, Edo period onwards. The wear model and code are our own.
+
 ## Ikat (2026-12-25)
 - https://en.wikipedia.org/wiki/Ikat -- resist dyeing on the yarns before weaving, bundles bound and possibly
   rebound and redyed, warp, weft and double ikat, blur from the difficulty of lining up the dyed yarns, weft ikat

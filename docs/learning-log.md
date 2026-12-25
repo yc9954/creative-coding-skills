@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-25: boro
+- Added: `skills/generative-algorithms/examples/boro.py` (stress-driven wear, grouped holes, scrap patches with
+  margins, running stitches, fading), SKILL.md description, map row, gotcha and verification, verify.sh row,
+  `gallery/generative-algorithms/boro.png`.
+- Sources: Wikipedia Boro (textile).
+- Checked: 10/10; 293 patches over 70 years, up to 11 layers where the cloth rubs.
+- Coverage: new row "Boro".
+
 ## 2026-12-25: ikat
 - Added: `skills/generative-algorithms/examples/ikat.py` (bundle-bound yarn dyeing, warp shifts, weft drift with
   correction, warp/weft/double ikat), SKILL.md description, map row, gotcha and verification, verify.sh row,
