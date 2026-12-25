@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Paper cutting (2026-12-25)
+- https://en.wikipedia.org/wiki/Chinese_paper_cutting -- jianzhi; paper usually folded an even number of times,
+  such as twice or four times, for symmetric designs; scissors (up to eight sheets) or a knife on a soft base;
+  common motifs; UNESCO listing 2009. The fold map, layout rules and hole count are our own.
+
 ## Decorative mosaics (2026-12-25)
 - https://isgwww.cs.uni-magdeburg.de/~stefans/npr/entry-Hausner-2001-SDM.html -- abstract of Hausner, Simulating
   Decorative Mosaics (SIGGRAPH 2001): square tiles packed along chosen edges, centroidal Voronoi diagrams with a

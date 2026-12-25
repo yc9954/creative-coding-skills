@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-25: folded paper cutting
+- Added: `skills/generative-algorithms/examples/papercut.py` (fold map into the wedge, disc cuts placed under
+  one-piece and bridge rules, hole count from cut positions, exact symmetry tests), SKILL.md description, map row,
+  gotcha and verification, verify.sh row, `gallery/generative-algorithms/papercut.png`.
+- Sources: Wikipedia Chinese paper cutting.
+- Checked: 10/10; 129 holes predicted and counted for four folds.
+- Coverage: new row "Folded paper cutting".
+
 ## 2026-12-25: decorative mosaics
 - Added: `skills/generative-algorithms/examples/decorative_mosaic.py` (CVT with a turned square metric along a
   distance-gradient field, region-limited sites, grout, Euclidean control), SKILL.md description, map row, gotcha
