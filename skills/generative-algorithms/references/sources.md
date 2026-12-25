@@ -468,6 +468,13 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Pinhole camera (2026-12-25)
+- https://en.wikipedia.org/wiki/Pinhole_camera -- inverted image, smaller hole sharper but dimmer until
+  diffraction blurs, f-number = distance / diameter, depth of field basically infinite, natural focal length
+  f = s^2 / lambda giving d = 2 sqrt(f lambda), Young's examples 0.185 mm at 25.4 mm and 0.259 mm at 50 mm,
+  Rayleigh's optimum about 41% larger than Petzval's (the page text did not show their formulas). The Fresnel
+  simulation and code are our own.
+
 ## Lenticular printing (2026-12-25)
 - https://en.wikipedia.org/wiki/Lenticular_printing -- images sliced into strips and interlaced, lenses aligned
   with the interlaces; flip needs a large angle change, animation medium, 3D small; ghosting, double images,

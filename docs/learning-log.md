@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-25: pinhole camera
+- Added: `skills/generative-algorithms/examples/pinhole_camera.py` (Fresnel spot of a round hole, blur sweep,
+  sharpest hole and its scaling, blurred test chart), SKILL.md description, map row, gotcha and verification,
+  verify.sh row, `gallery/generative-algorithms/pinhole_camera.png`.
+- Sources: Wikipedia Pinhole camera.
+- Checked: 10/10; sharpest 0.235 mm at 50 mm and 550 nm, 0.71 x 2 sqrt(f lambda), sqrt scaling confirmed.
+- Coverage: new row "Pinhole camera / camera obscura".
+
 ## 2026-12-25: lenticular printing
 - Added: `skills/generative-algorithms/examples/lenticular.py` (strip interlacing, paraxial lenticule view,
   ghosting, phasing, banding, stereo eye separation), SKILL.md description, map row, gotcha and verification,
