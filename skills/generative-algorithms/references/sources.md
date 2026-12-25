@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Mirror anamorphosis (2026-12-26)
+- https://en.wikipedia.org/wiki/Anamorphosis -- catoptric anamorphosis with a conical or cylindrical mirror
+  placed on the distorted drawing, viewable from many angles unlike perspective anamorphosis (Holbein's skull),
+  Ming China origins, a European manual about 1630. The ray tracer and code are our own.
+
 ## Pinscreen animation (2026-12-26)
 - https://en.wikipedia.org/wiki/Pinscreen_animation -- white screen with thousands of pins lit from the side,
   darker the farther the pins are pushed out, white again when pushed in, single pins barely visible so tone

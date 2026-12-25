@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: mirror anamorphosis
+- Added: `skills/generative-algorithms/examples/mirror_anamorphosis.py` (ray-traced cylindrical mirror,
+  table drawing by rasterised quads, view back through the mirror, eye-height sensitivity), SKILL.md
+  description, map row, gotcha and verification, verify.sh row, `gallery/generative-algorithms/mirror_anamorphosis.png`.
+- Sources: Wikipedia Anamorphosis.
+- Checked: 10/10; round trip error 0.0036, the drawing spans 279 degrees, flipped top to bottom.
+- Coverage: new row "Mirror anamorphosis".
+
 ## 2026-12-26: pinscreen animation
 - Added: `skills/generative-algorithms/examples/pinscreen.py` (side-lit pin shadows, grey from shadow length,
   heights inverted from a target, frame-to-frame changes, edge smear), SKILL.md description, map row, gotcha
