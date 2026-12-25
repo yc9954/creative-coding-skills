@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: pinscreen animation
+- Added: `skills/generative-algorithms/examples/pinscreen.py` (side-lit pin shadows, grey from shadow length,
+  heights inverted from a target, frame-to-frame changes, edge smear), SKILL.md description, map row, gotcha
+  and verification, verify.sh row, `gallery/generative-algorithms/pinscreen.png`.
+- Sources: Wikipedia Pinscreen animation.
+- Checked: 10/10; target greys back with mean error 0.016 per pin, groups of pins needed for tone.
+- Coverage: new row "Pinscreen animation".
+
 ## 2026-12-26: light painting
 - Added: `skills/generative-algorithms/examples/light_painting.py` (additive long-exposure sensor, strokes at
   varying speed, unseen painter, strobe, camera drag, clipping), SKILL.md description, map row, gotcha and

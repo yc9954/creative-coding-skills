@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Pinscreen animation (2026-12-26)
+- https://en.wikipedia.org/wiki/Pinscreen_animation -- white screen with thousands of pins lit from the side,
+  darker the farther the pins are pushed out, white again when pushed in, single pins barely visible so tone
+  comes from groups, frames made one at a time as small changes; over a million pins on the original screens,
+  240,000 on the NFB one. The shadow model and code are our own.
+
 ## Light painting (2026-12-26)
 - https://en.wikipedia.org/wiki/Light_painting -- slow shutter (usually at least a second), tripod, dark room
   or night, colour gels, light drawing vs kinetic light painting (camera drag), strobe during the exposure to
