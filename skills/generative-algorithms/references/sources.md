@@ -468,6 +468,13 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Kumiko (2026-12-24)
+- https://en.wikipedia.org/wiki/Kumiko_(woodworking) -- wooden pieces joined without nails and held by pressure,
+  mainly in shoji doors and screens, about 200 patterns, many from the Edo era.
+- https://www.bigsandwoodworking.com/kuruma-kikko/ -- a triangular grid (jigumi) of about 4 mm strips cut at 60
+  degrees with half laps, about 2.5 mm pattern pieces, jaguchi ends notched to 60 degrees on a jig with a 30
+  degree edge. The asanoha layout and all code are our own.
+
 ## Tartan (2026-12-24)
 - https://en.wikipedia.org/wiki/Tartan -- the sett is a square, 2/2 twill over two and under two shifting one
   thread per pass, solids where colours match and blends where they differ, two colours give three and six give

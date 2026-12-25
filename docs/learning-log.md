@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-25: kumiko
+- Added: `skills/generative-algorithms/examples/kumiko.py` (triangular jigumi, asanoha infill, a variant fill,
+  cut list, open area), SKILL.md description, map row, gotcha and verification, verify.sh row,
+  `gallery/generative-algorithms/kumiko.png`.
+- Sources: Wikipedia Kumiko (woodworking); Big Sand Woodworking kuruma kikko.
+- Checked: 10/10; 96 triangles, 288 asanoha pieces of 23.09 mm for 40 mm triangles.
+- Coverage: new row "Kumiko lattice".
+
 ## 2026-12-24: tartan
 - Added: `skills/generative-algorithms/examples/tartan.py` (threadcount parser for full-count, half-count and
   asymmetric setts, 2/2 twill, solids and blends, far view), SKILL.md description, map row, gotcha and

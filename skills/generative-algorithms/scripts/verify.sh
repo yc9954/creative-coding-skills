@@ -97,6 +97,7 @@ JOBS=(
   "batik|batik.py|"
   "kintsugi|kintsugi.py|"
   "tartan|tartan.py|"
+  "kumiko|kumiko.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
