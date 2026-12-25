@@ -468,6 +468,14 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Pepper's ghost (2026-12-26)
+- https://en.wikipedia.org/wiki/Pepper%27s_ghost -- glass or film at 45 degrees reflecting a hidden lit area,
+  fade in and out by its lighting, translucent figures seen among the actors, mirror-image hidden set, matte
+  black hidden area, modern variants (metalised film, pyramids, concert 'holograms').
+- https://en.wikipedia.org/wiki/Fresnel_equations -- about 4% at normal incidence, 8% for a pane, Brewster's
+  angle about 56 degrees for glass, unpolarised reflectivity the average of s and p (the page text did not show
+  the formulas; ours are the standard ones). The composite and code are our own.
+
 ## Pinhole camera (2026-12-25)
 - https://en.wikipedia.org/wiki/Pinhole_camera -- inverted image, smaller hole sharper but dimmer until
   diffraction blurs, f-number = distance / diameter, depth of field basically infinite, natural focal length

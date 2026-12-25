@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: Pepper's ghost
+- Added: `skills/generative-algorithms/examples/peppers_ghost.py` (Fresnel reflectance, two-surface pane,
+  mirrored virtual image, front-view composite with fade and mirror-image props), SKILL.md description, map
+  row, gotcha and verification, verify.sh row, `gallery/generative-algorithms/peppers_ghost.png`.
+- Sources: Wikipedia Pepper's ghost; Wikipedia Fresnel equations.
+- Checked: 10/10; 45-degree pane reflects 9.27%, Brewster at 56.31 degrees, ghost fades linearly with light.
+- Coverage: new row "Pepper's ghost".
+
 ## 2026-12-25: pinhole camera
 - Added: `skills/generative-algorithms/examples/pinhole_camera.py` (Fresnel spot of a round hole, blur sweep,
   sharpest hole and its scaling, blurred test chart), SKILL.md description, map row, gotcha and verification,
