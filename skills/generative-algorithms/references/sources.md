@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Quilling (2026-12-25)
+- https://en.wikipedia.org/wiki/Quilling -- narrow paper strips rolled, shaped and glued; widths 1/8 inch (3 mm),
+  1/4 inch, 3/8 inch, 5 mm most used; slotted tool; history with quills and filigree.
+- https://makezine.com/article/craft/quilling-101/ -- loose coil: roll, let relax, slide off, glue the end;
+  teardrop: pinch sharply at one point; a heart from two teardrops. The coil model and code are our own.
+
 ## Kumiko (2026-12-24)
 - https://en.wikipedia.org/wiki/Kumiko_(woodworking) -- wooden pieces joined without nails and held by pressure,
   mainly in shoji doors and screens, about 200 patterns, many from the Edo era.

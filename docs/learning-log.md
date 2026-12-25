@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-25: paper quilling
+- Added: `skills/generative-algorithms/examples/quilling.py` (tight and loose coils with conserved strip length,
+  teardrop and eye pinches, heart), SKILL.md description, map row, gotcha and verification, verify.sh row,
+  `gallery/generative-algorithms/quilling.png`.
+- Sources: Wikipedia Quilling; Make: Quilling 101.
+- Checked: 9/9; a 300 mm strip rolls to 3.13 mm radius in 26.3 turns.
+- Coverage: new row "Paper quilling".
+
 ## 2026-12-25: kumiko
 - Added: `skills/generative-algorithms/examples/kumiko.py` (triangular jigumi, asanoha infill, a variant fill,
   cut list, open area), SKILL.md description, map row, gotcha and verification, verify.sh row,
