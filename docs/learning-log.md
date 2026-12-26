@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: zoetrope optics
+- Added: `skills/generative-algorithms/examples/zoetrope.py` (ray model of slit viewing, praxinoscope mirrors,
+  strobe and linear zoetropes), SKILL.md description, map row, gotcha and verification, verify.sh row,
+  `gallery/generative-algorithms/zoetrope.png`.
+- Sources: Wikipedia Zoetrope (Hatching read too; already covered by plotter-svg, so skipped).
+- Checked: 10/10; praxinoscope mirrors at R/2 hold the image still.
+- Coverage: new row "Zoetrope, praxinoscope and linear zoetrope".
+
 ## 2026-12-26: calligrams
 - Added: `skills/generative-algorithms/examples/calligram.py` (shaped justified text, font-size fitting,
   spiral and rain text), SKILL.md description, map row, gotcha and verification, verify.sh row,

@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Zoetrope (2026-12-26)
+- https://en.wikipedia.org/wiki/Zoetrope -- slitted cylinder with a picture band inside, slits that scan the
+  pictures so they do not blur, faster spin looks smoother, Reynaud's praxinoscope with mirrors (1877), strobe
+  3D zoetropes, linear zoetropes. The ray model, the slit-width blur and the R/2 mirror result are our own.
+
 ## Calligram (2026-12-26)
 - https://en.wikipedia.org/wiki/Calligram -- words arranged into a thematically related image, by typeface or
   handwriting along curved or non-parallel lines or in shaped paragraphs; Apollinaire's Calligrammes. Layout
