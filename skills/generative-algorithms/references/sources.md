@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Magic square (2026-12-26)
+- https://en.wikipedia.org/wiki/Magic_square -- magic constants 15, 34, 65, 111, 175, 260 for n = 3..8, de la
+  Loubere's method for odd orders, doubly even orders easy to generate, Conway's LUX and Strachey methods for
+  singly even orders, one order-3 square up to symmetry (Lo Shu), 880 of order 4 (Frenicle). Constructions,
+  magic lines and code are our own; the 880 count is not re-checked.
+
 ## Spirolateral (2026-12-26)
 - https://en.wikipedia.org/wiki/Spirolateral -- Odds 1962/1973, n_theta with theta the internal angle, edge
   lengths 1..n repeating until closed, reversed turns by index, closure from p/q = 360 / (180 - theta) and

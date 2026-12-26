@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: magic squares
+- Added: `skills/generative-algorithms/examples/magic_square.py` (de la Loubere, doubly even complement, LUX,
+  order-3 brute force, magic line pictures), SKILL.md description, map row, gotcha and verification, verify.sh
+  row, `gallery/generative-algorithms/magic_square.png`.
+- Sources: Wikipedia Magic square.
+- Checked: 10/10; orders 3..16 all magic, Lo Shu found as the only order-3 square up to symmetry.
+- Coverage: new row "Magic squares and magic lines".
+
 ## 2026-12-26: spirolaterals
 - Added: `skills/generative-algorithms/examples/spirolateral.py` (turtle walk with reversed turns, cycles to
   close, symmetry and length checks, a gallery of twelve), SKILL.md description, map row, gotcha and

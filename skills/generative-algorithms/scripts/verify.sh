@@ -117,6 +117,7 @@ JOBS=(
   "cyanotype|cyanotype.py|"
   "linocut|linocut.py|"
   "spirolateral|spirolateral.py|"
+  "magic_square|magic_square.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
