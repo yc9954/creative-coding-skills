@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: Barker codes
+- Added: `skills/generative-algorithms/examples/barker_code.py` (exhaustive search, matched-filter radar,
+  11-chip spreading), SKILL.md description, map row, gotcha and verification, verify.sh row,
+  `gallery/generative-algorithms/barker_code.png`.
+- Sources: Wikipedia Barker code.
+- Checked: 10/10; no Barker code of any length 14..24.
+- Coverage: new row "Barker codes".
+
 ## 2026-12-26: Hadamard matrices
 - Added: `skills/generative-algorithms/examples/hadamard_matrix.py` (Sylvester, Paley I and II, order
   search, determinant check, Walsh order), SKILL.md description, map row, gotcha and verification, verify.sh

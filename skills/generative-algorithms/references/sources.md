@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Barker code (2026-12-26)
+- https://en.wikipedia.org/wiki/Barker_code -- definition, the known codes of length 2, 3, 4, 5, 7, 11, 13 with
+  representatives, the status of the conjecture (odd lengths settled, even lengths open), pulse compression
+  with sidelobes about 1/N, and the 11-chip code in IEEE 802.11b. Search, radar and spreading demos and code
+  are our own.
+
 ## Hadamard matrix (2026-12-26)
 - https://en.wikipedia.org/wiki/Hadamard_matrix -- definition and the half-agreement property, order 1, 2 or a
   multiple of 4, Sylvester (Walsh) and Kronecker products, Paley I and II orders, maximal determinant, 92 as
