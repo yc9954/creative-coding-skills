@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Calligram (2026-12-26)
+- https://en.wikipedia.org/wiki/Calligram -- words arranged into a thematically related image, by typeface or
+  handwriting along curved or non-parallel lines or in shaped paragraphs; Apollinaire's Calligrammes. Layout
+  code and the sample text are our own.
+
 ## Quipu (2026-12-26)
 - https://en.wikipedia.org/wiki/Quipu -- base-10 positional knot clusters, simple knots above the units, long
   knots with 2..9 turns and the figure-eight for 1 in the units, zero as no knot, unit knots marking where a

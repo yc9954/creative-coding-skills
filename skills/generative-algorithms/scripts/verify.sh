@@ -125,6 +125,7 @@ JOBS=(
   "hadamard_matrix|hadamard_matrix.py|"
   "barker_code|barker_code.py|"
   "quipu|quipu.py|"
+  "calligram|calligram.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: calligrams
+- Added: `skills/generative-algorithms/examples/calligram.py` (shaped justified text, font-size fitting,
+  spiral and rain text), SKILL.md description, map row, gotcha and verification, verify.sh row,
+  `gallery/generative-algorithms/calligram.png`.
+- Sources: Wikipedia Calligram.
+- Checked: 10/10; text silhouette matches the heart (IoU 0.86).
+- Coverage: new row "Calligrams (shaped text)".
+
 ## 2026-12-26: quipu knot records
 - Added: `skills/generative-algorithms/examples/quipu.py` (knot encoder and reader, sum cords, cord drawing),
   SKILL.md description, map row, gotcha and verification, verify.sh row, `gallery/generative-algorithms/quipu.png`.
