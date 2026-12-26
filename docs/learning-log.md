@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: Costas arrays
+- Added: `skills/generative-algorithms/examples/costas_array.py` (Welch, Lempel-Golomb, brute-force counts,
+  overlap map), SKILL.md description, map row, gotcha and verification, verify.sh row,
+  `gallery/generative-algorithms/costas_array.png`.
+- Sources: Wikipedia Costas array.
+- Checked: 10/10; counts for n = 1..10 match the article's table.
+- Coverage: new row "Costas arrays".
+
 ## 2026-12-26: Graeco-Latin squares
 - Added: `skills/generative-algorithms/examples/graeco_latin.py` (prime and finite-field MOLS, Latin square
   counts, transversals, product construction, colour tilings), SKILL.md description, map row, gotcha and

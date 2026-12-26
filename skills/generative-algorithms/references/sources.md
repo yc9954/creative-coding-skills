@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Costas array (2026-12-26)
+- https://en.wikipedia.org/wiki/Costas_array -- definition (distinct displacement vectors, thumbtack ambiguity
+  for sonar and radar), Welch construction with the 3 mod 5 example, Lempel-Golomb construction and its
+  a + b = 1 variant, counts for orders 1..10. Constructions, counts and code are our own.
+
 ## Mutually orthogonal Latin squares (2026-12-26)
 - https://en.wikipedia.org/wiki/Mutually_orthogonal_Latin_squares -- definition of Graeco-Latin squares,
   Euler's 36 officers and Tarry's order-6 result, pairs for every order except 2 and 6 (Bose, Shrikhande,
