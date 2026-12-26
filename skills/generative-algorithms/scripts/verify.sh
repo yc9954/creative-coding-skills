@@ -118,6 +118,7 @@ JOBS=(
   "linocut|linocut.py|"
   "spirolateral|spirolateral.py|"
   "magic_square|magic_square.py|"
+  "knight_tour|knight_tour.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

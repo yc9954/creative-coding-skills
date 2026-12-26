@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: knight's tours
+- Added: `skills/generative-algorithms/examples/knight_tour.py` (Warnsdorff, pruned closed-tour search,
+  small-board counts, Schwenk check), SKILL.md description, map row, gotcha and verification, verify.sh row,
+  `gallery/generative-algorithms/knight_tour.png`.
+- Sources: Wikipedia Knight's tour.
+- Checked: 10/10; counts 1, 0, 0, 0, 1728 match the article's table; Schwenk holds on all 14 small boards.
+- Coverage: new row "Knight's tours".
+
 ## 2026-12-26: magic squares
 - Added: `skills/generative-algorithms/examples/magic_square.py` (de la Loubere, doubly even complement, LUX,
   order-3 brute force, magic line pictures), SKILL.md description, map row, gotcha and verification, verify.sh

@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Knight's tour (2026-12-26)
+- https://en.wikipedia.org/wiki/Knight%27s_tour -- open and closed (re-entrant) tours, Warnsdorff's rule and
+  its tie-breaks, Schwenk's theorem for closed tours, tour counts (1728 directed on 5 x 5, none on 2 x 2 to
+  4 x 4). Searches and code are our own; the 8 x 8 and 6 x 6 totals are not re-counted.
+
 ## Magic square (2026-12-26)
 - https://en.wikipedia.org/wiki/Magic_square -- magic constants 15, 34, 65, 111, 175, 260 for n = 3..8, de la
   Loubere's method for odd orders, doubly even orders easy to generate, Conway's LUX and Strachey methods for
