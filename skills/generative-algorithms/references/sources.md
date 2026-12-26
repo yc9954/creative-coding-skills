@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Hadamard matrix (2026-12-26)
+- https://en.wikipedia.org/wiki/Hadamard_matrix -- definition and the half-agreement property, order 1, 2 or a
+  multiple of 4, Sylvester (Walsh) and Kronecker products, Paley I and II orders, maximal determinant, 92 as
+  the smallest order beyond Sylvester and Paley, equivalence counts. Field tables, Jacobsthal matrices, searches
+  and code are our own; Williamson's order 92 is not built here.
+
 ## Golomb ruler (2026-12-26)
 - https://en.wikipedia.org/wiki/Golomb_ruler -- definition, order and length, no perfect ruler with five or more
   marks, table of optimal rulers (orders 1..14 used here), the Erdos-Turan construction named for odd primes,

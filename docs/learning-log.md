@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: Hadamard matrices
+- Added: `skills/generative-algorithms/examples/hadamard_matrix.py` (Sylvester, Paley I and II, order
+  search, determinant check, Walsh order), SKILL.md description, map row, gotcha and verification, verify.sh
+  row, `gallery/generative-algorithms/hadamard_matrix.png`.
+- Sources: Wikipedia Hadamard matrix.
+- Checked: 10/10; Paley orders up to 52 built and verified.
+- Coverage: new row "Hadamard matrices and Walsh functions".
+
 ## 2026-12-26: Golomb rulers
 - Added: `skills/generative-algorithms/examples/golomb_ruler.py` (branch-and-bound search, perfect-ruler test,
   Erdos-Turan, distance arcs, antenna beam patterns), SKILL.md description, map row, gotcha and verification,
