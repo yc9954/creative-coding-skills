@@ -14,6 +14,13 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: hyperbolic crochet
+
+- Read the Wikipedia article on Daina Taimiņa (fixed-ratio increases, e.g. one extra stitch per five).
+- Added `skills/generative-algorithms/examples/hyperbolic_crochet.py` (10 checks): stitch rings joined into triangles, Gaussian curvature from angle deficits, a 3D mass-spring relaxation; a flat circle (+2πh stitches per round) is the control.
+- Measured: curvature 0.94x and 0.97x of -(ln(1+1/n)/h)^2 for n=5 and n=3; the flat circle stays flat (thickness/width 0.007) while the hyperbolic piece ruffles (0.071, 17 edge waves).
+- Learned: without bending springs the relaxed fabric crinkles stitch by stitch (38 tiny waves) instead of making ruffles.
+
 ## 2026-12-26: tablet weaving
 - Added: `skills/generative-algorithms/examples/tablet_weaving.py` (card turning model, threading, twist,
   double-face lettering, band drawing), SKILL.md description, map row, gotcha and verification, verify.sh row,

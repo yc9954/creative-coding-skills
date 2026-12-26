@@ -131,6 +131,7 @@ JOBS=(
   "letterpress|letterpress.py|"
   "thaumatrope|thaumatrope.py|"
   "tablet_weaving|tablet_weaving.py|"
+  "hyperbolic_crochet|hyperbolic_crochet.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

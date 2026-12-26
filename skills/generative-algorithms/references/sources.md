@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Hyperbolic crochet (2026-12-26)
+
+- Wikipedia, Daina Taimiņa: https://en.wikipedia.org/wiki/Daina_Taimi%C5%86a (1997 start after David Henderson's paper model, increasing at a fixed ratio such as one extra stitch per five, the 2009 book, the Crochet Coral Reef). Read only; the curvature model, the angle-deficit measurement and the relaxation are our own. The Wikipedia page "Hyperbolic crochet" did not exist when we tried it.
+
 ## Tablet weaving (2026-12-26)
 - https://en.wikipedia.org/wiki/Tablet_weaving -- tablets with a hole near each corner, warp through the holes,
   turning the pack or single cards or forward then back, colour chosen by the hole brought to the top, S and Z
