@@ -14,6 +14,13 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: pop-up V-folds
+
+- Read Li, Ju, Gu and Hu's paper on v-style pop-ups (angle condition, flattening) and used Hammack's review for the single-cut V-fold.
+- Added `skills/generative-algorithms/examples/popup_vfold.py` (10 checks): the vertex solved directly as a line meeting the unit sphere, a closed form for the symmetric case, a two-V-fold card in 3D, tip-height curves and the flat crease pattern.
+- Measured: the popped centre crease always lies in the bisecting plane; shut, the piece turns by 2 phi; an asymmetric 40/50 V-fold swings 86.6 degrees through the card, matching its failed Kawasaki test.
+- Learned: the trivial root (the spine itself) always satisfies the conditions, so the solver must pick the other root.
+
 ## 2026-12-27: pop-up card parallel folds
 
 - Read the chapter 1 excerpt of O'Rourke's Pop-Up Geometry and Hammack's review of the book.

@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Pop-up V-fold (2026-12-27)
+
+- Xian-Ying Li, Tao Ju, Yan Gu, Shi-Min Hu, A Geometric Study of V-style Pop-ups: Theories and Algorithms: https://www.cs.wustl.edu/~taoju/research/vpopup_small.pdf (angle condition for v-style scaffolds, flattening as the fold angle goes to 0, earlier work on simple v-folds).
+- Richard Hammack's review of Pop-Up Geometry (listed below) for the single cut and the two fold lines to one spine point.
+- Read only; the vertex solve, the closed form and all code are our own.
+
 ## Pop-up card parallel folds (2026-12-27)
 
 - Joseph O'Rourke, Pop-Up Geometry (Cambridge University Press), chapter 1 "Parallel folds" excerpt: https://assets.cambridge.org/97810090/98403/excerpt/9781009098403_excerpt.pdf (creases parallel to the centerline, rhombus and w x h parallelogram, card angle 0 to 180, mountain point on a circle x = w + w cos(theta), z = w sin(theta)). The excerpt does not give the answer to its exercise on protrusion; ours is derived from our model.
