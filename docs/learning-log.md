@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: Graeco-Latin squares
+- Added: `skills/generative-algorithms/examples/graeco_latin.py` (prime and finite-field MOLS, Latin square
+  counts, transversals, product construction, colour tilings), SKILL.md description, map row, gotcha and
+  verification, verify.sh row, `gallery/generative-algorithms/graeco_latin.png`.
+- Sources: Wikipedia Mutually orthogonal Latin squares.
+- Checked: 10/10; complete sets of size n - 1 for n = 3, 4, 5, 7, 8, 9, 11.
+- Coverage: new row "Graeco-Latin (orthogonal Latin) squares".
+
 ## 2026-12-26: knight's tours
 - Added: `skills/generative-algorithms/examples/knight_tour.py` (Warnsdorff, pruned closed-tour search,
   small-board counts, Schwenk check), SKILL.md description, map row, gotcha and verification, verify.sh row,

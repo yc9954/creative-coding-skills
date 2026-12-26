@@ -468,6 +468,13 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Mutually orthogonal Latin squares (2026-12-26)
+- https://en.wikipedia.org/wiki/Mutually_orthogonal_Latin_squares -- definition of Graeco-Latin squares,
+  Euler's 36 officers and Tarry's order-6 result, pairs for every order except 2 and 6 (Bose, Shrikhande,
+  Parker), n - 1 as the maximum with complete sets for prime powers, L_r(i, j) = i + r j mod p, known maxima
+  for n = 2..9. Field tables, counts, transversal search and code are our own; the order-6 and order-10 cases
+  are not re-checked.
+
 ## Knight's tour (2026-12-26)
 - https://en.wikipedia.org/wiki/Knight%27s_tour -- open and closed (re-entrant) tours, Warnsdorff's rule and
   its tie-breaks, Schwenk's theorem for closed tours, tour counts (1728 directed on 5 x 5, none on 2 x 2 to
