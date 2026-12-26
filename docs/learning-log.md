@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: screen printing
+- Added: `skills/generative-algorithms/examples/screen_print.py` (spot separation, stencils, registration and
+  trapping, mesh, CMYK halftones), SKILL.md description, map row, gotcha and verification, verify.sh row,
+  `gallery/generative-algorithms/screen_print.png`.
+- Sources: Wikipedia Screen printing.
+- Checked: 10/10; a 5 px trap closes every gap left by the registration offsets.
+- Coverage: new row "Screen printing (serigraphy)".
+
 ## 2026-12-26: zoetrope optics
 - Added: `skills/generative-algorithms/examples/zoetrope.py` (ray model of slit viewing, praxinoscope mirrors,
   strobe and linear zoetropes), SKILL.md description, map row, gotcha and verification, verify.sh row,

@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Screen printing (2026-12-26)
+- https://en.wikipedia.org/wiki/Screen_printing -- ink pushed through open mesh with a blocking stencil, one
+  colour per screen and registration, finer mesh for detail, wet deposit proportional to mesh or stencil
+  thickness, photo-emulsion stencils exposed through film, CMYK halftones with translucent inks, plastisol and
+  water-based inks. Trapping and the moire measure are our own modelling; the page does not cover them.
+
 ## Zoetrope (2026-12-26)
 - https://en.wikipedia.org/wiki/Zoetrope -- slitted cylinder with a picture band inside, slits that scan the
   pictures so they do not blur, faster spin looks smoother, Reynaud's praxinoscope with mirrors (1877), strobe
