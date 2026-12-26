@@ -121,6 +121,7 @@ JOBS=(
   "knight_tour|knight_tour.py|"
   "graeco_latin|graeco_latin.py|"
   "costas_array|costas_array.py|"
+  "golomb_ruler|golomb_ruler.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

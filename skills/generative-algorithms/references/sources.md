@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Golomb ruler (2026-12-26)
+- https://en.wikipedia.org/wiki/Golomb_ruler -- definition, order and length, no perfect ruler with five or more
+  marks, table of optimal rulers (orders 1..14 used here), the Erdos-Turan construction named for odd primes,
+  uses in frequency selection and synthesis arrays. The 2pk + (k^2 mod p) formula is the standard one and is not
+  printed on that page. Search, beam patterns and code are our own.
+
 ## Costas array (2026-12-26)
 - https://en.wikipedia.org/wiki/Costas_array -- definition (distinct displacement vectors, thumbtack ambiguity
   for sonar and radar), Welch construction with the 3 mod 5 example, Lempel-Golomb construction and its

@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: Golomb rulers
+- Added: `skills/generative-algorithms/examples/golomb_ruler.py` (branch-and-bound search, perfect-ruler test,
+  Erdos-Turan, distance arcs, antenna beam patterns), SKILL.md description, map row, gotcha and verification,
+  verify.sh row, `gallery/generative-algorithms/golomb_ruler.png`.
+- Sources: Wikipedia Golomb ruler.
+- Checked: 10/10; optimal lengths for orders 1..10 match the article's table.
+- Coverage: new row "Golomb rulers".
+
 ## 2026-12-26: Costas arrays
 - Added: `skills/generative-algorithms/examples/costas_array.py` (Welch, Lempel-Golomb, brute-force counts,
   overlap map), SKILL.md description, map row, gotcha and verification, verify.sh row,
