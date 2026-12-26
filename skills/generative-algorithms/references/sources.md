@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Analemma (2026-12-27)
+
+- Wikipedia, Analemma: https://en.wikipedia.org/wiki/Analemma (figure-eight with unequal lobes; tilt gives the north-south spread and eccentricity the east-west spread; tilt alone equal lobes, eccentricity alone a straight line; perihelion about two weeks after the solstice; declination vs equation of time; tilt 23.439, about 47 by 7.7 degrees; Mars teardrop, Jupiter roughly an ellipse). The article gives no eccentricity or perihelion date; the orbital values in the example, and all values for Mars and Jupiter, are ours.
+
 ## Sundial (2026-12-27)
 
 - Wikipedia, Sundial: https://en.wikipedia.org/wiki/Sundial (style angle equals latitude and parallel to Earth's axis; 3 pm lines at arctan(sin L) horizontal and arctan(cos L) vertical south; equatorial lines 15 degrees apart; polar dials; nodus paths are conics; equation of time up to about 16 min 33 s; 4 minutes per degree of longitude). Read the first 100000 characters only. The sun-vector model and the shadow casting are our own; the equation-of-time approximation in the example is a common one that we did not take from this page.

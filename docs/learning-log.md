@@ -14,6 +14,13 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: analemma
+
+- Read the Wikipedia article on the analemma.
+- Added `skills/generative-algorithms/examples/analemma.py` (10 checks): Kepler's equation, true anomaly, right ascension and declination, the equation of time, lobe areas from the self-crossing, and panels for tilt only, eccentricity only, perihelion at the equinox, Mars and Jupiter.
+- Measured: Earth's analemma is 46.88 by 7.67 degrees with a southern lobe 6.5 times the northern one; with perihelion at the equinox the lobes are equal.
+- Learned: the first date mapping put perihelion at the wrong day and made the equation of time look 11 minutes off the approximation; days since perihelion plus 3 fixed it.
+
 ## 2026-12-27: sundials
 
 - Read the Wikipedia article on sundials.
