@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Pop-up card parallel folds (2026-12-27)
+
+- Joseph O'Rourke, Pop-Up Geometry (Cambridge University Press), chapter 1 "Parallel folds" excerpt: https://assets.cambridge.org/97810090/98403/excerpt/9781009098403_excerpt.pdf (creases parallel to the centerline, rhombus and w x h parallelogram, card angle 0 to 180, mountain point on a circle x = w + w cos(theta), z = w sin(theta)). The excerpt does not give the answer to its exercise on protrusion; ours is derived from our model.
+- Richard Hammack, review of Pop-Up Geometry in Math Horizons: https://richardhammack.github.io/reprints/Pop-UpGeometryHorizons.pdf (V-fold and box fold described qualitatively, valley-mountain-valley).
+- Read only; the vector model, nesting and all code are our own. V-folds are not modelled.
+
 ## Ambigram (2026-12-27)
 
 - Wikipedia, Ambigram: https://en.wikipedia.org/wiki/Ambigram (definition; rotational, mirror, figure-ground, chain, totem and perceptual-shift types; natural examples swims, sos, pod, suns, yeah, passed, dollop, bud, bid, mom; Hofstadter, Kim, Langdon; calculator spelling 07734; strobogrammatic 69, 96, 1001). Read the first 100000 characters only. The glyph scoring, OR design and segment model are our own.

@@ -14,6 +14,13 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: pop-up card parallel folds
+
+- Read the chapter 1 excerpt of O'Rourke's Pop-Up Geometry and Hammack's review of the book.
+- Added `skills/generative-algorithms/examples/popup_card.py` (10 checks): box pop-ups as parallelograms built from the two valley points, a skyline card with a nested box, 3D views at 45, 90 and 135 degrees, and the flat cut-and-crease sheet.
+- Measured: the model matches the book's circle exactly; a box sticks out of the shut card by w + h minus the card width (1.5 cm for 6 + 5.5 on 10 cm).
+- Learned: matplotlib's 3D depth sort hid every box behind the card halves until the draw order was fixed by hand.
+
 ## 2026-12-27: ambigrams
 
 - Read the Wikipedia article on ambigrams (types, natural examples, calculator spelling, strobogrammatic numbers).
