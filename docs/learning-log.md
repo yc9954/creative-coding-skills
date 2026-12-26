@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: letterpress
+- Added: `skills/generative-algorithms/examples/letterpress.py` (height-map forme, impression, makeready,
+  ink squash, deboss shading), SKILL.md description, map row, gotcha and verification, verify.sh row,
+  `gallery/generative-algorithms/letterpress.png`.
+- Sources: Wikipedia Letterpress printing.
+- Checked: 10/10; a 0.003 in makeready underlay brings a worn sort back.
+- Coverage: new row "Letterpress printing".
+
 ## 2026-12-26: screen printing
 - Added: `skills/generative-algorithms/examples/screen_print.py` (spot separation, stencils, registration and
   trapping, mesh, CMYK halftones), SKILL.md description, map row, gotcha and verification, verify.sh row,

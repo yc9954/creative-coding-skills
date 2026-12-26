@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Letterpress printing (2026-12-26)
+- https://en.wikipedia.org/wiki/Letterpress_printing -- relief printing, Gutenberg's movable type, locking up a
+  forme in a chase with furniture and quoins, type-high 0.918 inch, leads and slugs below type-high, kiss versus
+  deep impression and damage from too much impression, makeready, rollers filling fine white areas, platen and
+  cylinder presses. Mirror-reversed sorts, the height model and the ink-squash model are our own.
+
 ## Screen printing (2026-12-26)
 - https://en.wikipedia.org/wiki/Screen_printing -- ink pushed through open mesh with a blocking stencil, one
   colour per screen and registration, finer mesh for detail, wet deposit proportional to mesh or stencil
