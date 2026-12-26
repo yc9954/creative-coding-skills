@@ -14,6 +14,13 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: ambigrams
+
+- Read the Wikipedia article on ambigrams (types, natural examples, calculator spelling, strobogrammatic numbers).
+- Added `skills/generative-algorithms/examples/ambigram.py` (10 checks): a seven-segment model, glyph cells from DejaVu Sans Mono Bold scored by IoU after a half turn or a mirror, and a simple OR design.
+- Measured: the classic pairs (b-q, d-p, n-u, b-d, p-q) come out of the pixels; of the article's natural rotational words only sos, pod, suns and passed work in plain type; OR design fixes swims, dollop and yeah but not code, claude or lace.
+- Learned: the half-turn centre must be the middle of the x-height band so lowercase letters stay on the line.
+
 ## 2026-12-27: bobbin lace
 
 - Read Jo Edkins' half stitch and torchon ground pages and the Wikipedia articles on bobbin lace and lace grounds.

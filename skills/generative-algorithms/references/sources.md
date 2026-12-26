@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Ambigram (2026-12-27)
+
+- Wikipedia, Ambigram: https://en.wikipedia.org/wiki/Ambigram (definition; rotational, mirror, figure-ground, chain, totem and perceptual-shift types; natural examples swims, sos, pod, suns, yeah, passed, dollop, bud, bid, mom; Hofstadter, Kim, Langdon; calculator spelling 07734; strobogrammatic 69, 96, 1001). Read the first 100000 characters only. The glyph scoring, OR design and segment model are our own.
+
 ## Bobbin lace (2026-12-27)
 
 - Jo Edkins, half stitch: https://www.theedkins.co.uk/jo/lace/sthalf.htm (swap the middle two bobbins left over right, then both outer pairs right over left; half of a cloth stitch and twist; solid half stitch mixes pairs, torchon ground keeps them together).
