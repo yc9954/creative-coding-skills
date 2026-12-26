@@ -14,6 +14,13 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: kilim slit weave
+
+- Read the Wikipedia article on kilims (weft-faced plain weave, slits at vertical colour boundaries, interlocking blurs the image).
+- Added `skills/generative-algorithms/examples/kilim_slit_weave.py` (10 checks): slit detection on a pass-by-warp design grid, stepped lozenges, interlocks every m passes, a symmetric hooked-lozenge kilim and a woven render.
+- Measured: slit length equals the step height k (2k-1 at a lozenge's side tips); straight border edges made 157-pass slits, cut to 6 by 52 interlocks.
+- Learned: lozenges that overlap get painted over by the later ones, which broke the top-bottom symmetry; spacing them apart fixed it.
+
 ## 2026-12-26: hyperbolic crochet
 
 - Read the Wikipedia article on Daina Taimiņa (fixed-ratio increases, e.g. one extra stitch per five).

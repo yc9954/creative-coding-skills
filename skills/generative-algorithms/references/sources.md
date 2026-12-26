@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Kilim slit weave (2026-12-27)
+
+- Wikipedia, Kilim: https://en.wikipedia.org/wiki/Kilim (weft-faced plain weave, the weft wound back at a colour boundary, vertical slits, sharp designs vs the more blurred image of interlocking, hook and elibelinde motifs). The article does not discuss slit length limits; the step and interlock rules in our example are our own model.
+
 ## Hyperbolic crochet (2026-12-26)
 
 - Wikipedia, Daina Taimiņa: https://en.wikipedia.org/wiki/Daina_Taimi%C5%86a (1997 start after David Henderson's paper model, increasing at a fixed ratio such as one extra stitch per five, the 2009 book, the Crochet Coral Reef). Read only; the curvature model, the angle-deficit measurement and the relaxation are our own. The Wikipedia page "Hyperbolic crochet" did not exist when we tried it.
