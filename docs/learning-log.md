@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: tablet weaving
+- Added: `skills/generative-algorithms/examples/tablet_weaving.py` (card turning model, threading, twist,
+  double-face lettering, band drawing), SKILL.md description, map row, gotcha and verification, verify.sh row,
+  `gallery/generative-algorithms/tablet_weaving.png`.
+- Sources: Wikipedia Tablet weaving.
+- Checked: 10/10; any two-colour picture weaves with A A B B cards.
+- Coverage: new row "Tablet (card) weaving".
+
 ## 2026-12-26: thaumatrope
 - Added: `skills/generative-algorithms/examples/thaumatrope.py` (spinning two-face projection, back-face
   orientation, lingering-impression low-pass), SKILL.md description, map row, gotcha and verification,

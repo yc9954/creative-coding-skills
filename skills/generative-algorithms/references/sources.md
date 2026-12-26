@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Tablet weaving (2026-12-26)
+- https://en.wikipedia.org/wiki/Tablet_weaving -- tablets with a hole near each corner, warp through the holes,
+  turning the pack or single cards or forward then back, colour chosen by the hole brought to the top, S and Z
+  threading, twist and curl from one-way turning, stripes, diamonds and checks, narrow bands. The quarter-turn
+  model, slant drawing and the A A B B rule are our own.
+
 ## Thaumatrope (2026-12-26)
 - https://en.wikipedia.org/wiki/Thaumatrope -- two-sided disc twirled on strings, bird and cage, impressions
   lingering about one-eighth of a second (disputed for motion), Paris 1827 and the 1825 set, axis-shifting and
