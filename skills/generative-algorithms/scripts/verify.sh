@@ -116,6 +116,7 @@ JOBS=(
   "penrose_triangle|penrose_triangle.py|"
   "cyanotype|cyanotype.py|"
   "linocut|linocut.py|"
+  "spirolateral|spirolateral.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

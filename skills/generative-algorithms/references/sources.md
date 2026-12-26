@@ -468,6 +468,13 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Spirolateral (2026-12-26)
+- https://en.wikipedia.org/wiki/Spirolateral -- Odds 1962/1973, n_theta with theta the internal angle, edge
+  lengths 1..n repeating until closed, reversed turns by index, closure from p/q = 360 / (180 - theta) and
+  (p - 2q)(n - 2k) / 2p reduced to a/b (b cycles, never if b = 1), 4_90 open and 2_90 closing in 2, regular
+  polygons and stars as special cases. Our turtle and the turn rule are our own; the printed formula, as we
+  read it, disagreed with the turtle in 96 of 330 tested cases.
+
 ## Linocut (2026-12-26)
 - https://en.wikipedia.org/wiki/Linocut -- relief print in linoleum, raised uncut areas print so the design is
   carved mirror-reversed, brayer inking, hand or press printing, colour by separate blocks or the reduction

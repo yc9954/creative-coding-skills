@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: spirolaterals
+- Added: `skills/generative-algorithms/examples/spirolateral.py` (turtle walk with reversed turns, cycles to
+  close, symmetry and length checks, a gallery of twelve), SKILL.md description, map row, gotcha and
+  verification, verify.sh row, `gallery/generative-algorithms/spirolateral.png`.
+- Sources: Wikipedia Spirolateral.
+- Checked: 10/10; the turn rule matches the turtle in all 330 cases; the printed formula, as read, in 234.
+- Coverage: new row "Spirolaterals".
+
 ## 2026-12-26: linocut
 - Added: `skills/generative-algorithms/examples/linocut.py` (reduction method on one block, mirrored carving,
   opaque inks light to dark, gouge ridges, speckle, registration), SKILL.md description, map row, gotcha and
