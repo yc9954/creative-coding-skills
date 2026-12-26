@@ -14,6 +14,14 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: thaumatrope
+- Added: `skills/generative-algorithms/examples/thaumatrope.py` (spinning two-face projection, back-face
+  orientation, lingering-impression low-pass), SKILL.md description, map row, gotcha and verification,
+  verify.sh row, `gallery/generative-algorithms/thaumatrope.png`.
+- Sources: Wikipedia Thaumatrope.
+- Checked: 10/10; the bird sits in the cage only when the back is drawn the right way up.
+- Coverage: new row "Thaumatrope".
+
 ## 2026-12-26: letterpress
 - Added: `skills/generative-algorithms/examples/letterpress.py` (height-map forme, impression, makeready,
   ink squash, deboss shading), SKILL.md description, map row, gotcha and verification, verify.sh row,

@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Thaumatrope (2026-12-26)
+- https://en.wikipedia.org/wiki/Thaumatrope -- two-sided disc twirled on strings, bird and cage, impressions
+  lingering about one-eighth of a second (disputed for motion), Paris 1827 and the 1825 set, axis-shifting and
+  other variants. The projection model, back-face orientation rule and ripple results are our own.
+
 ## Letterpress printing (2026-12-26)
 - https://en.wikipedia.org/wiki/Letterpress_printing -- relief printing, Gutenberg's movable type, locking up a
   forme in a chase with furniture and quoins, type-high 0.918 inch, leads and slugs below type-high, kiss versus
