@@ -14,6 +14,13 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: sundials
+
+- Read the Wikipedia article on sundials.
+- Added `skills/generative-algorithms/examples/sundial.py` (10 checks): sun directions from hour angle and declination, the style along the pole, shadows projected onto horizontal, vertical, equatorial and polar dial planes, nodus date lines, and a dial face for Seoul.
+- Measured: cast shadows match the textbook hour-line formulas to 1e-14 degrees and do not change with the date; the equinox nodus path is a straight line and the solstice paths are conics.
+- Learned: the first dial face drew the date lines on the wrong side of the style; checking which way the shadow falls (north of the foot) fixed it.
+
 ## 2026-12-27: barrier-grid animation and parallax barriers
 
 - Read the Wikipedia article on barrier-grid animation and stereography.

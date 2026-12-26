@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Sundial (2026-12-27)
+
+- Wikipedia, Sundial: https://en.wikipedia.org/wiki/Sundial (style angle equals latitude and parallel to Earth's axis; 3 pm lines at arctan(sin L) horizontal and arctan(cos L) vertical south; equatorial lines 15 degrees apart; polar dials; nodus paths are conics; equation of time up to about 16 min 33 s; 4 minutes per degree of longitude). Read the first 100000 characters only. The sun-vector model and the shadow casting are our own; the equation-of-time approximation in the example is a common one that we did not take from this page.
+
 ## Barrier-grid animation and parallax barrier (2026-12-27)
 
 - Wikipedia, Barrier-grid animation and stereography: https://en.wikipedia.org/wiki/Barrier-grid_animation_and_stereography (strips interleaved and revealed by a moving barrier grid; Spiegel 1906, Ombro-Cinema 1921, Seder's Scanimation 2007, Sarcone's kinegrams; Ives' parallax stereogram). The article gives no width or spacing formulas; the bookkeeping, moire period and barrier geometry in our example are our own.
