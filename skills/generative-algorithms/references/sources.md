@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Barrier-grid animation and parallax barrier (2026-12-27)
+
+- Wikipedia, Barrier-grid animation and stereography: https://en.wikipedia.org/wiki/Barrier-grid_animation_and_stereography (strips interleaved and revealed by a moving barrier grid; Spiegel 1906, Ombro-Cinema 1921, Seder's Scanimation 2007, Sarcone's kinegrams; Ives' parallax stereogram). The article gives no width or spacing formulas; the bookkeeping, moire period and barrier geometry in our example are our own.
+
 ## Pop-up V-fold (2026-12-27)
 
 - Xian-Ying Li, Tao Ju, Yan Gu, Shi-Min Hu, A Geometric Study of V-style Pop-ups: Theories and Algorithms: https://www.cs.wustl.edu/~taoju/research/vpopup_small.pdf (angle condition for v-style scaffolds, flattening as the fold angle goes to 0, earlier work on simple v-folds).

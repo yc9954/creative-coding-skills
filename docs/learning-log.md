@@ -14,6 +14,13 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: barrier-grid animation and parallax barriers
+
+- Read the Wikipedia article on barrier-grid animation and stereography.
+- Added `skills/generative-algorithms/examples/barrier_grid.py` (10 checks): a 6-frame pinwheel and ball interlaced in 4 px strips, the mask at every offset, crosstalk cases, a 1% pitch-error moire and a two-view parallax barrier traced ray by ray.
+- Measured: each offset shows its frame with zero error; moire cycle 2422 px vs 2400 predicted; the barrier is exact at 500 mm, 70% correct at 650 mm on a 400 mm screen, and fully swapped 65 mm sideways.
+- Learned: at 30% farther away the centre of the screen still looks right; only a wide screen shows the crossover, so test the edges.
+
 ## 2026-12-27: pop-up V-folds
 
 - Read Li, Ju, Gu and Hu's paper on v-style pop-ups (angle condition, flattening) and used Hammack's review for the single-cut V-fold.
