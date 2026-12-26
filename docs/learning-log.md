@@ -14,6 +14,13 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: bobbin lace
+
+- Read Jo Edkins' half stitch and torchon ground pages and the Wikipedia articles on bobbin lace and lace grounds.
+- Added `skills/generative-algorithms/examples/bobbin_lace.py` (10 checks): threads in slots, cross and twist as swaps with over/under recorded, swatches of cloth stitch, half stitch, torchon ground and single-CT ground drawn as braid diagrams.
+- Measured: cloth stitch is a plain weave (workers alternate over/under at rate 1.0, passives move at most 2 slots); torchon keeps 100% of pairs, solid half stitch and single-CT ground 0%.
+- Learned: the twist at the end of a cloth stitch row acts on one pair, so it needs its own move.
+
 ## 2026-12-27: kilim slit weave
 
 - Read the Wikipedia article on kilims (weft-faced plain weave, slits at vertical colour boundaries, interlocking blurs the image).

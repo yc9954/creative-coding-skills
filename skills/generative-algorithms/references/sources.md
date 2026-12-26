@@ -468,6 +468,14 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Bobbin lace (2026-12-27)
+
+- Jo Edkins, half stitch: https://www.theedkins.co.uk/jo/lace/sthalf.htm (swap the middle two bobbins left over right, then both outer pairs right over left; half of a cloth stitch and twist; solid half stitch mixes pairs, torchon ground keeps them together).
+- Jo Edkins, torchon ground: https://theedkins.co.uk/jo/lace/grtorchon.htm (half stitch, pin, half stitch; threads in straight diagonal lines; pairs stay grouped).
+- Wikipedia, Bobbin lace: https://en.wikipedia.org/wiki/Bobbin_lace (bobbins used in pairs, pricking and pins).
+- Wikipedia, Bobbin lace ground: https://en.wikipedia.org/wiki/Bobbin_lace_ground (45 degree grid, torchon and rose grounds).
+- Read only; the slot model, cloth stitch as CTC and all code are our own.
+
 ## Kilim slit weave (2026-12-27)
 
 - Wikipedia, Kilim: https://en.wikipedia.org/wiki/Kilim (weft-faced plain weave, the weft wound back at a colour boundary, vertical slits, sharp designs vs the more blurred image of interlocking, hook and elibelinde motifs). The article does not discuss slit length limits; the step and interlock rules in our example are our own model.

@@ -133,6 +133,7 @@ JOBS=(
   "tablet_weaving|tablet_weaving.py|"
   "hyperbolic_crochet|hyperbolic_crochet.py|"
   "kilim_slit_weave|kilim_slit_weave.py|"
+  "bobbin_lace|bobbin_lace.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
