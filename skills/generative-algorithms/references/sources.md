@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Quipu (2026-12-26)
+- https://en.wikipedia.org/wiki/Quipu -- base-10 positional knot clusters, simple knots above the units, long
+  knots with 2..9 turns and the figure-eight for 1 in the units, zero as no knot, unit knots marking where a
+  number ends, cords holding the sum of the next n cords and sums of sums, Locke's reading. Encoder, reader,
+  synthetic quipu and drawing are our own.
+
 ## Barker code (2026-12-26)
 - https://en.wikipedia.org/wiki/Barker_code -- definition, the known codes of length 2, 3, 4, 5, 7, 11, 13 with
   representatives, the status of the conjecture (odd lengths settled, even lengths open), pulse compression

@@ -14,6 +14,13 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-26: quipu knot records
+- Added: `skills/generative-algorithms/examples/quipu.py` (knot encoder and reader, sum cords, cord drawing),
+  SKILL.md description, map row, gotcha and verification, verify.sh row, `gallery/generative-algorithms/quipu.png`.
+- Sources: Wikipedia Quipu.
+- Checked: 10/10; every single-digit error caught by the sum cords.
+- Coverage: new row "Quipu (khipu) knot records".
+
 ## 2026-12-26: Barker codes
 - Added: `skills/generative-algorithms/examples/barker_code.py` (exhaustive search, matched-filter radar,
   11-chip spreading), SKILL.md description, map row, gotcha and verification, verify.sh row,
