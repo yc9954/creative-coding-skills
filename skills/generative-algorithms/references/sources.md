@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Chainmail (2026-12-27)
+
+- Wikipedia, Mail (armour): https://en.wikipedia.org/wiki/Mail_(armour) (European 4-in-1 dominant, Japanese so gusari square 4-in-1, hana gusari hexagonal 6-in-1 and nanban gusari, riveted vs butted rings, 1.0 to 1.6 mm wire, up to 4 kg worn by butchers, 'chainmail' as a colloquial name). The 4-in-1 geometry, aspect ratio and weight figures in the example are our own search and arithmetic. No code copied.
+
 ## Friendship bracelets (2026-12-27)
 
 - Wikipedia, Friendship bracelet: https://en.wikipedia.org/wiki/Friendship_bracelet (embroidery floss, half-hitch knots, candy stripe, chevron and diamond families, normal diagonal vs alpha horizontal bracelets, 1212 pattern with only forward-backward and backward-forward knots for letters, history).

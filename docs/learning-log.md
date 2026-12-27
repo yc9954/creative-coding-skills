@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Chainmail
+
+Read the Wikipedia article on mail armour: European 4-in-1 dominates, Japan used weaves such as the square 4-in-1 and hexagonal 6-in-1, wire was 1.0 to 1.6 mm. The example builds rings as 3D circles and calls two linked when one crosses the other's disc an odd number of times. A random search over column spacing, row spacing and lean found a European 4-in-1 where every inner ring links exactly four rings in the neighbouring columns, with 0.535 radii between centre-lines, an aspect ratio of 2.74 on our geometry. The Japanese weaves come out with flat rings holding 4 or 6 connectors. Knocking out 30% of rings leaves 0.88 of the European sheet in one piece against 0.50 for the Japanese square weave. Lesson: the first search scored candidates with coarse ring sampling on a small patch; checked properly, its best gap was 0.21, not 0.55.
+
 ## 2026-12-27: Friendship bracelets
 
 Read the Wikipedia article on friendship bracelets and two BraceletBook tutorials on the four knots. A forward or backward knot shows the working string and swaps the pair; forward-backward and backward-forward show it and leave the pair in place. The example ties candy stripes (one colour per diagonal, strings return to their order after 16 rows on 8 strings), chevrons and diamonds (palindromic rows), and lettering. Wikipedia says the 1212 pattern uses only FB and BF knots to make letters, and the model shows why: with strings alternating two colours every pair holds both, so any 1-bit picture is exact (100%), while a greedy F/B attempt reaches 76.8% because swaps bring same-coloured strings together 272 times.
