@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Pythagoras tree
+
+Read the Wikipedia article on the Pythagoras tree (Albert E. Bosman, 1942). The example builds each level as one array of base edges, with the triangle apex as a swappable function, and checks the page's statements: area 1 per iteration, a 6 x 4 bounding box (5.9941 x 3.9971 at depth 20), the first overlap at iteration 5 measured by exact convex clipping, equal squares and an overlap at iteration 4 for half-angle 30, and area 2 with no overlap for half-angle 90. The page's total area of about 14.613 is harder: a 1000 px per unit raster gives 14.59 at depth 22 but grows with resolution-dependent error because squares near pixel size are over-counted, so the docs report it as an estimate.
+
 ## 2026-12-27: Brian's Brain
 
 Read the Wikipedia article on Brian's Brain (Brian Silverman): cells fire, go refractory for one tick and then rest; an off cell fires on exactly two firing neighbours. The example tests the article's claims. A 2 x 2 block grows into a diamond whose L1 radius is exactly t + 1. Of all 19683 3 x 3 seeds, 9619 die, 6528 settle into one ship within 50 ticks (at c orthogonally or c/4 diagonally) and 3536 keep growing; none is a still life or an oscillator. An exhaustive search of 900900 boxes with 4 on and 4 dying cells found the article's period-3 oscillator (6 phase or turn variants). From the same 10% soup, Brian's Brain settles near 2.9% firing cells while Seeds, which lacks the refractory state, sits near 21%. Lesson: the first census board was too small for 50 ticks of light-speed ships, which made them look like escapes.
