@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Drypoint (2026-12-27)
+
+- Wikipedia, Drypoint: https://en.wikipedia.org/wiki/Drypoint (needle on copper, burr left beside the line, soft dense line, burr size set mainly by needle angle not pressure, wear after as few as ten or twenty impressions with burr, steel-facing, lighter press pressure, tarlatan wiping, dampened paper, combination with etching by Rembrandt, Housebook Master, Durer, Cassatt). Groove, burr, wiping, paper and wear models are ours. No code copied.
+
 ## Monotype (2026-12-27)
 
 - Wikipedia, Monotyping: https://en.wikipedia.org/wiki/Monotyping (painting on a smooth non-absorbent surface, one unique print as most ink leaves in the first pressing, weaker ghost prints, subtractive wiping with brushes or rags, Castiglione's black-field monotypes, trace monotypes, monotype vs monoprint, press, brayer, baren or spoon rubbing with selective pressure, Castiglione and Sallaert in the 1640s, Degas). Transfer share, ink law and stroke models are ours. No code copied.

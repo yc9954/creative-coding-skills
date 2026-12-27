@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Drypoint
+
+Read the Wikipedia article on drypoint: the needle barely cuts, the ridge of metal it throws up (the burr) holds the ink, burr size depends on the needle angle, and the burr lasts only ten or twenty good impressions unless the plate is steel-faced. The example models one cross-section: a narrow scratch with a burr, a wiping pad that cannot get under a parabola (grey closing), and softer paper that pulls a limited depth of ink. With that, a 20 deg needle prints a 114 um line and an upright one 9 um, most held ink sits outside the scratch, and with a fitted wear step a heavy line keeps 80% for 15 prints while a light one keeps it for 4. A mixed plate after 30 prints keeps its etched lines unchanged. We could not get the source's white-centred line from this model, so it stays untested.
+
 ## 2026-12-27: Monotype
 
 Read the Wikipedia article on monotyping: paint or wipe ink on a smooth plate, take one good print (most of the ink leaves), and any ghost after it is weaker and different. The example keeps an ink film on the plate and moves a pressure-dependent share to the paper: the first print takes 75%, so the ghost is 0.38 against 0.82 and the third 0.11, while correlating 0.98 with the first. Castiglione's dark-field method comes out as a black field with grey rag wipes and near-white brush streaks; a trace monotype prints the drawn line dark with a faint smudge where a hand rested; a monoprint's etched lines repeat in every print while the painted parts do not. Lesson: brush bristles must follow the stroke; keying them on the distance from the centre line fixed stair-stepped streaks.
