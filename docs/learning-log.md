@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Sgraffito
+
+Read the Wikipedia article on sgraffito: contrasting plaster coats laid on a moist wall and scratched back, two slips on pottery, and Renaissance facades that mostly weathered away. The example treats colour as a function of cut depth through a coat stack: a V tool through to the base outlines each middle coat by t x tan(theta) per side, and pressing deeper widens the line by 2 (d - t1) tan(theta), both matched to 0.005 mm in a section. Weathering a noisy depth off everything loses half the contrast in 40 years for a 0.5 mm top coat and 80 for 1.0 mm. Chipping a set coat as a percolation from the edge makes chips grow from 2 to 49 cells between hardness 0.3 and 0.8; that part is our stand-in, not from the source.
+
 ## 2026-12-27: Pyrography
 
 Read the Wikipedia article on pyrography: tone comes from the tip, the temperature and how the iron is applied; grain matters; softwood burns faster and needs less heat; basswood is popular because its grain is not obtrusive. The example burns a 2-D board with heat that runs twice as fast along the fibres and Arrhenius charring. Slower strokes, hotter tips, heavier pressure and a pause on landing all darken or widen the line; a held dot comes out oval along the grain; pine matches maple's tone 83 C cooler and stripes across its bands, basswood stays even. Lesson: with a too-steep char law every line is exactly the tip's width, so the activation temperature and heat loss had to come down before the scorch halo could carry the speed effect.

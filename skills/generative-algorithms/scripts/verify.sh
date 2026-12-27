@@ -159,6 +159,7 @@ JOBS=(
   "mokuhanga|mokuhanga.py|"
   "anthotype|anthotype.py|"
   "pyrography|pyrography.py|"
+  "sgraffito|sgraffito.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Sgraffito (2026-12-27)
+
+- Wikipedia, Sgraffito: https://en.wikipedia.org/wiki/Sgraffito (coloured plaster coats on a moistened wall with the top scratched away, two contrasting slips on unfired pottery, painting variants, Italian facades of the 15th and 16th centuries mostly weathered away, Bavaria, Engadin, Transylvania, the 1890 to 1915 revival, xysta in Pyrgi). Coat thicknesses, tool geometry, weathering rate and the chipping percolation are ours. No code copied.
+
 ## Pyrography (2026-12-27)
 
 - Wikipedia, Pyrography: https://en.wikipedia.org/wiki/Pyrography (solid-point burners at a fixed temperature, wire-nib burners with variable temperature, tone from tip, temperature and application, grain pushing the pen and slower burning along it, softwood burning faster and needing less heat, light fine-grained hardwoods such as basswood, avoiding over-charring, leather and gourds, safety). Heat, grain and char models are ours. No code copied. Fractal (high-voltage) burning is left out on purpose.
