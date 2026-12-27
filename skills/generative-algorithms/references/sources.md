@@ -468,6 +468,13 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Faraday waves (2026-12-27)
+
+- Wikipedia, Faraday wave: https://en.wikipedia.org/wiki/Faraday_wave (standing waves on a liquid in a vibrating container, Faraday 1831, half the driving frequency, parametric resonance, stripes, hexagons, squares and quasiperiodic patterns).
+- Wikipedia, Mathieu function: https://en.wikipedia.org/wiki/Mathieu_function (Mathieu's equation with parameters a and q, Floquet theory, parametric resonance, period pi and 2 pi solutions).
+- Wikipedia, Capillary wave: https://en.wikipedia.org/wiki/Capillary_wave (gravity-capillary waves; air-water minimum phase speed 0.23 m/s at 1.7 cm).
+- The formulas did not come through in the copies we read; the dispersion law, the mode equation and the a, q mapping in the example are ours and are checked against the numbers the pages give. No code copied.
+
 ## Pythagoras tree (2026-12-27)
 
 - Wikipedia, Pythagoras tree (fractal): https://en.wikipedia.org/wiki/Pythagoras_tree_(fractal) (Albert E. Bosman 1942, construction, 2^n squares of total area 1 per iteration, 6L x 4L box, area about 14.6133694787 between 5 and 18, overlap from the order 5 iteration, isosceles variants at half-angles 30 and 90 degrees, resemblance to the Levy C curve). The scale factor did not come through in the text we read; we derived it from the right-triangle construction. No code copied.

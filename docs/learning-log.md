@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Faraday waves
+
+Read the Wikipedia articles on Faraday waves, the Mathieu function and capillary waves. Their formulas were missing from the copies we read, so we wrote our own model and checked it against the numbers the pages do give: omega^2 = g k + sigma k^3 / rho reproduces the 0.23 m/s minimum at 1.7 cm, and shaking turns one surface mode into a Mathieu equation. A Floquet chart computed by integrating one forcing period shows the tongues at a = 1 and 4; inside the first tongue the multiplier is negative, so the wave flips sign each shake and runs at half the drive (0.503 in simulation), as the Faraday page says. With damping the onset needs q above about 2 gamma (measured 1.00 to 1.02 times). The pattern panel sums N standing waves: stripes, squares, hexagons and the 8- and 10-fold quasiperiodic patterns. Lesson: a periodicity test on a grid where 2 pi is 25.6 pixels made perfect squares look aperiodic.
+
 ## 2026-12-27: Pythagoras tree
 
 Read the Wikipedia article on the Pythagoras tree (Albert E. Bosman, 1942). The example builds each level as one array of base edges, with the triangle apex as a swappable function, and checks the page's statements: area 1 per iteration, a 6 x 4 bounding box (5.9941 x 3.9971 at depth 20), the first overlap at iteration 5 measured by exact convex clipping, equal squares and an overlap at iteration 4 for half-angle 30, and area 2 with no overlap for half-angle 90. The page's total area of about 14.613 is harder: a 1000 px per unit raster gives 14.59 at depth 22 but grows with resolution-dependent error because squares near pixel size are over-counted, so the docs report it as an estimate.

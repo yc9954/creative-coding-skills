@@ -146,6 +146,7 @@ JOBS=(
   "wireworld|wireworld.py|"
   "brians_brain|brians_brain.py|"
   "pythagoras_tree|pythagoras_tree.py|"
+  "faraday_waves|faraday_waves.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
