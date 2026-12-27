@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Ink wash brushwork
+
+Read Wikipedia on ink wash painting (one stroke from deep black to silvery grey; unsized Xuan paper shows every stroke; wet-on-wet washes) and the Asian Art Museum sheet on inking (tip loading, side loading, flying white from fast strokes with little moisture). The example is a bristle brush over a fibrous paper: a bristle touches a fibre crest only above a skim threshold that rises with speed and falls with moisture. With that one rule, a slow wet stroke has no white and a fast dry one is 37% white, 0% in its first fifth and 69% in its last, with streaks along the stroke. Unsized paper softens a wet edge to 6 px against 1 px on silk, and dark ink merges into a still-wet wash. Lesson: bilinear splats, or the bristles print a grid.
+
 ## 2026-12-27: Copperplate
 
 After the broad nib, the pointed pen. Maria Montes's sheet gives copperplate a 55 deg slant at 2 : 1 : 2, Lettering Daily gives 52 to 60 deg, thin upstrokes without pressure, thick downstrokes and an oblique holder so the nib points along the letter. The example opens two tines in proportion to how much the pen moves down the page: the same line is 7.8 px going down and 1.5 px going up, open tines follow h0 + s |cos(phi - axis)| to 0.1 px, a straight holder at 85 deg keeps 0.89 of the shade, and pushing a full shade faster than our ink feed leaves two tine tracks. Lesson: one skeleton, the pressure rule and the tine axis are enough for shades, hairlines and the slant.

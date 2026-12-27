@@ -162,6 +162,7 @@ JOBS=(
   "sgraffito|sgraffito.py|"
   "broad_nib|broad_nib.py|"
   "copperplate|copperplate.py|"
+  "ink_wash|ink_wash.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

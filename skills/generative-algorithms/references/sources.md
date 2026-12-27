@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Ink wash brushwork (2026-12-27)
+
+- Wikipedia, Ink wash painting: https://en.wikipedia.org/wiki/Ink_wash_painting (ink ground on an inkstone, tone from density and brush load, one stroke from deep black to silvery grey, absorbent unsized Xuan paper and washi, wet-on-wet washes, no corrections, wolf-hair and wool brushes, names and dates).
+- Asian Art Museum education, Inking Techniques (PDF): https://education.asianart.org/wp-content/uploads/sites/6/2019/09/Inking-Techniques.pdf (dip the tip of a moist brush so ink lightens away from the tip, flying white from fast strokes with little moisture, side-ink loading on an oblique brush).
+- Bristle, paper-fibre, skim and spreading models are ours. No code copied.
+
 ## Copperplate (2026-12-27)
 
 - Maria Montes, Calligraphy Guidelines and Materials 2026 (PDF): https://irp.cdn-website.com/ddf1f51d/files/uploaded/Calligraphy-Guidelines-Materials-Maria-Montes-2026.pdf (Copperplate: slant 55 deg, ratio 2 : 1 : 2, x-height 6 to 8 mm, G nibs and Hunt 101).
