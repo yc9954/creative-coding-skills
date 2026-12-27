@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Pyrography
+
+Read the Wikipedia article on pyrography: tone comes from the tip, the temperature and how the iron is applied; grain matters; softwood burns faster and needs less heat; basswood is popular because its grain is not obtrusive. The example burns a 2-D board with heat that runs twice as fast along the fibres and Arrhenius charring. Slower strokes, hotter tips, heavier pressure and a pause on landing all darken or widen the line; a held dot comes out oval along the grain; pine matches maple's tone 83 C cooler and stripes across its bands, basswood stays even. Lesson: with a too-steep char law every line is exactly the tip's width, so the activation temperature and heat loss had to come down before the scorch halo could carry the speed effect.
+
 ## 2026-12-27: Anthotype
 
 Read the Wikipedia article on anthotypes: a plant-dye coating bleached by days of sun under leaves or a positive, never fixed. Herschel's summary of which rays destroy which colours, and Vogel's red tinctures whitening behind blue glass but not red, both follow from one assumption: a dye is bleached only by light it absorbs. The example gives each dye a Gaussian absorption band chosen from its colour, splits absorbed light among the dyes of a mix, and fits one quantum constant so beet red takes 4 sunny days. Then turmeric takes 44 h, an 8x thicker coat only 1.5x longer, a yellow-plus-blue green drifts toward yellow, and a print on display loses most of its contrast in a month. I opened the Suminagashi article first and dropped it, since marbling already covers concentric drops.

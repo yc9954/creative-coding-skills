@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Pyrography (2026-12-27)
+
+- Wikipedia, Pyrography: https://en.wikipedia.org/wiki/Pyrography (solid-point burners at a fixed temperature, wire-nib burners with variable temperature, tone from tip, temperature and application, grain pushing the pen and slower burning along it, softwood burning faster and needing less heat, light fine-grained hardwoods such as basswood, avoiding over-charring, leather and gourds, safety). Heat, grain and char models are ours. No code copied. Fractal (high-voltage) burning is left out on purpose.
+
 ## Anthotype (2026-12-27)
 
 - Wikipedia, Anthotype: https://en.wikipedia.org/wiki/Anthotype (emulsion from crushed petals or plants, colour depends on pH, contact printing under leaves or a positive in direct sun for days, shielded parts keep colour, cannot be fixed, Herschel's 1839 to 1842 work and his summary of which rays destroy which colours, Vogel's 1816 glass experiment, Somerville's 1845 letter). Dye spectra, kinetics, sensitivities and display light are ours. No code copied.
