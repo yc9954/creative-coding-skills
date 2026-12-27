@@ -14,6 +14,13 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: ferrofluid spikes
+
+- Read the Wikipedia article on ferrofluids and Gollwitzer et al.'s paper on the surface topography of a magnetic fluid.
+- Added `skills/generative-algorithms/examples/ferrofluid_spikes.py` (10 checks): a Swift-Hohenberg pattern model in units of 1/k_c with a quadratic term, scaled to the paper's fluid, plus stripes without the term and a hysteresis test.
+- Measured: hexagonal order 0.90 with spikes 11.5 mm apart for k_c 0.630 per mm; spikes survive just below threshold while a flat surface stays flat; the paper's critical-magnetization formula with a linear law gives 15.58 mT against its 17.22 mT.
+- Learned: the first growth-rate check failed by 0.28 because the semi-implicit step does not grow like exp(lambda t); comparing with its own update fixed it.
+
 ## 2026-12-27: tensegrity prisms
 
 - Read the Wikipedia article on tensegrity.

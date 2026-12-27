@@ -142,6 +142,7 @@ JOBS=(
   "analemma|analemma.py|"
   "stencil_bridges|stencil_bridges.py|"
   "tensegrity|tensegrity.py|"
+  "ferrofluid_spikes|ferrofluid_spikes.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

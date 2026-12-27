@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Ferrofluid spikes (2026-12-27)
+
+- Wikipedia, Ferrofluid: https://en.wikipedia.org/wiki/Ferrofluid (normal-field instability: peaks and valleys above a critical field).
+- Gollwitzer, Matthies, Richter, Rehberg, Tobiska, The Surface Topography of a Magnetic Fluid (arXiv nlin/0604009): https://ar5iv.labs.arxiv.org/html/nlin/0604009 (k_c = sqrt(rho g / sigma), 0.629 per mm and 9.98 mm for APG512a with its sigma, rho and susceptibility; M_c formula; B_c 17.22 mT; hysteretic transition to hexagons). Read the first 100000 characters only.
+- The Swift-Hohenberg model and all code are our own; it is a pattern model, not the paper's ferrohydrodynamics.
+
 ## Tensegrity (2026-12-27)
 
 - Wikipedia, Tensegrity: https://en.wikipedia.org/wiki/Tensegrity (compression members in a continuous tension net, struts not touching; Snelson 1948, Fuller; T3 prism with 3 rods and 6 tendons, triangles turned 5 pi/6, a self-equilibrium twisted pi/6; unique self-stress with opposite signs; linear maps of tensegrities are tensegrities). The article gives no formula for n-strut prisms; the 90 - 180/n fit is what our runs produced.
