@@ -468,6 +468,13 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Moku hanga (2026-12-27)
+
+- Wikipedia, Woodblock printing in Japan: https://en.wikipedia.org/wiki/Woodblock_printing_in_Japan (design pasted face down on cherry, one block per colour in nishiki-e, two kento carved in the blocks, water-based inks with transparency, baren, Harunobu, print sizes).
+- MAU Art & Design Glossary, Kagi Kento and Hikitsuke Kento: https://art-design-glossary.musabi.ac.jp/kagi-kento-and-hikitsuke-kento/ (L mark at the bottom right corner, straight mark along the bottom edge about two thirds across and on the line of the L's bottom arm, how the sheet is held and lowered).
+- Wikipedia, Bokashi (printing): https://en.wikipedia.org/wiki/Bokashi_(printing) (ichimonji with ink on one end of the brush on a block wetted with a cloth, gradation about as wide as the brush, o-bokashi with narrower brushes, futa-iro, itabokashi from abraded edges, Hokusai and Hiroshige).
+- Edge roughness, carving error, thumb gaps, diffusion and ink strengths are ours. No code copied.
+
 ## Drypoint (2026-12-27)
 
 - Wikipedia, Drypoint: https://en.wikipedia.org/wiki/Drypoint (needle on copper, burr left beside the line, soft dense line, burr size set mainly by needle angle not pressure, wear after as few as ten or twenty impressions with burr, steel-facing, lighter press pressure, tarlatan wiping, dampened paper, combination with etching by Rembrandt, Housebook Master, Durer, Cassatt). Groove, burr, wiping, paper and wear models are ours. No code copied.

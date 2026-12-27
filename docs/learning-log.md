@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Moku hanga
+
+Read Wikipedia on Japanese woodblock printing and on bokashi, and the Musashino Art University glossary on kagi and hikitsuke kento. The repo had reduction linocut with opaque inks; moku hanga differs in two ways the example models. Water-based inks are glazes, so overprints multiply and order does not matter. And registration is to the sheet's own cut edge: our contact solver rests a rough-edged sheet on an L at the corner and a straight mark two thirds along, so 40 sheets on 6 blocks stay within 0.16 mm of themselves, a mark placed at one sixth lets the angle wander about four times more, and a mark carved 0.2 mm off line turns every print by h/s. For ichimonji bokashi, ink on one end of a wet strip diffuses into a gradation about as wide as the brush, but only if the strip's wetness tapers; a hard wet edge prints a line.
+
 ## 2026-12-27: Drypoint
 
 Read the Wikipedia article on drypoint: the needle barely cuts, the ridge of metal it throws up (the burr) holds the ink, burr size depends on the needle angle, and the burr lasts only ten or twenty good impressions unless the plate is steel-faced. The example models one cross-section: a narrow scratch with a burr, a wiping pad that cannot get under a parabola (grey closing), and softer paper that pulls a limited depth of ink. With that, a 20 deg needle prints a 114 um line and an upright one 9 um, most held ink sits outside the scratch, and with a fitted wear step a heavy line keeps 80% for 15 prints while a light one keeps it for 4. A mixed plate after 30 prints keeps its etched lines unchanged. We could not get the source's white-centred line from this model, so it stays untested.
