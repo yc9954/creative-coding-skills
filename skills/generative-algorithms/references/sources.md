@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Brian's Brain (2026-12-27)
+
+- Wikipedia, Brian's Brain: https://en.wikipedia.org/wiki/Brian%27s_Brain (on/dying/off states, birth on exactly two on neighbours, Moore neighbourhood, Brian Silverman, close to Seeds, almost every pattern a spaceship, rakes, 2 x 2 block diamond at the speed of light, a period-3 oscillator of 4 on and 4 dying cells). The page gives no invention date, still-life data or soup densities; those numbers in the example are our own measurements. No code copied.
+
 ## Wireworld (2026-12-27)
 
 - Wikipedia, Wireworld: https://en.wikipedia.org/wiki/Wireworld (states, transition rule, Moore neighbourhood, Brian Silverman 1987, Phantom Fish Tank, logic gates and the Wireworld computer mentioned). The page as read names no specific gate, so every device in the example is our own and checked by running it. No code copied.

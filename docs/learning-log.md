@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Brian's Brain
+
+Read the Wikipedia article on Brian's Brain (Brian Silverman): cells fire, go refractory for one tick and then rest; an off cell fires on exactly two firing neighbours. The example tests the article's claims. A 2 x 2 block grows into a diamond whose L1 radius is exactly t + 1. Of all 19683 3 x 3 seeds, 9619 die, 6528 settle into one ship within 50 ticks (at c orthogonally or c/4 diagonally) and 3536 keep growing; none is a still life or an oscillator. An exhaustive search of 900900 boxes with 4 on and 4 dying cells found the article's period-3 oscillator (6 phase or turn variants). From the same 10% soup, Brian's Brain settles near 2.9% firing cells while Seeds, which lacks the refractory state, sits near 21%. Lesson: the first census board was too small for 50 ticks of light-speed ships, which made them look like escapes.
+
 ## 2026-12-27: Wireworld
 
 Read the Wikipedia article on Wireworld (Brian Silverman, 1987): four states and one rule, a conductor fires when one or two of its eight neighbours are electron heads. The page names no specific gate, so the example builds its own devices and checks them: electrons move one cell per tick, a loop of P cells is a clock with period P, head-on electrons cancel, a T copies, a Y acts as OR. Searching all 512 fillings of a 3 x 3 window in a wire found 10 that pass one pulse one way, none back and leave nothing running; one of them passes a 10-pulse train forward and blocks it backward. Lesson: the first version used np.roll, so the board wrapped and electrons came back round on wires that spanned the width, which made fake diodes and fake clocks; a zero-padded neighbour sum fixed it.
