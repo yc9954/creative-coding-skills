@@ -468,6 +468,13 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Broad-nib calligraphy (2026-12-27)
+
+- Maria Montes, Calligraphy Guidelines and Materials 2026 (PDF): https://irp.cdn-website.com/ddf1f51d/files/uploaded/Calligraphy-Guidelines-Materials-Maria-Montes-2026.pdf (Foundational hand 30 deg, upright, 2.5 : 4 : 2.5 nib widths; Italic 45 deg, 5 deg slant, 5 : 5 : 5; Textura 2 : 5 : 2; Neuland at 0 and 90 deg).
+- Scribblers, What is broad edge nib calligraphy: https://scribblers.co.uk/blogs/news/what-is-broad-edge-nib-calligraphy (line variation from the nib's shape, not pressure; verticals thick, horizontals and diagonals thinner).
+- Speedball, calligraphy nib leaflet (PDF): https://www.speedballart.com/wp-content/uploads/2024/01/SpeedballCalligraphyIllustration2024.pdf (C-series flat nibs at a consistent angle that depends on the alphabet; smaller number, wider nib).
+- Letter skeletons, spacing and the sweep renderer are ours. No code copied.
+
 ## Sgraffito (2026-12-27)
 
 - Wikipedia, Sgraffito: https://en.wikipedia.org/wiki/Sgraffito (coloured plaster coats on a moistened wall with the top scratched away, two contrasting slips on unfired pottery, painting variants, Italian facades of the 15th and 16th centuries mostly weathered away, Bavaria, Engadin, Transylvania, the 1890 to 1915 revival, xysta in Pyrgi). Coat thicknesses, tool geometry, weathering rate and the chipping percolation are ours. No code copied.
