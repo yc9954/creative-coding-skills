@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Monotype (2026-12-27)
+
+- Wikipedia, Monotyping: https://en.wikipedia.org/wiki/Monotyping (painting on a smooth non-absorbent surface, one unique print as most ink leaves in the first pressing, weaker ghost prints, subtractive wiping with brushes or rags, Castiglione's black-field monotypes, trace monotypes, monotype vs monoprint, press, brayer, baren or spoon rubbing with selective pressure, Castiglione and Sallaert in the 1640s, Degas). Transfer share, ink law and stroke models are ours. No code copied.
+
 ## Gyotaku (2026-12-27)
 
 - Wikipedia, Gyotaku: https://en.wikipedia.org/wiki/Gyotaku (Japanese fish printing from the mid-1800s, fishermen recording catches, sumi ink and washi, direct method by rubbing or pressing damp washi on the inked fish and its reversed image, indirect method with washi or silk pasted on the fish and ink applied with tampos, relief detail through the silk, eyes painted in afterwards). The fish height map, paper bending model and ink film are our own. No code copied.

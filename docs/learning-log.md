@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Monotype
+
+Read the Wikipedia article on monotyping: paint or wipe ink on a smooth plate, take one good print (most of the ink leaves), and any ghost after it is weaker and different. The example keeps an ink film on the plate and moves a pressure-dependent share to the paper: the first print takes 75%, so the ghost is 0.38 against 0.82 and the third 0.11, while correlating 0.98 with the first. Castiglione's dark-field method comes out as a black field with grey rag wipes and near-white brush streaks; a trace monotype prints the drawn line dark with a faint smudge where a hand rested; a monoprint's etched lines repeat in every print while the painted parts do not. Lesson: brush bristles must follow the stroke; keying them on the distance from the centre line fixed stair-stepped streaks.
+
 ## 2026-12-27: Gyotaku
 
 Read the Wikipedia article on gyotaku: direct prints are made by rubbing damp washi onto an inked fish and come out reversed; indirect prints paste washi or silk on the fish and dab ink on with tampos, so the relief shows through the right way round; eyes are often painted in afterwards. The example builds a fish height map and models the paper as a sheet that bends with a limited radius, using a grey-level closing by a paraboloid. A stiffer press inks less of the fish (0.98 down to 0.27), the sunken eye stays mostly blank (0.13 against 0.90 around it), scales print on their crowns, and a thicker ink film fills the gaps between them. Lesson: a flat-disk closing let the paper reach the bottom of the eye socket; the paraboloid closing fixed it.
