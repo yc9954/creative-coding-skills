@@ -14,6 +14,13 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: stencil bridges
+
+- Read the Wikipedia article on stencils (bridges keep islands attached; multi-layer stencils).
+- Added `skills/generative-algorithms/examples/stencil_bridges.py` (10 checks): islands from connected components of the uncut sheet, the nearest sheet pixel from a labelled distance transform, straight bridges of a set width, repeated until one piece; also nested rings and a two-layer three-tone picture.
+- Measured: 'BOARD 1986' needs 10 bridges and loses 2.98% of its paint with 7 px bridges; the picture's layers spray back 99.19% of pixels.
+- Learned: tying the nearest island first and relabelling after each bridge handles islands inside islands without special cases.
+
 ## 2026-12-27: analemma
 
 - Read the Wikipedia article on the analemma.

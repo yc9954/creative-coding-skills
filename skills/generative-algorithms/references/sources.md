@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Stencil bridges (2026-12-27)
+
+- Wikipedia, Stencil: https://en.wikipedia.org/wiki/Stencil (reusable stencils must stay intact, so islands are tied by bridges of uncut material; multi-layer stencils use a grey per layer; screen-printing stencils sit on a mesh and need not be one piece). The article does not describe how to place bridges; the shortest-bridge procedure is our own.
+
 ## Analemma (2026-12-27)
 
 - Wikipedia, Analemma: https://en.wikipedia.org/wiki/Analemma (figure-eight with unequal lobes; tilt gives the north-south spread and eccentricity the east-west spread; tilt alone equal lobes, eccentricity alone a straight line; perihelion about two weeks after the solstice; declination vs equation of time; tilt 23.439, about 47 by 7.7 degrees; Mars teardrop, Jupiter roughly an ellipse). The article gives no eccentricity or perihelion date; the orbital values in the example, and all values for Mars and Jupiter, are ours.
