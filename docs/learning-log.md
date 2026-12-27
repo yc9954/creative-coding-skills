@@ -14,6 +14,13 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: tensegrity prisms
+
+- Read the Wikipedia article on tensegrity.
+- Added `skills/generative-algorithms/examples/tensegrity.py` (10 checks): dynamic relaxation with tension-only cables and stiff struts, twist measurement, the equilibrium matrix's null space as the self-stress, a random linear map, a push test and 3 to 6-strut prisms.
+- Measured: the T3 prism settles at exactly the article's 150 degrees (30 between cable-joined corners) and has one self-stress state, which vanishes at any other twist; n-strut prisms land on 90 - 180/n.
+- Learned: the settled prism can tilt as a whole, so planarity must be checked with plane normals rather than heights.
+
 ## 2026-12-27: stencil bridges
 
 - Read the Wikipedia article on stencils (bridges keep islands attached; multi-layer stencils).

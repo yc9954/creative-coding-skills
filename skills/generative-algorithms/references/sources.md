@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Tensegrity (2026-12-27)
+
+- Wikipedia, Tensegrity: https://en.wikipedia.org/wiki/Tensegrity (compression members in a continuous tension net, struts not touching; Snelson 1948, Fuller; T3 prism with 3 rods and 6 tendons, triangles turned 5 pi/6, a self-equilibrium twisted pi/6; unique self-stress with opposite signs; linear maps of tensegrities are tensegrities). The article gives no formula for n-strut prisms; the 90 - 180/n fit is what our runs produced.
+
 ## Stencil bridges (2026-12-27)
 
 - Wikipedia, Stencil: https://en.wikipedia.org/wiki/Stencil (reusable stencils must stay intact, so islands are tied by bridges of uncut material; multi-layer stencils use a grey per layer; screen-printing stencils sit on a mesh and need not be one piece). The article does not describe how to place bridges; the shortest-bridge procedure is our own.
