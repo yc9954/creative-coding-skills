@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Tatting (2026-12-27)
+
+- Wikipedia, Tatting: https://en.wikipedia.org/wiki/Tatting (lace of knots and loops, rings and chains, double stitches of cow-hitch or half-hitch knots, picots from gaps, shuttle and needle tatting, early 19th century origin, the pattern written as "R 5ds, 3 p sep by 5ds, 5ds, cl, turn, sp" and "R 5-5-5-5 cl rw sp"). Stitch width, picot length, chain bend, the '+' join notation and thread use are our own model. No code copied.
+
 ## Chainmail (2026-12-27)
 
 - Wikipedia, Mail (armour): https://en.wikipedia.org/wiki/Mail_(armour) (European 4-in-1 dominant, Japanese so gusari square 4-in-1, hana gusari hexagonal 6-in-1 and nanban gusari, riveted vs butted rings, 1.0 to 1.6 mm wire, up to 4 kg worn by butchers, 'chainmail' as a colloquial name). The 4-in-1 geometry, aspect ratio and weight figures in the example are our own search and arithmetic. No code copied.

@@ -151,6 +151,7 @@ JOBS=(
   "aquatint|aquatint.py|"
   "friendship_bracelet|friendship_bracelet.py|"
   "chainmail|chainmail.py|"
+  "tatting|tatting.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

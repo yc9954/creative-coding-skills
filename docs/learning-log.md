@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Tatting
+
+Read the Wikipedia article on tatting: lace made of rings and chains of double stitches, with picots left as gaps, written in a compact notation. The example parses both forms the page gives into the same ring (5-5-5-5, three picots), turns stitch counts into geometry (a closed ring's circumference is its stitch count times the stitch width; picots sit at their stitch positions), lays out a six-ring medallion whose rings meet the centre picots exactly, and solves for the outer ring size at which neighbouring rings can join picot to picot (36 stitches, the same as the centre, which makes a hexagonal packing). Chains keep their stitch length and bow to fit the gap. Lesson: an arc-length solve by bisection needs the right monotone direction; the first version ran to the upper bound and returned a straight chain.
+
 ## 2026-12-27: Chainmail
 
 Read the Wikipedia article on mail armour: European 4-in-1 dominates, Japan used weaves such as the square 4-in-1 and hexagonal 6-in-1, wire was 1.0 to 1.6 mm. The example builds rings as 3D circles and calls two linked when one crosses the other's disc an odd number of times. A random search over column spacing, row spacing and lean found a European 4-in-1 where every inner ring links exactly four rings in the neighbouring columns, with 0.535 radii between centre-lines, an aspect ratio of 2.74 on our geometry. The Japanese weaves come out with flat rings holding 4 or 6 connectors. Knocking out 30% of rings leaves 0.88 of the European sheet in one piece against 0.50 for the Japanese square weave. Lesson: the first search scored candidates with coarse ring sampling on a small patch; checked properly, its best gap was 0.21, not 0.55.
