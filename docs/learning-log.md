@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Copperplate
+
+After the broad nib, the pointed pen. Maria Montes's sheet gives copperplate a 55 deg slant at 2 : 1 : 2, Lettering Daily gives 52 to 60 deg, thin upstrokes without pressure, thick downstrokes and an oblique holder so the nib points along the letter. The example opens two tines in proportion to how much the pen moves down the page: the same line is 7.8 px going down and 1.5 px going up, open tines follow h0 + s |cos(phi - axis)| to 0.1 px, a straight holder at 85 deg keeps 0.89 of the shade, and pushing a full shade faster than our ink feed leaves two tine tracks. Lesson: one skeleton, the pressure rule and the tine axis are enough for shades, hairlines and the slant.
+
 ## 2026-12-27: Broad-nib calligraphy
 
 The repo had no broad-edge pen. From Maria Montes's guideline sheet (Foundational 30 deg at 2.5 : 4 : 2.5 nib widths, Italic 45 deg with a 5 deg slant at 5 : 5 : 5, Neuland at 0 and 90 deg) and the Scribblers and Speedball nib notes (variation comes from the nib, not pressure), the example sweeps a nib segment along letter skeletons. Measured widths follow w |sin(phi - alpha)| to 0.44 px on a 20 px nib, an o's thinnest point sits at alpha + 90, a 4 nib-width n inks 4 w + w sin 30 high, and writing gets heavier as the x-height shrinks in nib widths. Lesson: fill the quad between nib positions instead of stamping, and measure width as area / length.

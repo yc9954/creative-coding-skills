@@ -468,6 +468,13 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Copperplate (2026-12-27)
+
+- Maria Montes, Calligraphy Guidelines and Materials 2026 (PDF): https://irp.cdn-website.com/ddf1f51d/files/uploaded/Calligraphy-Guidelines-Materials-Maria-Montes-2026.pdf (Copperplate: slant 55 deg, ratio 2 : 1 : 2, x-height 6 to 8 mm, G nibs and Hunt 101).
+- Lettering Daily, Copperplate calligraphy: https://www.lettering-daily.com/copperplate-calligraphy/ (inclination 52 to 60 deg, 1.5 : 1 : 1.5, upstrokes thin without pressing, downstrokes thick, oblique holder, nib at the same angle as the letter, seven basic strokes).
+- Wikipedia, Copperplate script: https://en.wikipedia.org/wiki/Copperplate_script (flexible fine-point metal nibs, Bickham's The Universal Penman 1733 to 1741).
+- Tine, pressure, ink-feed models and letter skeletons are ours. No code copied.
+
 ## Broad-nib calligraphy (2026-12-27)
 
 - Maria Montes, Calligraphy Guidelines and Materials 2026 (PDF): https://irp.cdn-website.com/ddf1f51d/files/uploaded/Calligraphy-Guidelines-Materials-Maria-Montes-2026.pdf (Foundational hand 30 deg, upright, 2.5 : 4 : 2.5 nib widths; Italic 45 deg, 5 deg slant, 5 : 5 : 5; Textura 2 : 5 : 2; Neuland at 0 and 90 deg).
