@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Friendship bracelets
+
+Read the Wikipedia article on friendship bracelets and two BraceletBook tutorials on the four knots. A forward or backward knot shows the working string and swaps the pair; forward-backward and backward-forward show it and leave the pair in place. The example ties candy stripes (one colour per diagonal, strings return to their order after 16 rows on 8 strings), chevrons and diamonds (palindromic rows), and lettering. Wikipedia says the 1212 pattern uses only FB and BF knots to make letters, and the model shows why: with strings alternating two colours every pair holds both, so any 1-bit picture is exact (100%), while a greedy F/B attempt reaches 76.8% because swaps bring same-coloured strings together 272 times.
+
 ## 2026-12-27: Aquatint
 
 Read the Wikipedia article on aquatint. The example lays a rosin ground of random grains (cover matches 1 - exp(-n a / A)), bites bare metal downwards and lets the acid creep under grains, and prints 1 - exp(-depth) ink through a blur. We fitted one bite rate so a 45 s bite prints 50%, then checked the page's other statements as predictions: 30 s and 60 s bracket 50%, 30 minutes prints very dark, and 24 hours prints no darker than one hour while the bite goes 24 times deeper. Staged biting with progressive stop-out, using stage lengths read off the measured bite curve, lands five bands within 0.02 of their targets; a sugar lift opens only the brushed strokes. Lesson: a single creep distance under one-pixel grains made the bite curve jump in one step; uneven grain fusing smoothed it.

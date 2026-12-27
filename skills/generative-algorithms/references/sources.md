@@ -468,6 +468,13 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Friendship bracelets (2026-12-27)
+
+- Wikipedia, Friendship bracelet: https://en.wikipedia.org/wiki/Friendship_bracelet (embroidery floss, half-hitch knots, candy stripe, chevron and diamond families, normal diagonal vs alpha horizontal bracelets, 1212 pattern with only forward-backward and backward-forward knots for letters, history).
+- BraceletBook, Bracelet knots: https://www.braceletbook.com/tutorials/8_bracelet-knots/ (what forward, backward, forward-backward and backward-forward knots do and which colour shows).
+- BraceletBook, How to read normal patterns: https://www.braceletbook.com/tutorials/114_how-to-read-normal-patterns/ (two halves per knot, arrows and colours, where the working string starts and ends for each knot).
+- The alternating pair grid is our reading of a normal pattern; the tutorial page did not state it. No code or patterns copied.
+
 ## Aquatint (2026-12-27)
 
 - Wikipedia, Aquatint: https://en.wikipedia.org/wiki/Aquatint (tone rather than lines, powdered rosin in an aquatint box fixed by heating, first bite of 30 s to 1 min at about a 50% halftone, over thirty minutes very dark, progressive stop-out, stopping out whites before biting, up to 24 hours as dark as one hour but with raised ink, sugar lift with asphaltum, Le Prince, Sandby, Goya, shallow bites limit plate life). Grain shapes, bite and creep rates and the ink law are our own model. No code copied.
