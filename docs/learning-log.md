@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Wireworld
+
+Read the Wikipedia article on Wireworld (Brian Silverman, 1987): four states and one rule, a conductor fires when one or two of its eight neighbours are electron heads. The page names no specific gate, so the example builds its own devices and checks them: electrons move one cell per tick, a loop of P cells is a clock with period P, head-on electrons cancel, a T copies, a Y acts as OR. Searching all 512 fillings of a 3 x 3 window in a wire found 10 that pass one pulse one way, none back and leave nothing running; one of them passes a 10-pulse train forward and blocks it backward. Lesson: the first version used np.roll, so the board wrapped and electrons came back round on wires that spanned the width, which made fake diodes and fake clocks; a zero-padded neighbour sum fixed it.
+
 ## 2026-12-27: ferrofluid spikes
 
 - Read the Wikipedia article on ferrofluids and Gollwitzer et al.'s paper on the surface topography of a magnetic fluid.

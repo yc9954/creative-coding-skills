@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Wireworld (2026-12-27)
+
+- Wikipedia, Wireworld: https://en.wikipedia.org/wiki/Wireworld (states, transition rule, Moore neighbourhood, Brian Silverman 1987, Phantom Fish Tank, logic gates and the Wireworld computer mentioned). The page as read names no specific gate, so every device in the example is our own and checked by running it. No code copied.
+
 ## Ferrofluid spikes (2026-12-27)
 
 - Wikipedia, Ferrofluid: https://en.wikipedia.org/wiki/Ferrofluid (normal-field instability: peaks and valleys above a critical field).
