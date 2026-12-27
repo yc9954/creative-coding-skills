@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Aquatint
+
+Read the Wikipedia article on aquatint. The example lays a rosin ground of random grains (cover matches 1 - exp(-n a / A)), bites bare metal downwards and lets the acid creep under grains, and prints 1 - exp(-depth) ink through a blur. We fitted one bite rate so a 45 s bite prints 50%, then checked the page's other statements as predictions: 30 s and 60 s bracket 50%, 30 minutes prints very dark, and 24 hours prints no darker than one hour while the bite goes 24 times deeper. Staged biting with progressive stop-out, using stage lengths read off the measured bite curve, lands five bands within 0.02 of their targets; a sugar lift opens only the brushed strokes. Lesson: a single creep distance under one-pixel grains made the bite curve jump in one step; uneven grain fusing smoothed it.
+
 ## 2026-12-27: Mezzotint
 
 Read the Wikipedia article on mezzotint. The example rocks a depth-map plate pass after pass in turned directions until it prints solid black (mean ink 1.00 after 16 passes), then scrapes it back towards light. Ink held saturates with depth in our model, which is what makes a fully rocked plate print flat black, and it also means scraping by the target tone directly prints far too dark (mean error 0.43). Proofing a step wedge and inverting it brings the error to 0.007, the same move a printmaker makes with trial proofs. A mid tone has no dominant direction (angular energy peak/mean 1.4, hatching 18), finer rockers leave less grain, and saturated pits keep the darks for the first impressions before fading at our assumed wear rate. Von Siegen's additive order reproduces the image too, but in whole-pass steps.

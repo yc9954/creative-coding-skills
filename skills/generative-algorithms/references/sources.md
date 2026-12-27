@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Aquatint (2026-12-27)
+
+- Wikipedia, Aquatint: https://en.wikipedia.org/wiki/Aquatint (tone rather than lines, powdered rosin in an aquatint box fixed by heating, first bite of 30 s to 1 min at about a 50% halftone, over thirty minutes very dark, progressive stop-out, stopping out whites before biting, up to 24 hours as dark as one hour but with raised ink, sugar lift with asphaltum, Le Prince, Sandby, Goya, shallow bites limit plate life). Grain shapes, bite and creep rates and the ink law are our own model. No code copied.
+
 ## Mezzotint (2026-12-27)
 
 - Wikipedia, Mezzotint: https://en.wikipedia.org/wiki/Mezzotint (intaglio, half-tones without line or dot techniques, rocker about five inches wide with 45 to 120 teeth per inch, rocked and turned until it prints solid black, dark-to-light subtractive method with scraper and burnisher, pits hold ink and smoothed areas print white, one or two hundred good impressions and refreshing by rocking, Ludwig von Siegen and his additive method, la manière anglaise, combination with etching and engraving). The ink saturation law, the wear rate and the step-wedge calibration are our own model. No code copied.
