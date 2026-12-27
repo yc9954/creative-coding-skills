@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Mezzotint (2026-12-27)
+
+- Wikipedia, Mezzotint: https://en.wikipedia.org/wiki/Mezzotint (intaglio, half-tones without line or dot techniques, rocker about five inches wide with 45 to 120 teeth per inch, rocked and turned until it prints solid black, dark-to-light subtractive method with scraper and burnisher, pits hold ink and smoothed areas print white, one or two hundred good impressions and refreshing by rocking, Ludwig von Siegen and his additive method, la manière anglaise, combination with etching and engraving). The ink saturation law, the wear rate and the step-wedge calibration are our own model. No code copied.
+
 ## Faraday waves (2026-12-27)
 
 - Wikipedia, Faraday wave: https://en.wikipedia.org/wiki/Faraday_wave (standing waves on a liquid in a vibrating container, Faraday 1831, half the driving frequency, parametric resonance, stripes, hexagons, squares and quasiperiodic patterns).

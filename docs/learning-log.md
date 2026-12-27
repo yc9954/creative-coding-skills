@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Mezzotint
+
+Read the Wikipedia article on mezzotint. The example rocks a depth-map plate pass after pass in turned directions until it prints solid black (mean ink 1.00 after 16 passes), then scrapes it back towards light. Ink held saturates with depth in our model, which is what makes a fully rocked plate print flat black, and it also means scraping by the target tone directly prints far too dark (mean error 0.43). Proofing a step wedge and inverting it brings the error to 0.007, the same move a printmaker makes with trial proofs. A mid tone has no dominant direction (angular energy peak/mean 1.4, hatching 18), finer rockers leave less grain, and saturated pits keep the darks for the first impressions before fading at our assumed wear rate. Von Siegen's additive order reproduces the image too, but in whole-pass steps.
+
 ## 2026-12-27: Faraday waves
 
 Read the Wikipedia articles on Faraday waves, the Mathieu function and capillary waves. Their formulas were missing from the copies we read, so we wrote our own model and checked it against the numbers the pages do give: omega^2 = g k + sigma k^3 / rho reproduces the 0.23 m/s minimum at 1.7 cm, and shaking turns one surface mode into a Mathieu equation. A Floquet chart computed by integrating one forcing period shows the tongues at a = 1 and 4; inside the first tongue the multiplier is negative, so the wave flips sign each shake and runs at half the drive (0.503 in simulation), as the Faraday page says. With damping the onset needs q above about 2 gamma (measured 1.00 to 1.02 times). The pattern panel sums N standing waves: stripes, squares, hexagons and the 8- and 10-fold quasiperiodic patterns. Lesson: a periodicity test on a grid where 2 pi is 25.6 pixels made perfect squares look aperiodic.
