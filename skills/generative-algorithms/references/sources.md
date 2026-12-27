@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Anthotype (2026-12-27)
+
+- Wikipedia, Anthotype: https://en.wikipedia.org/wiki/Anthotype (emulsion from crushed petals or plants, colour depends on pH, contact printing under leaves or a positive in direct sun for days, shielded parts keep colour, cannot be fixed, Herschel's 1839 to 1842 work and his summary of which rays destroy which colours, Vogel's 1816 glass experiment, Somerville's 1845 letter). Dye spectra, kinetics, sensitivities and display light are ours. No code copied.
+- Also opened Wikipedia, Suminagashi, and left it out: the repo's marbling example already has concentric drops.
+
 ## Moku hanga (2026-12-27)
 
 - Wikipedia, Woodblock printing in Japan: https://en.wikipedia.org/wiki/Woodblock_printing_in_Japan (design pasted face down on cherry, one block per colour in nishiki-e, two kento carved in the blocks, water-based inks with transparency, baren, Harunobu, print sizes).

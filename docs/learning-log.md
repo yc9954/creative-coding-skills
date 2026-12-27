@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Anthotype
+
+Read the Wikipedia article on anthotypes: a plant-dye coating bleached by days of sun under leaves or a positive, never fixed. Herschel's summary of which rays destroy which colours, and Vogel's red tinctures whitening behind blue glass but not red, both follow from one assumption: a dye is bleached only by light it absorbs. The example gives each dye a Gaussian absorption band chosen from its colour, splits absorbed light among the dyes of a mix, and fits one quantum constant so beet red takes 4 sunny days. Then turmeric takes 44 h, an 8x thicker coat only 1.5x longer, a yellow-plus-blue green drifts toward yellow, and a print on display loses most of its contrast in a month. I opened the Suminagashi article first and dropped it, since marbling already covers concentric drops.
+
 ## 2026-12-27: Moku hanga
 
 Read Wikipedia on Japanese woodblock printing and on bokashi, and the Musashino Art University glossary on kagi and hikitsuke kento. The repo had reduction linocut with opaque inks; moku hanga differs in two ways the example models. Water-based inks are glazes, so overprints multiply and order does not matter. And registration is to the sheet's own cut edge: our contact solver rests a rough-edged sheet on an L at the corner and a straight mark two thirds along, so 40 sheets on 6 blocks stay within 0.16 mm of themselves, a mark placed at one sixth lets the angle wander about four times more, and a mark carved 0.2 mm off line turns every print by h/s. For ichimonji bokashi, ink on one end of a wet strip diffuses into a gradation about as wide as the brush, but only if the strip's wetness tapers; a hard wet edge prints a line.
