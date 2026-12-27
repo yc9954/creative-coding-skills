@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Lithography (2026-12-27)
+
+- Wikipedia, Lithography: https://en.wikipedia.org/wiki/Lithography (immiscibility of oil and water, drawing in oil, fat or wax, wax crayon, weak acid and gum arabic, wet stone and oil-based ink, mirror image when printed directly, Alois Senefelder 1796, Engelmann's chromolithography with one stone per colour and alignment, offset through a rubber blanket, roughened modern plates). Grain model, ink absorbances and registration shifts are our own. No code copied.
+
 ## Tatting (2026-12-27)
 
 - Wikipedia, Tatting: https://en.wikipedia.org/wiki/Tatting (lace of knots and loops, rings and chains, double stitches of cow-hitch or half-hitch knots, picots from gaps, shuttle and needle tatting, early 19th century origin, the pattern written as "R 5ds, 3 p sep by 5ds, 5ds, cl, turn, sp" and "R 5-5-5-5 cl rw sp"). Stitch width, picot length, chain bend, the '+' join notation and thread use are our own model. No code copied.

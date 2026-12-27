@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Lithography
+
+Read the Wikipedia article on lithography: grease drawing on limestone, gum arabic and acid so bare stone holds water, oil-based ink that sticks only to the drawing, mirror images in direct printing, one stone per colour in chromolithography, and offset through a blanket. The example rank-normalises a random grain so a crayon pressed at pressure p greases exactly the top p of the grain, which turns pressure into tone (a wedge comes out within 0.027) and explains why a polished stone gives only black or white. Wet inking prints only the grease and dry inking prints everything; direct prints read mirrored and offset prints read right; three colour stones give a colour error that grows from 0 to 0.036 as registration slips by 10 px.
+
 ## 2026-12-27: Tatting
 
 Read the Wikipedia article on tatting: lace made of rings and chains of double stitches, with picots left as gaps, written in a compact notation. The example parses both forms the page gives into the same ring (5-5-5-5, three picots), turns stitch counts into geometry (a closed ring's circumference is its stitch count times the stitch width; picots sit at their stitch positions), lays out a six-ring medallion whose rings meet the centre picots exactly, and solves for the outer ring size at which neighbouring rings can join picot to picot (36 stitches, the same as the centre, which makes a hexagonal packing). Chains keep their stitch length and bow to fit the gap. Lesson: an arc-length solve by bisection needs the right monotone direction; the first version ran to the upper bound and returned a straight chain.
