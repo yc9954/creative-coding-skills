@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Gyotaku (2026-12-27)
+
+- Wikipedia, Gyotaku: https://en.wikipedia.org/wiki/Gyotaku (Japanese fish printing from the mid-1800s, fishermen recording catches, sumi ink and washi, direct method by rubbing or pressing damp washi on the inked fish and its reversed image, indirect method with washi or silk pasted on the fish and ink applied with tampos, relief detail through the silk, eyes painted in afterwards). The fish height map, paper bending model and ink film are our own. No code copied.
+
 ## Lithography (2026-12-27)
 
 - Wikipedia, Lithography: https://en.wikipedia.org/wiki/Lithography (immiscibility of oil and water, drawing in oil, fat or wax, wax crayon, weak acid and gum arabic, wet stone and oil-based ink, mirror image when printed directly, Alois Senefelder 1796, Engelmann's chromolithography with one stone per colour and alignment, offset through a rubber blanket, roughened modern plates). Grain model, ink absorbances and registration shifts are our own. No code copied.

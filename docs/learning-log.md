@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-27: Gyotaku
+
+Read the Wikipedia article on gyotaku: direct prints are made by rubbing damp washi onto an inked fish and come out reversed; indirect prints paste washi or silk on the fish and dab ink on with tampos, so the relief shows through the right way round; eyes are often painted in afterwards. The example builds a fish height map and models the paper as a sheet that bends with a limited radius, using a grey-level closing by a paraboloid. A stiffer press inks less of the fish (0.98 down to 0.27), the sunken eye stays mostly blank (0.13 against 0.90 around it), scales print on their crowns, and a thicker ink film fills the gaps between them. Lesson: a flat-disk closing let the paper reach the bottom of the eye socket; the paraboloid closing fixed it.
+
 ## 2026-12-27: Lithography
 
 Read the Wikipedia article on lithography: grease drawing on limestone, gum arabic and acid so bare stone holds water, oil-based ink that sticks only to the drawing, mirror images in direct printing, one stone per colour in chromolithography, and offset through a blanket. The example rank-normalises a random grain so a crayon pressed at pressure p greases exactly the top p of the grain, which turns pressure into tone (a wedge comes out within 0.027) and explains why a polished stone gives only black or white. Wet inking prints only the grease and dry inking prints everything; direct prints read mirrored and offset prints read right; three colour stones give a colour error that grows from 0 to 0.036 as registration slips by 10 px.
