@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Gold leaf (2026-12-28)
+
+- Wikipedia, Gold leaf: https://en.wikipedia.org/wiki/Gold_leaf (leaf usually around 0.1 um, 25 um rolled bar, cutch of about 150 skins, quartered into a shoder of about 1,500 skins beaten to a 13 cm square, mould beaten to a roughly 15 cm circle, 8.6 cm squares in books of 25, 23 karat most common, 0.5 um leaf at Kinkaku-ji, water gilding, tezhip shell gold). The gold refractive index table, thin-film optics, laying jitter, highlight roughness and flake model are ours. No code copied.
+
 ## Cloisonne (2026-12-28)
 
 - Wikipedia, Cloisonne: https://en.wikipedia.org/wiki/Cloisonn%C3%A9 (fine silver or gold wire about 0.25 x 1 mm on edge, glued with gum tragacanth and fused rather than soldered, enamel ground and packed wet, sinking each firing so fill and fire repeat to the wire top, concave, convex and flat finishes, lapping and polished wire, gold plating, plique-a-jour, champleve). Packing fraction, meniscus, diffusion, absorption and champleve wall width are our models and numbers. No code copied.

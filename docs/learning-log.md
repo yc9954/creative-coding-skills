@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-28: Gold leaf
+
+Read Wikipedia on gold leaf: a 25 um bar is beaten through cutch, shoder and mould to leaf around 0.1 um, sold as 8.6 cm squares. Volume conservation through those stages gives 0.06 to 0.22 um depending on whether the shoder leaf is quartered again, which brackets the quoted figure. A thin-film calculation shows why leaf looks gold in front and green held to the light, why overlaps vanish in front but show dark behind, and why 0.5 um leaf is opaque. Lesson: the sign of k in the complex index has to match the phase convention, or the film gains energy.
+
 ## 2026-12-28: Cloisonne
 
 Read Wikipedia on cloisonne: wire about 0.25 x 1 mm stood on edge, glued with gum tragacanth and fused rather than soldered, enamel packed wet and fired again and again because the powder sinks each time. The example turns that into numbers: if packed powder fuses to a fraction phi of its depth, each firing closes phi of the gap, so firings grow with log(1/tolerance), 4 for phi 0.55 and 0.05 mm; an underfilled cell takes a cosh-shaped meniscus; and since packing varies from cell to cell, the last convex firing has to cover the worst cell or lapping leaves pits. Lesson: clean slivers out of the design before drawing wire.
