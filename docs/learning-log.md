@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-28: Peyote stitch
+
+I first picked tablet weaving and found it was already covered under "Tablet (card) weaving", so I left that file as it was and switched. Read Wikipedia on peyote (gourd) stitch: off-loom bead weaving, even or odd counts, flat, round or tubular. The page has no geometry, so the example uses our own model of columns shifted by half a bead. Sampling a picture at the shifted bead centres gives a mean error of 0.056 against 0.073 for a square-grid chart drawn with the offset; flat passes are 5 beads each at 10 wide but alternate 6 and 5 at 11 wide; in a tube the needle's path closes after n / gcd(n, 2) beads, so 12 and 20 around need a step-up each round while 13 and 21 spiral.
+
 ## 2026-12-28: Hexaflexagon
 
 Read Wikipedia on flexagons: the trihexaflexagon folds from nine or ten equilateral triangles every third triangle into a Mobius strip, the hexahexaflexagon needs nineteen, and Tuckerman's traverse cycles twelve faces. The example searches every set of flat folds on a straight strip. For 10 triangles only 3 of 512 sets close into a hexagon, all folding every third hinge as the source says, stacking 1 and 2 deep in alternate sectors, and the glue reverses orientation (determinant -1), so the band is one-sided. For 19 triangles 681 of 262,144 sets pass the footprint test, but only 18 stack 3 deep in every sector, and none of those is one-sided; flat folds alone don't reproduce the real coiled strip, so I left the hexahexaflexagon's flexing as untested rather than claim it.

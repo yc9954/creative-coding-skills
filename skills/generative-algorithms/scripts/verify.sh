@@ -178,6 +178,7 @@ JOBS=(
   "shadow_play|shadow_play.py|"
   "magic_lantern|magic_lantern.py|"
   "hexaflexagon|hexaflexagon.py|"
+  "peyote_stitch|peyote_stitch.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
