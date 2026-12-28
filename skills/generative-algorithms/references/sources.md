@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Hinged dissection (2026-12-28)
+
+- Wikipedia, Haberdasher's problem: https://en.wikipedia.org/wiki/Haberdasher%27s_problem (Dudeney, 1907: equilateral triangle to square in four pieces; a December 2024 preprint by Demaine, Kamata and Uehara claims three or fewer polygonal pieces are impossible; Ostomachion, tangram and earlier dissections). The page gives no construction; the classic ruler-and-compass steps were written from memory of the published description and every result is measured in the example. No code copied.
+
 ## Pentomino tiling (2026-12-28)
 
 - Wikipedia, Pentomino: https://en.wikipedia.org/wiki/Pentomino (12 free, 18 one-sided, 63 fixed pentominoes; letter names; rectangle tilings with all twelve, rotations and reflections of the whole rectangle not counted: 6 x 10 2,339, 5 x 12 1,010, 4 x 15 368, 3 x 20 2; 8 x 8 with a 2 x 2 central hole 65, Dana Scott 1958; Haselgroves 1960; Knuth). The polyomino growth, exact-cover solver and symmetry handling are ours. No code copied.

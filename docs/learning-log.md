@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-28: Hinged dissection
+
+Read Wikipedia on the haberdasher's problem: Dudeney's 1907 four-piece cut from an equilateral triangle to a square, and a 2024 preprint claiming three pieces can't do it. The page has no construction, so I used the classic ruler-and-compass steps and measured everything rather than trust them: EH comes out as 0.658037, whose square is exactly the triangle's area; the cuts make four pieces that cover the triangle once; of the 64 quarter-turn settings of the three hinges only half turns at all three make the square; and of the 8 ways to choose turning directions, only one swings the pieces without any overlap, the rest collide by 0.05 to 0.14 of area.
+
 ## 2026-12-28: Pentomino tiling
 
 I looked at kumihimo first, but the page gives no move sequence detailed enough to check a braid model against, so I set it aside. Read Wikipedia on pentominoes instead. The example grows polyominoes one cell at a time and gets 63 fixed, 18 one-sided and 12 free pieces, then counts tilings with a dict-of-sets Algorithm X, confining the X piece to a quarter of the board so whole-board symmetries aren't counted twice. Every count matches the page: 3 x 20 has 2, 4 x 15 has 368, 5 x 12 has 1,010, 6 x 10 has 2,339 and the 8 x 8 with a centre hole has 65. It takes about 200 s in pure Python, so its time budget is 600 s.

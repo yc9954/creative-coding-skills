@@ -180,6 +180,7 @@ JOBS=(
   "hexaflexagon|hexaflexagon.py|"
   "peyote_stitch|peyote_stitch.py|"
   "pentomino_tiling|pentomino_tiling.py|"
+  "hinged_dissection|hinged_dissection.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
