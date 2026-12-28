@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Pentomino tiling (2026-12-28)
+
+- Wikipedia, Pentomino: https://en.wikipedia.org/wiki/Pentomino (12 free, 18 one-sided, 63 fixed pentominoes; letter names; rectangle tilings with all twelve, rotations and reflections of the whole rectangle not counted: 6 x 10 2,339, 5 x 12 1,010, 4 x 15 368, 3 x 20 2; 8 x 8 with a 2 x 2 central hole 65, Dana Scott 1958; Haselgroves 1960; Knuth). The polyomino growth, exact-cover solver and symmetry handling are ours. No code copied.
+
 ## Peyote stitch (2026-12-28)
 
 - Wikipedia, Peyote stitch: https://en.wikipedia.org/wiki/Peyote_stitch (off-loom bead weaving, also gourd stitch; even or odd beads per row; flat strips, flat rounds and tubes; fast peyote even count only; Peyote With A Twist; Cellini spiral; Tutankhamun's broad collars; brick and square stitch as related techniques). The source gives no geometry; the half-bead offset grid, charting test and pass counting are ours. No code copied.

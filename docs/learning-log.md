@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-28: Pentomino tiling
+
+I looked at kumihimo first, but the page gives no move sequence detailed enough to check a braid model against, so I set it aside. Read Wikipedia on pentominoes instead. The example grows polyominoes one cell at a time and gets 63 fixed, 18 one-sided and 12 free pieces, then counts tilings with a dict-of-sets Algorithm X, confining the X piece to a quarter of the board so whole-board symmetries aren't counted twice. Every count matches the page: 3 x 20 has 2, 4 x 15 has 368, 5 x 12 has 1,010, 6 x 10 has 2,339 and the 8 x 8 with a centre hole has 65. It takes about 200 s in pure Python, so its time budget is 600 s.
+
 ## 2026-12-28: Peyote stitch
 
 I first picked tablet weaving and found it was already covered under "Tablet (card) weaving", so I left that file as it was and switched. Read Wikipedia on peyote (gourd) stitch: off-loom bead weaving, even or odd counts, flat, round or tubular. The page has no geometry, so the example uses our own model of columns shifted by half a bead. Sampling a picture at the shifted bead centres gives a mean error of 0.056 against 0.073 for a square-grid chart drawn with the offset; flat passes are 5 beads each at 10 wide but alternate 6 and 5 at 11 wide; in a tube the needle's path closes after n / gcd(n, 2) beads, so 12 and 20 around need a step-up each round while 13 and 21 spiral.
