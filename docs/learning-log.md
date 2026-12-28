@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-28: Macrame
+
+Read Wikipedia on macrame: square knots and half hitches, the double half hitch at the heart of Cavandoli work, and dowels holding dozens of cords. The example shows why alternating square-knot rows make one net (union-find: 1 piece vs 6 sinnets), how unevenly working and filler cords are used (4 to 1 in a sinnet, even when roles swap), and how a two-colour chart becomes Cavandoli hitches with the holder turning at each row end. Lesson: plan cutting lengths per cord, not per piece.
+
 ## 2026-12-28: Smocking
 
 Read Wikipedia on smocking: fabric gathered on a dot grid to about a third of its width so it can stretch, cable stitching to stabilise the top and bottom, honeycomb for the stretchy middle, and a sampler to test tension. The example finds how far a smocked panel can open as the shortest edge-to-edge path through the fabric with stitched dots joined: honeycomb rows reach half the flat width, cable rows hold the gathered width, and looser stitches add stretch. A position-based relaxation then shows the cells form with link strain under half a percent at the median. Lesson: a stretch limit is a shortest-path question, not a simulation.

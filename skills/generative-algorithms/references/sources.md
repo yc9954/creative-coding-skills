@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Macrame (2026-12-28)
+
+- Wikipedia, Macrame: https://en.wikipedia.org/wiki/Macram%C3%A9 (square or reef knot and half hitches as the main knots, double half hitch as the main knot of Cavandoli macrame, reverse half hitches for balance, granny knots in 1970s jewellery, dowels holding dozens of cords, materials, history from Arab weavers' miqrama to sailors' square knotting). Knot geometry, cord-use numbers, net connectivity and Cavandoli chart reading are ours. No code copied.
+
 ## Smocking (2026-12-28)
 
 - Wikipedia, Smocking: https://en.wikipedia.org/wiki/Smocking (gathering fabric so it can stretch, used before elastic, supple cotton or silk, reduces fabric to about a third of its width, dot grids and iron-on transfer dots by 1880, gathering with running stitches, cable stitching to stabilise top and bottom, cable, stem and honeycomb stitches, pleating machines in 16, 24 and 32 rows, testing tension on a sampler). Cloth relaxation, stitch constraints and the stretch-limit path model are ours. No code copied.
