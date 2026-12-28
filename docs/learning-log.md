@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-28: Soma cube
+
+Read Wikipedia on the Soma cube. The example derives the pieces instead of typing them: growing polycubes gives 2 tricubes and 8 tetracubes up to rotation, and dropping the boxes leaves exactly the seven Soma pieces, 27 cubes with one mirror pair. Exact cover finds 11,520 fillings of the 3 x 3 x 3 cube in about 85 s; reducing them by the cube's 48 symmetries, swapping the mirror pair under reflections, leaves 240, Conway and Guy's number. The T piece sits on exactly two corners in every one, as the page says, and 11,520 times the pieces' 96 self-rotations equals the Parker Brothers figure of 1,105,920, which is our reading of how they counted.
+
 ## 2026-12-28: Ames room
 
 I started on kaleidocycles, but my hinge-chain solver kept jumping between solution branches and every closed six-ring of regular tetrahedra collided, so I left it out rather than ship a model I couldn't trust. Read Wikipedia on the Ames room instead. Built it as a perspective collineation centred on the peephole: every corner stays on its ray (off by 4.6e-17) and every wall stays flat, whereas pushing only the far corners back along their rays bends the floor by 0.243 m. The ray-cast peephole images of the two rooms match pixel for pixel, while 0.6 m to the side they differ by 0.086 on average. Two identical 1.7 m people in the back corners subtend 16.5 and 10.3 degrees, a ratio of 1.60 against a depth ratio of 1.58, and the real floor drops 1.28 m toward the far corner.

@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Soma cube (2026-12-28)
+
+- Wikipedia, Soma cube: https://en.wikipedia.org/wiki/Soma_cube (Piet Hein, 1933; six tetracubes and one tricube, 27 cubes; one mirror pair; 240 distinct solutions not counting rotations and reflections, found by Conway and Guy in 1961; Parker Brothers' 1,105,920; the T piece always fills two corners; Gardner, September 1958). Piece derivation, solver and symmetry reduction are ours. No code copied.
+
 ## Ames room (2026-12-28)
 
 - Wikipedia, Ames room: https://en.wikipedia.org/wiki/Ames_room (one-eyed peephole view looks rectangular; the real shape is an irregular hexahedron with one corner farther away; perspective makes the retinal image match a normal room; giant and dwarf effect; Gregory's uphill ball groove; patent filed 1940, granted 1944; forced perspective in films). No dimensions given; the collineation construction, room size and K are ours. No code copied.
