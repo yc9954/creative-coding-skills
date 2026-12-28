@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-28: Cloisonne
+
+Read Wikipedia on cloisonne: wire about 0.25 x 1 mm stood on edge, glued with gum tragacanth and fused rather than soldered, enamel packed wet and fired again and again because the powder sinks each time. The example turns that into numbers: if packed powder fuses to a fraction phi of its depth, each firing closes phi of the gap, so firings grow with log(1/tolerance), 4 for phi 0.55 and 0.05 mm; an underfilled cell takes a cosh-shaped meniscus; and since packing varies from cell to cell, the last convex firing has to cover the worst cell or lapping leaves pits. Lesson: clean slivers out of the design before drawing wire.
+
 ## 2026-12-28: Marquetry
 
 Read Wikipedia on marquetry: two glued veneers cut together give a partie and contre-partie, a laser's offset sets the gap, pieces are sand-shaded in hot sand for a few seconds, and a balancing veneer goes on the back. The example adds the geometry and physics behind those: tilting a saw of kerf k through a stack of thickness t closes the gap at atan(k/t), 22.6 deg for 0.25 mm in 0.6 mm veneer; the scorch creeps past the sand line about as t^0.78, faster than heat alone because the scorch also builds up; and classical lamination reproduces Timoshenko's bow for a one-faced panel and gives zero when balanced. Lesson: tilt the bevel the right way, or the gap opens.

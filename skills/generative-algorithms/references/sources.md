@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Cloisonne (2026-12-28)
+
+- Wikipedia, Cloisonne: https://en.wikipedia.org/wiki/Cloisonn%C3%A9 (fine silver or gold wire about 0.25 x 1 mm on edge, glued with gum tragacanth and fused rather than soldered, enamel ground and packed wet, sinking each firing so fill and fire repeat to the wire top, concave, convex and flat finishes, lapping and polished wire, gold plating, plique-a-jour, champleve). Packing fraction, meniscus, diffusion, absorption and champleve wall width are our models and numbers. No code copied.
+
 ## Marquetry (2026-12-28)
 
 - Wikipedia, Marquetry: https://en.wikipedia.org/wiki/Marquetry (two glued sheets cut together give partie and contre-partie, knife and fret or scroll saw cutting, laser offset setting the gap, sand shading for a few seconds, matched quarter-sawn veneers, balancing veneers, boxwood, ebony and dyed sycamore, Boulle work, history). Bevel geometry, heat and scorch, grain texture and lamination models are ours. No code copied.
