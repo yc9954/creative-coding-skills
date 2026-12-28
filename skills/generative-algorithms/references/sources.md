@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Intarsia knitting (2026-12-28)
+
+- Wikipedia, Intarsia (knitting): https://en.wikipedia.org/wiki/Intarsia_(knitting) (one active colour per stitch, no yarn carried across the back, a bobbin per colour area, a blue circle on white as one blue and two white columns, new colour brought up under the old to prevent holes, usually worked flat, argyle with diagonals added by Swiss darning, charts read from the lower right, boundaries drifting a few stitches per row). Strand linking, carry, planner, gauge and yarn numbers are ours. No code copied.
+
 ## Terrazzo (2026-12-28)
 
 - Wikipedia, Terrazzo: https://en.wikipedia.org/wiki/Terrazzo (marble, quartz, granite or glass chips in cementitious or epoxy binder, epoxy thin-set 1/4 to 3/8 inch, metal divider strips for expansion and shrinkage introduced 1924, grinding with a heavy terrazzo grinder, grout-filling pits, polishing and sealing, Venetian pavement and seminato, bracketing for repairs). Chip shapes and grades, stereology, packing, crack, grit and recovery models are ours. No code copied.

@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-28: Intarsia knitting
+
+Read Wikipedia on intarsia knitting: one active colour per stitch, a bobbin per colour area, nothing carried across the back, and a piece is topologically a set of single-colour columns, so a blue circle on white needs one blue and two white bobbins. The example links each row's colour runs into strands and reproduces that count, then tracks where each yarn hangs: turning the work flat keeps the yarn where the next row starts (32 stitches of carry over the circle) while knitting in the round sends it to the far end every row (793). Lesson: bobbins follow columns, not connected areas.
+
 ## 2026-12-28: Terrazzo
 
 Read Wikipedia on terrazzo: chips in cement or epoxy, metal divider strips against shrinkage cracking, ground with a heavy grinder, pits grouted, then polished. The example casts 3D chips and lets the grinding plane cut them, which brings in stereology: the chip share of the floor averages to the volume fraction (0.188 vs 0.187), a line sees the same share as the area, the top is a binder skin until you grind past about a chip radius, and the grade mix can be read back from section sizes. Lesson: whole cells in a periodic grid, or the packing quietly breaks its own limit.
