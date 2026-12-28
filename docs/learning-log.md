@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-28: Terrazzo
+
+Read Wikipedia on terrazzo: chips in cement or epoxy, metal divider strips against shrinkage cracking, ground with a heavy grinder, pits grouted, then polished. The example casts 3D chips and lets the grinding plane cut them, which brings in stereology: the chip share of the floor averages to the volume fraction (0.188 vs 0.187), a line sees the same share as the area, the top is a binder skin until you grind past about a chip radius, and the grade mix can be read back from section sizes. Lesson: whole cells in a periodic grid, or the packing quietly breaks its own limit.
+
 ## 2026-12-28: Zentangle-style tiles
 
 Read the Zentangle Method's eight steps on its own blog and TanglePatterns.com's introduction: corner dots, a border, a pencil string that splits a 3.5 inch tile into sections, a pattern per section in ink, pencil shading, and no up or down. The example builds that pipeline procedurally, with greedy colouring so touching sections never share a pattern, echo lines as true offsets (spacing variation 0.03 against 0.44 for scaled copies on a crescent) and Poisson-disk orbs reseeded into pockets the growth can't reach. Lesson: start strings beyond the border, or a bowed border leaves gaps and sections merge.

@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Terrazzo (2026-12-28)
+
+- Wikipedia, Terrazzo: https://en.wikipedia.org/wiki/Terrazzo (marble, quartz, granite or glass chips in cementitious or epoxy binder, epoxy thin-set 1/4 to 3/8 inch, metal divider strips for expansion and shrinkage introduced 1924, grinding with a heavy terrazzo grinder, grout-filling pits, polishing and sealing, Venetian pavement and seminato, bracketing for repairs). Chip shapes and grades, stereology, packing, crack, grit and recovery models are ours. No code copied.
+
 ## Zentangle-style tiles (2026-12-28)
 
 - Zentangle, Inc. blog, Back to basics, the eight steps of the Zentangle Method: https://zentangle.com/blogs/blog/back-to-basics-the-eight-steps-of-the-zentangle-method (gratitude, corner dots, border, string dividing the tile into sections, tangles in pen one stroke at a time, shading with pencil and tortillon, initial and sign, appreciate and turn the tile).
