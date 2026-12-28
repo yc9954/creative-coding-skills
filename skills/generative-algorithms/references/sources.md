@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Shadow play (2026-12-28)
+
+- Wikipedia, Shadow play: https://en.wikipedia.org/wiki/Shadow_play (flat jointed cut-outs between a light and a translucent screen, translucent coloured hide thinned and oiled, oil lamps, candles and halogen lamps, wayang kulit, piyingxi, Karagoz with waxed-thread joints, a cotton screen about three feet by four and figures about 15 inches high, nang yai). The source gives no projection geometry; magnification, penumbra, perforation and lamp numbers are ours. No code copied.
+
 ## Pietra dura (2026-12-28)
 
 - Wikipedia, Pietra dura: https://en.wikipedia.org/wiki/Pietra_dura (cut, fitted and polished coloured stones as stone marquetry, joints nearly invisible, grooved undersides interlocking and a frame holding them taut, no grout, glued to a marble base, Rome and Florence, the Galleria di Lavori of 1588 now the Opificio delle Pietre Dure, parchin kari at the Taj Mahal, 19,444 stones in one Agra piece). The source does not cover choosing where on a stone to cut; the slab textures, patch search, overlap rule and joint numbers are ours. No code copied.
