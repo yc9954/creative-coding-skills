@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-28: Smocking
+
+Read Wikipedia on smocking: fabric gathered on a dot grid to about a third of its width so it can stretch, cable stitching to stabilise the top and bottom, honeycomb for the stretchy middle, and a sampler to test tension. The example finds how far a smocked panel can open as the shortest edge-to-edge path through the fabric with stitched dots joined: honeycomb rows reach half the flat width, cable rows hold the gathered width, and looser stitches add stretch. A position-based relaxation then shows the cells form with link strain under half a percent at the median. Lesson: a stretch limit is a shortest-path question, not a simulation.
+
 ## 2026-12-28: Intarsia knitting
 
 Read Wikipedia on intarsia knitting: one active colour per stitch, a bobbin per colour area, nothing carried across the back, and a piece is topologically a set of single-colour columns, so a blue circle on white needs one blue and two white bobbins. The example links each row's colour runs into strands and reproduces that count, then tracks where each yarn hangs: turning the work flat keeps the yarn where the next row starts (32 stitches of carry over the circle) while knitting in the round sends it to the far end every row (793). Lesson: bobbins follow columns, not connected areas.

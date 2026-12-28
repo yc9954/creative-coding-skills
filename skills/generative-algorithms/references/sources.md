@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Smocking (2026-12-28)
+
+- Wikipedia, Smocking: https://en.wikipedia.org/wiki/Smocking (gathering fabric so it can stretch, used before elastic, supple cotton or silk, reduces fabric to about a third of its width, dot grids and iron-on transfer dots by 1880, gathering with running stitches, cable stitching to stabilise top and bottom, cable, stem and honeycomb stitches, pleating machines in 16, 24 and 32 rows, testing tension on a sampler). Cloth relaxation, stitch constraints and the stretch-limit path model are ours. No code copied.
+
 ## Intarsia knitting (2026-12-28)
 
 - Wikipedia, Intarsia (knitting): https://en.wikipedia.org/wiki/Intarsia_(knitting) (one active colour per stitch, no yarn carried across the back, a bobbin per colour area, a blue circle on white as one blue and two white columns, new colour brought up under the old to prevent holes, usually worked flat, argyle with diagonals added by Swiss darning, charts read from the lower right, boundaries drifting a few stitches per row). Strand linking, carry, planner, gauge and yarn numbers are ours. No code copied.
