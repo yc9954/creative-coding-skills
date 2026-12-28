@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-28: Magic lantern
+
+Read Wikipedia on the magic lantern: lamp, concave mirror, an upside-down glass slide and one objective lens; moving slides, the chromatrope's two counter-rotating discs, dissolving views with biunial lanterns, and phantasmagoria lanterns rolled on rails behind the screen. The source gives no optics numbers, so the example uses our own 200 mm lens. A ray trace confirms the inversion and the d_i / d_o magnification; rolling the lantern from 2 m to 8 m dims the picture 18.5 times against a predicted 18.8; two spiral discs multiplied give rings moving out at 11.9 mm per radian against K / Q = 12.0 (the first attempt tracked the wrong feature and read 21.9, so it now fits the phase of the radial term); a dissolve run by iris diameter halves the screen at mid-change while one run by area holds it steady.
+
 ## 2026-12-28: Shadow play
 
 Read Wikipedia on shadow play: jointed cut-outs between a lamp and a translucent screen, translucent dyed hide, Karagoz's three-by-four-foot screen and 15 inch figures. The source has no geometry, so the example works it out and checks it against renders: the shadow scales by L / (L - d), a disc lamp blurs edges by D d / (L - d), 4 mm perforations read at 0.95 contrast pressed to the screen and vanish (0.05) when held back under a big lamp. Lesson: for a shadow of a given size the blur is D (M - 1), so to make a big shadow sharp you need a smaller flame, not a more distant lamp.

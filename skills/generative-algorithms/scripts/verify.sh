@@ -176,6 +176,7 @@ JOBS=(
   "needlepoint|needlepoint.py|"
   "pietra_dura|pietra_dura.py|"
   "shadow_play|shadow_play.py|"
+  "magic_lantern|magic_lantern.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
