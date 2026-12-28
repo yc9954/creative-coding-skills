@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Hexaflexagon (2026-12-28)
+
+- Wikipedia, Flexagon: https://en.wikipedia.org/wiki/Flexagon (trihexaflexagon from nine equilateral triangles, or ten with two glued, folded every third triangle into a Mobius strip; hexahexaflexagon from nineteen triangles, faces 1 to 3 easier to reach than 4 to 6; Tuckerman traverse 1-3-6-1-3-2-4-3-2-1-5-2; Arthur Stone at Princeton, 1939; Martin Gardner, December 1956). The fold search and footprint test are ours; the traverse is drawn from the source, not simulated. No code copied.
+
 ## Magic lantern (2026-12-28)
 
 - Wikipedia, Magic lantern: https://en.wikipedia.org/wiki/Magic_lantern (light source with a concave mirror behind it, slide inserted upside down because a single lens inverts the picture, objective focused on the screen; candle, oil, Argand lamp 1790s, limelight 1820s at about 6,000 to 8,000 lumens, arc lamp 1860s; 4 inch circular copper-plate sliders; slip, lever, pulley and rack slides; chromatrope of two counter-rotating painted discs, around 1844; dissolving views and biunial lanterns; phantasmagoria with lanterns on rails or wheels behind the screen). No focal lengths or distances given; the lens, distances and disc patterns in the example are ours. No code copied.

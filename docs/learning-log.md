@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-28: Hexaflexagon
+
+Read Wikipedia on flexagons: the trihexaflexagon folds from nine or ten equilateral triangles every third triangle into a Mobius strip, the hexahexaflexagon needs nineteen, and Tuckerman's traverse cycles twelve faces. The example searches every set of flat folds on a straight strip. For 10 triangles only 3 of 512 sets close into a hexagon, all folding every third hinge as the source says, stacking 1 and 2 deep in alternate sectors, and the glue reverses orientation (determinant -1), so the band is one-sided. For 19 triangles 681 of 262,144 sets pass the footprint test, but only 18 stack 3 deep in every sector, and none of those is one-sided; flat folds alone don't reproduce the real coiled strip, so I left the hexahexaflexagon's flexing as untested rather than claim it.
+
 ## 2026-12-28: Magic lantern
 
 Read Wikipedia on the magic lantern: lamp, concave mirror, an upside-down glass slide and one objective lens; moving slides, the chromatrope's two counter-rotating discs, dissolving views with biunial lanterns, and phantasmagoria lanterns rolled on rails behind the screen. The source gives no optics numbers, so the example uses our own 200 mm lens. A ray trace confirms the inversion and the d_i / d_o magnification; rolling the lantern from 2 m to 8 m dims the picture 18.5 times against a predicted 18.8; two spiral discs multiplied give rings moving out at 11.9 mm per radian against K / Q = 12.0 (the first attempt tracked the wrong feature and read 21.9, so it now fits the phase of the radial term); a dissolve run by iris diameter halves the screen at mid-change while one run by area holds it steady.
