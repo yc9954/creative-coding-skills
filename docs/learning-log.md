@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-28: Seal carving
+
+Read Wikipedia on East Asian seals: zhuwen raises the characters to print red, baiwen cuts them in so they stay white, the face is carved in mirror writing, and a pile of felt under the sheet with firm pressure gives a clear impression. The example treats the face as a height field and the backing as bend plus give: a 28 um warp prints only 28% of the strokes on a hard table but 95% over felt, while felt inks any ground cut shallower than its give (96% at 20 um, none at 80 um). It also checks that a jitsuin's border ring closes and that one chip opens it. Lesson: flip the impression, since the face meets the paper face to face.
+
 ## 2026-12-27: Ink wash brushwork
 
 Read Wikipedia on ink wash painting (one stroke from deep black to silvery grey; unsized Xuan paper shows every stroke; wet-on-wet washes) and the Asian Art Museum sheet on inking (tip loading, side loading, flying white from fast strokes with little moisture). The example is a bristle brush over a fibrous paper: a bristle touches a fibre crest only above a skim threshold that rises with speed and falls with moisture. With that one rule, a slow wet stroke has no white and a fast dry one is 37% white, 0% in its first fifth and 69% in its last, with streaks along the stroke. Unsized paper softens a wet edge to 6 px against 1 px on silk, and dark ink merges into a still-wet wash. Lesson: bilinear splats, or the bristles print a grid.

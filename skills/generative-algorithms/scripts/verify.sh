@@ -163,6 +163,7 @@ JOBS=(
   "broad_nib|broad_nib.py|"
   "copperplate|copperplate.py|"
   "ink_wash|ink_wash.py|"
+  "seal_carving|seal_carving.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

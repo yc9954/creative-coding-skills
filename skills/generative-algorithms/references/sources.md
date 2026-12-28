@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Seal carving (2026-12-28)
+
+- Wikipedia, Seal (East Asia): https://en.wikipedia.org/wiki/Seal_(East_Asia) (zhuwen / shubun red characters and baiwen / hakubun white characters, mixed seals, mirror writing on the face, materials, silk- and plant-based seal paste, firm pressure over a soft surface, felt or paper under the sheet, jitsuin border that must surround the name, sizes and dates). Face warp, underlay allowances, paste film and glyphs are ours. No code copied.
+
 ## Ink wash brushwork (2026-12-27)
 
 - Wikipedia, Ink wash painting: https://en.wikipedia.org/wiki/Ink_wash_painting (ink ground on an inkstone, tone from density and brush load, one stroke from deep black to silvery grey, absorbent unsized Xuan paper and washi, wet-on-wet washes, no corrections, wolf-hair and wool brushes, names and dates).
