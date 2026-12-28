@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Needlepoint (2026-12-28)
+
+- Wikipedia, Needlepoint: https://en.wikipedia.org/wiki/Needlepoint (canvas from 5 to 24 threads per inch, popular 10, 12, 14, 18, 24, silk gauze 32 to 48, Penelope 10/20, tent stitch as continental, half cross and basketweave with basketweave using most wool but not distorting the mesh, upright cross, Gobelin, Bargello and Florentine, charts with a symbol per intersection, Berlin wool work). Stitch paths, yarn and coverage numbers, the lattice skew model, Bargello generator and charting are ours. No code copied.
+
 ## Macrame (2026-12-28)
 
 - Wikipedia, Macrame: https://en.wikipedia.org/wiki/Macram%C3%A9 (square or reef knot and half hitches as the main knots, double half hitch as the main knot of Cavandoli macrame, reverse half hitches for balance, granny knots in 1970s jewellery, dowels holding dozens of cords, materials, history from Arab weavers' miqrama to sailors' square knotting). Knot geometry, cord-use numbers, net connectivity and Cavandoli chart reading are ours. No code copied.

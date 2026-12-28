@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-28: Needlepoint
+
+Read Wikipedia on needlepoint: canvas from 5 to 24 threads per inch, tent stitch as half cross, continental and basketweave, and the claim that basketweave uses the most wool but doesn't distort the mesh. Tracing each variant's back path explains the distortion: continental's back slants the same way as the front, so a spring-lattice canvas skews 1.79 deg against 0.79 for basketweave. On yarn our path geometry puts continental 7% above basketweave, which disagrees with the source, so the example reports that rather than forcing it. Lesson: the back of the work decides most of what matters.
+
 ## 2026-12-28: Macrame
 
 Read Wikipedia on macrame: square knots and half hitches, the double half hitch at the heart of Cavandoli work, and dowels holding dozens of cords. The example shows why alternating square-knot rows make one net (union-find: 1 piece vs 6 sinnets), how unevenly working and filler cords are used (4 to 1 in a sinnet, even when roles swap), and how a two-colour chart becomes Cavandoli hitches with the holder turning at each row end. Lesson: plan cutting lengths per cord, not per piece.
