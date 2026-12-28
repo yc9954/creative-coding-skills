@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Ames room (2026-12-28)
+
+- Wikipedia, Ames room: https://en.wikipedia.org/wiki/Ames_room (one-eyed peephole view looks rectangular; the real shape is an irregular hexahedron with one corner farther away; perspective makes the retinal image match a normal room; giant and dwarf effect; Gregory's uphill ball groove; patent filed 1940, granted 1944; forced perspective in films). No dimensions given; the collineation construction, room size and K are ours. No code copied.
+
 ## Hinged dissection (2026-12-28)
 
 - Wikipedia, Haberdasher's problem: https://en.wikipedia.org/wiki/Haberdasher%27s_problem (Dudeney, 1907: equilateral triangle to square in four pieces; a December 2024 preprint by Demaine, Kamata and Uehara claims three or fewer polygonal pieces are impossible; Ostomachion, tangram and earlier dissections). The page gives no construction; the classic ruler-and-compass steps were written from memory of the published description and every result is measured in the example. No code copied.

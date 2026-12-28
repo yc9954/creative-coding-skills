@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-28: Ames room
+
+I started on kaleidocycles, but my hinge-chain solver kept jumping between solution branches and every closed six-ring of regular tetrahedra collided, so I left it out rather than ship a model I couldn't trust. Read Wikipedia on the Ames room instead. Built it as a perspective collineation centred on the peephole: every corner stays on its ray (off by 4.6e-17) and every wall stays flat, whereas pushing only the far corners back along their rays bends the floor by 0.243 m. The ray-cast peephole images of the two rooms match pixel for pixel, while 0.6 m to the side they differ by 0.086 on average. Two identical 1.7 m people in the back corners subtend 16.5 and 10.3 degrees, a ratio of 1.60 against a depth ratio of 1.58, and the real floor drops 1.28 m toward the far corner.
+
 ## 2026-12-28: Hinged dissection
 
 Read Wikipedia on the haberdasher's problem: Dudeney's 1907 four-piece cut from an equilateral triangle to a square, and a 2024 preprint claiming three pieces can't do it. The page has no construction, so I used the classic ruler-and-compass steps and measured everything rather than trust them: EH comes out as 0.658037, whose square is exactly the triangle's area; the cuts make four pieces that cover the triangle once; of the 64 quarter-turn settings of the three hinges only half turns at all three make the square; and of the 8 ways to choose turning directions, only one swings the pieces without any overlap, the rest collide by 0.05 to 0.14 of area.
