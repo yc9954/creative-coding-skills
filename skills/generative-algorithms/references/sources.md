@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Repousse and chasing (2026-12-28)
+
+- Wikipedia, Repousse and chasing: https://en.wikipedia.org/wiki/Repouss%C3%A9_and_chasing (repousse from the back raises, chasing from the front sinks, alternated with turning and re-seating; chaser's pitch grips yet gives, released by heat and cleaned with solvent; work hardening and repeated annealing; no metal removed; liner, planisher, doming, matting and hollow-faced punches; gold and silver for fine work, copper and bronze for large). Plate-on-foundation, hardening law, forming limit, thinning, planner and tool rules are our models and numbers. No code copied.
+
 ## Gold leaf (2026-12-28)
 
 - Wikipedia, Gold leaf: https://en.wikipedia.org/wiki/Gold_leaf (leaf usually around 0.1 um, 25 um rolled bar, cutch of about 150 skins, quartered into a shoder of about 1,500 skins beaten to a 13 cm square, mould beaten to a roughly 15 cm circle, 8.6 cm squares in books of 25, 23 karat most common, 0.5 um leaf at Kinkaku-ji, water gilding, tezhip shell gold). The gold refractive index table, thin-film optics, laying jitter, highlight roughness and flake model are ours. No code copied.

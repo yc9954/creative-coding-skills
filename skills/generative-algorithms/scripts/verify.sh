@@ -167,6 +167,7 @@ JOBS=(
   "marquetry|marquetry.py|"
   "cloisonne|cloisonne.py|"
   "gold_leaf|gold_leaf.py|"
+  "repousse|repousse.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
