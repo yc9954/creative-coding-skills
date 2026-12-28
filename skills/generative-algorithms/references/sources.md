@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Marquetry (2026-12-28)
+
+- Wikipedia, Marquetry: https://en.wikipedia.org/wiki/Marquetry (two glued sheets cut together give partie and contre-partie, knife and fret or scroll saw cutting, laser offset setting the gap, sand shading for a few seconds, matched quarter-sawn veneers, balancing veneers, boxwood, ebony and dyed sycamore, Boulle work, history). Bevel geometry, heat and scorch, grain texture and lamination models are ours. No code copied.
+
 ## Seal carving (2026-12-28)
 
 - Wikipedia, Seal (East Asia): https://en.wikipedia.org/wiki/Seal_(East_Asia) (zhuwen / shubun red characters and baiwen / hakubun white characters, mixed seals, mirror writing on the face, materials, silk- and plant-based seal paste, firm pressure over a soft surface, felt or paper under the sheet, jitsuin border that must surround the name, sizes and dates). Face warp, underlay allowances, paste film and glyphs are ours. No code copied.

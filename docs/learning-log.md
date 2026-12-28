@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-28: Marquetry
+
+Read Wikipedia on marquetry: two glued veneers cut together give a partie and contre-partie, a laser's offset sets the gap, pieces are sand-shaded in hot sand for a few seconds, and a balancing veneer goes on the back. The example adds the geometry and physics behind those: tilting a saw of kerf k through a stack of thickness t closes the gap at atan(k/t), 22.6 deg for 0.25 mm in 0.6 mm veneer; the scorch creeps past the sand line about as t^0.78, faster than heat alone because the scorch also builds up; and classical lamination reproduces Timoshenko's bow for a one-faced panel and gives zero when balanced. Lesson: tilt the bevel the right way, or the gap opens.
+
 ## 2026-12-28: Seal carving
 
 Read Wikipedia on East Asian seals: zhuwen raises the characters to print red, baiwen cuts them in so they stay white, the face is carved in mirror writing, and a pile of felt under the sheet with firm pressure gives a clear impression. The example treats the face as a height field and the backing as bend plus give: a 28 um warp prints only 28% of the strokes on a hard table but 95% over felt, while felt inks any ground cut shallower than its give (96% at 20 um, none at 80 um). It also checks that a jitsuin's border ring closes and that one chip opens it. Lesson: flip the impression, since the face meets the paper face to face.
