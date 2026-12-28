@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Zentangle-style tiles (2026-12-28)
+
+- Zentangle, Inc. blog, Back to basics, the eight steps of the Zentangle Method: https://zentangle.com/blogs/blog/back-to-basics-the-eight-steps-of-the-zentangle-method (gratitude, corner dots, border, string dividing the tile into sections, tangles in pen one stroke at a time, shading with pencil and tortillon, initial and sign, appreciate and turn the tile).
+- TanglePatterns.com, What is a Zentangle: https://tanglepatterns.com/zentangles/what-is-a-zentangle (3.5 inch square tile in black ink with pencil shading, no mistakes, no up or down, tangles as non-objective patterns of simple strokes, grid and ribbon categories, founders Maria Thomas and Rick Roberts). Zentangle is a registered trademark of Zentangle, Inc. String, colouring, offset, packing, wobble and shading algorithms and the five pattern names are ours. No code copied.
+
 ## Repousse and chasing (2026-12-28)
 
 - Wikipedia, Repousse and chasing: https://en.wikipedia.org/wiki/Repouss%C3%A9_and_chasing (repousse from the back raises, chasing from the front sinks, alternated with turning and re-seating; chaser's pitch grips yet gives, released by heat and cleaned with solvent; work hardening and repeated annealing; no metal removed; liner, planisher, doming, matting and hollow-faced punches; gold and silver for fine work, copper and bronze for large). Plate-on-foundation, hardening law, forming limit, thinning, planner and tool rules are our models and numbers. No code copied.

@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-28: Zentangle-style tiles
+
+Read the Zentangle Method's eight steps on its own blog and TanglePatterns.com's introduction: corner dots, a border, a pencil string that splits a 3.5 inch tile into sections, a pattern per section in ink, pencil shading, and no up or down. The example builds that pipeline procedurally, with greedy colouring so touching sections never share a pattern, echo lines as true offsets (spacing variation 0.03 against 0.44 for scaled copies on a crescent) and Poisson-disk orbs reseeded into pockets the growth can't reach. Lesson: start strings beyond the border, or a bowed border leaves gaps and sections merge.
+
 ## 2026-12-28: Repousse and chasing
 
 Read Wikipedia on repousse and chasing: raise from the back, sink from the front, set in pitch that grips but gives, and anneal again and again because the metal hardens. Treating the plate on pitch as a thin plate on an elastic foundation gives a blow width that scales as (D/k)^(1/4), so soft warm pitch makes broad swells and firm pitch sharp dents. A blow-density planner shows why the sunk veins need the front: from the back alone the vein error is almost three times larger. Lesson: a greedy strike-by-strike planner stalls or overshoots; non-negative densities by projected gradient converge.
