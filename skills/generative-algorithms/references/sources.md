@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Pietra dura (2026-12-28)
+
+- Wikipedia, Pietra dura: https://en.wikipedia.org/wiki/Pietra_dura (cut, fitted and polished coloured stones as stone marquetry, joints nearly invisible, grooved undersides interlocking and a frame holding them taut, no grout, glued to a marble base, Rome and Florence, the Galleria di Lavori of 1588 now the Opificio delle Pietre Dure, parchin kari at the Taj Mahal, 19,444 stones in one Agra piece). The source does not cover choosing where on a stone to cut; the slab textures, patch search, overlap rule and joint numbers are ours. No code copied.
+
 ## Needlepoint (2026-12-28)
 
 - Wikipedia, Needlepoint: https://en.wikipedia.org/wiki/Needlepoint (canvas from 5 to 24 threads per inch, popular 10, 12, 14, 18, 24, silk gauze 32 to 48, Penelope 10/20, tent stitch as continental, half cross and basketweave with basketweave using most wool but not distorting the mesh, upright cross, Gobelin, Bargello and Florentine, charts with a symbol per intersection, Berlin wool work). Stitch paths, yarn and coverage numbers, the lattice skew model, Bargello generator and charting are ours. No code copied.

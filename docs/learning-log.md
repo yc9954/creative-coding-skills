@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-28: Pietra dura
+
+Read Wikipedia on pietra dura: polished coloured stones cut and fitted so closely the joints nearly vanish, interlocking underneath and held in a frame, no grout. The source says nothing about where on a stone each piece is cut, which is where the art is, so the example models it: a masked template search over procedural agate and malachite slabs, with rotations, finds the patch whose banding already carries the piece's shading (brightness correlation 0.87 with the intended light, -0.18 for a random cut). Lesson: track used stone in the slab's own frame, or rotated cuts overlap.
+
 ## 2026-12-28: Needlepoint
 
 Read Wikipedia on needlepoint: canvas from 5 to 24 threads per inch, tent stitch as half cross, continental and basketweave, and the claim that basketweave uses the most wool but doesn't distort the mesh. Tracing each variant's back path explains the distortion: continental's back slants the same way as the front, so a spring-lattice canvas skews 1.79 deg against 0.79 for basketweave. On yarn our path geometry puts continental 7% above basketweave, which disagrees with the source, so the example reports that rather than forcing it. Lesson: the back of the work decides most of what matters.
