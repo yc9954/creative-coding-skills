@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-29: Ford circles
+
+Read Wikipedia on Ford circles; the extract lost its formulas, so I used the standard ones and checked the page's statements with exact fractions. Among the 279 fractions in [0, 1] with denominators up to 30, 555 pairs touch and every one of them has |ps - qr| = 1, the other 38,226 pairs are apart, and none overlap. Consecutive terms of the Farey sequences F_5, F_8 and F_13 (11, 23 and 59 terms, matching 1 plus the totient sums) are all tangent, and every neighbouring pair with its mediant satisfies Descartes' circle theorem exactly. The total area comes to 0.8722840410 summed to q = 100,000, matching (pi/4) zeta(3)/zeta(4); my first sum overflowed int64 and came out infinite.
+
 ## 2026-12-29: Bertrand paradox
 
 Read Wikipedia on Bertrand's paradox. A million chords per method give 0.3339, 0.4997 and 0.2496 for endpoints, radial point and midpoint. Jaynes's straws first came out at 0.506 because I threw them over a square, whose projection onto diagonal directions isn't flat; thrown over a wide disc they give 0.4999. Asking the same question of a smaller off-centre circle shows the translation argument directly: radial chords and straws stay at 0.499 and 0.502, while endpoint chords drift to 0.481 and midpoint chords to 0.402. Mean chord lengths also differ, 4/pi, pi/2 and 4/3, matching the samples to three decimals.

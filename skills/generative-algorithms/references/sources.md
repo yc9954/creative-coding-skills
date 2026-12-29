@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Ford circles (2026-12-29)
+
+- Wikipedia, Ford circle: https://en.wikipedia.org/wiki/Ford_circle (a circle tangent to the x-axis at each reduced fraction; tangent when the fractions are Farey neighbours, otherwise disjoint; no two interiors meet; Farey and Stern-Brocot links; total area in the unit square below 1, tied to the totient, zeta and Apery's constant; part of an Apollonian gasket; horocycles; Lester Ford 1938). The extract dropped the formulas; the standard centre and radius are used and checked, and the area's closed form is our derivation. No code copied.
+
 ## Bertrand paradox (2026-12-29)
 
 - Wikipedia, Bertrand paradox (probability): https://en.wikipedia.org/wiki/Bertrand_paradox_(probability) (Bertrand 1889; random endpoints 1/3, random radial point 1/2, random midpoint 1/4; Jaynes 1973 invariance under translation and scale picks 1/2, his thrown straws; method 2 invariant to both, method 3 only to scale, method 1 to neither; Drory 2015; spinner, straw and fly experiments). Samplers, the straw throw and the translated-circle test are ours; mean chord lengths are our derivations. No code copied.
