@@ -189,6 +189,7 @@ JOBS=(
   "bertrand_paradox|bertrand_paradox.py|"
   "ford_circles|ford_circles.py|"
   "fibonacci_word_fractal|fibonacci_word_fractal.py|"
+  "calkin_wilf_tree|calkin_wilf_tree.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

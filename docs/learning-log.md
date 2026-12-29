@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-29: Calkin-Wilf tree
+
+Read Wikipedia on the Calkin-Wilf tree and checked each claim against a tree built with integer arrays. Twenty levels give 1,048,575 fractions with no repeats, all in lowest terms, and every one of the 139 reduced fractions with p+q <= 21 shows up. Read in breadth-first order they are fusc(n)/fusc(n+1), and Newman's step reproduces them. Reversing the bits of each position turns a Stern-Brocot level into the Calkin-Wilf level (0 mismatches in 65,535 nodes), and fusc(n+1) counts the ways to write n with powers of two used at most twice. The page's examples hold: index 1081 gives 53/37 and 3/4 sits at index 14.
+
 ## 2026-12-29: Fibonacci word fractal
 
 Read Wikipedia on the Fibonacci word fractal. Its extract lost the turn directions, so I used the usual odd-even rule (step, then on a 0 turn left at even positions and right at odd ones) and checked what the page says. The 28,657-step curve never revisits a point, the distance between its ends grows by 2.414 every three orders (the silver ratio 1+sqrt(2)), and box counting on the 121,393-step curve gives a slope of 1.640 against the value 1.6379 usually quoted. The density of 1s in the word is 0.381966, which is 1/phi^2. I left the Fibonacci tile and snowflake out.

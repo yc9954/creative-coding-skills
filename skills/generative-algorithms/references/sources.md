@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Calkin-Wilf tree (2026-12-29)
+
+- Wikipedia, Calkin-Wilf tree: https://en.wikipedia.org/wiki/Calkin%E2%80%93Wilf_tree (children a/(a+b) and (a+b)/b, every positive rational once, parents, breadth-first sequence and the denominator-numerator chain, fusc(n)/fusc(n+1), bit-reversal relation to the Stern-Brocot tree, hyperbinary representations, run lengths and continued fractions with the 1081 and 3/4 examples). The extract left out Newman's formula; the example uses the commonly quoted form x -> 1/(2 floor(x) - x + 1) and checks it against the tree. No code copied.
+
 ## Fibonacci word fractal (2026-12-29)
 
 - Wikipedia, Fibonacci word fractal: https://en.wikipedia.org/wiki/Fibonacci_word_fractal (curve drawn from the Fibonacci word by the odd-even drawing rule, three shapes by n mod 3, no self-intersection, self-similar with a link to the silver ratio, Hausdorff dimension in terms of the golden ratio, Fibonacci tile and snowflake tiling the plane, Monnerot-Dumaine). The extract dropped the turn directions and formulas; the example uses the standard rule (turn on 0, left on even k) and checks the stated properties. The dimension value 3 ln(phi)/ln(1+sqrt(2)) is taken from general knowledge and only compared against our box count. No code copied.
