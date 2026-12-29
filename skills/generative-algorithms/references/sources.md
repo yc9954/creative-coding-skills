@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Rauzy fractal (2026-12-29)
+
+- Wikipedia, Rauzy fractal: https://en.wikipedia.org/wiki/Rauzy_fractal (tribonacci word read as unit steps, the coloured staircase projected onto the contracting plane and staying bounded, three self-similar pieces, periodic tiling by translation, boundary dimension about 1.0934, connected and simply connected, the Pisot eigenvalue structure, other unimodular Pisot substitutions). The extract dropped the substitution rules and formulas; the example uses the usual 1->12, 2->13, 3->1 and checks the stated properties numerically. The boundary dimension is not checked. No code copied.
+
 ## Zeckendorf representation (2026-12-29)
 
 - Wikipedia, Zeckendorf's theorem: https://en.wikipedia.org/wiki/Zeckendorf%27s_theorem (statement and proof outline, the greedy algorithm with the 11, 13, 31 and 64 examples, Knuth's Fibonacci multiplication being commutative and associative, Fibonacci coding, negafibonacci representation of all integers with the -11, 12, 24, -43 examples, the 100101001 code for 24 and odd length for positive integers). The extract dropped the product's formula; the example uses the usual definition a o b = sum F(c_i + d_j) over the two representations. No code copied.

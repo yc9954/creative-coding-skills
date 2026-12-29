@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-29: Rauzy fractal
+
+Read Wikipedia on the Rauzy fractal. I built 2.56 million letters of the tribonacci word, walked them as unit steps in 3D and projected the path with the complex eigenvector of the substitution matrix. The cloud stays the same size (radius 0.653 to 0.658) however long the walk gets. Splitting it by letter gives three pieces whose areas follow the letter frequencies 0.544, 0.296 and 0.161. Shifting copies along the lattice from e1-e2 and e1-e3 covers 99.5% of a test window exactly once, and the fractal's area is within 1% of the lattice cell. My first render used a scatter plot and came out striped; a pixel raster fixed it.
+
 ## 2026-12-29: Zeckendorf representation
 
 Read Wikipedia on Zeckendorf's theorem. Counting every subset of non-consecutive Fibonacci numbers shows that each number up to 3000 has exactly one representation, and the greedy pick finds it. Written in binary the representations never contain "11", which is why Fibonacci coding can end each code with an extra 1 and decode a run of 5000 codes with no separators. The negafibonacci version covers negative numbers too (24 is 100101001). Knuth's Fibonacci product came out associative over all 64,000 triples up to 40. The chart stacks each number's Fibonacci parts, so the pattern restarts at every Fibonacci number.
