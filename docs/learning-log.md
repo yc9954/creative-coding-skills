@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-30: Polyhexes
+
+Read Wikipedia on polyhexes and grew them cell by cell on the hexagonal grid. Every count in the page's table up to eight cells came out the same: 16,689 fixed, 2821 one-sided and 1448 free octahexes, with the first hole at six cells and 13 holed shapes at eight. The page's symmetry breakdown did not match. Counting each shape's symmetries directly gives 23 mirror-only and 69 asymmetric shapes up to six cells (the page says 16 and 78), plus one hexahex with 3-fold turns and no mirror. My numbers pass a consistency test: the orbit sizes add up to the fixed and one-sided totals that do match the page.
+
 ## 2026-12-30: Ammann-Beenker tiling
 
 Read Wikipedia on the Ammann-Beenker tiling and built it by cut and project: keep the 4D integer points whose shadow in a second plane falls in the regular octagon that the unit 4-cube casts there, and draw them in the first plane. The patch is exactly 8-fold symmetric (1521 points checked), every tile is a unit square or a 45-degree rhombus, and the tiles cover a test disc exactly once. Six kinds of vertex star appear, which matches the page's six window regions. The rhombus-to-square ratio was the surprise: 1.35 inside radius 10, 1.68 inside 11, and 1.4146 inside 25, so frequencies need a big patch.

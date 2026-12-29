@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Polyhexes (2026-12-30)
+
+- Wikipedia, Polyhex (mathematics): https://en.wikipedia.org/wiki/Polyhex_(mathematics) (definition, Klarner, the names up to hexahex and the seven tetrahex names, the table of free, holed, one-sided and fixed counts for n = 1..10, the first hole at n = 6, a symmetry breakdown of the 116 polyhexes up to hexahexes, tiling facts, the link to polycyclic aromatic hydrocarbons). Every count in the table up to n = 8 was reproduced. The symmetry breakdown (2, 3, 9, 8, 16, 78) was not: my stabiliser count gives 2, 3, 9, 9, 23, 69 and one hexahex with 3-fold rotation and no mirror, consistent with the fixed and one-sided totals. No code copied.
+
 ## Ammann-Beenker tiling (2026-12-30)
 
 - Wikipedia, Ammann-Beenker tiling: https://en.wikipedia.org/wiki/Ammann%E2%80%93Beenker_tiling (nonperiodic tiling from Ammann's prototiles or Beenker's cut and project, a slab of the tesseractic honeycomb with an octagonal acceptance domain, eightfold symmetry, the octagon split into regions A to F for the vertex configurations, silver ratio and Pell numbers in the substitution, Beenker's overlay of two square lattices). The page gives no tile-count ratio; the example compares with sqrt(2), the usual figure, and only reports the measured value. No code copied.
