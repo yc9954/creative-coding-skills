@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Spidron (2026-12-30)
+
+- Wikipedia, Spidron: https://en.wikipedia.org/wiki/Spidron (a figure of triangles sharing legs, alternating equilateral and 30-30-120 isosceles triangles shrinking toward a centre, a spidron as two semi-spidrons on a shared long side turned 180 degrees and a hornflake when mirrored, Erdely's start from a hexagon joining each corner to the one after next, hexagon spidrons tiling the plane, folded spidrohedra, Erdely 1970s). The page gives no area or scale formulas; the example measures them. Folding into 3D is untested. No code copied.
+
 ## Polyhexes (2026-12-30)
 
 - Wikipedia, Polyhex (mathematics): https://en.wikipedia.org/wiki/Polyhex_(mathematics) (definition, Klarner, the names up to hexahex and the seven tetrahex names, the table of free, holed, one-sided and fixed counts for n = 1..10, the first hole at n = 6, a symmetry breakdown of the 116 polyhexes up to hexahexes, tiling facts, the link to polycyclic aromatic hydrocarbons). Every count in the table up to n = 8 was reproduced. The symmetry breakdown (2, 3, 9, 8, 16, 78) was not: my stabiliser count gives 2, 3, 9, 9, 23, 69 and one hexahex with 3-fold rotation and no mirror, consistent with the fixed and one-sided totals. No code copied.

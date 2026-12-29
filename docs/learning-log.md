@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-30: Spidrons
+
+Read Wikipedia on spidrons. Joining each hexagon corner to the one after next leaves a central hexagon turned 30 degrees and 1/sqrt(3) the size, six equilateral triangles at the corners and six 120-degree isosceles triangles on the edges, each group a third of the area. Repeating that 8 times gives 96 triangles covering all but 3^-8 of the hexagon. Following shared edges picks out six spiral arms that alternate isosceles and equilateral triangles, turning 30 degrees per level; one arm is a semi-spidron. Two of them on a shared long side, half-turned or mirrored, never overlap, which gives the spidron and the hornflake.
+
 ## 2026-12-30: Polyhexes
 
 Read Wikipedia on polyhexes and grew them cell by cell on the hexagonal grid. Every count in the page's table up to eight cells came out the same: 16,689 fixed, 2821 one-sided and 1448 free octahexes, with the first hole at six cells and 13 holed shapes at eight. The page's symmetry breakdown did not match. Counting each shape's symmetries directly gives 23 mirror-only and 69 asymmetric shapes up to six cells (the page says 16 and 78), plus one hexahex with 3-fold turns and no mirror. My numbers pass a consistency test: the orbit sizes add up to the fixed and one-sided totals that do match the page.
