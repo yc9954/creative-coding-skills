@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-29: Fibonacci word fractal
+
+Read Wikipedia on the Fibonacci word fractal. Its extract lost the turn directions, so I used the usual odd-even rule (step, then on a 0 turn left at even positions and right at odd ones) and checked what the page says. The 28,657-step curve never revisits a point, the distance between its ends grows by 2.414 every three orders (the silver ratio 1+sqrt(2)), and box counting on the 121,393-step curve gives a slope of 1.640 against the value 1.6379 usually quoted. The density of 1s in the word is 0.381966, which is 1/phi^2. I left the Fibonacci tile and snowflake out.
+
 ## 2026-12-29: Ford circles
 
 Read Wikipedia on Ford circles; the extract lost its formulas, so I used the standard ones and checked the page's statements with exact fractions. Among the 279 fractions in [0, 1] with denominators up to 30, 555 pairs touch and every one of them has |ps - qr| = 1, the other 38,226 pairs are apart, and none overlap. Consecutive terms of the Farey sequences F_5, F_8 and F_13 (11, 23 and 59 terms, matching 1 plus the totient sums) are all tangent, and every neighbouring pair with its mediant satisfies Descartes' circle theorem exactly. The total area comes to 0.8722840410 summed to q = 100,000, matching (pi/4) zeta(3)/zeta(4); my first sum overflowed int64 and came out infinite.

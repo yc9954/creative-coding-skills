@@ -188,6 +188,7 @@ JOBS=(
   "buffon_needle|buffon_needle.py|"
   "bertrand_paradox|bertrand_paradox.py|"
   "ford_circles|ford_circles.py|"
+  "fibonacci_word_fractal|fibonacci_word_fractal.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

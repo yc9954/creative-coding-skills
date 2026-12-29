@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Fibonacci word fractal (2026-12-29)
+
+- Wikipedia, Fibonacci word fractal: https://en.wikipedia.org/wiki/Fibonacci_word_fractal (curve drawn from the Fibonacci word by the odd-even drawing rule, three shapes by n mod 3, no self-intersection, self-similar with a link to the silver ratio, Hausdorff dimension in terms of the golden ratio, Fibonacci tile and snowflake tiling the plane, Monnerot-Dumaine). The extract dropped the turn directions and formulas; the example uses the standard rule (turn on 0, left on even k) and checks the stated properties. The dimension value 3 ln(phi)/ln(1+sqrt(2)) is taken from general knowledge and only compared against our box count. No code copied.
+
 ## Ford circles (2026-12-29)
 
 - Wikipedia, Ford circle: https://en.wikipedia.org/wiki/Ford_circle (a circle tangent to the x-axis at each reduced fraction; tangent when the fractions are Farey neighbours, otherwise disjoint; no two interiors meet; Farey and Stern-Brocot links; total area in the unit square below 1, tied to the totient, zeta and Apery's constant; part of an Apollonian gasket; horocycles; Lester Ford 1938). The extract dropped the formulas; the standard centre and radius are used and checked, and the area's closed form is our derivation. No code copied.
