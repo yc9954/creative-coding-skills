@@ -196,6 +196,7 @@ JOBS=(
   "pinwheel_tiling|pinwheel_tiling.py|"
   "sierpinski_curves|sierpinski_curves.py|"
   "rep_tiles|rep_tiles.py|"
+  "ammann_beenker|ammann_beenker.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

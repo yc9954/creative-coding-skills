@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Ammann-Beenker tiling (2026-12-30)
+
+- Wikipedia, Ammann-Beenker tiling: https://en.wikipedia.org/wiki/Ammann%E2%80%93Beenker_tiling (nonperiodic tiling from Ammann's prototiles or Beenker's cut and project, a slab of the tesseractic honeycomb with an octagonal acceptance domain, eightfold symmetry, the octagon split into regions A to F for the vertex configurations, silver ratio and Pell numbers in the substitution, Beenker's overlay of two square lattices). The page gives no tile-count ratio; the example compares with sqrt(2), the usual figure, and only reports the measured value. No code copied.
+
 ## Rep-tiles and the chair tiling (2026-12-30)
 
 - Wikipedia, Chair tiling: https://en.wikipedia.org/wiki/Chair_tiling (a nonperiodic substitution tiling from L-tromino prototiles, which are rep-tiles; the chair tile alone is not aperiodic; trilobite and cross tiles enforce its structure; cut-and-project view). The page shows the substitution only as a figure; the example finds it by exact search.

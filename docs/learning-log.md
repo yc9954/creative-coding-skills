@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-30: Ammann-Beenker tiling
+
+Read Wikipedia on the Ammann-Beenker tiling and built it by cut and project: keep the 4D integer points whose shadow in a second plane falls in the regular octagon that the unit 4-cube casts there, and draw them in the first plane. The patch is exactly 8-fold symmetric (1521 points checked), every tile is a unit square or a 45-degree rhombus, and the tiles cover a test disc exactly once. Six kinds of vertex star appear, which matches the page's six window regions. The rhombus-to-square ratio was the surprise: 1.35 inside radius 10, 1.68 inside 11, and 1.4146 inside 25, so frequencies need a big patch.
+
 ## 2026-12-30: Rep-tiles and the chair tiling
 
 Read Wikipedia on the chair tiling and on rep-tiles. An exact-cover search over the scaled-up shapes counted every way to fill them with equal copies: the L-tromino splits into 4 copies in exactly one way and into 9 in four ways, the L-tetromino into 4 in four ways and into 9 in exactly 14 ways (the page says at least fourteen), and the P-pentomino has 2 and 5. The L-tromino's only 4-split is the chair substitution; six rounds of it give 4096 trominoes that fill the 64x chair with no gaps or overlaps, and the four orientations end up at about a quarter each.
