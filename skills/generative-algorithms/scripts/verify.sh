@@ -199,6 +199,7 @@ JOBS=(
   "ammann_beenker|ammann_beenker.py|"
   "polyhexes|polyhexes.py|"
   "spidron|spidron.py|"
+  "euler_spiral|euler_spiral.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

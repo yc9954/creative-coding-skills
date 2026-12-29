@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Euler spiral (2026-12-30)
+
+- Wikipedia, Euler spiral: https://en.wikipedia.org/wiki/Euler_spiral (curvature linear in arc length, Fresnel integrals with a normalisation factor, two limit points found by Euler, the normalised relation 2 Rc Ls = 1, railway and highway transition curves, Cornu's method for knife-edge diffraction, photonics bends, Raph Levien's Spiro). The extract dropped the formulas; the limit value sqrt(pi/8) and the diffraction peak near 1.37 at v near 1.22 are standard values from general knowledge that the example measures. No code copied.
+- Wikipedia, Temari (toy): https://en.wikipedia.org/wiki/Temari_(toy) (opened while choosing a topic; it names simple, 8-combination and 10-combination divisions but gives no geometry, so temari stays on the gap list).
+
 ## Spidron (2026-12-30)
 
 - Wikipedia, Spidron: https://en.wikipedia.org/wiki/Spidron (a figure of triangles sharing legs, alternating equilateral and 30-30-120 isosceles triangles shrinking toward a centre, a spidron as two semi-spidrons on a shared long side turned 180 degrees and a hornflake when mirrored, Erdely's start from a hexagon joining each corner to the one after next, hexagon spidrons tiling the plane, folded spidrohedra, Erdely 1970s). The page gives no area or scale formulas; the example measures them. Folding into 3D is untested. No code copied.

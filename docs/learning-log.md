@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-30: Euler spiral
+
+Read Wikipedia on the Euler spiral (I opened the temari page first, but it gives no geometry to build from). Integrating cos(t^2) and sin(t^2) gives a curve whose measured curvature is 2s to within 2e-6, and that winds into (0.62666, 0.62666), the square root of pi/8, once the oscillating tail term is removed. Joining a straight to a circular arc through a clothoid of length 1/(2 Rc) leaves no curvature jump, against a jump of 1/Rc without it. With the optics scaling, the same integrals give knife-edge diffraction: a quarter of the light at the shadow edge and a first bright fringe at 1.37 times the open level, and half the squared distance on the Cornu spiral gives the same numbers.
+
 ## 2026-12-30: Spidrons
 
 Read Wikipedia on spidrons. Joining each hexagon corner to the one after next leaves a central hexagon turned 30 degrees and 1/sqrt(3) the size, six equilateral triangles at the corners and six 120-degree isosceles triangles on the edges, each group a third of the area. Repeating that 8 times gives 96 triangles covering all but 3^-8 of the hexagon. Following shared edges picks out six spiral arms that alternate isosceles and equilateral triangles, turning 30 degrees per level; one arm is a semi-spidron. Two of them on a shared long side, half-turned or mirrored, never overlap, which gives the spidron and the hornflake.
