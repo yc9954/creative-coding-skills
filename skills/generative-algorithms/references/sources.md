@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Zeckendorf representation (2026-12-29)
+
+- Wikipedia, Zeckendorf's theorem: https://en.wikipedia.org/wiki/Zeckendorf%27s_theorem (statement and proof outline, the greedy algorithm with the 11, 13, 31 and 64 examples, Knuth's Fibonacci multiplication being commutative and associative, Fibonacci coding, negafibonacci representation of all integers with the -11, 12, 24, -43 examples, the 100101001 code for 24 and odd length for positive integers). The extract dropped the product's formula; the example uses the usual definition a o b = sum F(c_i + d_j) over the two representations. No code copied.
+
 ## Kolakoski sequence (2026-12-29)
 
 - Wikipedia, Kolakoski sequence: https://en.wikipedia.org/wiki/Kolakoski_sequence (definition as its own run-length encoding, the generation rule with odd runs of 1s and even runs of 2s, linear-time generation, the open question of a 1/2 density with Chvatal's 0.50084 and Nilsson's 0.500080 upper-density bounds and computations to 10^13 terms, not eventually periodic, cube-free, the reversal question, the cyclic tag system view, stage lengths). No code copied.

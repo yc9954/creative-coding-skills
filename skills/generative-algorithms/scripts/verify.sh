@@ -191,6 +191,7 @@ JOBS=(
   "fibonacci_word_fractal|fibonacci_word_fractal.py|"
   "calkin_wilf_tree|calkin_wilf_tree.py|"
   "kolakoski_sequence|kolakoski_sequence.py|"
+  "zeckendorf|zeckendorf.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
