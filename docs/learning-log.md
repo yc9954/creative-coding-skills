@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-30: Sierpinski arrowhead curve and Sierpinski curve
+
+Read Wikipedia on the Sierpinski curves. The arrowhead's XF L-system and its A/B substitution trace the same path when the substitution starts from B; starting from A gives a different path. Even orders all end at (1, 0) and odd orders at (0.5, 0.866), 60 degrees round, as the page says. Square box counting gave a dimension of only 1.53, but counting triangles of the lattice shows the curve meets exactly 3^k of the 4^k triangles at each level, which is log 3 / log 2. The closed Sierpinski curve's share of its square falls 0.647, 0.526, ... 0.420 and extrapolates to 0.4167, the page's 5/12, once G is drawn as the diagonal and the square is taken as the 45-degree hull.
+
 ## 2026-12-29: Pinwheel tiling
 
 Read Wikipedia on the pinwheel tiling. My first split (drop the altitude, then halve the bigger triangle at its midpoints) failed the page's test, with only three tiles meeting at the midpoint of the long leg. An exact search over every placement of the small triangle on a 1/5 grid found exactly two five-tile splits, and only one puts four tiles at that midpoint, so the example uses that one. Every child is turned against its parent by arctan(1/2), which is not a rational multiple of pi, so the number of distinct tile directions grows each generation (4, 13, 22, ... 64 over eight generations). By generation 8 every 30-degree sector holds tiles, but unevenly; the page's uniform spread is a limit. I could not confirm its remark about the central tile having no side parallel to the original.
