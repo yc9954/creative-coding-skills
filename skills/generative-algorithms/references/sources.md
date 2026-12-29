@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Spherical harmonics (2026-12-29)
+
+- Wikipedia, Spherical harmonics: https://en.wikipedia.org/wiki/Spherical_harmonics (eigenfunctions of the Laplace-Beltrami operator, 2l+1 per degree, orthonormal, Condon-Shortley phase, real tesseral forms, nodal lines |m| meridians and l - |m| latitudes, Unsold's theorem, graphics uses, Laplace 1782, Thomson and Tait 1867). The normalisation, eigenvalue sign and Unsold sum did not come through in the extract, so the standard forms are used and each is checked numerically. No code copied.
+
 ## Polyiamonds (2026-12-29)
 
 - Wikipedia, Polyiamond: https://en.wikipedia.org/wiki/Polyiamond (polyforms of equilateral triangles; free and one-sided forms; free counts 1, 1, 1, 3, 4, 12 for orders 1 to 6; 22 Blokus Trigon pieces; possible symmetries and minimum sizes, asymmetric at 5, 3-fold without mirror at 7; VERHEXT). Lattice code, enumeration, symmetry groups and rhombus tilings are ours; counts beyond order 6 and the tiling count are measured, not from the source. No code copied.

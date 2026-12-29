@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-29: Spherical harmonics
+
+Read Wikipedia on spherical harmonics. The page extract lost its formulas, so I used the standard normalisation and checked everything numerically rather than trust memory: the 49 real harmonics up to degree 6 are orthonormal to 6.4e-14 under Gauss-Legendre quadrature, finite differences give Laplacian/Y within 2.6e-7 of -l(l+1), sign changes show l - |m| latitude circles and |m| meridians as the page says (my first count missed one because a sample sat exactly on a zero), and each degree's squares sum to (2l+1)/4pi everywhere. Projecting our light probe onto bands up to degree 2, the 9 coefficients common in real-time lighting, leaves a 0.40 relative error.
+
 ## 2026-12-29: Polyiamonds
 
 Read Wikipedia on polyiamonds. The example grows shapes on the triangular lattice and reduces them by its 12 symmetries, getting 1, 1, 1, 3, 4, 12 free forms for orders 1 to 6 (22 in all, Blokus Trigon's set), then 24 and 66 for orders 7 and 8, which the page doesn't list. Sorting every shape by its symmetry group confirms the page's minimums: the smallest asymmetric shape has 5 triangles and the smallest with 3-fold turning but no mirror has 7. My first version anchored translation on up triangles only and broke on a single turned triangle. With all 12 hexiamonds, exact cover tiles a 6 x 6 rhombus in under a second and finds all 624 tilings in about a minute, 156 once the rhombus's four symmetries are merged.
