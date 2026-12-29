@@ -193,6 +193,7 @@ JOBS=(
   "kolakoski_sequence|kolakoski_sequence.py|"
   "zeckendorf|zeckendorf.py|"
   "rauzy_fractal|rauzy_fractal.py|"
+  "pinwheel_tiling|pinwheel_tiling.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

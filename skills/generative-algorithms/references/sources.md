@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Pinwheel tiling (2026-12-29)
+
+- Wikipedia, Pinwheel tiling: https://en.wikipedia.org/wiki/Pinwheel_tiling (Radin's tilings from Conway's construction, a right triangle splitting into five isometric copies, four copies meeting at the midpoint of the middle side, a central copy turned by an angle that is not a rational multiple of pi, infinitely many orientations spread uniformly, rational vertices, matching rules, quaquaversal tiling, Federation Square). The extract dropped the side lengths and the scale factor; the example uses the 1-2-sqrt(5) triangle and finds the split by exact search. The page's remark that the central copy has no side parallel to the original's did not hold in my measurement (every child keeps one side direction of the parent, via the hypotenuse), so the example checks the turn angle instead. No code copied.
+
 ## Rauzy fractal (2026-12-29)
 
 - Wikipedia, Rauzy fractal: https://en.wikipedia.org/wiki/Rauzy_fractal (tribonacci word read as unit steps, the coloured staircase projected onto the contracting plane and staying bounded, three self-similar pieces, periodic tiling by translation, boundary dimension about 1.0934, connected and simply connected, the Pisot eigenvalue structure, other unimodular Pisot substitutions). The extract dropped the substitution rules and formulas; the example uses the usual 1->12, 2->13, 3->1 and checks the stated properties numerically. The boundary dimension is not checked. No code copied.

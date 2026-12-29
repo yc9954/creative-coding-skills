@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-29: Pinwheel tiling
+
+Read Wikipedia on the pinwheel tiling. My first split (drop the altitude, then halve the bigger triangle at its midpoints) failed the page's test, with only three tiles meeting at the midpoint of the long leg. An exact search over every placement of the small triangle on a 1/5 grid found exactly two five-tile splits, and only one puts four tiles at that midpoint, so the example uses that one. Every child is turned against its parent by arctan(1/2), which is not a rational multiple of pi, so the number of distinct tile directions grows each generation (4, 13, 22, ... 64 over eight generations). By generation 8 every 30-degree sector holds tiles, but unevenly; the page's uniform spread is a limit. I could not confirm its remark about the central tile having no side parallel to the original.
+
 ## 2026-12-29: Rauzy fractal
 
 Read Wikipedia on the Rauzy fractal. I built 2.56 million letters of the tribonacci word, walked them as unit steps in 3D and projected the path with the complex eigenvector of the substitution matrix. The cloud stays the same size (radius 0.653 to 0.658) however long the walk gets. Splitting it by letter gives three pieces whose areas follow the letter frequencies 0.544, 0.296 and 0.161. Shifting copies along the lattice from e1-e2 and e1-e3 covers 99.5% of a test window exactly once, and the fractal's area is within 1% of the lattice cell. My first render used a scatter plot and came out striped; a pixel raster fixed it.
