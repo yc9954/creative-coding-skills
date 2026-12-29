@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Rep-tiles and the chair tiling (2026-12-30)
+
+- Wikipedia, Chair tiling: https://en.wikipedia.org/wiki/Chair_tiling (a nonperiodic substitution tiling from L-tromino prototiles, which are rep-tiles; the chair tile alone is not aperiodic; trilobite and cross tiles enforce its structure; cut-and-project view). The page shows the substitution only as a figure; the example finds it by exact search.
+- Wikipedia, Rep-tile: https://en.wikipedia.org/wiki/Rep-tile (definition of rep-n and irrep-n, Golomb and Gardner, the 1:2 right triangle as rep-5, L-tetromino rep-9 with at least fourteen self-tilings, L-tromino, L-tetromino, P-pentomino and sphinx being rep-n^2 for every n, fractal rep-tiles). No code copied.
+
 ## Sierpinski arrowhead curve and Sierpinski curve (2026-12-30)
 
 - Wikipedia, Sierpinski curve: https://en.wikipedia.org/wiki/Sierpi%C5%84ski_curve (the closed Sierpinski curves filling the unit square, unbounded length, enclosed area tending to 5/12, its L-system with F and G at 45 degrees; the arrowhead curve, its A/B substitution and XF L-system at 60 degrees, identical to the Sierpinski triangle in the limit, the even/odd endpoint behaviour, a ternary construction). The page did not give the arrowhead's dimension or length growth; the example measures them. No code copied.

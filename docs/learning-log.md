@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-30: Rep-tiles and the chair tiling
+
+Read Wikipedia on the chair tiling and on rep-tiles. An exact-cover search over the scaled-up shapes counted every way to fill them with equal copies: the L-tromino splits into 4 copies in exactly one way and into 9 in four ways, the L-tetromino into 4 in four ways and into 9 in exactly 14 ways (the page says at least fourteen), and the P-pentomino has 2 and 5. The L-tromino's only 4-split is the chair substitution; six rounds of it give 4096 trominoes that fill the 64x chair with no gaps or overlaps, and the four orientations end up at about a quarter each.
+
 ## 2026-12-30: Sierpinski arrowhead curve and Sierpinski curve
 
 Read Wikipedia on the Sierpinski curves. The arrowhead's XF L-system and its A/B substitution trace the same path when the substitution starts from B; starting from A gives a different path. Even orders all end at (1, 0) and odd orders at (0.5, 0.866), 60 degrees round, as the page says. Square box counting gave a dimension of only 1.53, but counting triangles of the lattice shows the curve meets exactly 3^k of the 4^k triangles at each level, which is log 3 / log 2. The closed Sierpinski curve's share of its square falls 0.647, 0.526, ... 0.420 and extrapolates to 0.4167, the page's 5/12, once G is drawn as the diagonal and the square is taken as the 45-degree hull.
