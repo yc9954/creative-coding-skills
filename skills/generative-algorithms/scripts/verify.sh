@@ -185,6 +185,7 @@ JOBS=(
   "soma_cube|soma_cube.py|"
   "polyiamonds|polyiamonds.py|"
   "spherical_harmonics|spherical_harmonics.py|"
+  "buffon_needle|buffon_needle.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

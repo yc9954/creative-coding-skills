@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Buffon's needle (2026-12-29)
+
+- Wikipedia, Buffon's needle problem: https://en.wikipedia.org/wiki/Buffon%27s_needle_problem (crossing probability 2l/(t pi) for l <= t and the pi estimate; Lazzarini 1901, l = 5/6 t, 3,408 tosses, 355/113, criticised as confirmation bias; Barbier's 1860 noodle argument; Laplace's grid with P(A) = 1/pi, P(A, not B) = 3/(4 pi), 100 grid drops ~ 222 parallel; Buffon 1733 and 1777). Simulations, seeds and noodle shapes are ours. No code copied.
+
 ## Spherical harmonics (2026-12-29)
 
 - Wikipedia, Spherical harmonics: https://en.wikipedia.org/wiki/Spherical_harmonics (eigenfunctions of the Laplace-Beltrami operator, 2l+1 per degree, orthonormal, Condon-Shortley phase, real tesseral forms, nodal lines |m| meridians and l - |m| latitudes, Unsold's theorem, graphics uses, Laplace 1782, Thomson and Tait 1867). The normalisation, eigenvalue sign and Unsold sum did not come through in the extract, so the standard forms are used and each is checked numerically. No code copied.
