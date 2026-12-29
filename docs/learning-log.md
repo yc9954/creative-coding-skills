@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-29: Polyiamonds
+
+Read Wikipedia on polyiamonds. The example grows shapes on the triangular lattice and reduces them by its 12 symmetries, getting 1, 1, 1, 3, 4, 12 free forms for orders 1 to 6 (22 in all, Blokus Trigon's set), then 24 and 66 for orders 7 and 8, which the page doesn't list. Sorting every shape by its symmetry group confirms the page's minimums: the smallest asymmetric shape has 5 triangles and the smallest with 3-fold turning but no mirror has 7. My first version anchored translation on up triangles only and broke on a single turned triangle. With all 12 hexiamonds, exact cover tiles a 6 x 6 rhombus in under a second and finds all 624 tilings in about a minute, 156 once the rhombus's four symmetries are merged.
+
 ## 2026-12-28: Soma cube
 
 Read Wikipedia on the Soma cube. The example derives the pieces instead of typing them: growing polycubes gives 2 tricubes and 8 tetracubes up to rotation, and dropping the boxes leaves exactly the seven Soma pieces, 27 cubes with one mirror pair. Exact cover finds 11,520 fillings of the 3 x 3 x 3 cube in about 85 s; reducing them by the cube's 48 symmetries, swapping the mirror pair under reflections, leaves 240, Conway and Guy's number. The T piece sits on exactly two corners in every one, as the page says, and 11,520 times the pieces' 96 self-rotations equals the Parker Brothers figure of 1,105,920, which is our reading of how they counted.
