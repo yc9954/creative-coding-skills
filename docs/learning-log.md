@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-29: Kolakoski sequence
+
+Read Wikipedia on the Kolakoski sequence and generated 10 million terms by reading the sequence as its own run lengths. The run lengths reproduce the sequence, no block of period up to 300 repeats three times in a row in the first million terms, and every block of length 2 to 12 there also appears reversed. The share of 1s is 0.499986 at a million terms and 0.500005 at ten million, under Nilsson's 0.500080 bound; whether it tends to 1/2 is still open, so the example only reports it. My first run overflowed because the run length was an int8 added to the write index.
+
 ## 2026-12-29: Calkin-Wilf tree
 
 Read Wikipedia on the Calkin-Wilf tree and checked each claim against a tree built with integer arrays. Twenty levels give 1,048,575 fractions with no repeats, all in lowest terms, and every one of the 139 reduced fractions with p+q <= 21 shows up. Read in breadth-first order they are fusc(n)/fusc(n+1), and Newman's step reproduces them. Reversing the bits of each position turns a Stern-Brocot level into the Calkin-Wilf level (0 mismatches in 65,535 nodes), and fusc(n+1) counts the ways to write n with powers of two used at most twice. The page's examples hold: index 1081 gives 53/37 and 3/4 sits at index 14.

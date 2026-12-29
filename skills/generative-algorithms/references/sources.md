@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Kolakoski sequence (2026-12-29)
+
+- Wikipedia, Kolakoski sequence: https://en.wikipedia.org/wiki/Kolakoski_sequence (definition as its own run-length encoding, the generation rule with odd runs of 1s and even runs of 2s, linear-time generation, the open question of a 1/2 density with Chvatal's 0.50084 and Nilsson's 0.500080 upper-density bounds and computations to 10^13 terms, not eventually periodic, cube-free, the reversal question, the cyclic tag system view, stage lengths). No code copied.
+
 ## Calkin-Wilf tree (2026-12-29)
 
 - Wikipedia, Calkin-Wilf tree: https://en.wikipedia.org/wiki/Calkin%E2%80%93Wilf_tree (children a/(a+b) and (a+b)/b, every positive rational once, parents, breadth-first sequence and the denominator-numerator chain, fusc(n)/fusc(n+1), bit-reversal relation to the Stern-Brocot tree, hyperbinary representations, run lengths and continued fractions with the 1081 and 3/4 examples). The extract left out Newman's formula; the example uses the commonly quoted form x -> 1/(2 floor(x) - x + 1) and checks it against the tree. No code copied.
