@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Bertrand paradox (2026-12-29)
+
+- Wikipedia, Bertrand paradox (probability): https://en.wikipedia.org/wiki/Bertrand_paradox_(probability) (Bertrand 1889; random endpoints 1/3, random radial point 1/2, random midpoint 1/4; Jaynes 1973 invariance under translation and scale picks 1/2, his thrown straws; method 2 invariant to both, method 3 only to scale, method 1 to neither; Drory 2015; spinner, straw and fly experiments). Samplers, the straw throw and the translated-circle test are ours; mean chord lengths are our derivations. No code copied.
+
 ## Buffon's needle (2026-12-29)
 
 - Wikipedia, Buffon's needle problem: https://en.wikipedia.org/wiki/Buffon%27s_needle_problem (crossing probability 2l/(t pi) for l <= t and the pi estimate; Lazzarini 1901, l = 5/6 t, 3,408 tosses, 355/113, criticised as confirmation bias; Barbier's 1860 noodle argument; Laplace's grid with P(A) = 1/pi, P(A, not B) = 3/(4 pi), 100 grid drops ~ 222 parallel; Buffon 1733 and 1777). Simulations, seeds and noodle shapes are ours. No code copied.

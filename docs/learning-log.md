@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-29: Bertrand paradox
+
+Read Wikipedia on Bertrand's paradox. A million chords per method give 0.3339, 0.4997 and 0.2496 for endpoints, radial point and midpoint. Jaynes's straws first came out at 0.506 because I threw them over a square, whose projection onto diagonal directions isn't flat; thrown over a wide disc they give 0.4999. Asking the same question of a smaller off-centre circle shows the translation argument directly: radial chords and straws stay at 0.499 and 0.502, while endpoint chords drift to 0.481 and midpoint chords to 0.402. Mean chord lengths also differ, 4/pi, pi/2 and 4/3, matching the samples to three decimals.
+
 ## 2026-12-29: Buffon's needle
 
 Read Wikipedia on Buffon's needle. With two million simulated drops the crossing rate matches 2l/(t pi) for three needle lengths, a circle of diameter t crosses exactly twice every time, and a zigzag and a spiral average within 0.4% of 2L/(pi t), as Barbier's argument says. Lazzarini's 355/113 needs exactly 1,808 crossings out of 3,408 throws; an honest run gets that with probability 0.0137, while the typical error of 3,408 throws is 0.051, about 190,000 times his. Laplace's grid matches the page too: each family crossed with probability 1/pi, and averaging both families gives a variance ratio of 2.223, so 100 grid drops do the work of about 222.
