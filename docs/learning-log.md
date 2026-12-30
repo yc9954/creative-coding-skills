@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-30: Catenary
+
+Read Wikipedia on the catenary. A chain of N rigid links with the weight at the joints keeps a constant horizontal pull, so the tangents of its link angles step by a constant; it closes in on y = a cosh(x/a) four times faster each time N doubles, while a parabola with the same sag stays 0.18 off on a 10-wide span. Link tension came out as w times the height above the directrix, as the page says. My first curvature test used rho = y and failed by 40%: the page's statement is that rho equals the normal length down to the axis, which is a cosh^2. Unwinding a string from the vertex traces a tractrix whose tangent to the axis always has length a, a parabola rolled along a line carries its focus on a catenary, and a square of half-side b rolls on bumps y = -b cosh(x/b) with its centre perfectly level, where on a flat road it would rise 41% of b.
+
 ## 2026-12-30: Euler spiral
 
 Read Wikipedia on the Euler spiral (I opened the temari page first, but it gives no geometry to build from). Integrating cos(t^2) and sin(t^2) gives a curve whose measured curvature is 2s to within 2e-6, and that winds into (0.62666, 0.62666), the square root of pi/8, once the oscillating tail term is removed. Joining a straight to a circular arc through a clothoid of length 1/(2 Rc) leaves no curvature jump, against a jump of 1/Rc without it. With the optics scaling, the same integrals give knife-edge diffraction: a quarter of the light at the shadow edge and a first bright fringe at 1.37 times the open level, and half the squared distance on the Cornu spiral gives the same numbers.
