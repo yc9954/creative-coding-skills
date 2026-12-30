@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-31: Nephroid and the coffee-cup caustic
+
+Read Wikipedia on the nephroid. I rolled a circle of radius a around one of radius 2a and measured two cusps, length 24a and area 12 pi a^2. Then I reflected 4000 parallel rays inside a circular mirror of radius R and intersected each reflected ray with the next: the points sat within 2e-5 of the rolled nephroid with a = R/4, and a splat of 200k rays was brightest at R/2, the cusp you see in a coffee cup. With the light source on the rim the envelope became a cardioid with a = R/3, whose cusp is a third of the way out on the far side, not at the source. The page's chord rule (each point to the point three times further along) drew the same nephroid, and its centres of curvature formed one half the size, turned 90 degrees.
+
 ## 2026-12-30: Folium of Descartes
 
 Read Wikipedia on the folium of Descartes; the stored copy kept the story (Descartes' 1638 challenge, which Fermat answered easily) but none of the formulas, so I measured the standard ones. The rational parametrisation traced the loop for t > 0 and the two wings for t < -1 and -1 < t < 0, leaving the origin along one axis and coming back along the other, and the implicit-differentiation slope matched the curve's own to 3e-5 radians. The loop enclosed 1.5 a^2 and the wings and their asymptote enclosed the same. Turned 45 degrees and stretched along one axis, it became the trisectrix of Maclaurin; a fit picked the stretch 1.7321, the square root of 3, and on that curve the angle seen from (b, 0) was exactly three times the angle at the origin. My first stretch search was far too slow (five minutes); a coarse grid and then a fine one took a second.

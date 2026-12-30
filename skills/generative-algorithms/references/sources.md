@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Nephroid and caustics (2026-12-31)
+
+- Wikipedia, Nephroid: https://en.wikipedia.org/wiki/Nephroid (epicycloid with two cusps from a circle half the fixed one's radius, degree-6 algebraic curve, envelope of circles, envelope of chords from each point to the point three times further along, caustic of parallel light reflected in half a circle, the evolute as a nephroid half as large turned 90 deg). The stored copy lost the formulas; the length 24a, area 12 pi a^2, the cardioid caustic of a rim source with a = R/3 and the caustic scale a = R/4 are general knowledge, measured by the example. The page does not mention coffee cups. No code copied.
+
 ## Folium of Descartes (2026-12-30)
 
 - Wikipedia, Folium of Descartes: https://en.wikipedia.org/wiki/Folium_of_Descartes (Descartes 1638 and the tangent challenge Fermat solved, a rational parametrisation whose parameter ranges give the loop and two wings, symmetry in y = x, a double point at the origin, a slanted asymptote, stated loop and wing areas, and the trisectrix of Maclaurin by a 45 deg rotation and a stretch). The stored copy lost every formula; x^3 + y^3 = 3axy, the parametrisation, the asymptote, the areas 3a^2/2 and the trisectrix equation are general knowledge, and the stretch sqrt 3 and the trisection point A = (b, 0) were found by fitting. No code copied.

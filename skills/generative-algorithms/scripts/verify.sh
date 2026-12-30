@@ -209,6 +209,7 @@ JOBS=(
   "deltoid|deltoid.py|"
   "witch_of_agnesi|witch_of_agnesi.py|"
   "folium|folium.py|"
+  "nephroid_caustic|nephroid_caustic.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
