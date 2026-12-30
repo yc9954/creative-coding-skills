@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Conchoid and cissoid (2026-12-30)
+
+- Wikipedia, Conchoid of Nicomedes: https://en.wikipedia.org/wiki/Conchoid_of_Nicomedes (the copy served covers conchoids in general: pole, curve and length d, the two points at distance d along each ray, the line case as Nicomedes' conchoid, the circle case as a limacon, three cases by d against the pole's distance). The stored copy lost its formulas and says nothing on trisection or area; r = a sec(theta) +- d and the trisection with d = 2 OP are general knowledge, measured by the example.
+- Wikipedia, Cissoid of Diocles: https://en.wikipedia.org/wiki/Cissoid_of_Diocles (circle radius a at (a, 0), tangent x = 2a, the projection locus P -> Q -> R, Newton's sliding right angle, the Delian problem through two mean proportionals, pedal of a parabola from its vertex, rolling congruent parabolas, inverse of x = y^2 from the vertex, the tangent line as asymptote). The equations did not survive the extract; y^2 (2a - x) = x^3 and the area 3 pi a^2 are general knowledge, measured. No code copied.
+
 ## Involute gear (2026-12-30)
 
 - Wikipedia, Involute gear: https://en.wikipedia.org/wiki/Involute_gear (involute as the unwound taut string from the base circle, single contact point on a line of action tangent to both base circles, constant angular velocity ratio, mounting distance not changing the tooth action, pitch point, 20 deg stock pressure angle with 14.5 and 25 less common, same-direction gears). The fetch returned a stored copy with no formulas; module, addendum 1 m, dedendum 1.25 m, the involute function tan a - a and the tooth half-angle formula are general knowledge, and the mesh test checks them blind. No code copied.

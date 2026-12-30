@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-30: Conchoid and cissoid
+
+Read Wikipedia on the conchoid of Nicomedes and the cissoid of Diocles. The cissoid came out the same from the circle-and-tangent difference, from the page's projection locus and from inverting the parabola x = y^2. The line from (2a, 0) to (0, 4a) cut it at a point whose ray from the pole meets the tangent at 2a times the cube root of 2, to 12 digits, and the conchoid with d twice the pole's distance to P trisected 33 angles from 5 to 85 degrees to rounding error. Measuring the parabola's pedal told me something the extract didn't: its asymptote is the parabola's directrix. My first loop count reported two crossings for the cusp case, because sign(r) counts a touch of zero; counting entries into r < 0 fixed it.
+
 ## 2026-12-30: Involute gears
 
 Read Wikipedia on involute gears. I built 18- and 30-tooth outlines from the involute of the base circle, then let a test that knows nothing about gears turn the driven outline until a vertex of one entered the other. Over one tooth pitch the ratio came out 0.60000 with a wobble of 7 millionths of the module, and the contact points sat on one straight line at 19.98 degrees, tangent to both base circles. Pulled 2% apart the gears still kept the ratio, while the line tilted to 22.9 degrees, the value acos((rb1 + rb2) / C) gives. Making the upper flanks straight raised the wobble about 3000 times, and a rack with straight 20-degree flanks moved exactly one pitch radius per radian. Two practical lessons: leave a little backlash or the collision search has nowhere to start, and fit the contact point instead of taking the closest outline vertices.
