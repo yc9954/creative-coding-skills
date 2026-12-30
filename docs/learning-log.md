@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-30: Lemniscate of Bernoulli
+
+Read Wikipedia on the lemniscate. Along the curve the product of the distances to the foci held at c^2 to 2e-15, the tangents at the centre came out at 45 degrees and the two loops enclosed a^2; a shoelace sum over the whole figure eight gives zero because the loops wind opposite ways. Inverting x^2 - y^2 = 1 gave the lemniscate exactly, and all six members of the page's sinusoidal-spiral table landed on their own equations. The page names Watt's crossed parallelogram and a torus slice without proportions, so I searched: cranks of ground/sqrt 2 with the coupler equal to the ground draw it exactly with the foci at the pivots, and only the torus whose centre radius is twice its tube radius gives it. The whole curve measured 5.244115108582 against 2 varpi from the AGM.
+
 ## 2026-12-30: Conchoid and cissoid
 
 Read Wikipedia on the conchoid of Nicomedes and the cissoid of Diocles. The cissoid came out the same from the circle-and-tangent difference, from the page's projection locus and from inverting the parabola x = y^2. The line from (2a, 0) to (0, 4a) cut it at a point whose ray from the pole meets the tangent at 2a times the cube root of 2, to 12 digits, and the conchoid with d twice the pole's distance to P trisected 33 angles from 5 to 85 degrees to rounding error. Measuring the parabola's pedal told me something the extract didn't: its asymptote is the parabola's directrix. My first loop count reported two crossings for the cusp case, because sign(r) counts a touch of zero; counting entries into r < 0 fixed it.

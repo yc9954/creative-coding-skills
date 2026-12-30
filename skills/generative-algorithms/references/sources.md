@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Lemniscate of Bernoulli (2026-12-30)
+
+- Wikipedia, Lemniscate of Bernoulli: https://en.wikipedia.org/wiki/Lemniscate_of_Bernoulli (Cassini oval through the midpoint, a^2 = 2c^2 for the area, rational quartic with a rational parametrisation, arc length through the lemniscate constant and the AGM, inverse of a hyperbola about the midpoint of its foci, Watt's linkage as a crossed parallelogram, torus section tangent to the inner equator, perpendicular tangents at 45 deg, the sinusoidal-spiral table n = -2, -1, -1/2, 1/2, 1, 2). The formulas were lost in the stored copy; the equations, the parametrisation and the value of varpi are general knowledge. The page does not give the Watt bar ratio or the torus proportions; the example found cranks = ground/sqrt 2 and centre radius = 2 x tube radius by fitting. No code copied.
+
 ## Conchoid and cissoid (2026-12-30)
 
 - Wikipedia, Conchoid of Nicomedes: https://en.wikipedia.org/wiki/Conchoid_of_Nicomedes (the copy served covers conchoids in general: pole, curve and length d, the two points at distance d along each ray, the line case as Nicomedes' conchoid, the circle case as a limacon, three cases by d against the pole's distance). The stored copy lost its formulas and says nothing on trisection or area; r = a sec(theta) +- d and the trisection with d = 2 OP are general knowledge, measured by the example.
