@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Witch of Agnesi (2026-12-30)
+
+- Wikipedia, Witch of Agnesi: https://en.wikipedia.org/wiki/Witch_of_Agnesi (construction from a circle on diameter OM and the tangent at M, the graph of the derivative of arctan, area 4x the circle, solid about the asymptote 2x the torus, the circle as osculating circle at the vertex, two finite inflection points, largest rectangle with height the radius and width twice the diameter, the Cauchy density and its missing mean, Runge's phenomenon on [-5, 5], history from Fermat and Grandi to Agnesi and Colson). The equations were stripped from the stored copy; the closed form and the inflection positions are general knowledge, measured. The page's line that the vertex is the only point of extreme curvature is not reproduced: signed curvature peaks again at +-2.233a. No code copied.
+
 ## Deltoid (2026-12-30)
 
 - Wikipedia, Deltoid curve: https://en.wikipedia.org/wiki/Deltoid_curve (hypocycloid of three cusps with the fixed circle three times the rolling one, quartic rational curve, area twice the rolling circle, perimeter 16a, a segment sliding with its ends on the curve while tangent to it, the tangency point going round twice per round of the ends, Kakeya needle, Steiner's deltoid as the envelope of Simson lines, area bisectors of a triangle). The formulas were stripped from the stored copy, and its incircle line (R/2, 3a/2) does not match the measured nearest distance a. The constant length 4a and the nine-point circle as the envelope's incircle are general knowledge, measured. No code copied.

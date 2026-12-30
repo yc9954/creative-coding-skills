@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-30: Witch of Agnesi
+
+Read Wikipedia on the witch of Agnesi. The page's construction from a circle and its tangent landed on 8a^3/(x^2 + 4a^2) to rounding error, with curvature 1/a at the vertex and inflections at +-2a/sqrt 3, three quarters of the way up. The area to the asymptote came to exactly four circles and the solid about it to two tori, and the best rectangle under it measured 4a by a, all as the page says. One claim did not hold as I read it: besides the vertex, the signed curvature peaks again at +-2.233a, so the vertex is the largest but not the only extreme. Shining rays at random angles from a point one unit up gave hits whose histogram is the scaled witch, the Cauchy density; their running mean still wandered by 1.5 after half a million draws, and equally spaced interpolation of 1/(1 + x^2) blew up to an error of 60 at degree 20 while Chebyshev nodes went down to 0.015.
+
 ## 2026-12-30: Deltoid
 
 Read Wikipedia on the deltoid. Rolling a circle of radius a inside one of radius 3a without slipping gave three cusps, area 2 pi a^2 and length 16a, the page's values; the closest the curve comes to the centre is a, which does not match the page's incircle line of 3a/2. Every tangent line cut the curve again at two points exactly 4a apart with the midpoint on the circle of radius a, and the tangency point went round twice for each round of an end, as the page says. So a needle of length 4a can be turned through every direction inside an area of pi L^2 / 8, half the disk it would otherwise sweep. The Simson lines of a triangle, 7200 of them, enveloped a three-cusped curve reaching from R/2 to 3R/2 around the nine-point centre.
