@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-30: Brachistochrone
+
+Read Wikipedia on the brachistochrone. From rest to a point one across and one down, the cycloid takes 0.583 s, Galileo's quarter circle 0.592, a parabola 0.595 and the straight line 0.639. A 30-joint polyline whose joints I moved one at a time to cut its time, with no cycloid in the search, ended within 0.023 of the cycloid and 0.3% slower, and for an end point two across and one down it dipped below the end before climbing to it, as the cycloid does. Released anywhere on the lower half of the cycloid, a bead reached the bottom after pi sqrt(r/g) to ten digits, while a circle with the same curvature at the bottom took 7% longer from high up.
+
 ## 2026-12-30: Catenary
 
 Read Wikipedia on the catenary. A chain of N rigid links with the weight at the joints keeps a constant horizontal pull, so the tangents of its link angles step by a constant; it closes in on y = a cosh(x/a) four times faster each time N doubles, while a parabola with the same sag stays 0.18 off on a 10-wide span. Link tension came out as w times the height above the directrix, as the page says. My first curvature test used rho = y and failed by 40%: the page's statement is that rho equals the normal length down to the axis, which is a cosh^2. Unwinding a string from the vertex traces a tractrix whose tangent to the axis always has length a, a parabola rolled along a line carries its focus on a catenary, and a square of half-side b rolls on bumps y = -b cosh(x/b) with its centre perfectly level, where on a flat road it would rise 41% of b.

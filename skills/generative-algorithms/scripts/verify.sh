@@ -201,6 +201,7 @@ JOBS=(
   "spidron|spidron.py|"
   "euler_spiral|euler_spiral.py|"
   "catenary|catenary.py|"
+  "brachistochrone|brachistochrone.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

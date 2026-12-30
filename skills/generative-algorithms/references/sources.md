@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Brachistochrone (2026-12-30)
+
+- Wikipedia, Brachistochrone curve: https://en.wikipedia.org/wiki/Brachistochrone_curve (the inverted cycloid from a cusp, speed set by the fall height only, top speed where the path is horizontal after a fall of D, Bernoulli's refraction argument with a constant v_m, Galileo's quarter-circle conjecture, the tautochrone using the lower half). The fetch returned a stored copy with the equations stripped; the descent time phi_end sqrt(r/g), the period pi sqrt(r/g) and the cycloid's bottom radius 4r are general knowledge that the example measures. No code copied.
+
 ## Catenary (2026-12-30)
 
 - Wikipedia, Catenary: https://en.wikipedia.org/wiki/Catenary (y = a cosh(x/a), constant horizontal tension T0 = w a and T = w y, radius of curvature equal to the normal length, the tractrix as the involute from the vertex, the rolling parabola's focus, Hooke's hanging chain and inverted arch, the catenoid, square wheels on inverted catenaries, catenary vs parabola). The fetch returned a stored copy without the sag formulas. The discrete chain model, the 1/N^2 rate, the square-wheel bump width and the flat-road rise are ours, measured by the example. No code copied.
