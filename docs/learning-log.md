@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-31: Kaleidocycle
+
+Read Wikipedia on the kaleidocycle. I modelled the ring as a closed chain of hinges, each tetrahedron carrying two perpendicular opposite edges a apart. With the same twist sign on every link, every closed six-ring Newton found was folded flat at two hinges; alternating the sign gave real rings, all with hinge angles repeating p, q, p, q, p, q on the curve cos p + cos q + cos p cos q = 0. The closure Jacobian has rank 5 there instead of 6, which is why six tetrahedra keep one degree of freedom although the usual count gives none. Following the loop, each tetrahedron's top face runs through all four faces, the page's four sets of six. The ring only turns all the way if the hinge is at most 2a/sqrt3 long; regular tetrahedra overlap. Eight regular tetrahedra turn freely and leave a central gap of a - L/2.
+
 ## 2026-12-31: Strophoid
 
 Read Wikipedia on the strophoid. I built it exactly as the page describes: a line turning about O meets the y axis at K, and the two points at distance AK from K on that line trace the curve. They satisfied y^2 (a + x) = x^2 (a - x), one of the two mirror forms, the angle P1 A P2 was a right angle every time, and the branches closed in on x = -a. The loop measured 2a^2 - pi a^2/2 and the region against the asymptote 2a^2 + pi a^2/2. Tilting the base line to 60 degrees kept the right angle and gave a crossing at A with perpendicular tangents, and replacing the line by a circle through O and A gave two exact circles through the same two points. Comparing far-out points needs a relative residual; the absolute one read 1e-5 on points that were exact.

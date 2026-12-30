@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Kaleidocycle (2026-12-31)
+
+- Wikipedia, Kaleidocycle: https://en.wikipedia.org/wiki/Kaleidocycle (six tetrahedra or disphenoids joined on opposite edges into a cycle, the name flexahedron, continuous twisting about the ring axis showing four sets of six triangular faces, even counts 8, 10, 12 chaining into cycles with a central gap that depends on the proportions, Wallace Walker's name and the 1977 book with Doris Schattschneider). The page gives no proportions, no degrees of freedom and no hinge-angle formula; the joint model, the twist-sign classes, the family curve, the rank, the 2a/sqrt3 limit and the a - L/2 gap are ours, measured. No code copied.
+
 ## Strophoid (2026-12-31)
 
 - Wikipedia, Strophoid: https://en.wikipedia.org/wiki/Strophoid (the construction with curve C, pole O and fixed point A, KP1 = KP2 = AK, AP1 perpendicular to AP2, oblique and right strophoids, the right strophoid with C the y axis, A the origin and O = (a, 0), the asymptote x = -a, the crunode and asymptote y = b of the oblique case, and the strophoid of a circle through O and A as two circles). The equations were lost from the stored copy and the page gives no areas; the cubic was picked by measurement and the two areas are general knowledge, measured. No code copied.
