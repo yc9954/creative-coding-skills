@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Folium of Descartes (2026-12-30)
+
+- Wikipedia, Folium of Descartes: https://en.wikipedia.org/wiki/Folium_of_Descartes (Descartes 1638 and the tangent challenge Fermat solved, a rational parametrisation whose parameter ranges give the loop and two wings, symmetry in y = x, a double point at the origin, a slanted asymptote, stated loop and wing areas, and the trisectrix of Maclaurin by a 45 deg rotation and a stretch). The stored copy lost every formula; x^3 + y^3 = 3axy, the parametrisation, the asymptote, the areas 3a^2/2 and the trisectrix equation are general knowledge, and the stretch sqrt 3 and the trisection point A = (b, 0) were found by fitting. No code copied.
+
 ## Witch of Agnesi (2026-12-30)
 
 - Wikipedia, Witch of Agnesi: https://en.wikipedia.org/wiki/Witch_of_Agnesi (construction from a circle on diameter OM and the tangent at M, the graph of the derivative of arctan, area 4x the circle, solid about the asymptote 2x the torus, the circle as osculating circle at the vertex, two finite inflection points, largest rectangle with height the radius and width twice the diameter, the Cauchy density and its missing mean, Runge's phenomenon on [-5, 5], history from Fermat and Grandi to Agnesi and Colson). The equations were stripped from the stored copy; the closed form and the inflection positions are general knowledge, measured. The page's line that the vertex is the only point of extreme curvature is not reproduced: signed curvature peaks again at +-2.233a. No code copied.
