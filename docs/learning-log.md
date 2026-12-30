@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-30: Deltoid
+
+Read Wikipedia on the deltoid. Rolling a circle of radius a inside one of radius 3a without slipping gave three cusps, area 2 pi a^2 and length 16a, the page's values; the closest the curve comes to the centre is a, which does not match the page's incircle line of 3a/2. Every tangent line cut the curve again at two points exactly 4a apart with the midpoint on the circle of radius a, and the tangency point went round twice for each round of an end, as the page says. So a needle of length 4a can be turned through every direction inside an area of pi L^2 / 8, half the disk it would otherwise sweep. The Simson lines of a triangle, 7200 of them, enveloped a three-cusped curve reaching from R/2 to 3R/2 around the nine-point centre.
+
 ## 2026-12-30: Reuleaux triangle
 
 Read Wikipedia on the Reuleaux triangle. Reuleaux 3-, 5- and 7-gons and a body built from a support function with odd harmonics all measured the same caliper width in 3600 directions and the same perimeter pi, as Barbier says, while a plain triangle ranged from 0.866 to 1. The triangle's area 0.70477 was below the pentagon, the heptagon, the disk and 200 random constant-width bodies. Turned through a third of a revolution against all four sides of a square it swept 98.73% of it, the page's 98.8%; a board on such rollers stayed level to 4e-9, while an axle at the centre bounced 0.155 of the width three times per turn. My first smooth body had a negative radius of curvature and grew swallowtails, so the generator now rejects those.

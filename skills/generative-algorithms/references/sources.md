@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Deltoid (2026-12-30)
+
+- Wikipedia, Deltoid curve: https://en.wikipedia.org/wiki/Deltoid_curve (hypocycloid of three cusps with the fixed circle three times the rolling one, quartic rational curve, area twice the rolling circle, perimeter 16a, a segment sliding with its ends on the curve while tangent to it, the tangency point going round twice per round of the ends, Kakeya needle, Steiner's deltoid as the envelope of Simson lines, area bisectors of a triangle). The formulas were stripped from the stored copy, and its incircle line (R/2, 3a/2) does not match the measured nearest distance a. The constant length 4a and the nine-point circle as the envelope's incircle are general knowledge, measured. No code copied.
+
 ## Reuleaux triangle (2026-12-30)
 
 - Wikipedia, Reuleaux triangle: https://en.wikipedia.org/wiki/Reuleaux_triangle (compass construction and the three-disk intersection, constant width with inradius + circumradius = width, Blaschke-Lebesgue minimal area, Barbier's perimeter, 120 deg corners, rotation in a square covering about 98.8% with the centre on four ellipse arcs, Watts square drill, Wankel rotor not of constant width, level rollers and axles bouncing three times per turn, Reuleaux polygons). The formulas were missing from the stored copy; the area (pi - sqrt 3) s^2 / 2, the exact sweep 2 sqrt 3 + pi/6 - 3 and support-function bodies are general knowledge, measured by the example. No code copied.

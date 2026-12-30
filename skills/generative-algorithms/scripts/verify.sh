@@ -206,6 +206,7 @@ JOBS=(
   "conchoid_cissoid|conchoid_cissoid.py|"
   "lemniscate|lemniscate.py|"
   "reuleaux|reuleaux.py|"
+  "deltoid|deltoid.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
