@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Involute gear (2026-12-30)
+
+- Wikipedia, Involute gear: https://en.wikipedia.org/wiki/Involute_gear (involute as the unwound taut string from the base circle, single contact point on a line of action tangent to both base circles, constant angular velocity ratio, mounting distance not changing the tooth action, pitch point, 20 deg stock pressure angle with 14.5 and 25 less common, same-direction gears). The fetch returned a stored copy with no formulas; module, addendum 1 m, dedendum 1.25 m, the involute function tan a - a and the tooth half-angle formula are general knowledge, and the mesh test checks them blind. No code copied.
+
 ## Brachistochrone (2026-12-30)
 
 - Wikipedia, Brachistochrone curve: https://en.wikipedia.org/wiki/Brachistochrone_curve (the inverted cycloid from a cusp, speed set by the fall height only, top speed where the path is horizontal after a fall of D, Bernoulli's refraction argument with a constant v_m, Galileo's quarter-circle conjecture, the tautochrone using the lower half). The fetch returned a stored copy with the equations stripped; the descent time phi_end sqrt(r/g), the period pi sqrt(r/g) and the cycloid's bottom radius 4r are general knowledge that the example measures. No code copied.

@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-30: Involute gears
+
+Read Wikipedia on involute gears. I built 18- and 30-tooth outlines from the involute of the base circle, then let a test that knows nothing about gears turn the driven outline until a vertex of one entered the other. Over one tooth pitch the ratio came out 0.60000 with a wobble of 7 millionths of the module, and the contact points sat on one straight line at 19.98 degrees, tangent to both base circles. Pulled 2% apart the gears still kept the ratio, while the line tilted to 22.9 degrees, the value acos((rb1 + rb2) / C) gives. Making the upper flanks straight raised the wobble about 3000 times, and a rack with straight 20-degree flanks moved exactly one pitch radius per radian. Two practical lessons: leave a little backlash or the collision search has nowhere to start, and fit the contact point instead of taking the closest outline vertices.
+
 ## 2026-12-30: Brachistochrone
 
 Read Wikipedia on the brachistochrone. From rest to a point one across and one down, the cycloid takes 0.583 s, Galileo's quarter circle 0.592, a parabola 0.595 and the straight line 0.639. A 30-joint polyline whose joints I moved one at a time to cut its time, with no cycloid in the search, ended within 0.023 of the cycloid and 0.3% slower, and for an end point two across and one down it dipped below the end before climbing to it, as the cycloid does. Released anywhere on the lower half of the cycloid, a bead reached the bottom after pi sqrt(r/g) to ten digits, while a circle with the same curvature at the bottom took 7% longer from high up.
