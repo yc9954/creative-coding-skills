@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Reuleaux triangle (2026-12-30)
+
+- Wikipedia, Reuleaux triangle: https://en.wikipedia.org/wiki/Reuleaux_triangle (compass construction and the three-disk intersection, constant width with inradius + circumradius = width, Blaschke-Lebesgue minimal area, Barbier's perimeter, 120 deg corners, rotation in a square covering about 98.8% with the centre on four ellipse arcs, Watts square drill, Wankel rotor not of constant width, level rollers and axles bouncing three times per turn, Reuleaux polygons). The formulas were missing from the stored copy; the area (pi - sqrt 3) s^2 / 2, the exact sweep 2 sqrt 3 + pi/6 - 3 and support-function bodies are general knowledge, measured by the example. No code copied.
+
 ## Lemniscate of Bernoulli (2026-12-30)
 
 - Wikipedia, Lemniscate of Bernoulli: https://en.wikipedia.org/wiki/Lemniscate_of_Bernoulli (Cassini oval through the midpoint, a^2 = 2c^2 for the area, rational quartic with a rational parametrisation, arc length through the lemniscate constant and the AGM, inverse of a hyperbola about the midpoint of its foci, Watt's linkage as a crossed parallelogram, torus section tangent to the inner equator, perpendicular tangents at 45 deg, the sinusoidal-spiral table n = -2, -1, -1/2, 1/2, 1, 2). The formulas were lost in the stored copy; the equations, the parametrisation and the value of varpi are general knowledge. The page does not give the Watt bar ratio or the torus proportions; the example found cranks = ground/sqrt 2 and centre radius = 2 x tube radius by fitting. No code copied.

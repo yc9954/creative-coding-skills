@@ -205,6 +205,7 @@ JOBS=(
   "involute_gears|involute_gears.py|"
   "conchoid_cissoid|conchoid_cissoid.py|"
   "lemniscate|lemniscate.py|"
+  "reuleaux|reuleaux.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

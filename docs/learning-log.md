@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-30: Reuleaux triangle
+
+Read Wikipedia on the Reuleaux triangle. Reuleaux 3-, 5- and 7-gons and a body built from a support function with odd harmonics all measured the same caliper width in 3600 directions and the same perimeter pi, as Barbier says, while a plain triangle ranged from 0.866 to 1. The triangle's area 0.70477 was below the pentagon, the heptagon, the disk and 200 random constant-width bodies. Turned through a third of a revolution against all four sides of a square it swept 98.73% of it, the page's 98.8%; a board on such rollers stayed level to 4e-9, while an axle at the centre bounced 0.155 of the width three times per turn. My first smooth body had a negative radius of curvature and grew swallowtails, so the generator now rejects those.
+
 ## 2026-12-30: Lemniscate of Bernoulli
 
 Read Wikipedia on the lemniscate. Along the curve the product of the distances to the foci held at c^2 to 2e-15, the tangents at the centre came out at 45 degrees and the two loops enclosed a^2; a shoelace sum over the whole figure eight gives zero because the loops wind opposite ways. Inverting x^2 - y^2 = 1 gave the lemniscate exactly, and all six members of the page's sinusoidal-spiral table landed on their own equations. The page names Watt's crossed parallelogram and a torus slice without proportions, so I searched: cranks of ground/sqrt 2 with the coupler equal to the ground draw it exactly with the foci at the pivots, and only the torus whose centre radius is twice its tube radius gives it. The whole curve measured 5.244115108582 against 2 varpi from the AGM.
