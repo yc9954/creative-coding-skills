@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-31: Strophoid
+
+Read Wikipedia on the strophoid. I built it exactly as the page describes: a line turning about O meets the y axis at K, and the two points at distance AK from K on that line trace the curve. They satisfied y^2 (a + x) = x^2 (a - x), one of the two mirror forms, the angle P1 A P2 was a right angle every time, and the branches closed in on x = -a. The loop measured 2a^2 - pi a^2/2 and the region against the asymptote 2a^2 + pi a^2/2. Tilting the base line to 60 degrees kept the right angle and gave a crossing at A with perpendicular tangents, and replacing the line by a circle through O and A gave two exact circles through the same two points. Comparing far-out points needs a relative residual; the absolute one read 1e-5 on points that were exact.
+
 ## 2026-12-31: Nephroid and the coffee-cup caustic
 
 Read Wikipedia on the nephroid. I rolled a circle of radius a around one of radius 2a and measured two cusps, length 24a and area 12 pi a^2. Then I reflected 4000 parallel rays inside a circular mirror of radius R and intersected each reflected ray with the next: the points sat within 2e-5 of the rolled nephroid with a = R/4, and a splat of 200k rays was brightest at R/2, the cusp you see in a coffee cup. With the light source on the rim the envelope became a cardioid with a = R/3, whose cusp is a third of the way out on the far side, not at the source. The page's chord rule (each point to the point three times further along) drew the same nephroid, and its centres of curvature formed one half the size, turned 90 degrees.

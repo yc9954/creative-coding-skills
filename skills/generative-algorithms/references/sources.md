@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Strophoid (2026-12-31)
+
+- Wikipedia, Strophoid: https://en.wikipedia.org/wiki/Strophoid (the construction with curve C, pole O and fixed point A, KP1 = KP2 = AK, AP1 perpendicular to AP2, oblique and right strophoids, the right strophoid with C the y axis, A the origin and O = (a, 0), the asymptote x = -a, the crunode and asymptote y = b of the oblique case, and the strophoid of a circle through O and A as two circles). The equations were lost from the stored copy and the page gives no areas; the cubic was picked by measurement and the two areas are general knowledge, measured. No code copied.
+
 ## Nephroid and caustics (2026-12-31)
 
 - Wikipedia, Nephroid: https://en.wikipedia.org/wiki/Nephroid (epicycloid with two cusps from a circle half the fixed one's radius, degree-6 algebraic curve, envelope of circles, envelope of chords from each point to the point three times further along, caustic of parallel light reflected in half a circle, the evolute as a nephroid half as large turned 90 deg). The stored copy lost the formulas; the length 24a, area 12 pi a^2, the cardioid caustic of a rim source with a = R/3 and the caustic scale a = R/4 are general knowledge, measured by the example. The page does not mention coffee cups. No code copied.
