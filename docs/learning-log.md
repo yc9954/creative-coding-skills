@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-31: Hyperbolic spiral
+
+Read Wikipedia on the hyperbolic spiral; its formulas were missing, so I used r = a/phi and measured the rest. The curve hugs the line y = a far out and winds round the pole without reaching it, and its pitch angle grows outward. Inverting an Archimedean spiral and projecting a helix from a point on its axis both gave r phi constant to 1e-15. A particle under an attractive inverse-cube force, started on the spiral at the matching speed, stayed on it to 6e-12 in RK4, which is why Cotes needed that law. Sector areas came out as (a/2)(r1 - r2), and rolling the spiral along a line made its pole draw a tractrix whose tangent segment is a long. The page's equal-arc race-start property is just r phi = a, so I drew it but did not count it as a check.
+
 ## 2026-12-31: Watt's curve
 
 Read Wikipedia on Watt's curve. I traced the midpoint of a rod of length 2c riding on two circles of radius b, 2a apart, taking both positions of the rod for every crank angle. The points fit one sextic and no quintic. The page's conditions held: nothing exists unless a < b + c and c < a + b, the curve reaches the origin when b < a + c, a = c gives the circle r = b plus a Booth curve (the lemniscate when b = sqrt2 c), and the shapes by d^2 = a^2 + b^2 - c^2 came out as listed, with real double points at +-d for d < b and isolated points there for d > b. When a^2 = b^2 + c^2 the branch through the origin leaves its tangent like x^5 instead of x^3, which is Watt's straight line. At b = a + c I found two branches touching with a common tangent, multiplicity 2, not the quadruple point the page names.

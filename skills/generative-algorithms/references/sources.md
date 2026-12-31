@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Hyperbolic spiral (2026-12-31)
+
+- Wikipedia, Hyperbolic spiral: https://en.wikipedia.org/wiki/Hyperbolic_spiral (reciprocal relation of r and phi, pitch angle growing with distance against the logarithmic and Archimedean spirals, the asymptotic line and asymptotic point, the inverse of an Archimedean spiral, the central projection of a helix, equal-length arcs and staggered race starts, sector area proportional to the difference of radii, Varignon 1704, Maxwell's rolling spiral tracing a tractrix, Cotes spirals and the inverse-cube law). The equations were lost from the stored copy: r = a/phi, the asymptote y = a, the area constant a/2 and the orbit energy are general knowledge or our derivation, measured. No code copied.
+
 ## Watt's curve (2026-12-31)
 
 - Wikipedia, Watt's curve: https://en.wikipedia.org/wiki/Watt%27s_curve (two circles of radius b centred 2a apart, a rod of length 2c, its midpoint's tricircular sextic, d^2 = a^2 + b^2 - c^2, the existence condition a < b + c and c < b + a, the origin condition b < a + c and the b = a + c case, the lemniscate at a = c, b = sqrt2 c, the circle-plus-Booth split at d = b, the d = 0 figure eight, the shape classes by d and by a against c, and fifth-order contact with the tangent when a, b, c form a right triangle). The polar equation was missing from the stored copy. The b = a + c quadruple point was not reproduced: I measured two branches touching, multiplicity 2. No code copied.
