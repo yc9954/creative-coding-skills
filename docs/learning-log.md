@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-01: Quadratrix of Hippias
+
+Read Wikipedia on the quadratrix of Hippias and the cochleoid. I ran the two motions in a square, a line turning about a corner and a line sliding down, and took their crossing at each step. The crossings landed on x = (2a/pi) phi cot phi and crept towards 2a/pi on the base, where at the last moment both lines are the base itself, Sporus' objection. Cutting the crossing's height into thirds or fifths and reading the curve back gave a third or fifth of 20, 45, 72 and 89 degrees within the trace's resolution. From the endpoint, a rectangle and its geometric-mean square had the quarter circle's area, which is Dinostratus' squaring of the circle. The area under the curve was (2 ln 2)/pi, and inverting the curve about the corner gave r = c sin phi / phi, the cochleoid, which inverted back to the quadratrix.
+
 ## 2026-12-31: Kampyle of Eudoxus
 
 Read Wikipedia on the kampyle of Eudoxus. Its Cartesian, polar and parametric forms all describe the same points to rounding, and the curve has nothing between x = -a and x = a apart from the origin, which solves the quartic but sits alone. The curvature changes sign at the four points the page gives, (+-a sqrt6/2, +-a sqrt3/2). The page's Catalan-number series for the upper half matched the exact branch to 1e-15 after 25 terms at x = 2a. Far out the branch hugs the parabola y = x^2/a - a/2, sitting a^3/(8x^2) below it. The Devil's curve and bicorn pages had lost their equations, so I left those curves for later.

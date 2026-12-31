@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Quadratrix of Hippias and the cochleoid (2027-01-01)
+
+- Wikipedia, Quadratrix of Hippias: https://en.wikipedia.org/wiki/Quadratrix_of_Hippias (the square with a rotating and a sliding line arriving together, a transcendental curve, the removable singularity at the endpoint, angle division through the proportional height, Dinostratus' squaring of the circle with Euclid's geometric mean theorem, Sporus' objection that the endpoint has no unique crossing, inversion into the cochleoid and back).
+- Wikipedia, Cochleoid: https://en.wikipedia.org/wiki/Cochleoid (snail-shaped, the inverse of Hippias' quadratrix). The equations, the 2a/pi endpoint, the area and the cochleoid's polar form were missing from the stored copies: general knowledge or our derivation, measured. No code copied.
+
 ## Kampyle of Eudoxus (2026-12-31)
 
 - Wikipedia, Kampyle of Eudoxus: https://en.wikipedia.org/wiki/Kampyle_of_Eudoxus (x^4 = a^2 (x^2 + y^2) without the origin, r = a sec^2 theta, x = a sec t, y = a tan t sec t, symmetry about both axes, x-intercepts (+-a, 0), four inflections at (+-a sqrt6/2, +-a sqrt3/2), and the explicit top half with its Catalan-number series). The page's sentence on the asymptote was cut off; the parabola y = x^2/a - a/2 and the a^3/(8x^2) gap are our reading, measured. The Devil's curve and bicorn pages were also opened but their equations were missing, so they were not used. No code copied.
