@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Semicubical parabola (2026-12-31)
+
+- Wikipedia, Semicubical parabola: https://en.wikipedia.org/wiki/Semicubical_parabola (cuspidal cubic, real points only for x >= 0, similarity to the unit curve, the regular parametrisation except at the cusp, the tangent on the upper branch meeting the lower branch at one further point, the length 9.073 to (4, 8), the evolute of a parabola as a semicubical parabola shifted by 1/2, the isochrone property, Neile 1657 and van Heuraet 1659). The equation, the -t/2 parameter, the length formula, the (27/16) coefficient and the isochrone's shape were not in the stored copy: general knowledge or our derivation, measured. No code copied.
+
 ## Hippopede (2026-12-31)
 
 - Wikipedia, Hippopede: https://en.wikipedia.org/wiki/Hippopede (c > 0 and c > d, a bicircular rational quartic symmetric about both axes, Booth's oval for d > 0 and Booth's lemniscate for d < 0, the lemniscate of Bernoulli at d = -c, Proclus and Eudoxus, the spiric section of a torus cut parallel to its axis and tangent to its interior circle, the torus from a circle of radius a turned about an axis at distance b). The equation and polar form were missing from the stored copy; c = 4ab, d = 4b(a - b) were fitted by us, and the 1/2 convexity threshold is general knowledge, measured. No code copied.

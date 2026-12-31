@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-31: Semicubical parabola
+
+Read Wikipedia on the semicubical parabola; its formulas were missing, so I worked from y^2 = x^3 and (t^2, t^3). The points fit one cubic, the tangent vector vanishes only at the cusp, and the tangent at parameter t meets the curve once more, on the lower branch, at -t/2. The length from the cusp to (4, 8) came to 9.073415, the page's 9.073, which is Neile's (8/27)((1 + 9x/4)^(3/2) - 1). The centres of curvature of y = x^2 trace a semicubical parabola with its cusp at (0, 1/2). Sliding a bead along x = k y^(3/2) in a step-by-step simulation, it dropped at exactly its starting speed the whole way down, the isochrone property, while a straight chute fell faster and faster.
+
 ## 2026-12-31: Hippopede
 
 Read Wikipedia on the hippopede. I built the torus the page describes, a circle of radius a turned about an axis at distance b, cut it with the plane parallel to the axis and touching the inner equator, and fitted (x^2+y^2)^2 = c x^2 + d y^2: six tori gave c = 4ab and d = 4b(a - b) to rounding, so b = 2a is the lemniscate of Bernoulli. A free quartic fit found the top part (x^2+y^2)^2 and no odd terms. For d > 0 the oval never comes near the origin, which is still a point of the quartic; for d < 0 the two branches cross there at the angles tan^2 = -c/d. Booth's oval loses its dimples, and with them its four inflections, from d/c = 1/2 up.
