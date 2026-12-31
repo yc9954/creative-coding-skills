@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-31: Kampyle of Eudoxus
+
+Read Wikipedia on the kampyle of Eudoxus. Its Cartesian, polar and parametric forms all describe the same points to rounding, and the curve has nothing between x = -a and x = a apart from the origin, which solves the quartic but sits alone. The curvature changes sign at the four points the page gives, (+-a sqrt6/2, +-a sqrt3/2). The page's Catalan-number series for the upper half matched the exact branch to 1e-15 after 25 terms at x = 2a. Far out the branch hugs the parabola y = x^2/a - a/2, sitting a^3/(8x^2) below it. The Devil's curve and bicorn pages had lost their equations, so I left those curves for later.
+
 ## 2026-12-31: Semicubical parabola
 
 Read Wikipedia on the semicubical parabola; its formulas were missing, so I worked from y^2 = x^3 and (t^2, t^3). The points fit one cubic, the tangent vector vanishes only at the cusp, and the tangent at parameter t meets the curve once more, on the lower branch, at -t/2. The length from the cusp to (4, 8) came to 9.073415, the page's 9.073, which is Neile's (8/27)((1 + 9x/4)^(3/2) - 1). The centres of curvature of y = x^2 trace a semicubical parabola with its cusp at (0, 1/2). Sliding a bead along x = k y^(3/2) in a step-by-step simulation, it dropped at exactly its starting speed the whole way down, the isochrone property, while a straight chute fell faster and faster.

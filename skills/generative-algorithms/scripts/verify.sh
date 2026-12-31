@@ -219,6 +219,7 @@ JOBS=(
   "fermat_spiral|fermat_spiral.py|"
   "hippopede|hippopede.py|"
   "semicubical_parabola|semicubical_parabola.py|"
+  "kampyle|kampyle.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

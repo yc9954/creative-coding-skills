@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Kampyle of Eudoxus (2026-12-31)
+
+- Wikipedia, Kampyle of Eudoxus: https://en.wikipedia.org/wiki/Kampyle_of_Eudoxus (x^4 = a^2 (x^2 + y^2) without the origin, r = a sec^2 theta, x = a sec t, y = a tan t sec t, symmetry about both axes, x-intercepts (+-a, 0), four inflections at (+-a sqrt6/2, +-a sqrt3/2), and the explicit top half with its Catalan-number series). The page's sentence on the asymptote was cut off; the parabola y = x^2/a - a/2 and the a^3/(8x^2) gap are our reading, measured. The Devil's curve and bicorn pages were also opened but their equations were missing, so they were not used. No code copied.
+
 ## Semicubical parabola (2026-12-31)
 
 - Wikipedia, Semicubical parabola: https://en.wikipedia.org/wiki/Semicubical_parabola (cuspidal cubic, real points only for x >= 0, similarity to the unit curve, the regular parametrisation except at the cusp, the tangent on the upper branch meeting the lower branch at one further point, the length 9.073 to (4, 8), the evolute of a parabola as a semicubical parabola shifted by 1/2, the isochrone property, Neile 1657 and van Heuraet 1659). The equation, the -t/2 parameter, the length formula, the (27/16) coefficient and the isochrone's shape were not in the stored copy: general knowledge or our derivation, measured. No code copied.
