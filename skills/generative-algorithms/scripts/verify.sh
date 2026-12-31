@@ -214,6 +214,7 @@ JOBS=(
   "kaleidocycle|kaleidocycle.py|"
   "limacon|limacon.py|"
   "cartesian_oval|cartesian_oval.py|"
+  "watt_curve|watt_curve.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

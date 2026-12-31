@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-31: Watt's curve
+
+Read Wikipedia on Watt's curve. I traced the midpoint of a rod of length 2c riding on two circles of radius b, 2a apart, taking both positions of the rod for every crank angle. The points fit one sextic and no quintic. The page's conditions held: nothing exists unless a < b + c and c < a + b, the curve reaches the origin when b < a + c, a = c gives the circle r = b plus a Booth curve (the lemniscate when b = sqrt2 c), and the shapes by d^2 = a^2 + b^2 - c^2 came out as listed, with real double points at +-d for d < b and isolated points there for d > b. When a^2 = b^2 + c^2 the branch through the origin leaves its tangent like x^5 instead of x^3, which is Watt's straight line. At b = a + c I found two branches touching with a common tangent, multiplicity 2, not the quadruple point the page names.
+
 ## 2026-12-31: Cartesian ovals
 
 Read Wikipedia on Cartesian ovals. I traced d(P, S) + m d(Q, S) = a along rays from P and found that the points of all four sign equations fit one quartic and no cubic; they form two nested ovals with a focus inside both. Chasles' third focus turned up by search at R = -5.4 for m = 1.5, a = 3, c = 1 (and -5/3 for m = 2), and both (P, R) and (Q, R) describe the same oval; the numbers match (a^2 - m^2 c^2)/(c(1 - m^2)), a form I fitted rather than read. The limacon is an oval with one focus at its pole and the other at (a^2 - b^2)/(2a). With m equal to the refractive index, every ray from P bent by Snell's law at the oval goes through Q exactly, while a sphere with the same vertex curvature spreads them over 0.37 units. A free four-parameter fit of an unknown oval kept sliding into the degenerate P = Q solution, so I left the page's wavefront claim untested.

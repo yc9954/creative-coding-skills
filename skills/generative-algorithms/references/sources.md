@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Watt's curve (2026-12-31)
+
+- Wikipedia, Watt's curve: https://en.wikipedia.org/wiki/Watt%27s_curve (two circles of radius b centred 2a apart, a rod of length 2c, its midpoint's tricircular sextic, d^2 = a^2 + b^2 - c^2, the existence condition a < b + c and c < b + a, the origin condition b < a + c and the b = a + c case, the lemniscate at a = c, b = sqrt2 c, the circle-plus-Booth split at d = b, the d = 0 figure eight, the shape classes by d and by a against c, and fifth-order contact with the tangent when a, b, c form a right triangle). The polar equation was missing from the stored copy. The b = a + c quadruple point was not reproduced: I measured two branches touching, multiplicity 2. No code copied.
+
 ## Cartesian oval (2026-12-31)
 
 - Wikipedia, Cartesian oval: https://en.wikipedia.org/wiki/Cartesian_oval (the locus d(P, S) + m d(Q, S) = a, the four sign equations forming one quartic, the ellipse and circle cases, two generally disjoint nested ovals with at least one focus inside both, Chasles' third focus on the same line, Descartes' aplanatic lens from matching the distance ratio to Snell's sine ratio, the wavefront and caustic remarks, Newton's and Maxwell's work). The quartic, the limacon condition and the third-focus position were missing or not given; the closed form for R was fitted by us to the measurement, the limacon focus is our derivation, and the spherical-wavefront and evolute remarks are untested. No code copied.
