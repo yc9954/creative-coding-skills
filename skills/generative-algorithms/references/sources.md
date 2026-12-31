@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Trifolium (2027-01-01)
+
+- Wikipedia, Trifolium curve: https://en.wikipedia.org/wiki/Trifolium_curve (names: three-leaved clover, three-petaled rose, torpille of de Longchamps; a quartic with a triple point at the origin; any line through the origin meets it again; links to Kepler's folium (Lawrence 1972) and to the folium of Descartes). The stored copy had no equations and calls the curve both quartic and sextic; r = a cos(3 theta), the Cartesian quartic, Kepler's folium family, the length 6aE(8/9), the hypotrochoid and the deltoid pedal are general knowledge or our derivation, measured. The page's "triple point made of 4 arcs" (Dana-Picard) was not tested. No code copied.
+
 ## Tschirnhausen cubic (2027-01-01)
 
 - Wikipedia, Tschirnhausen cubic: https://en.wikipedia.org/wiki/Tschirnhausen_cubic (names, a nodal cubic with 60 degrees inside the loop, no finite inflection, equilateral tangent triangles on lines through the focus, the caustic of a parabolic mirror, the negative pedal of a parabola about its focus and its pedal back, Catalan's trisection, the double-speed radiodrome, the vertex as the curvature maximum, the only cubic Pythagorean hodograph curve). The page's equations were missing from the stored copy; r = a sec^3(theta/3), the parametric form and the pursuit formula are general knowledge or our derivation, measured. The parabola caustic was not tested. No code copied.

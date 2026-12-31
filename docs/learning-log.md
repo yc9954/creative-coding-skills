@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-01: Trifolium
+
+Read Wikipedia on the trifolium. The stored copy had lost every formula and named the degree twice (quartic and sextic), so I worked from r = a cos(3 theta), whose points satisfy (x^2 + y^2)^2 = a(x^3 - 3xy^2): a quartic. Lines through the origin all meet it there three times and once more at a cos(3 phi), and its lowest-order terms split into the three tangent lines at 30, 90 and 150 degrees. The area came to pi a^2/4 and the length to 6aE(8/9). Setting b = a in Kepler's folium gives the trifolium mirrored, b = 0 the bifolium and b = 4a the simple folium. A circle of radius 1 rolling inside one of radius 3/2, pen at 1/2, draws it, and so do the feet of perpendiculars from a deltoid's centre to its tangents.
+
 ## 2027-01-01: Tschirnhausen cubic
 
 Read Wikipedia on the Tschirnhausen cubic. Its formulas were missing, so I worked from r = a sec^3(theta/3) and the parametric form, which agree to rounding, and whose speed 3a(1 + t^2) is a polynomial, the Pythagorean-hodograph property. The curve crosses itself once, at (-8a, 0), with exactly 60 degrees inside the loop, never inflects, and is sharpest at its vertex. Every line through the origin I tried met it three times with tangents forming an equilateral triangle. Taking the envelope of lines through a parabola's points, each perpendicular to the line from the focus, rebuilt the cubic, and the feet of perpendiculars onto the cubic's tangents fell back on the parabola. A step-by-step chase at twice the target's speed traced the same curve.
