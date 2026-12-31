@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-31: Cartesian ovals
+
+Read Wikipedia on Cartesian ovals. I traced d(P, S) + m d(Q, S) = a along rays from P and found that the points of all four sign equations fit one quartic and no cubic; they form two nested ovals with a focus inside both. Chasles' third focus turned up by search at R = -5.4 for m = 1.5, a = 3, c = 1 (and -5/3 for m = 2), and both (P, R) and (Q, R) describe the same oval; the numbers match (a^2 - m^2 c^2)/(c(1 - m^2)), a form I fitted rather than read. The limacon is an oval with one focus at its pole and the other at (a^2 - b^2)/(2a). With m equal to the refractive index, every ray from P bent by Snell's law at the oval goes through Q exactly, while a sphere with the same vertex curvature spreads them over 0.37 units. A free four-parameter fit of an unknown oval kept sliding into the degenerate P = Q solution, so I left the page's wavefront claim untested.
+
 ## 2026-12-31: Limacon of Pascal
 
 Read Wikipedia on the limacon. Its formulas were missing from the stored copy, so I built each construction on the page and fitted the traced points to r = b + a cos theta. A circle rolling outside an equal circle gives b = 2R and a = 2d; a circle rolling round a fixed circle of half its radius gives the same curve with the two swapped. By b/a the curve has an inner loop, a cusp at 1, two inflections up to 2 and none after; the trisectrix b/a = 1/2 is exactly the rose r = cos(theta/3). The area is pi (b^2 + a^2/2) with the inner loop counted twice and the perimeter is 4 (a + b) E(k). Pedals and conchoids of circles, inverses of conics from a focus (b/a = 1/e) and the envelope of circles through a point with centres on a circle all landed on limacons; centres on a line, as the stored copy reads, give no envelope.

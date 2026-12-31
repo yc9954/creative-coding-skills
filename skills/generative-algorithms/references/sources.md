@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Cartesian oval (2026-12-31)
+
+- Wikipedia, Cartesian oval: https://en.wikipedia.org/wiki/Cartesian_oval (the locus d(P, S) + m d(Q, S) = a, the four sign equations forming one quartic, the ellipse and circle cases, two generally disjoint nested ovals with at least one focus inside both, Chasles' third focus on the same line, Descartes' aplanatic lens from matching the distance ratio to Snell's sine ratio, the wavefront and caustic remarks, Newton's and Maxwell's work). The quartic, the limacon condition and the third-focus position were missing or not given; the closed form for R was fitted by us to the measurement, the limacon focus is our derivation, and the spherical-wavefront and evolute remarks are untested. No code copied.
+
 ## Limacon (2026-12-31)
 
 - Wikipedia, Limacon: https://en.wikipedia.org/wiki/Lima%C3%A7on (a circle rolling outside an equal circle, or around a circle of half its radius; epitrochoid and quartic; the cardioid as the cusp case; inner loop, dimple with two inflection points and convex shapes; the limacon trisectrix as a member of the rose family; pedal of a circle, conchoid of a circle from a point on it, inverses of conics from a focus with ellipse, parabola and hyperbola cases, and an envelope of circles through a fixed point). The equations, thresholds and area formulas were lost from the stored copy, so those are general knowledge, measured. The stored copy says the circles' centres lie on a line; with a line every circle also passes through P's mirror image and there is no envelope (measured), so I used centres on a circle. No code copied.
