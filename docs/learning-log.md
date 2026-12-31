@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-31: Hippopede
+
+Read Wikipedia on the hippopede. I built the torus the page describes, a circle of radius a turned about an axis at distance b, cut it with the plane parallel to the axis and touching the inner equator, and fitted (x^2+y^2)^2 = c x^2 + d y^2: six tori gave c = 4ab and d = 4b(a - b) to rounding, so b = 2a is the lemniscate of Bernoulli. A free quartic fit found the top part (x^2+y^2)^2 and no odd terms. For d > 0 the oval never comes near the origin, which is still a point of the quartic; for d < 0 the two branches cross there at the angles tan^2 = -c/d. Booth's oval loses its dimples, and with them its four inflections, from d/c = 1/2 up.
+
 ## 2026-12-31: Fermat's spiral and the lituus
 
 Read Wikipedia on Fermat's spiral and on the lituus. Both branches of r = +-a sqrt(phi) leave the origin along the x axis and never cross each other, and the gap between turns times r closes in on pi a^2. The origin is an inflection point: curvature falls off like r. Every stripe between neighbouring turns measured 2 pi^2 a^2 and the first turn pi^2 a^2. Inverting the spiral in the unit circle gave the lituus, r^2 phi = 1/a^2, hugging the x axis far out. On Vogel's sunflower the golden angle gave nearest-neighbour spacing with a spread of 1.4 percent, against 13 to 58 percent for angles a few tenths of a degree off, and each seed's nearest neighbour sat 34, 55 or 89 seeds away.

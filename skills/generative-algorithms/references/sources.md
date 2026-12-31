@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Hippopede (2026-12-31)
+
+- Wikipedia, Hippopede: https://en.wikipedia.org/wiki/Hippopede (c > 0 and c > d, a bicircular rational quartic symmetric about both axes, Booth's oval for d > 0 and Booth's lemniscate for d < 0, the lemniscate of Bernoulli at d = -c, Proclus and Eudoxus, the spiric section of a torus cut parallel to its axis and tangent to its interior circle, the torus from a circle of radius a turned about an axis at distance b). The equation and polar form were missing from the stored copy; c = 4ab, d = 4b(a - b) were fitted by us, and the 1/2 convexity threshold is general knowledge, measured. No code copied.
+
 ## Fermat's spiral and the lituus (2026-12-31)
 
 - Wikipedia, Fermat's spiral: https://en.wikipedia.org/wiki/Fermat%27s_spiral (r = a sqrt(phi), two branches meeting smoothly with no double points, turn spacing inversely proportional to distance, curvature 0 at the origin with the x axis as tangent, the monotone polar slope angle, the a^2 pi^2 first turn and 2 a^2 pi^2 stripes, inversion to the lituus meeting on the unit circle at phi = 1/a^2 with the tangent at the origin as the lituus's asymptote, Vogel's 1979 golden-angle model).
