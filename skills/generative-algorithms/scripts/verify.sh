@@ -212,6 +212,7 @@ JOBS=(
   "nephroid_caustic|nephroid_caustic.py|"
   "strophoid|strophoid.py|"
   "kaleidocycle|kaleidocycle.py|"
+  "limacon|limacon.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

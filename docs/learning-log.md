@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-31: Limacon of Pascal
+
+Read Wikipedia on the limacon. Its formulas were missing from the stored copy, so I built each construction on the page and fitted the traced points to r = b + a cos theta. A circle rolling outside an equal circle gives b = 2R and a = 2d; a circle rolling round a fixed circle of half its radius gives the same curve with the two swapped. By b/a the curve has an inner loop, a cusp at 1, two inflections up to 2 and none after; the trisectrix b/a = 1/2 is exactly the rose r = cos(theta/3). The area is pi (b^2 + a^2/2) with the inner loop counted twice and the perimeter is 4 (a + b) E(k). Pedals and conchoids of circles, inverses of conics from a focus (b/a = 1/e) and the envelope of circles through a point with centres on a circle all landed on limacons; centres on a line, as the stored copy reads, give no envelope.
+
 ## 2026-12-31: Kaleidocycle
 
 Read Wikipedia on the kaleidocycle. I modelled the ring as a closed chain of hinges, each tetrahedron carrying two perpendicular opposite edges a apart. With the same twist sign on every link, every closed six-ring Newton found was folded flat at two hinges; alternating the sign gave real rings, all with hinge angles repeating p, q, p, q, p, q on the curve cos p + cos q + cos p cos q = 0. The closure Jacobian has rank 5 there instead of 6, which is why six tetrahedra keep one degree of freedom although the usual count gives none. Following the loop, each tetrahedron's top face runs through all four faces, the page's four sets of six. The ring only turns all the way if the hinge is at most 2a/sqrt3 long; regular tetrahedra overlap. Eight regular tetrahedra turn freely and leave a central gap of a - L/2.

@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Limacon (2026-12-31)
+
+- Wikipedia, Limacon: https://en.wikipedia.org/wiki/Lima%C3%A7on (a circle rolling outside an equal circle, or around a circle of half its radius; epitrochoid and quartic; the cardioid as the cusp case; inner loop, dimple with two inflection points and convex shapes; the limacon trisectrix as a member of the rose family; pedal of a circle, conchoid of a circle from a point on it, inverses of conics from a focus with ellipse, parabola and hyperbola cases, and an envelope of circles through a fixed point). The equations, thresholds and area formulas were lost from the stored copy, so those are general knowledge, measured. The stored copy says the circles' centres lie on a line; with a line every circle also passes through P's mirror image and there is no envelope (measured), so I used centres on a circle. No code copied.
+
 ## Kaleidocycle (2026-12-31)
 
 - Wikipedia, Kaleidocycle: https://en.wikipedia.org/wiki/Kaleidocycle (six tetrahedra or disphenoids joined on opposite edges into a cycle, the name flexahedron, continuous twisting about the ring axis showing four sets of six triangular faces, even counts 8, 10, 12 chaining into cycles with a central gap that depends on the proportions, Wallace Walker's name and the 1977 book with Doris Schattschneider). The page gives no proportions, no degrees of freedom and no hinge-angle formula; the joint model, the twist-sign classes, the family curve, the rank, the 2a/sqrt3 limit and the a - L/2 gap are ours, measured. No code copied.
