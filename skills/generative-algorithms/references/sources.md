@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Tschirnhausen cubic (2027-01-01)
+
+- Wikipedia, Tschirnhausen cubic: https://en.wikipedia.org/wiki/Tschirnhausen_cubic (names, a nodal cubic with 60 degrees inside the loop, no finite inflection, equilateral tangent triangles on lines through the focus, the caustic of a parabolic mirror, the negative pedal of a parabola about its focus and its pedal back, Catalan's trisection, the double-speed radiodrome, the vertex as the curvature maximum, the only cubic Pythagorean hodograph curve). The page's equations were missing from the stored copy; r = a sec^3(theta/3), the parametric form and the pursuit formula are general knowledge or our derivation, measured. The parabola caustic was not tested. No code copied.
+
 ## Quadratrix of Hippias and the cochleoid (2027-01-01)
 
 - Wikipedia, Quadratrix of Hippias: https://en.wikipedia.org/wiki/Quadratrix_of_Hippias (the square with a rotating and a sliding line arriving together, a transcendental curve, the removable singularity at the endpoint, angle division through the proportional height, Dinostratus' squaring of the circle with Euclid's geometric mean theorem, Sporus' objection that the endpoint has no unique crossing, inversion into the cochleoid and back).

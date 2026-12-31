@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-01: Tschirnhausen cubic
+
+Read Wikipedia on the Tschirnhausen cubic. Its formulas were missing, so I worked from r = a sec^3(theta/3) and the parametric form, which agree to rounding, and whose speed 3a(1 + t^2) is a polynomial, the Pythagorean-hodograph property. The curve crosses itself once, at (-8a, 0), with exactly 60 degrees inside the loop, never inflects, and is sharpest at its vertex. Every line through the origin I tried met it three times with tangents forming an equilateral triangle. Taking the envelope of lines through a parabola's points, each perpendicular to the line from the focus, rebuilt the cubic, and the feet of perpendiculars onto the cubic's tangents fell back on the parabola. A step-by-step chase at twice the target's speed traced the same curve.
+
 ## 2027-01-01: Quadratrix of Hippias
 
 Read Wikipedia on the quadratrix of Hippias and the cochleoid. I ran the two motions in a square, a line turning about a corner and a line sliding down, and took their crossing at each step. The crossings landed on x = (2a/pi) phi cot phi and crept towards 2a/pi on the base, where at the last moment both lines are the base itself, Sporus' objection. Cutting the crossing's height into thirds or fifths and reading the curve back gave a third or fifth of 20, 45, 72 and 89 degrees within the trace's resolution. From the endpoint, a rectangle and its geometric-mean square had the quarter circle's area, which is Dinostratus' squaring of the circle. The area under the curve was (2 ln 2)/pi, and inverting the curve about the corner gave r = c sin phi / phi, the cochleoid, which inverted back to the quadratrix.
