@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Fermat's spiral and the lituus (2026-12-31)
+
+- Wikipedia, Fermat's spiral: https://en.wikipedia.org/wiki/Fermat%27s_spiral (r = a sqrt(phi), two branches meeting smoothly with no double points, turn spacing inversely proportional to distance, curvature 0 at the origin with the x axis as tangent, the monotone polar slope angle, the a^2 pi^2 first turn and 2 a^2 pi^2 stripes, inversion to the lituus meeting on the unit circle at phi = 1/a^2 with the tangent at the origin as the lituus's asymptote, Vogel's 1979 golden-angle model).
+- Wikipedia, Lituus (mathematics): https://en.wikipedia.org/wiki/Lituus_(mathematics) (r = a/sqrt(theta), Cotes' name in Harmonia Mensurarum). Vogel's r = c sqrt(n) form and the Fibonacci neighbour steps are general knowledge, measured. No code copied.
+
 ## Hyperbolic spiral (2026-12-31)
 
 - Wikipedia, Hyperbolic spiral: https://en.wikipedia.org/wiki/Hyperbolic_spiral (reciprocal relation of r and phi, pitch angle growing with distance against the logarithmic and Archimedean spirals, the asymptotic line and asymptotic point, the inverse of an Archimedean spiral, the central projection of a helix, equal-length arcs and staggered race starts, sector area proportional to the difference of radii, Varignon 1704, Maxwell's rolling spiral tracing a tractrix, Cotes spirals and the inverse-cube law). The equations were lost from the stored copy: r = a/phi, the asymptote y = a, the area constant a/2 and the orbit energy are general knowledge or our derivation, measured. No code copied.

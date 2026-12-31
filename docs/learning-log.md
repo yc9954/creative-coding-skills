@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2026-12-31: Fermat's spiral and the lituus
+
+Read Wikipedia on Fermat's spiral and on the lituus. Both branches of r = +-a sqrt(phi) leave the origin along the x axis and never cross each other, and the gap between turns times r closes in on pi a^2. The origin is an inflection point: curvature falls off like r. Every stripe between neighbouring turns measured 2 pi^2 a^2 and the first turn pi^2 a^2. Inverting the spiral in the unit circle gave the lituus, r^2 phi = 1/a^2, hugging the x axis far out. On Vogel's sunflower the golden angle gave nearest-neighbour spacing with a spread of 1.4 percent, against 13 to 58 percent for angles a few tenths of a degree off, and each seed's nearest neighbour sat 34, 55 or 89 seeds away.
+
 ## 2026-12-31: Hyperbolic spiral
 
 Read Wikipedia on the hyperbolic spiral; its formulas were missing, so I used r = a/phi and measured the rest. The curve hugs the line y = a far out and winds round the pole without reaching it, and its pitch angle grows outward. Inverting an Archimedean spiral and projecting a helix from a point on its axis both gave r phi constant to 1e-15. A particle under an attractive inverse-cube force, started on the spiral at the matching speed, stayed on it to 6e-12 in RK4, which is why Cotes needed that law. Sector areas came out as (a/2)(r1 - r2), and rolling the spiral along a line made its pole draw a tractrix whose tangent segment is a long. The page's equal-arc race-start property is just r phi = a, so I drew it but did not count it as a check.
