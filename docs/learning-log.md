@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-02: Scarabaeus
+
+Read MathWorld on the scarabaeus, r = b cos(2 theta) - a cos(theta), which lies on a sextic and becomes the quadrifolium when a = 0. Half the integral of r^2 over a turn gave (pi/2)(a^2 + b^2) every time, as MathWorld says, but that counts overlapping loops twice: counting winding numbers on a grid, the union of the loops came to 4.91 against 5.59 for a = 1.6, b = 1. Building an actual astroid of size 2b, turning it by -45 degrees, moving its centre to (-a, 0) and dropping perpendiculars from the origin onto its tangents landed every foot on the sextic. The curve passes through the origin four times when |a| < |b| and twice when |a| > |b|.
+
 ## 2027-01-02: Conchoid of Durer
 
 Read Wikipedia and MathWorld on Durer's conchoid, his "muschellini" from 1525. Sliding Q along one axis and R along the other with q + r = b, and marking points at distance a from Q on line QR, traces MathWorld's quartic exactly, as does its parametrization, including Durer's own a = 16, b = 13. The branches level off at y = +-a/sqrt2. The two finite singular points sit where x + y = b meets x^2 + y^2 - bx = a^2: one is always a crossing, and the other is a crossing, a cusp at (0, a) or an isolated point that the construction never reaches, as a is above, equal to or below b. The construction lines all touch the parabola sqrt x + sqrt y = sqrt b.

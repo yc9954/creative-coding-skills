@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Scarabaeus (2027-01-02)
+
+- MathWorld, Scarabaeus Curve: https://mathworld.wolfram.com/ScarabaeusCurve.html (the sextic (x^2 + y^2)(x^2 + y^2 + ax)^2 - b^2 (x^2 - y^2)^2 = 0, r = b cos 2 theta - a cos theta, the quadrifolium at a = 0, the pedal of an astroid of scale 2b turned by -pi/4 and centred at (-a, 0), the signed area (pi/2)(a^2 + b^2) and its difference from the union's area, the beetle-curve name after Ferreol). The origin-pass count is our measurement. I also opened MathWorld's Trident of Descartes page, but it only gives one special trident equation, so nothing was built from it. No code copied.
+
 ## Conchoid of Durer (2027-01-02)
 
 - Wikipedia, Conchoid of Durer: https://en.wikipedia.org/wiki/Conchoid_of_D%C3%BCrer (the construction with q + r = b and points at distance a from Q; two rational components with asymptotes; a loop for a > b and a cusp at (0, a) for a = b; the special cases a = 0 and b = 0; the parabola envelope and the glissette; Durer's muschellini, one branch drawn).
