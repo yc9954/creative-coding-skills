@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-01: Piriform quartic
+
+Read MathWorld on the piriform curve. Its parametric form lies on a^4 y^2 = b^2 x^3 (2a - x) and stops with zero speed at the cusp, where |y| grows like x^1.5. The enclosed area came to pi ab, the same as an ellipse with semiaxes a and b, with the centroid at 5a/4, and the longest vertical chord sat at x = 3a/2 with length 3 sqrt3 b/2. MathWorld's curvature formula agreed with the curvature from the exact derivatives; its numerator factors as -2(s + 1)(2s^2 - 2s - 1) in s = sin t, so the pear has two inflections, at sin t = (1 - sqrt3)/2. Ferreol's circle construction landed on the curve.
+
 ## 2027-01-01: Trifolium
 
 Read Wikipedia on the trifolium. The stored copy had lost every formula and named the degree twice (quartic and sextic), so I worked from r = a cos(3 theta), whose points satisfy (x^2 + y^2)^2 = a(x^3 - 3xy^2): a quartic. Lines through the origin all meet it there three times and once more at a cos(3 phi), and its lowest-order terms split into the three tangent lines at 30, 90 and 150 degrees. The area came to pi a^2/4 and the length to 6aE(8/9). Setting b = a in Kepler's folium gives the trifolium mirrored, b = 0 the bifolium and b = 4a the simple folium. A circle of radius 1 rolling inside one of radius 3/2, pen at 1/2, draws it, and so do the feet of perpendiculars from a deltoid's centre to its tangents.

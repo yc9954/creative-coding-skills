@@ -223,6 +223,7 @@ JOBS=(
   "quadratrix|quadratrix.py|"
   "tschirnhausen_cubic|tschirnhausen_cubic.py|"
   "trifolium|trifolium.py|"
+  "piriform|piriform.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Piriform quartic (2027-01-01)
+
+- MathWorld, Piriform Curve: https://mathworld.wolfram.com/PiriformCurve.html (the quartic a^4 y^2 = b^2 x^3 (2a - x), the parametric form with the cusp at t = 3 pi/2, the teardrop map, area pi ab, the centroid, the longest vertical chord, the signed curvature, Ferreol's construction, the cylindrical-sinusoid projection; Wallis 1685, Bonnet 1844, de Longchamps 1886 via MacTutor). The inflection location is our derivation. The cylindrical-sinusoid projection was not tested. Wikipedia had no page under Piriform curve. No code copied.
+
 ## Trifolium (2027-01-01)
 
 - Wikipedia, Trifolium curve: https://en.wikipedia.org/wiki/Trifolium_curve (names: three-leaved clover, three-petaled rose, torpille of de Longchamps; a quartic with a triple point at the origin; any line through the origin meets it again; links to Kepler's folium (Lawrence 1972) and to the folium of Descartes). The stored copy had no equations and calls the curve both quartic and sextic; r = a cos(3 theta), the Cartesian quartic, Kepler's folium family, the length 6aE(8/9), the hypotrochoid and the deltoid pedal are general knowledge or our derivation, measured. The page's "triple point made of 4 arcs" (Dana-Picard) was not tested. No code copied.
