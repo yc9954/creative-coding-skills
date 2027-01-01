@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Bullet-nose curve (2027-01-01)
+
+- Wikipedia, Bullet-nose curve: https://en.wikipedia.org/wiki/Bullet-nose_curve (the quartic a^2 y^2 - b^2 x^2 = x^2 y^2, a rational quartic with three inflection points and three projective double points, the series f(z) = sum C(2n, n) z^(2n+1), the branches at the origin). Measured: the branches are +-2b f(x/(2a)), not the stored copy's f(x/(2a)) +- 2b; only two real inflections were found (both at the node), so the page's three is not reproduced over the reals. The parametric form, asymptotes, hyperbola link and area are general knowledge or our derivation. No code copied.
+
 ## Named quartic plane curves (2027-01-01)
 
 - Wikipedia, Cruciform curve (served as the Quartic plane curve article): https://en.wikipedia.org/wiki/Cruciform_curve (14 constants and Cramer's theorem that 14 points in general position fix one quartic; the ampersand with three ordinary double points and genus 0; the bean with an ordinary triple point at the origin; the bicuspid with two cusps and genus 1; the bow with a single triple point; the cruciform with three projective double points, its correspondence with the ellipse under x -> 1/x, y -> 1/y, and the inverse Pythagorean theorem). The stored copy had no equations; the five curve equations used are general knowledge, and each property tested is one the page states. The cruciform's rational parametrization for a = 1, b = 2 was missing and not tested. No code copied.

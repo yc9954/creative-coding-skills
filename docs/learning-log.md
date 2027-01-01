@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-01: Bullet-nose curve
+
+Read Wikipedia on the bullet-nose curve. x = a cos t, y = b cot t lies on a^2 y^2 - b^2 x^2 = x^2 y^2, runs up the asymptotes x = +-a and crosses itself at the origin with slopes +-b/a; the projective form is singular at all three coordinate vertices, as the page says. The page's series sum C(2n, n) z^(2n+1) sums to z/sqrt(1 - 4z^2), and the branches are 2b times it at x/(2a); the stored copy's version with 2b added instead does not fit. I found only two real inflections, both at the node, where the page says three. The curve is the reciprocal of the hyperbola a^2 x^2 - b^2 y^2 = 1, and the area under one unbounded branch is ab.
+
 ## 2027-01-01: Named quartic curves
 
 The Wikipedia link for the cruciform curve opens the quartic plane curve article, whose stored copy had lost its equations, so I used the usual equations for five named quartics and tested the page's claims. Fourteen random points leave exactly one quartic and fifteen leave none, and fourteen points on the ampersand gave back its coefficients. A Newton search found the ampersand's three crossings, the single triple points of the bean and the bow, and the bicuspid's two cusps at (a, +-a), each of the type the page names. Reciprocals of ellipse points land on the cruciform, whose projective form is singular at the three coordinate vertices, and every right triangle's legs lie on the cruciform set by its altitude.
