@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-01: Kappa curve
+
+Read Wikipedia on the kappa curve. Its parametric and polar forms lie on x^2 (x^2 + y^2) = a^2 y^2, run off to infinity against the asymptotes x = +-a, and pass through the origin twice with opposite bends, a tacnode. The page's slope formula agreed with the parametric slope. Its curvature formula did not match r = a tan(theta) at the same theta, off by up to 2; it matched to rounding once theta was replaced by 90 deg - theta, giving 2/a at the origin. Its tangential angle turned out to be minus the angle between the radius and the tangent. The region under one branch is unbounded, yet its area is pi a^2/4.
+
 ## 2027-01-01: Piriform quartic
 
 Read MathWorld on the piriform curve. Its parametric form lies on a^4 y^2 = b^2 x^3 (2a - x) and stops with zero speed at the cusp, where |y| grows like x^1.5. The enclosed area came to pi ab, the same as an ellipse with semiaxes a and b, with the centroid at 5a/4, and the longest vertical chord sat at x = 3a/2 with length 3 sqrt3 b/2. MathWorld's curvature formula agreed with the curvature from the exact derivatives; its numerator factors as -2(s + 1)(2s^2 - 2s - 1) in s = sin t, so the pear has two inflections, at sin t = (1 - sqrt3)/2. Ferreol's circle construction landed on the curve.

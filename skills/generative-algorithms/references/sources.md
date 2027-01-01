@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Kappa curve (2027-01-01)
+
+- Wikipedia, Kappa curve: https://en.wikipedia.org/wiki/Kappa_curve (the quartic x^2 (x^2 + y^2) = a^2 y^2, x = a sin t, y = a sin t tan t, r = a tan(theta), the asymptotes x = +-a, a curvature formula, a tangential angle, the slope by infinitesimals and by implicit differentiation). Measured: the curvature formula as printed in the stored copy fits only with theta replaced by 90 deg - theta, and the tangential angle equals minus the radius-to-tangent angle, not the tangent's direction. The tacnode and the area pi a^2/4 are our derivation. No code copied.
+
 ## Piriform quartic (2027-01-01)
 
 - MathWorld, Piriform Curve: https://mathworld.wolfram.com/PiriformCurve.html (the quartic a^4 y^2 = b^2 x^3 (2a - x), the parametric form with the cusp at t = 3 pi/2, the teardrop map, area pi ab, the centroid, the longest vertical chord, the signed curvature, Ferreol's construction, the cylindrical-sinusoid projection; Wallis 1685, Bonnet 1844, de Longchamps 1886 via MacTutor). The inflection location is our derivation. The cylindrical-sinusoid projection was not tested. Wikipedia had no page under Piriform curve. No code copied.
