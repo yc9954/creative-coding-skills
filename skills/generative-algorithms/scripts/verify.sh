@@ -227,6 +227,7 @@ JOBS=(
   "kappa_curve|kappa_curve.py|"
   "quartic_zoo|quartic_zoo.py|"
   "bullet_nose|bullet_nose.py|"
+  "quadrifolium|quadrifolium.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

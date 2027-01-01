@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-01: Quadrifolium
+
+Read Wikipedia on the quadrifolium, whose stored copy had lost its formulas. r = a cos(2 theta) lies on the sextic (x^2 + y^2)^3 = a^2 (x^2 - y^2)^2, and turned by 45 degrees on (x^2 + y^2)^3 = 4a^2 x^2 y^2. All four leaves meet at the origin, where the curve has a fourfold point with tangents at 45 and 135 degrees. The area is exactly half the circumcircle, as the page says, and the length came to 8aE(3/4) using the AGM. Writing cos and sin as rational functions of tan(theta/2) gives a rational parametrization, which is why the genus is zero. A circle of radius 3/2 rolling inside one of radius 2, pen at 1/2, draws it.
+
 ## 2027-01-01: Bullet-nose curve
 
 Read Wikipedia on the bullet-nose curve. x = a cos t, y = b cot t lies on a^2 y^2 - b^2 x^2 = x^2 y^2, runs up the asymptotes x = +-a and crosses itself at the origin with slopes +-b/a; the projective form is singular at all three coordinate vertices, as the page says. The page's series sum C(2n, n) z^(2n+1) sums to z/sqrt(1 - 4z^2), and the branches are 2b times it at x/(2a); the stored copy's version with 2b added instead does not fit. I found only two real inflections, both at the node, where the page says three. The curve is the reciprocal of the hyperbola a^2 x^2 - b^2 y^2 = 1, and the area under one unbounded branch is ab.

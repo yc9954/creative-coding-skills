@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Quadrifolium (2027-01-01)
+
+- Wikipedia, Quadrifolium: https://en.wikipedia.org/wiki/Quadrifolium (a rose curve with angular frequency 2, a second algebraic form after a 45 deg turn, genus zero, a dual curve, area exactly half the circumcircle, perimeter through the complete elliptic integral of the second kind and the AGM). The stored copy had no formulas; the polar and Cartesian equations, 8aE(3/4), the rational parametrization and the hypotrochoid are general knowledge or our derivation. The dual curve was not tested. No code copied.
+
 ## Bullet-nose curve (2027-01-01)
 
 - Wikipedia, Bullet-nose curve: https://en.wikipedia.org/wiki/Bullet-nose_curve (the quartic a^2 y^2 - b^2 x^2 = x^2 y^2, a rational quartic with three inflection points and three projective double points, the series f(z) = sum C(2n, n) z^(2n+1), the branches at the origin). Measured: the branches are +-2b f(x/(2a)), not the stored copy's f(x/(2a)) +- 2b; only two real inflections were found (both at the node), so the page's three is not reproduced over the reals. The parametric form, asymptotes, hyperbola link and area are general knowledge or our derivation. No code copied.
