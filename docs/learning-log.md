@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-01: Bicorn
+
+Read MathWorld on the bicorn, the cocked hat curve. x = a sin t, y = a cos^2 t (2 + cos t)/(3 + sin^2 t) lies on y^2 (a^2 - x^2) = (x^2 + 2ay - a^2)^2, with cusps at (+-a, 0) where the speed and the gradient both vanish. The area matched (16 sqrt3 - 27) pi a^2/3 and the length 5.0565300a. The curvature formula has the right size everywhere, but its sec t factor gives the wrong sign on the upper arc. The tangential angle turned out to be t + atan((sqrt7 - 4) tan(t/2)) - atan((sqrt7 + 4) tan(t/2)); the stored expression is that divided by 6t, probably lost in extraction.
+
 ## 2027-01-01: Devil's curve
 
 Read MathWorld on the devil's curve, y^2 (y^2 - a^2) = x^2 (x^2 - b^2). Its polar and parametric forms land on the quartic, and the origin is a crunode whose tangents y = +-(b/a) x come from the lowest-order terms. With |a| < |b| the two bounded lobes stand on the y-axis and reach y = a; with |a| > |b| they lie along the x-axis and reach x = b. At a = b the quartic splits into a circle and the two diagonals. MathWorld's closed form for the lobes' area agreed with a direct polar integral to nine digits for four parameter pairs and approaches pi M^2/2 as the two parameters meet.

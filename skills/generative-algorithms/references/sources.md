@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Bicorn (2027-01-01)
+
+- MathWorld, Bicorn: https://mathworld.wolfram.com/Bicorn.html (cocked hat curve; parametric and Cartesian forms; cusps at (+-a, 0); area (16 sqrt3 - 27) pi a^2/3; curvature and tangential angle; arc length about 5.0565300a; Sylvester 1864, Cayley 1867). Measured: the curvature formula is right in size but its sign is flipped for |t| > pi/2, and the stored tangential-angle expression equals the true angle divided by 6t. The Wikipedia page was skipped earlier because its stored copy had no equations. No code copied.
+
 ## Devil's curve (2027-01-01)
 
 - MathWorld, Devil's Curve: https://mathworld.wolfram.com/DevilsCurve.html (Cartesian, polar and parametric equations; vertical or horizontal hourglass by |a| vs |b|; the a = b factorization into a circle and y = +-x; the electric motor curve y^2 (y^2 - 96) = x^2 (x^2 - 100) from Cundy and Rollett; the crunode at the origin; the closed-form area of the two bounded lobes and its limit; Cramer 1750, Lacroix 1810). The Lauricella-function perimeter and the double devil's curve were not tested. The Wikipedia page was skipped earlier because its stored copy had no equations. No code copied.
