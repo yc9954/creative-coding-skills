@@ -468,6 +468,12 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Trident of Newton (2027-01-02)
+
+- MathWorld, Trident of Newton: https://mathworld.wolfram.com/TridentofNewton.html (ax^3 + bx^2 + cx + d = xy; cuts the axis in one or three points; the y-axis an asymptote to two branches tending to contrary parts; four infinite legs; Newton's 66th cubic).
+- MacTutor, Trident: https://mathshistory.st-andrews.ac.uk/Curves/Trident/ (xy = cx^3 + dx^2 + ex + f; Newton and Descartes; Newton's 72 species with six missed, Plucker's 219; not a parabola despite the name parabola of Descartes).
+- Wikipedia, Trident curve: https://en.wikipedia.org/wiki/Trident_curve (cubic; ordinary double point in the projective plane; a double point at the origin for special parameters; genus zero). The stored copy had no formulas. Descartes' use of the curve to construct sixth-degree equations was not tested. No code copied.
+
 ## Serpentine curve (2027-01-02)
 
 - Wikipedia, Serpentine curve: https://en.wikipedia.org/wiki/Serpentine_curve (the cubic x^2 y + a^2 y - abx = 0, y = abx/(x^2 + a^2), the cot and tan parametrizations, the derivative and second derivative, two curvature formulas, the flipped curve y^2 (x^2 + 1)^2 = x^2). Measured: the stored derivative's (a - x)(a - x) factor is wrong and (a^2 - x^2) matches; the parametric curvature formula's csc^4 4 was read as csc^4 t. The collinear inflections are the general cubic fact, measured. No code copied.

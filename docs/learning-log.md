@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-02: Trident of Newton
+
+Read MathWorld, MacTutor and Wikipedia on the trident of Newton, xy = ax^3 + bx^2 + cx + d. Writing it as y = ax^2 + bx + c + d/x shows the four infinite legs: two run up and down the y-axis on opposite sides, and two climb away as |x| grows. It crosses the x-axis once for x^3 + 1 and three times for x^3 - x^2 - 2x + 1. The curve hugs the parabola y = ax^2 + bx + c with a gap of exactly d/x but never meets it, which is why MacTutor says it is not a parabola. Projectively it has an ordinary double point at infinity, and with d = 0 it breaks into the y-axis and a parabola crossing at (0, c).
+
 ## 2027-01-02: Serpentine curve
 
 Read Wikipedia on the serpentine curve, y = abx/(x^2 + a^2). Both parametrizations, x = a cot t and x = a tan t with y = b sin t cos t, land on the cubic, and the curve flattens onto the x-axis. The stored derivative has a factor (a - x)(a - x), which misses the real slope by up to 0.74; with (a^2 - x^2) it matches, giving a maximum b/2 at x = a and a minimum -b/2 at x = -a whatever a is. The second derivative gives inflections at 0 and +-sqrt3 a, and all three lie on the line y = bx/(4a). Both curvature formulas matched, and the flipped curve is just the serpentine with its mirror image.
