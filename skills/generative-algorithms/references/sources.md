@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Bifolium (2027-01-01)
+
+- Wikipedia, Bifolium: https://en.wikipedia.org/wiki/Bifolium (a quartic plane curve; the construction from a circle through O and its tangent at O with PQ parallel to the tangent and PQ = OQ; total area about 0.10 for a = 1). The stored copy had no formulas; (x^2 + y^2)^2 = a x^2 y and r = a sin(theta) cos^2(theta) are general knowledge, and the construction's scale a = 4d and the Kepler-folium link are our measurements. No code copied.
+
 ## Quadrifolium (2027-01-01)
 
 - Wikipedia, Quadrifolium: https://en.wikipedia.org/wiki/Quadrifolium (a rose curve with angular frequency 2, a second algebraic form after a 45 deg turn, genus zero, a dual curve, area exactly half the circumcircle, perimeter through the complete elliptic integral of the second kind and the AGM). The stored copy had no formulas; the polar and Cartesian equations, 8aE(3/4), the rational parametrization and the hypotrochoid are general knowledge or our derivation. The dual curve was not tested. No code copied.

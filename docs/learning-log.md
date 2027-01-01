@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-01: Bifolium
+
+Read Wikipedia on the bifolium, whose stored copy had lost its formulas. r = a sin(theta) cos^2(theta) lies on (x^2 + y^2)^2 = a x^2 y, two mirror-image leaves meeting at a triple point where the vertical tangent counts twice. The area came to pi a^2/32 = 0.098 for a = 1, the page's 0.10 rounded. The page's construction, a circle through O with its tangent there and P set off from each circle point Q by OQ parallel to the tangent, lands exactly on the bifolium with a equal to four times the circle's diameter, each side giving one leaf. Turned 90 degrees, it is Kepler's folium with b = 0.
+
 ## 2027-01-01: Quadrifolium
 
 Read Wikipedia on the quadrifolium, whose stored copy had lost its formulas. r = a cos(2 theta) lies on the sextic (x^2 + y^2)^3 = a^2 (x^2 - y^2)^2, and turned by 45 degrees on (x^2 + y^2)^3 = 4a^2 x^2 y^2. All four leaves meet at the origin, where the curve has a fourfold point with tangents at 45 and 135 degrees. The area is exactly half the circumcircle, as the page says, and the length came to 8aE(3/4) using the AGM. Writing cos and sin as rational functions of tan(theta/2) gives a rational parametrization, which is why the genus is zero. A circle of radius 3/2 rolling inside one of radius 2, pen at 1/2, draws it.

@@ -228,6 +228,7 @@ JOBS=(
   "quartic_zoo|quartic_zoo.py|"
   "bullet_nose|bullet_nose.py|"
   "quadrifolium|quadrifolium.py|"
+  "bifolium|bifolium.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
