@@ -229,6 +229,7 @@ JOBS=(
   "bullet_nose|bullet_nose.py|"
   "quadrifolium|quadrifolium.py|"
   "bifolium|bifolium.py|"
+  "devils_curve|devils_curve.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

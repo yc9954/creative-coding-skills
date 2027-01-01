@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-01: Devil's curve
+
+Read MathWorld on the devil's curve, y^2 (y^2 - a^2) = x^2 (x^2 - b^2). Its polar and parametric forms land on the quartic, and the origin is a crunode whose tangents y = +-(b/a) x come from the lowest-order terms. With |a| < |b| the two bounded lobes stand on the y-axis and reach y = a; with |a| > |b| they lie along the x-axis and reach x = b. At a = b the quartic splits into a circle and the two diagonals. MathWorld's closed form for the lobes' area agreed with a direct polar integral to nine digits for four parameter pairs and approaches pi M^2/2 as the two parameters meet.
+
 ## 2027-01-01: Bifolium
 
 Read Wikipedia on the bifolium, whose stored copy had lost its formulas. r = a sin(theta) cos^2(theta) lies on (x^2 + y^2)^2 = a x^2 y, two mirror-image leaves meeting at a triple point where the vertical tangent counts twice. The area came to pi a^2/32 = 0.098 for a = 1, the page's 0.10 rounded. The page's construction, a circle through O with its tangent there and P set off from each circle point Q by OQ parallel to the tangent, lands exactly on the bifolium with a equal to four times the circle's diameter, each side giving one leaf. Turned 90 degrees, it is Kepler's folium with b = 0.

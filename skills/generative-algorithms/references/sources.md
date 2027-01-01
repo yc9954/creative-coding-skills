@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Devil's curve (2027-01-01)
+
+- MathWorld, Devil's Curve: https://mathworld.wolfram.com/DevilsCurve.html (Cartesian, polar and parametric equations; vertical or horizontal hourglass by |a| vs |b|; the a = b factorization into a circle and y = +-x; the electric motor curve y^2 (y^2 - 96) = x^2 (x^2 - 100) from Cundy and Rollett; the crunode at the origin; the closed-form area of the two bounded lobes and its limit; Cramer 1750, Lacroix 1810). The Lauricella-function perimeter and the double devil's curve were not tested. The Wikipedia page was skipped earlier because its stored copy had no equations. No code copied.
+
 ## Bifolium (2027-01-01)
 
 - Wikipedia, Bifolium: https://en.wikipedia.org/wiki/Bifolium (a quartic plane curve; the construction from a circle through O and its tangent at O with PQ parallel to the tangent and PQ = OQ; total area about 0.10 for a = 1). The stored copy had no formulas; (x^2 + y^2)^2 = a x^2 y and r = a sin(theta) cos^2(theta) are general knowledge, and the construction's scale a = 4d and the Kepler-folium link are our measurements. No code copied.
