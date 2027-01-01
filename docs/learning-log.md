@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-02: Conchoid of Durer
+
+Read Wikipedia and MathWorld on Durer's conchoid, his "muschellini" from 1525. Sliding Q along one axis and R along the other with q + r = b, and marking points at distance a from Q on line QR, traces MathWorld's quartic exactly, as does its parametrization, including Durer's own a = 16, b = 13. The branches level off at y = +-a/sqrt2. The two finite singular points sit where x + y = b meets x^2 + y^2 - bx = a^2: one is always a crossing, and the other is a crossing, a cusp at (0, a) or an isolated point that the construction never reaches, as a is above, equal to or below b. The construction lines all touch the parabola sqrt x + sqrt y = sqrt b.
+
 ## 2027-01-02: Trident of Newton
 
 Read MathWorld, MacTutor and Wikipedia on the trident of Newton, xy = ax^3 + bx^2 + cx + d. Writing it as y = ax^2 + bx + c + d/x shows the four infinite legs: two run up and down the y-axis on opposite sides, and two climb away as |x| grows. It crosses the x-axis once for x^3 + 1 and three times for x^3 - x^2 - 2x + 1. The curve hugs the parabola y = ax^2 + bx + c with a gap of exactly d/x but never meets it, which is why MacTutor says it is not a parabola. Projectively it has an ordinary double point at infinity, and with d = 0 it breaks into the y-axis and a parabola crossing at (0, c).

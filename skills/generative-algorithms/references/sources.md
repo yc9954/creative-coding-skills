@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Conchoid of Durer (2027-01-02)
+
+- Wikipedia, Conchoid of Durer: https://en.wikipedia.org/wiki/Conchoid_of_D%C3%BCrer (the construction with q + r = b and points at distance a from Q; two rational components with asymptotes; a loop for a > b and a cusp at (0, a) for a = b; the special cases a = 0 and b = 0; the parabola envelope and the glissette; Durer's muschellini, one branch drawn).
+- MathWorld, Durer's Conchoid: https://mathworld.wolfram.com/DuerersConchoid.html (the Cartesian quartic, a parametrization after Ferreol, asymptotes y = +-a/sqrt2, the two finite singular points and their types after Fettis 1983, the b = 0 and a = 0 factorizations, Durer's a = 16, b = 13 in 1525). No code copied.
+
 ## Trident of Newton (2027-01-02)
 
 - MathWorld, Trident of Newton: https://mathworld.wolfram.com/TridentofNewton.html (ax^3 + bx^2 + cx + d = xy; cuts the axis in one or three points; the y-axis an asymptote to two branches tending to contrary parts; four infinite legs; Newton's 66th cubic).
