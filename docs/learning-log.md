@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-01: Named quartic curves
+
+The Wikipedia link for the cruciform curve opens the quartic plane curve article, whose stored copy had lost its equations, so I used the usual equations for five named quartics and tested the page's claims. Fourteen random points leave exactly one quartic and fifteen leave none, and fourteen points on the ampersand gave back its coefficients. A Newton search found the ampersand's three crossings, the single triple points of the bean and the bow, and the bicuspid's two cusps at (a, +-a), each of the type the page names. Reciprocals of ellipse points land on the cruciform, whose projective form is singular at the three coordinate vertices, and every right triangle's legs lie on the cruciform set by its altitude.
+
 ## 2027-01-01: Kappa curve
 
 Read Wikipedia on the kappa curve. Its parametric and polar forms lie on x^2 (x^2 + y^2) = a^2 y^2, run off to infinity against the asymptotes x = +-a, and pass through the origin twice with opposite bends, a tacnode. The page's slope formula agreed with the parametric slope. Its curvature formula did not match r = a tan(theta) at the same theta, off by up to 2; it matched to rounding once theta was replaced by 90 deg - theta, giving 2/a at the origin. Its tangential angle turned out to be minus the angle between the radius and the tangent. The region under one branch is unbounded, yet its area is pi a^2/4.

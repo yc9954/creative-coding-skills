@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Named quartic plane curves (2027-01-01)
+
+- Wikipedia, Cruciform curve (served as the Quartic plane curve article): https://en.wikipedia.org/wiki/Cruciform_curve (14 constants and Cramer's theorem that 14 points in general position fix one quartic; the ampersand with three ordinary double points and genus 0; the bean with an ordinary triple point at the origin; the bicuspid with two cusps and genus 1; the bow with a single triple point; the cruciform with three projective double points, its correspondence with the ellipse under x -> 1/x, y -> 1/y, and the inverse Pythagorean theorem). The stored copy had no equations; the five curve equations used are general knowledge, and each property tested is one the page states. The cruciform's rational parametrization for a = 1, b = 2 was missing and not tested. No code copied.
+
 ## Kappa curve (2027-01-01)
 
 - Wikipedia, Kappa curve: https://en.wikipedia.org/wiki/Kappa_curve (the quartic x^2 (x^2 + y^2) = a^2 y^2, x = a sin t, y = a sin t tan t, r = a tan(theta), the asymptotes x = +-a, a curvature formula, a tangential angle, the slope by infinitesimals and by implicit differentiation). Measured: the curvature formula as printed in the stored copy fits only with theta replaced by 90 deg - theta, and the tangential angle equals minus the radius-to-tangent angle, not the tangent's direction. The tacnode and the area pi a^2/4 are our derivation. No code copied.

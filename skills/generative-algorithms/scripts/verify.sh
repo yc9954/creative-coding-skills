@@ -225,6 +225,7 @@ JOBS=(
   "trifolium|trifolium.py|"
   "piriform|piriform.py|"
   "kappa_curve|kappa_curve.py|"
+  "quartic_zoo|quartic_zoo.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
