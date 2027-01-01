@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-02: Serpentine curve
+
+Read Wikipedia on the serpentine curve, y = abx/(x^2 + a^2). Both parametrizations, x = a cot t and x = a tan t with y = b sin t cos t, land on the cubic, and the curve flattens onto the x-axis. The stored derivative has a factor (a - x)(a - x), which misses the real slope by up to 0.74; with (a^2 - x^2) it matches, giving a maximum b/2 at x = a and a minimum -b/2 at x = -a whatever a is. The second derivative gives inflections at 0 and +-sqrt3 a, and all three lie on the line y = bx/(4a). Both curvature formulas matched, and the flipped curve is just the serpentine with its mirror image.
+
 ## 2027-01-01: Bicorn
 
 Read MathWorld on the bicorn, the cocked hat curve. x = a sin t, y = a cos^2 t (2 + cos t)/(3 + sin^2 t) lies on y^2 (a^2 - x^2) = (x^2 + 2ay - a^2)^2, with cusps at (+-a, 0) where the speed and the gradient both vanish. The area matched (16 sqrt3 - 27) pi a^2/3 and the length 5.0565300a. The curvature formula has the right size everywhere, but its sec t factor gives the wrong sign on the upper arc. The tangential angle turned out to be t + atan((sqrt7 - 4) tan(t/2)) - atan((sqrt7 + 4) tan(t/2)); the stored expression is that divided by 6t, probably lost in extraction.

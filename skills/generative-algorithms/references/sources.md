@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Serpentine curve (2027-01-02)
+
+- Wikipedia, Serpentine curve: https://en.wikipedia.org/wiki/Serpentine_curve (the cubic x^2 y + a^2 y - abx = 0, y = abx/(x^2 + a^2), the cot and tan parametrizations, the derivative and second derivative, two curvature formulas, the flipped curve y^2 (x^2 + 1)^2 = x^2). Measured: the stored derivative's (a - x)(a - x) factor is wrong and (a^2 - x^2) matches; the parametric curvature formula's csc^4 4 was read as csc^4 t. The collinear inflections are the general cubic fact, measured. No code copied.
+
 ## Bicorn (2027-01-01)
 
 - MathWorld, Bicorn: https://mathworld.wolfram.com/Bicorn.html (cocked hat curve; parametric and Cartesian forms; cusps at (+-a, 0); area (16 sqrt3 - 27) pi a^2/3; curvature and tangential angle; arc length about 5.0565300a; Sylvester 1864, Cayley 1867). Measured: the curvature formula is right in size but its sign is flipped for |t| > pi/2, and the stored tangential-angle expression equals the true angle divided by 6t. The Wikipedia page was skipped earlier because its stored copy had no equations. No code copied.
