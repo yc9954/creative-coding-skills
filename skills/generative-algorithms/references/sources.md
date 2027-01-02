@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Talbot's curve (2027-01-02)
+
+- MathWorld, Talbot's Curve: https://mathworld.wolfram.com/TalbotsCurve.html (the negative pedal of an ellipse about its centre, four cusps and two double points for e^2 > 1/2, the parametric forms, area (10a^2 b^2 - a^4 - b^4) pi/(8ab), length 4bK(e), curvature, tangential angle, the equidistance reading of the half curve). Measured: the length holds only without cusps, the curvature's sign flips between cusps, and the tangential angle is the normal's.
+- MacTutor, Talbot's Curve: https://mathshistory.st-andrews.ac.uk/Curves/Talbots/ (the same parametrization with f for the focal distance, and the e^2 > 1/2 condition for cusps and nodes). No code copied.
+
 ## Cayley's sextic (2027-01-02)
 
 - Wikipedia, Cayley's sextic: https://en.wikipedia.org/wiki/Cayley%27s_sextic (the Cartesian equation 4(x^2 + y^2 - (a/4)x)^3 = 27(a/4)^2(x^2 + y^2)^2, intercepts, the node at (-a/8, 0), the parametrization with period pi, the cardioid-pedal relation, membership in the sinusoidal spirals, and the history: Maclaurin 1718, Cayley, named by Archibald). The stored copy's polar form reads r = 4a cos3(theta/3), which contradicts its own Cartesian form and intercepts; our check uses r = a cos^3(theta/3). The length and the n -> n/(n + 1) pedal rule are general knowledge, measured in the example. No code copied.

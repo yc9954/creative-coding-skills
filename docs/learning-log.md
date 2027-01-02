@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-02: Talbot's curve
+
+Read MathWorld and MacTutor on Talbot's curve, the negative pedal of an ellipse about its centre. The envelope of lines through each ellipse point perpendicular to its radius matched the parametric forms to 7e-16. Cusps and nodes both appear once e^2 > 1/2 (at a^2 + b^2 = 3c^2). The area formula held, but the length 4bK(e) only matched without cusps; with them it equals the signed speed integral (4.56 against a real 6.23 at b/a = 0.55). The curvature formula flips sign between cusps, and the stated tangential angle is the direction of the radius, so the tangent is 90 degrees off. Half the curve between the nodes is the set of points as far from the centre as from the ellipse. Added `examples/talbot_curve.py` (6/6).
+
 ## 2027-01-02: Cayley's sextic
 
 Read Wikipedia on Cayley's sextic. Its polar form as stored says r = 4a cos^3(theta/3), but that misses the page's own Cartesian sextic and intercepts; r = a cos^3(theta/3) and the page's parametrization both sit on the sextic to 2e-15. The node at (-a/8, 0) is reached at t = +-pi/3 with two distinct tangents. Dropping perpendiculars from a cardioid's cusp onto its tangents lands on the sextic with a = 2b, and fitting sinusoidal spirals shows the pedal chain cardioid n = 1/2, sextic n = 1/3, its pedal n = 1/4. Fitting needed theta + 2 pi k, because cos(n theta) with fractional n depends on the turn. Added `examples/cayley_sextic.py` (6/6).

@@ -236,6 +236,7 @@ JOBS=(
   "durer_conchoid|durer_conchoid.py|"
   "scarabaeus|scarabaeus.py|"
   "cayley_sextic|cayley_sextic.py|"
+  "talbot_curve|talbot_curve.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"
