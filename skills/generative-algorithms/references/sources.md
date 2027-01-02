@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Atriphtaloid (2027-01-02)
+
+- MathWorld, Atriphtaloid: https://mathworld.wolfram.com/Atriphtaloid.html (the sextic x^4 (x^2 + y^2) - (a x^2 - b)^2 = 0 with a, b > 0, the name atriphtothlassic curve, Haughton and Townsend's idealized sea surface via Ferreol).
+- 2dcurves, Atriphtaloid: https://2dcurves.com/sextic/sextica.html (the name from atriptos, without friction, and thalassa, sea; Haughton and Longchamps; a circular algebraic curve; its formulas and shapes are images). The branches, extent, oval condition, isolated point and circularity check are our derivation. No code copied.
+
 ## Huzita-Hatori origami axioms (2027-01-02)
 
 - Wikipedia, Huzita-Hatori axioms: https://en.wikipedia.org/wiki/Huzita%E2%80%93Hatori_axioms (the seven axioms, 0-2 solutions for axiom 5 via a circle and a line, 0-3 for axiom 6 via a common tangent of two parabolas, the Beloch fold, Pythagorean, Euclidean and cubic constructibility levels, angle trisection and doubling the cube, axiom 7 adding no new numbers, the history through Justin, Huzita, Hatori and Lang). The formulas on the page did not come through, so the solvers are ours; the heptagon example and the random solution counts are ours. No code copied.

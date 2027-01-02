@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-02: Atriphtaloid
+
+Read MathWorld and 2dcurves on the atriphtaloid, the 'frictionless sea' sextic x^4 (x^2 + y^2) = (a x^2 - b)^2. Both pages show the shapes only as pictures, so I worked them out: solving for y gives two branches with the asymptote x = 0, the curve is circular (its top-degree part vanishes at (1, +-i)), and it stays within the largest root of x^3 = |a x^2 - b|. An oval appears beside each branch exactly when 4a^3 > 27b, the sign of the cubic's discriminant; at equality it shrinks to one isolated point. A grid count of pieces agreed. Added `examples/atriphtaloid.py` (6/6).
+
 ## 2027-01-02: Huzita-Hatori origami axioms
 
 Read Wikipedia on the seven origami axioms and wrote a solver for each, treating a fold as a line and folding as reflection. Axioms 1-4 and 7 are direct constructions; axiom 5 is a circle about p2 meeting l1, giving 2, 1 or 0 folds; axiom 6 became a one-scalar root scan over the image of p1 on l1, giving up to three folds, each tangent to both parabolas as the page says. One axiom-6 fold set solved the heptagon cubic 8x^3 + 4x^2 - 4x - 1 = 0, so its three folds mark cos(2 pi k/7). Over 3000 random setups axiom 5 never gave more than 2 folds and axiom 6 never more than 3. Added `examples/origami_axioms.py` (6/6).
