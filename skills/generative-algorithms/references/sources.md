@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Cayley's sextic (2027-01-02)
+
+- Wikipedia, Cayley's sextic: https://en.wikipedia.org/wiki/Cayley%27s_sextic (the Cartesian equation 4(x^2 + y^2 - (a/4)x)^3 = 27(a/4)^2(x^2 + y^2)^2, intercepts, the node at (-a/8, 0), the parametrization with period pi, the cardioid-pedal relation, membership in the sinusoidal spirals, and the history: Maclaurin 1718, Cayley, named by Archibald). The stored copy's polar form reads r = 4a cos3(theta/3), which contradicts its own Cartesian form and intercepts; our check uses r = a cos^3(theta/3). The length and the n -> n/(n + 1) pedal rule are general knowledge, measured in the example. No code copied.
+
 ## Scarabaeus (2027-01-02)
 
 - MathWorld, Scarabaeus Curve: https://mathworld.wolfram.com/ScarabaeusCurve.html (the sextic (x^2 + y^2)(x^2 + y^2 + ax)^2 - b^2 (x^2 - y^2)^2 = 0, r = b cos 2 theta - a cos theta, the quadrifolium at a = 0, the pedal of an astroid of scale 2b turned by -pi/4 and centred at (-a, 0), the signed area (pi/2)(a^2 + b^2) and its difference from the union's area, the beetle-curve name after Ferreol). The origin-pass count is our measurement. I also opened MathWorld's Trident of Descartes page, but it only gives one special trident equation, so nothing was built from it. No code copied.

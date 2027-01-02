@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-02: Cayley's sextic
+
+Read Wikipedia on Cayley's sextic. Its polar form as stored says r = 4a cos^3(theta/3), but that misses the page's own Cartesian sextic and intercepts; r = a cos^3(theta/3) and the page's parametrization both sit on the sextic to 2e-15. The node at (-a/8, 0) is reached at t = +-pi/3 with two distinct tangents. Dropping perpendiculars from a cardioid's cusp onto its tangents lands on the sextic with a = 2b, and fitting sinusoidal spirals shows the pedal chain cardioid n = 1/2, sextic n = 1/3, its pedal n = 1/4. Fitting needed theta + 2 pi k, because cos(n theta) with fractional n depends on the turn. Added `examples/cayley_sextic.py` (6/6).
+
 ## 2027-01-02: Scarabaeus
 
 Read MathWorld on the scarabaeus, r = b cos(2 theta) - a cos(theta), which lies on a sextic and becomes the quadrifolium when a = 0. Half the integral of r^2 over a turn gave (pi/2)(a^2 + b^2) every time, as MathWorld says, but that counts overlapping loops twice: counting winding numbers on a grid, the union of the loops came to 4.91 against 5.59 for a = 1.6, b = 1. Building an actual astroid of size 2b, turning it by -45 degrees, moving its centre to (-a, 0) and dropping perpendiculars from the origin onto its tangents landed every foot on the sextic. The curve passes through the origin four times when |a| < |b| and twice when |a| > |b|.
