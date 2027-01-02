@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-02: Besace
+
+Read 2dcurves on the besace and John D. Cook's attempt to fit the Meta logo with one. Eliminating t from x = a cos t + b sin t, y = -sin t (a cos t + b sin t) gives the quartic (x^2 + b y)^2 = a^2 (x^2 - y^2), which is Gerono's lemniscate at b = 0. The curve turned out to be Gerono's lemniscate of radius sqrt(a^2 + b^2), squashed by a/R and then sheared down the parabola -b x^2/R^2, which explains both the parabola limit (it stays exactly a/2 from that parabola) and the loop area (2/3) a R. This form always has width twice its height, so a logo of another aspect needs a separate y scale. The circle construction on 2dcurves was only in images, so it is untested. Added `examples/besace.py` (7/7).
+
 ## 2027-01-02: Talbot's curve
 
 Read MathWorld and MacTutor on Talbot's curve, the negative pedal of an ellipse about its centre. The envelope of lines through each ellipse point perpendicular to its radius matched the parametric forms to 7e-16. Cusps and nodes both appear once e^2 > 1/2 (at a^2 + b^2 = 3c^2). The area formula held, but the length 4bK(e) only matched without cusps; with them it equals the signed speed integral (4.56 against a real 6.23 at b/a = 0.55). The curvature formula flips sign between cusps, and the stated tangential angle is the direction of the radius, so the tangent is 90 degrees off. Half the curve between the nodes is the set of points as far from the centre as from the ellipse. Added `examples/talbot_curve.py` (6/6).

@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Besace (2027-01-02)
+
+- 2dcurves, Besace: https://2dcurves.com/quartic/quarticbs.html (named by Cramer in 1750, studied by Gerono, a Lissajous curve, the lemniscate of Gerono at parameter zero, near a parabola for a large parameter, a circle-and-projection construction; its formulas are images we could not read, so the construction is not built here).
+- John D. Cook, fitting the Meta logo with a besace (republished on Pipedot): https://pipedot.org/75XB0 (the parametrization x = a cos t + b sin t, y = -sin t (a cos t + b sin t) and the fit a = 97.98, b = 20, which the author calls not a great match). Its Mathematica line carries no licence, so nothing was copied; the quartic, the Gerono-plus-shear form, the fixed 2:1 aspect and the loop area are our derivation, measured in the example.
+
 ## Talbot's curve (2027-01-02)
 
 - MathWorld, Talbot's Curve: https://mathworld.wolfram.com/TalbotsCurve.html (the negative pedal of an ellipse about its centre, four cusps and two double points for e^2 > 1/2, the parametric forms, area (10a^2 b^2 - a^4 - b^4) pi/(8ab), length 4bK(e), curvature, tangential angle, the equidistance reading of the half curve). Measured: the length holds only without cusps, the curvature's sign flips between cusps, and the tangential angle is the normal's.
