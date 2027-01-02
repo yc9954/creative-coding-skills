@@ -243,6 +243,7 @@ JOBS=(
   "lill_method|lill_method.py|"
   "origami_axioms|origami_axioms.py|"
   "atriphtaloid|atriphtaloid.py|"
+  "cornoid|cornoid.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

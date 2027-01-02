@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Cornoid (2027-01-03)
+
+- MathWorld, Cornoid: https://mathworld.wolfram.com/Cornoid.html (the parametrization, the Cartesian sextic, Shikin's construction from a horizontal chord and the tangent at one end, the length 4a[E(k) - 3K(k) + 3 Pi(1/4, k)] with k = sqrt(2) i, about 10.6017029 a, the areas (3 pi - 8) a^2/8 per loop, (3 pi + 8) a^2/4 for the envelope and 4a^2 outside the loops, and the orthoptic link to the Maltese cross curve, not built here).
+- MathWorld, Double Egg Curve: https://mathworld.wolfram.com/DoubleEggCurve.html (opened while looking for the next gap; nothing built from it this run). No code copied.
+
 ## Atriphtaloid (2027-01-02)
 
 - MathWorld, Atriphtaloid: https://mathworld.wolfram.com/Atriphtaloid.html (the sextic x^4 (x^2 + y^2) - (a x^2 - b)^2 = 0 with a, b > 0, the name atriphtothlassic curve, Haughton and Townsend's idealized sea surface via Ferreol).

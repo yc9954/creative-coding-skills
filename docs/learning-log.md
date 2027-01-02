@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-03: Cornoid
+
+Read MathWorld on the cornoid. The foot of the perpendicular from one end of a horizontal chord of a circle to the tangent at the other end traces it, matching the parametrization to 5e-16, and the points sit on the stated sextic. The curve crosses itself at (0, +-sqrt(2) a), closing two small loops. A winding-number grid showed why the areas fit together: the loops have winding 2 and the rest winding 1, so the shoelace 3 pi/2 equals 4 + 2 x 2 x loop, which gives the loop area (3 pi - 8)/8 exactly, and the union is the envelope (3 pi + 8)/4. The length 10.6017029 a matched both the polyline and MathWorld's elliptic form with k^2 = -2. Added `examples/cornoid.py` (6/6).
+
 ## 2027-01-02: Atriphtaloid
 
 Read MathWorld and 2dcurves on the atriphtaloid, the 'frictionless sea' sextic x^4 (x^2 + y^2) = (a x^2 - b)^2. Both pages show the shapes only as pictures, so I worked them out: solving for y gives two branches with the asymptote x = 0, the curve is circular (its top-degree part vanishes at (1, +-i)), and it stays within the largest root of x^3 = |a x^2 - b|. An oval appears beside each branch exactly when 4a^3 > 27b, the sign of the cubic's discriminant; at equality it shrinks to one isolated point. A grid count of pieces agreed. Added `examples/atriphtaloid.py` (6/6).
