@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Beloch's fold and curve (2027-01-02)
+
+- Manami Niijima, On Beloch's curve that appears when solving real cubics with origami (arXiv 2312.10780): https://arxiv.org/pdf/2312.10780 (Beloch's 1936 fold via Huzita-Justin-Hatori axiom 6 for x^3 - ax^2 - bx + c = 0, the curve F(x, y) = 2(q - y)^2 - (q + y)(q - y)(p - x) - (p - x)^2 (p + x) with (p, q) = (b, a + c), its parametrization, P as the only singular point classified by 4p + q^2, the Hessian -4(4p + q^2), the rotation number of the loop about A, and the ophiuride and cissoid as members of the general family). The delian and trisection examples, the loop parameters r^2 - q r - p = 0 and all numeric checks are ours. No code copied.
+
 ## Ophiuride (2027-01-02)
 
 - MathWorld, Ophiuride: https://mathworld.wolfram.com/Ophiuride.html (the cubic x(x^2 + y^2) + (ax - by)y = 0, the polar form r = (b sin theta - a cos theta) tan theta, the cissoid at a = 0, the pedal of a parabola from a point on its vertex tangent (credited to Ferreol), the curvature formula with an undefined t, the brittle-star name). Measured: t is the polar angle. Which parabola (y + a)^2 = -4bx, the asymptote x = b and the node's tangents are our derivation.

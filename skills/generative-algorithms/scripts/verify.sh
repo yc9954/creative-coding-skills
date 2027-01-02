@@ -239,6 +239,7 @@ JOBS=(
   "talbot_curve|talbot_curve.py|"
   "besace|besace.py|"
   "ophiuride|ophiuride.py|"
+  "beloch_fold|beloch_fold.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

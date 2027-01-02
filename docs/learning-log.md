@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-02: Beloch's fold
+
+Read Niijima's paper on Beloch's curve. One origami fold solves a real cubic x^3 - ax^2 - bx + c = 0: fold A(-1, 0) onto the line x = 1 and P(b, a + c) onto y = a - c, and the fold's y-intercept is a root. I built it as reflecting over the perpendicular bisector of A and (1, 2r), which gave the cube root of 2 and cos 20 degrees with one fold each. Reflecting P over every fold that keeps A on x = 1 traces a cubic, the paper's Beloch curve; it meets y = a - c once per real root. Its only singular point is P, and the sign of 4p + q^2 decides whether P is isolated, a cusp or a crossing, matching the Hessian -4(4p + q^2). The loop winds once around A when p > 1 and not at all when p < 1. Added `examples/beloch_fold.py` (6/6).
+
 ## 2027-01-02: Ophiuride
 
 Read MathWorld and 2dcurves on the ophiuride, a cubic named after the brittle star. Its polar form r = (b sin theta - a cos theta) tan theta sat on the cubic for every (a, b) I tried, and a = 0 gave the cissoid of Diocles, whose circle-and-tangent construction I built too. MathWorld calls it the pedal of a parabola from a point on its vertex tangent without saying which; the parabola (y + a)^2 = -4bx, with its vertex tangent x = 0 through the origin, works to 1e-14. The curve has the asymptote x = b and a node at the origin with slopes 0 and a/b, which closes into the cissoid's cusp at a = 0. MathWorld's curvature formula uses an undefined t; with t = theta it matched finite differences, sign included. Added `examples/ophiuride.py` (7/7).
