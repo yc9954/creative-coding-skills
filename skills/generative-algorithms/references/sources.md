@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Lill's method (2027-01-02)
+
+- Wikipedia, Lill's method: https://en.wikipedia.org/wiki/Lill%27s_method (Eduard Lill, 1867: segments for the coefficients turning 90 degrees counterclockwise, negative lengths backwards, zero lengths still turning; a right-angle-bouncing path at angle theta that ends at the terminus gives the root -tan(theta); Horner evaluation; the Thales circle for quadratics with 3x^2 + 5x - 2; the cubic example 3x^3 + 2x^2 - 7x + 2; clockwise turns negate roots and walking backwards gives negative reciprocals; the path resembles the deflated construction; Beloch's 1936 folding). The exact miss = p(x), the bounce positions and the Ruffini path lengths are our measurements. No code copied.
+
 ## Beloch's fold and curve (2027-01-02)
 
 - Manami Niijima, On Beloch's curve that appears when solving real cubics with origami (arXiv 2312.10780): https://arxiv.org/pdf/2312.10780 (Beloch's 1936 fold via Huzita-Justin-Hatori axiom 6 for x^3 - ax^2 - bx + c = 0, the curve F(x, y) = 2(q - y)^2 - (q + y)(q - y)(p - x) - (p - x)^2 (p + x) with (p, q) = (b, a + c), its parametrization, P as the only singular point classified by 4p + q^2, the Hessian -4(4p + q^2), the rotation number of the loop about A, and the ophiuride and cissoid as members of the general family). The delian and trisection examples, the loop parameters r^2 - q r - p = 0 and all numeric checks are ours. No code copied.

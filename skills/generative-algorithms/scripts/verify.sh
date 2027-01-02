@@ -240,6 +240,7 @@ JOBS=(
   "besace|besace.py|"
   "ophiuride|ophiuride.py|"
   "beloch_fold|beloch_fold.py|"
+  "lill_method|lill_method.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-02: Lill's method
+
+Read Wikipedia on Lill's method, the 1867 picture behind Beloch's fold. Draw the coefficients as a path that turns 90 degrees each step, launch a line from the start and turn it at every segment line; if it lands on the end, -tan of the launch angle is a root. Measured: the landing misses by exactly p(x) along the last segment and the k-th turn sits at the k-th Horner partial value, so root finding is a sign scan over one angle. That found every real root of four polynomials, including zero and negative coefficients. The Thales circle solved 3x^2 + 5x - 2, clockwise turns gave -r, walking backwards gave -1/r, and the solution path's lengths over sqrt(1 + r^2) were the deflated polynomial's coefficients. Added `examples/lill_method.py` (6/6).
+
 ## 2027-01-02: Beloch's fold
 
 Read Niijima's paper on Beloch's curve. One origami fold solves a real cubic x^3 - ax^2 - bx + c = 0: fold A(-1, 0) onto the line x = 1 and P(b, a + c) onto y = a - c, and the fold's y-intercept is a root. I built it as reflecting over the perpendicular bisector of A and (1, 2r), which gave the cube root of 2 and cos 20 degrees with one fold each. Reflecting P over every fold that keeps A on x = 1 traces a cubic, the paper's Beloch curve; it meets y = a - c once per real root. Its only singular point is P, and the sign of 4p + q^2 decides whether P is isolated, a cusp or a crossing, matching the Hessian -4(4p + q^2). The loop winds once around A when p > 1 and not at all when p < 1. Added `examples/beloch_fold.py` (6/6).
