@@ -468,6 +468,11 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Ophiuride (2027-01-02)
+
+- MathWorld, Ophiuride: https://mathworld.wolfram.com/Ophiuride.html (the cubic x(x^2 + y^2) + (ax - by)y = 0, the polar form r = (b sin theta - a cos theta) tan theta, the cissoid at a = 0, the pedal of a parabola from a point on its vertex tangent (credited to Ferreol), the curvature formula with an undefined t, the brittle-star name). Measured: t is the polar angle. Which parabola (y + a)^2 = -4bx, the asymptote x = b and the node's tangents are our derivation.
+- 2dcurves, Ophiuride: https://2dcurves.com/cubic/cubicop.html (the form x^3 + xy^2 - y^2 + axy = 0 and the cissoid as the case a = 0). No code copied.
+
 ## Besace (2027-01-02)
 
 - 2dcurves, Besace: https://2dcurves.com/quartic/quarticbs.html (named by Cramer in 1750, studied by Gerono, a Lissajous curve, the lemniscate of Gerono at parameter zero, near a parabola for a large parameter, a circle-and-projection construction; its formulas are images we could not read, so the construction is not built here).

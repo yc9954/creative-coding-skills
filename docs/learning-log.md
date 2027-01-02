@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-02: Ophiuride
+
+Read MathWorld and 2dcurves on the ophiuride, a cubic named after the brittle star. Its polar form r = (b sin theta - a cos theta) tan theta sat on the cubic for every (a, b) I tried, and a = 0 gave the cissoid of Diocles, whose circle-and-tangent construction I built too. MathWorld calls it the pedal of a parabola from a point on its vertex tangent without saying which; the parabola (y + a)^2 = -4bx, with its vertex tangent x = 0 through the origin, works to 1e-14. The curve has the asymptote x = b and a node at the origin with slopes 0 and a/b, which closes into the cissoid's cusp at a = 0. MathWorld's curvature formula uses an undefined t; with t = theta it matched finite differences, sign included. Added `examples/ophiuride.py` (7/7).
+
 ## 2027-01-02: Besace
 
 Read 2dcurves on the besace and John D. Cook's attempt to fit the Meta logo with one. Eliminating t from x = a cos t + b sin t, y = -sin t (a cos t + b sin t) gives the quartic (x^2 + b y)^2 = a^2 (x^2 - y^2), which is Gerono's lemniscate at b = 0. The curve turned out to be Gerono's lemniscate of radius sqrt(a^2 + b^2), squashed by a/R and then sheared down the parabola -b x^2/R^2, which explains both the parabola limit (it stays exactly a/2 from that parabola) and the loop area (2/3) a R. This form always has width twice its height, so a logo of another aspect needs a separate y scale. The circle construction on 2dcurves was only in images, so it is untested. Added `examples/besace.py` (7/7).
