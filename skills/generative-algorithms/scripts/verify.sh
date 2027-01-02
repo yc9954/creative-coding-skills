@@ -241,6 +241,7 @@ JOBS=(
   "ophiuride|ophiuride.py|"
   "beloch_fold|beloch_fold.py|"
   "lill_method|lill_method.py|"
+  "origami_axioms|origami_axioms.py|"
   "langtons_ant|langtons_ant.py|"
   "maurer_rose|maurer_rose.py|"
   "mirror_curves|mirror_curves.py|"

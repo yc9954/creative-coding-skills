@@ -14,6 +14,10 @@ Each entry:
 
 <!-- entries below -->
 
+## 2027-01-02: Huzita-Hatori origami axioms
+
+Read Wikipedia on the seven origami axioms and wrote a solver for each, treating a fold as a line and folding as reflection. Axioms 1-4 and 7 are direct constructions; axiom 5 is a circle about p2 meeting l1, giving 2, 1 or 0 folds; axiom 6 became a one-scalar root scan over the image of p1 on l1, giving up to three folds, each tangent to both parabolas as the page says. One axiom-6 fold set solved the heptagon cubic 8x^3 + 4x^2 - 4x - 1 = 0, so its three folds mark cos(2 pi k/7). Over 3000 random setups axiom 5 never gave more than 2 folds and axiom 6 never more than 3. Added `examples/origami_axioms.py` (6/6).
+
 ## 2027-01-02: Lill's method
 
 Read Wikipedia on Lill's method, the 1867 picture behind Beloch's fold. Draw the coefficients as a path that turns 90 degrees each step, launch a line from the start and turn it at every segment line; if it lands on the end, -tan of the launch angle is a root. Measured: the landing misses by exactly p(x) along the last segment and the k-th turn sits at the k-th Horner partial value, so root finding is a sign scan over one angle. That found every real root of four polynomials, including zero and negative coefficients. The Thales circle solved 3x^2 + 5x - 2, clockwise turns gave -r, walking backwards gave -1/r, and the solution path's lengths over sqrt(1 + r^2) were the deflated polynomial's coefficients. Added `examples/lill_method.py` (6/6).

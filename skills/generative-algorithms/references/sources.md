@@ -468,6 +468,10 @@ Synth source code was read or copied.
   Markus's images as A/B sequences coded in binary; superstability, multistability and basins as the source of the
   apparent depth.
 
+## Huzita-Hatori origami axioms (2027-01-02)
+
+- Wikipedia, Huzita-Hatori axioms: https://en.wikipedia.org/wiki/Huzita%E2%80%93Hatori_axioms (the seven axioms, 0-2 solutions for axiom 5 via a circle and a line, 0-3 for axiom 6 via a common tangent of two parabolas, the Beloch fold, Pythagorean, Euclidean and cubic constructibility levels, angle trisection and doubling the cube, axiom 7 adding no new numbers, the history through Justin, Huzita, Hatori and Lang). The formulas on the page did not come through, so the solvers are ours; the heptagon example and the random solution counts are ours. No code copied.
+
 ## Lill's method (2027-01-02)
 
 - Wikipedia, Lill's method: https://en.wikipedia.org/wiki/Lill%27s_method (Eduard Lill, 1867: segments for the coefficients turning 90 degrees counterclockwise, negative lengths backwards, zero lengths still turning; a right-angle-bouncing path at angle theta that ends at the terminus gives the root -tan(theta); Horner evaluation; the Thales circle for quadratics with 3x^2 + 5x - 2; the cubic example 3x^3 + 2x^2 - 7x + 2; clockwise turns negate roots and walking backwards gives negative reciprocals; the path resembles the deflated construction; Beloch's 1936 folding). The exact miss = p(x), the bounce positions and the Ruffini path lengths are our measurements. No code copied.
